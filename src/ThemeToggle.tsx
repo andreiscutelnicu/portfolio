@@ -11,7 +11,9 @@ function ThemeToggle() {
       onClick={toggle}
       aria-label={`Switch to ${next} theme`}
     >
-      <span aria-hidden="true">{theme === 'dark' ? '☀️' : '🌙'}</span>
+      <span aria-hidden="true">
+        Mode / <b>{theme}</b>
+      </span>
     </button>
   )
 }

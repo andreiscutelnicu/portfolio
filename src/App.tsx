@@ -36,6 +36,43 @@ function ProjectCard({ project }: { project: Project }) {
   )
 }
 
+function SectionHeading({
+  index,
+  id,
+  children,
+}: {
+  index: string
+  id: string
+  children: string
+}) {
+  return (
+    <div className="section-head">
+      <span className="section-index" aria-hidden="true">
+        {index}
+      </span>
+      <h2 id={id}>{children}</h2>
+    </div>
+  )
+}
+
+// Decorative duplicate of the skills list, so hidden from assistive tech.
+// The list is rendered twice so the CSS scroll can loop seamlessly.
+function Ticker({ items }: { items: string[] }) {
+  return (
+    <div className="ticker" aria-hidden="true">
+      <div className="ticker-track">
+        {[0, 1].map((copy) => (
+          <ul key={copy}>
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function App() {
   return (
     <>
@@ -55,22 +92,38 @@ function App() {
 
       <main id="top">
         <section className="hero">
-          <span className="blob blob-a" aria-hidden="true" />
-          <span className="blob blob-b" aria-hidden="true" />
-          <span className="wave" aria-hidden="true">
-            👋
-          </span>
-          <p className="eyebrow">
-            Hi, I'm {profile.name.split(' ')[0]} · {profile.role}
-          </p>
+          <div className="hero-tags">
+            <span className="chip">{profile.role}</span>
+            <span className="status">
+              <span className="status-dot" aria-hidden="true" />
+              Open to work
+            </span>
+          </div>
           <h1>{profile.tagline}</h1>
-          <a className="button" href="#contact">
-            Say hello
-          </a>
+          <div className="hero-actions">
+            <a className="button" href="#contact">
+              Say hello
+            </a>
+            <a className="link-arrow" href="#work">
+              View work <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <dl className="stats">
+            {profile.stats.map((stat) => (
+              <div key={stat.label}>
+                <dt>{stat.label}</dt>
+                <dd>{stat.value}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
+        <Ticker items={skills} />
+
         <section id="work" aria-labelledby="work-title">
-          <h2 id="work-title">Selected work</h2>
+          <SectionHeading index="01" id="work-title">
+            Selected work
+          </SectionHeading>
           <ul className="projects">
             {projects.map((project) => (
               <li key={project.title}>
@@ -81,7 +134,9 @@ function App() {
         </section>
 
         <section id="about" aria-labelledby="about-title">
-          <h2 id="about-title">About</h2>
+          <SectionHeading index="02" id="about-title">
+            About
+          </SectionHeading>
           <div className="about">
             <div>
               {profile.about.map((paragraph) => (
@@ -97,11 +152,13 @@ function App() {
         </section>
 
         <section id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title">Contact</h2>
-          <p>
-            Have something in mind?{' '}
-            <a href={`mailto:${profile.email}`}>{profile.email}</a>
-          </p>
+          <SectionHeading index="03" id="contact-title">
+            Contact
+          </SectionHeading>
+          <p className="contact-lead">Have something in mind?</p>
+          <a className="contact-email" href={`mailto:${profile.email}`}>
+            {profile.email}
+          </a>
           <ul className="links">
             {profile.links.map((link) => (
               <li key={link.href}>
@@ -115,9 +172,13 @@ function App() {
       </main>
 
       <footer className="site-footer">
-        <p>
-          © {new Date().getFullYear()} {profile.name}
-        </p>
+        <div className="hazard" aria-hidden="true" />
+        <div className="footer-inner">
+          <p>
+            © {new Date().getFullYear()} {profile.name}
+          </p>
+          <span className="barcode" aria-hidden="true" />
+        </div>
       </footer>
     </>
   )
