@@ -1,1 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c2502b"/><text x="32" y="44" text-anchor="middle" font-family="Georgia, serif" font-size="36" font-weight="500" fill="#faf7f2">A</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><polygon points="0,0 52,0 64,12 64,64 12,64 0,52" fill="#ffe600"/><path fill="#0a0a0a" fill-rule="evenodd" d="M32 12 L48 52 H39 L36 44 H28 L25 52 H16 Z M32 26 L29.5 36 H34.5 Z"/></svg>
