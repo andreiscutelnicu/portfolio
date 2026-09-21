@@ -1,5 +1,11 @@
 // All copy lives here.
 
+import ciboImg from './assets/projects/cibo.jpg'
+import greatJohnStreetImg from './assets/projects/great-john-street.jpg'
+import haleImg from './assets/projects/hale.jpg'
+import luminImg from './assets/projects/lumin.jpg'
+import meridianImg from './assets/projects/meridian.jpg'
+
 export const profile = {
   name: 'Andrei Scutelnicu',
   role: 'Senior Frontend Engineer',
@@ -23,7 +29,9 @@ export interface Project {
   title: string
   description: string
   tags: string[]
-  href: string
+  image: string
+  /** Omit when the project has no public URL. */
+  href?: string
 }
 
 export const projects: Project[] = [
@@ -32,13 +40,22 @@ export const projects: Project[] = [
     description:
       'Custom Shopify theme built from scratch for a US direct-to-consumer brand: Liquid sections and components, responsive layouts and UI animation, including the front-end for the brand relaunch.',
     tags: ['Shopify', 'Liquid', 'UI motion'],
+    image: luminImg,
     href: 'https://www.luminskin.com',
+  },
+  {
+    title: 'Meridian',
+    description:
+      'Second custom Shopify theme built from scratch for a US direct-to-consumer brand, again including the front-end for the brand relaunch.',
+    tags: ['Shopify', 'Liquid', 'UI motion'],
+    image: meridianImg,
   },
   {
     title: 'Great John Street Hotel',
     description:
       'Front-end work for a UK hotel site within THG’s hospitality group, turning design files into responsive, consistent cross-browser pages.',
     tags: ['Front-end', 'Responsive', 'Cross-browser'],
+    image: greatJohnStreetImg,
     href: 'https://www.greatjohnstreethotel.co.uk',
   },
   {
@@ -46,7 +63,15 @@ export const projects: Project[] = [
     description:
       'Front-end work for a UK country club site, also part of THG’s hospitality group, built to stay maintainable as the project grew.',
     tags: ['Front-end', 'CSS architecture', 'Responsive'],
+    image: haleImg,
     href: 'https://www.halecountryclub.co.uk',
+  },
+  {
+    title: 'CIBO',
+    description:
+      'UI implementation from Figma designs, including all of the site’s animations.',
+    tags: ['Figma', 'UI motion', 'Animation'],
+    image: ciboImg,
   },
 ]
 
