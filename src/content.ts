@@ -4,7 +4,7 @@ export const profile = {
   name: 'Andrei Scutelnicu',
   role: 'Senior Frontend Developer',
   tagline:
-    'I build fast, accessible interfaces and the design systems behind them.',
+    'I build fast, accessible interfaces that are just a little bit fun.',
   about: [
     'I have spent my career turning complicated product ideas into interfaces that feel simple. I care about performance, accessibility and code that the next person can read.',
     'Currently getting back into the swing of things and rebuilding this site from scratch. Replace this paragraph with your own story.',

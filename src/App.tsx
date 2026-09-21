@@ -17,10 +17,17 @@ function App() {
 
       <main id="top">
         <section className="hero">
-          <p className="eyebrow">{profile.role}</p>
+          <span className="blob blob-a" aria-hidden="true" />
+          <span className="blob blob-b" aria-hidden="true" />
+          <span className="wave" aria-hidden="true">
+            👋
+          </span>
+          <p className="eyebrow">
+            Hi, I'm {profile.name.split(' ')[0]} · {profile.role}
+          </p>
           <h1>{profile.tagline}</h1>
           <a className="button" href="#contact">
-            Get in touch
+            Say hello
           </a>
         </section>
 
