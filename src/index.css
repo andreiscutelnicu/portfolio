@@ -26,8 +26,10 @@
   -webkit-font-smoothing: antialiased;
 }
 
+/* Dark tokens apply when the system prefers dark (unless the user forced
+   light) or when the user forced dark via data-theme. Keep both in sync. */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #1a1815;
     --surface: #23201c;
     --text: #b8b0a3;
@@ -38,6 +40,26 @@
     --accent-bg: rgba(232, 130, 92, 0.14);
     --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
   }
+}
+
+:root[data-theme='dark'] {
+  --bg: #1a1815;
+  --surface: #23201c;
+  --text: #b8b0a3;
+  --text-h: #f4efe6;
+  --border: #38332c;
+  --accent: #e8825c;
+  --accent-contrast: #1a1815;
+  --accent-bg: rgba(232, 130, 92, 0.14);
+  --shadow: 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,

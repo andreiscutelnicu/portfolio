@@ -9,6 +9,15 @@
       content="Portfolio of Andrei Scutelnicu, senior frontend developer."
     />
     <title>Andrei Scutelnicu — Frontend Developer</title>
+    <script>
+      // Apply a saved theme before first paint to avoid a flash.
+      try {
+        var saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved
+        }
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
