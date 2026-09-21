@@ -1,4 +1,5 @@
 import { profile, projects, skills } from './content.ts'
+import ThemeToggle from './ThemeToggle.tsx'
 import './App.css'
 
 function App() {
@@ -8,11 +9,14 @@ function App() {
         <a className="brand" href="#top">
           {profile.name}
         </a>
-        <nav aria-label="Primary">
-          <a href="#work">Work</a>
-          <a href="#about">About</a>
-          <a href="#contact">Contact</a>
-        </nav>
+        <div className="header-actions">
+          <nav aria-label="Primary">
+            <a href="#work">Work</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <ThemeToggle />
+        </div>
       </header>
 
       <main id="top">
