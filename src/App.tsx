@@ -1,0 +1,89 @@
+import { profile, projects, skills } from './content.ts'
+import './App.css'
+
+function App() {
+  return (
+    <>
+      <header className="site-header">
+        <a className="brand" href="#top">
+          {profile.name}
+        </a>
+        <nav aria-label="Primary">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section className="hero">
+          <p className="eyebrow">{profile.role}</p>
+          <h1>{profile.tagline}</h1>
+          <a className="button" href="#contact">
+            Get in touch
+          </a>
+        </section>
+
+        <section id="work" aria-labelledby="work-title">
+          <h2 id="work-title">Selected work</h2>
+          <ul className="projects">
+            {projects.map((project) => (
+              <li key={project.title}>
+                <a className="project" href={project.href}>
+                  <h3>{project.title}</h3>
+                  <p>{project.description}</p>
+                  <ul className="tags" aria-label="Technologies">
+                    {project.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section id="about" aria-labelledby="about-title">
+          <h2 id="about-title">About</h2>
+          <div className="about">
+            <div>
+              {profile.about.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+            <ul className="skills" aria-label="Skills">
+              {skills.map((skill) => (
+                <li key={skill}>{skill}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="contact" aria-labelledby="contact-title">
+          <h2 id="contact-title">Contact</h2>
+          <p>
+            Have something in mind?{' '}
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+          </p>
+          <ul className="links">
+            {profile.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} rel="noreferrer">
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </main>
+
+      <footer className="site-footer">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+      </footer>
+    </>
+  )
+}
+
+export default App
