@@ -1,6 +1,40 @@
-import { profile, projects, skills } from './content.ts'
+import { profile, projects, skills, type Project } from './content.ts'
 import ThemeToggle from './ThemeToggle.tsx'
 import './App.css'
+
+function ProjectCard({ project }: { project: Project }) {
+  const content = (
+    <>
+      <img
+        className="project-image"
+        src={project.image}
+        alt={`Screenshot of ${project.title}`}
+        width={1600}
+        height={1000}
+        loading="lazy"
+        decoding="async"
+      />
+      <div className="project-body">
+        <h3>{project.title}</h3>
+        <p>{project.description}</p>
+        <ul className="tags" aria-label="Technologies">
+          {project.tags.map((tag) => (
+            <li key={tag}>{tag}</li>
+          ))}
+        </ul>
+      </div>
+    </>
+  )
+
+  // Projects without a public URL render as a plain card, not a dead link.
+  return project.href ? (
+    <a className="project" href={project.href}>
+      {content}
+    </a>
+  ) : (
+    <div className="project">{content}</div>
+  )
+}
 
 function App() {
   return (
@@ -40,15 +74,7 @@ function App() {
           <ul className="projects">
             {projects.map((project) => (
               <li key={project.title}>
-                <a className="project" href={project.href}>
-                  <h3>{project.title}</h3>
-                  <p>{project.description}</p>
-                  <ul className="tags" aria-label="Technologies">
-                    {project.tags.map((tag) => (
-                      <li key={tag}>{tag}</li>
-                    ))}
-                  </ul>
-                </a>
+                <ProjectCard project={project} />
               </li>
             ))}
           </ul>
