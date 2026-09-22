@@ -123,6 +123,20 @@ function App() {
         '--cursor-y',
         `${event.clientY}px`,
       )
+      const horizontal = event.clientX / Math.max(window.innerWidth, 1) - 0.5
+      const vertical = event.clientY / Math.max(window.innerHeight, 1) - 0.5
+      document.documentElement.style.setProperty(
+        '--grid-tilt-x',
+        `${vertical * -3}deg`,
+      )
+      document.documentElement.style.setProperty(
+        '--grid-tilt-y',
+        `${horizontal * 3}deg`,
+      )
+      document.documentElement.style.setProperty(
+        '--grid-shear',
+        `${horizontal * -4}deg`,
+      )
     }
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
