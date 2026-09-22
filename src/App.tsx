@@ -8,15 +8,17 @@ import './App.css'
 function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
-      <img
-        className="project-image"
-        src={project.image}
-        alt={`Screenshot of ${project.title}`}
-        width={1600}
-        height={1000}
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="project-media">
+        <img
+          className="project-image"
+          src={project.image}
+          alt={`Screenshot of ${project.title}`}
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="project-body">
         <h3>
           <GlitchCharacters text={project.title} />

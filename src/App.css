@@ -459,6 +459,12 @@ a.project:hover {
     6px 6px 0 1px var(--line);
 }
 
+.project-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
 .project-image {
   display: block;
   width: 100%;
@@ -466,7 +472,6 @@ a.project:hover {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  border-bottom: 1px solid var(--line);
   transition:
     transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
     filter 0.3s ease;
@@ -484,6 +489,48 @@ a.project:hover {
 
   a.project:hover .project-image {
     transform: scale(1.04);
+  }
+
+  /* Shine: a diagonal light sweeps across the screenshot on hover, like a
+     passing glow. Sized well beyond the card (inset -20%) so the sweep's
+     soft edges never clip visibly at the corners; project-media's own
+     overflow: hidden is what actually masks it to the image. */
+  .project-media::after {
+    content: '';
+    position: absolute;
+    inset: -20%;
+    background: linear-gradient(
+      100deg,
+      transparent 42%,
+      color-mix(in srgb, var(--accent) 65%, transparent) 50%,
+      transparent 58%
+    );
+    transform: translateX(-140%);
+    pointer-events: none;
+  }
+
+  .project:hover .project-media::after {
+    animation: shine-sweep 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+}
+
+@keyframes shine-sweep {
+  to {
+    transform: translateX(140%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The colour/filter change on hover is a state change, not motion, so
+     it stays; only the transforms and the sweep animation go. This also
+     restores a reduced-motion override for the image's hover-scale that
+     had quietly gone missing on this page. */
+  a.project:hover .project-image {
+    transform: none;
+  }
+
+  .project-media::after {
+    display: none;
   }
 }
 
