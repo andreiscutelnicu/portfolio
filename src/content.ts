@@ -3,6 +3,7 @@
 import ciboImg from './assets/projects/cibo.jpg'
 import greatJohnStreetImg from './assets/projects/great-john-street.jpg'
 import haleImg from './assets/projects/hale.jpg'
+import kingStreetTownhouseImg from './assets/projects/king-street-townhouse.jpg'
 import luminImg from './assets/projects/lumin.jpg'
 import meridianImg from './assets/projects/meridian.jpg'
 
@@ -26,7 +27,7 @@ export const profile = {
     { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/andreiscutelnicu',
+      href: 'https://www.linkedin.com/in/andrei-scutelnicu/',
     },
   ],
 }
@@ -42,6 +43,30 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'Great John Street Hotel',
+    description:
+      'Front-end work for a UK hotel site within THG’s hospitality group, turning design files into responsive, consistent cross-browser pages.',
+    tags: ['Front-end', 'Responsive', 'Cross-browser'],
+    image: greatJohnStreetImg,
+    href: 'https://www.greatjohnstreethotel.co.uk',
+  },
+  {
+    title: 'King Street Townhouse',
+    description:
+      'Front-end work for a UK hotel site within THG’s hospitality group, part of the same body of work as Great John Street Hotel and Hale Country Club.',
+    tags: ['Front-end', 'Responsive', 'Cross-browser'],
+    image: kingStreetTownhouseImg,
+    href: 'https://www.kingstreettownhouse.co.uk',
+  },
+  {
+    title: 'Hale Country Club',
+    description:
+      'Front-end work for a UK country club site, also part of THG’s hospitality group, built to stay maintainable as the project grew.',
+    tags: ['Front-end', 'CSS architecture', 'Responsive'],
+    image: haleImg,
+    href: 'https://www.halecountryclub.co.uk',
+  },
+  {
     title: 'Lumin',
     description:
       'Custom Shopify theme built from scratch for a US direct-to-consumer brand: Liquid sections and components, responsive layouts and UI animation, including the front-end for the brand relaunch.',
@@ -55,22 +80,7 @@ export const projects: Project[] = [
       'Second custom Shopify theme built from scratch for a US direct-to-consumer brand, again including the front-end for the brand relaunch.',
     tags: ['Shopify', 'Liquid', 'UI motion'],
     image: meridianImg,
-  },
-  {
-    title: 'Great John Street Hotel',
-    description:
-      'Front-end work for a UK hotel site within THG’s hospitality group, turning design files into responsive, consistent cross-browser pages.',
-    tags: ['Front-end', 'Responsive', 'Cross-browser'],
-    image: greatJohnStreetImg,
-    href: 'https://www.greatjohnstreethotel.co.uk',
-  },
-  {
-    title: 'Hale Country Club',
-    description:
-      'Front-end work for a UK country club site, also part of THG’s hospitality group, built to stay maintainable as the project grew.',
-    tags: ['Front-end', 'CSS architecture', 'Responsive'],
-    image: haleImg,
-    href: 'https://www.halecountryclub.co.uk',
+    href: 'https://meridiangrooming.com',
   },
   {
     title: 'CIBO',
@@ -78,6 +88,7 @@ export const projects: Project[] = [
       'UI implementation from Figma designs, including all of the site’s animations.',
     tags: ['Figma', 'UI motion', 'Animation'],
     image: ciboImg,
+    href: 'https://www.cibo.ro',
   },
 ]
 
