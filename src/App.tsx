@@ -23,7 +23,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       </div>
       <div className="project-body">
         <h3>
-          <GlitchCharacters text={project.title} delay={(index % 3) * 150} />
+          <GlitchCharacters text={project.title} delay={(index % 3) * 300} />
         </h3>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
