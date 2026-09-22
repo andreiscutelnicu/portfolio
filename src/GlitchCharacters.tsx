@@ -45,7 +45,9 @@ function GlitchCharacters({
     const totalFrames = 18
     let frame = 0
     let intervalId: ReturnType<typeof setInterval> | undefined
-    const timeoutId = setTimeout(() => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined
+
+    const startAnimation = () => {
       intervalId = setInterval(() => {
         frame += 1
         setDisplay(
@@ -65,11 +67,30 @@ function GlitchCharacters({
           setDisplay(text)
         }
       }, 40)
-    }, delay)
+    }
+
+    const handleScroll = () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId)
+        timeoutId = undefined
+        startAnimation()
+      }
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    if (delay > 0) {
+      timeoutId = setTimeout(() => {
+        timeoutId = undefined
+        startAnimation()
+      }, delay)
+    } else {
+      startAnimation()
+    }
 
     return () => {
-      clearTimeout(timeoutId)
+      if (timeoutId) clearTimeout(timeoutId)
       if (intervalId) clearInterval(intervalId)
+      window.removeEventListener('scroll', handleScroll)
     }
   }, [delay, inView, reduceMotion, text])
 
