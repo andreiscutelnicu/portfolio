@@ -691,13 +691,13 @@ a.project:hover {
   align-items: start;
 }
 
-.about > div {
+.about > .reveal > div {
   display: grid;
   gap: 1rem;
   max-width: 62ch;
 }
 
-.about > div p:first-child {
+.about > .reveal > div p:first-child {
   font-size: 1.15rem;
   color: var(--text-h);
 }
@@ -864,17 +864,22 @@ a.project:hover {
     animation-delay: 0.4s;
   }
 
-  /* Reveal on scroll, with no JavaScript. Where scroll-driven animations are
-     unsupported these rules do not apply and content is simply visible. */
-  @supports (animation-timeline: view()) {
-    .projects > li,
-    .section-head,
-    .about > *,
-    #contact > :not(.section-head) {
-      animation: rise linear both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 30%;
-    }
+  /* Reveal on scroll (.reveal/.is-visible, toggled by useInView in
+     App.tsx). This used to be done with the native
+     `animation-timeline: view()`, which turned out to leave whole project
+     cards permanently stuck invisible for some grid columns in real
+     testing -- see App.tsx's Reveal component for the full story. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
   }
 }
 

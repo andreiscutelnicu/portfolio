@@ -1,8 +1,38 @@
-import { useRef, type MouseEvent } from 'react'
+import { useRef, type MouseEvent, type ReactNode } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
 import ScrambleText from './ScrambleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
+import { useInView } from './useInView.ts'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion.ts'
 import './App.css'
+
+// Fades content up once it scrolls into view. This used to be done with the
+// native `animation-timeline: view()`, which turned out to make whole
+// project cards get stuck invisible (opacity from the "entry" keyframe
+// never resolving) for some grid columns in real testing -- a rough edge
+// in a still-new browser feature. IntersectionObserver is slower to wire
+// up but has no such surprises.
+function Reveal({ children }: { children: ReactNode }) {
+  const reduceMotion = usePrefersReducedMotion()
+  const { ref, inView } = useInView<HTMLDivElement>(0.15)
+  const visible = reduceMotion || inView
+  return (
+    <div ref={ref} className={`reveal${visible ? ' is-visible' : ''}`}>
+      {children}
+    </div>
+  )
+}
+
+function RevealLi({ children }: { children: ReactNode }) {
+  const reduceMotion = usePrefersReducedMotion()
+  const { ref, inView } = useInView<HTMLLIElement>(0.15)
+  const visible = reduceMotion || inView
+  return (
+    <li ref={ref} className={`reveal${visible ? ' is-visible' : ''}`}>
+      {children}
+    </li>
+  )
+}
 
 // A short hover burst that RGB-splits the text into a glitch, on top of
 // whatever text is really there. Purely decorative: the pseudo-elements
@@ -69,8 +99,14 @@ function SectionHeading({
   id: string
   children: string
 }) {
+  const reduceMotion = usePrefersReducedMotion()
+  const { ref, inView } = useInView<HTMLDivElement>(0.3)
+  const visible = reduceMotion || inView
   return (
-    <div className="section-head">
+    <div
+      ref={ref}
+      className={`section-head reveal${visible ? ' is-visible' : ''}`}
+    >
       <span className="section-index" aria-hidden="true">
         {index}
       </span>
@@ -180,9 +216,9 @@ function App() {
           </SectionHeading>
           <ul className="projects">
             {projects.map((project) => (
-              <li key={project.title}>
+              <RevealLi key={project.title}>
                 <ProjectCard project={project} />
-              </li>
+              </RevealLi>
             ))}
           </ul>
         </section>
@@ -192,16 +228,20 @@ function App() {
             About
           </SectionHeading>
           <div className="about">
-            <div>
-              {profile.about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-            <ul className="skills" aria-label="Skills">
-              {skills.map((skill) => (
-                <li key={skill}>{skill}</li>
-              ))}
-            </ul>
+            <Reveal>
+              <div>
+                {profile.about.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal>
+              <ul className="skills" aria-label="Skills">
+                {skills.map((skill) => (
+                  <li key={skill}>{skill}</li>
+                ))}
+              </ul>
+            </Reveal>
           </div>
         </section>
 
@@ -209,19 +249,21 @@ function App() {
           <SectionHeading index="03" id="contact-title">
             Contact
           </SectionHeading>
-          <p className="contact-lead">Have something in mind?</p>
-          <a className="contact-email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <ul className="links">
-            {profile.links.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} rel="noreferrer">
-                  <Glitch text={link.label} />
-                </a>
-              </li>
-            ))}
-          </ul>
+          <Reveal>
+            <p className="contact-lead">Have something in mind?</p>
+            <a className="contact-email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+            <ul className="links">
+              {profile.links.map((link) => (
+                <li key={link.href}>
+                  <a href={link.href} rel="noreferrer">
+                    <Glitch text={link.label} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
         </section>
       </main>
 
