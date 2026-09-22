@@ -1,8 +1,9 @@
-import { useEffect } from 'react'
+import { useEffect, type ReactNode } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
+import { useInView } from './useInView.ts'
 import './App.css'
 
 function ProjectCard({ project }: { project: Project }) {
@@ -62,6 +63,29 @@ function SectionHeading({
         <GlitchCharacters text={children} />
       </h2>
     </div>
+  )
+}
+
+function ScrollSection({
+  id,
+  labelledBy,
+  children,
+}: {
+  id: string
+  labelledBy: string
+  children: ReactNode
+}) {
+  const { ref, inView } = useInView<HTMLElement>(0.12)
+
+  return (
+    <section
+      ref={ref}
+      id={id}
+      aria-labelledby={labelledBy}
+      className={`scroll-section${inView ? ' is-visible' : ''}`}
+    >
+      {children}
+    </section>
   )
 }
 
@@ -158,7 +182,7 @@ function App() {
 
         <Ticker items={skills} />
 
-        <section id="work" aria-labelledby="work-title">
+        <ScrollSection id="work" labelledBy="work-title">
           <SectionHeading index="01" id="work-title">
             Selected work
           </SectionHeading>
@@ -169,9 +193,9 @@ function App() {
               </li>
             ))}
           </ul>
-        </section>
+        </ScrollSection>
 
-        <section id="about" aria-labelledby="about-title">
+        <ScrollSection id="about" labelledBy="about-title">
           <SectionHeading index="02" id="about-title">
             About
           </SectionHeading>
@@ -187,9 +211,9 @@ function App() {
               ))}
             </ul>
           </div>
-        </section>
+        </ScrollSection>
 
-        <section id="contact" aria-labelledby="contact-title">
+        <ScrollSection id="contact" labelledBy="contact-title">
           <SectionHeading index="03" id="contact-title">
             Contact
           </SectionHeading>
@@ -206,7 +230,7 @@ function App() {
               </li>
             ))}
           </ul>
-        </section>
+        </ScrollSection>
       </main>
 
       <footer className="site-footer">

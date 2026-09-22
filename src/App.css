@@ -209,6 +209,19 @@ main > section + section {
   border-top: 1px solid var(--line);
 }
 
+.scroll-section {
+  opacity: 0;
+  transform: translateY(1.25rem);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.scroll-section.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
 .section-head {
   display: flex;
   align-items: center;
@@ -755,8 +768,12 @@ a.project:hover {
 
 @media (prefers-reduced-motion: reduce) {
   .ticker,
-  .status-dot {
+  .status-dot,
+  .scroll-section {
     animation: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 
   /* The ticker only repeats the skills list, so drop it entirely. */
