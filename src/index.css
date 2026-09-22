@@ -62,20 +62,20 @@ html {
 body {
   min-height: 100vh;
   margin: 0;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: -15%;
+  z-index: -1;
   background-image:
-    linear-gradient(
-      135deg,
-      transparent 49%,
-      var(--grid) 50%,
-      transparent 51%
-    ),
-    linear-gradient(
-      45deg,
-      transparent 49%,
-      var(--grid) 50%,
-      transparent 51%
-    );
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 3rem 3rem;
+  transform: skewX(-10deg);
+  transform-origin: center;
+  pointer-events: none;
 }
 
 /* Cursor-following glow, page-wide. --cursor-x/--cursor-y are written on
