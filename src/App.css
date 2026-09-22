@@ -465,6 +465,22 @@ a.project:hover {
   border-bottom: 1px solid var(--line);
 }
 
+.project-shimmer {
+  position: absolute;
+  inset: -20%;
+  z-index: 2;
+  background: linear-gradient(
+    135deg,
+    transparent 22%,
+    rgb(255 252 210 / 0.12) 34%,
+    rgb(255 252 210 / 0.32) 50%,
+    rgb(255 252 210 / 0.12) 66%,
+    transparent 78%
+  );
+  transform: translate(-140%, -140%);
+  pointer-events: none;
+}
+
 .project-image {
   display: block;
   width: 100%;
@@ -491,32 +507,14 @@ a.project:hover {
     transform: scale(1.04);
   }
 
-  /* Shine: a diagonal light sweeps across the screenshot on hover, like a
-     passing glow. Sized well beyond the card (inset -20%) so the sweep's
-     soft edges never clip visibly at the corners; project-media's own
-     overflow: hidden is what actually masks it to the image. */
-  .project-media::after {
-    content: '';
-    position: absolute;
-    inset: -20%;
-    background: linear-gradient(
-      100deg,
-      transparent 42%,
-      color-mix(in srgb, var(--accent) 65%, transparent) 50%,
-      transparent 58%
-    );
-    transform: translateX(-140%);
-    pointer-events: none;
-  }
-
-  .project:hover .project-media::after {
-    animation: shine-sweep 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  .project:hover .project-shimmer {
+    animation: shine-sweep 2.34s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
 
 @keyframes shine-sweep {
   to {
-    transform: translateX(140%);
+    transform: translate(140%, 140%);
   }
 }
 
@@ -529,7 +527,7 @@ a.project:hover {
     transform: none;
   }
 
-  .project-media::after {
+  .project-shimmer {
     display: none;
   }
 }
@@ -745,7 +743,6 @@ a.project:hover {
   /* Reveal on scroll, with no JavaScript. Where scroll-driven animations are
      unsupported these rules do not apply and content is simply visible. */
   @supports (animation-timeline: view()) {
-    .projects > li,
     .section-head,
     .about > *,
     #contact > :not(.section-head) {

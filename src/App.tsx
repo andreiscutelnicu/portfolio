@@ -8,6 +8,7 @@ import './App.css'
 function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
+      <span className="project-shimmer" aria-hidden="true" />
       <div className="project-media">
         <img
           className="project-image"
