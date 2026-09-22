@@ -126,7 +126,7 @@ function GridWarp() {
       const offsetY = y - pointer.y
       const distance = Math.hypot(offsetX, offsetY)
       const influence = Math.exp(-(distance * distance) / (2 * radius ** 2))
-      const factor = 1 + influence * 0.28
+      const factor = 1 - influence * 0.28
       return {
         x: pointer.x + offsetX * factor,
         y: pointer.y + offsetY * factor,
@@ -137,10 +137,12 @@ function GridWarp() {
       const width = window.innerWidth
       const height = window.innerHeight
       const color = getComputedStyle(document.documentElement)
-        .getPropertyValue('--grid')
+        .getPropertyValue('--line')
         .trim()
+      context.globalAlpha = 1
       context.clearRect(0, 0, width, height)
       context.strokeStyle = color
+      context.globalAlpha = 0.04
       context.lineWidth = 1
 
       for (let x = -spacing; x <= width + spacing; x += spacing) {
