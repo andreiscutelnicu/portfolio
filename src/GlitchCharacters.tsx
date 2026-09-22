@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useInView } from './useInView.ts'
 import { usePrefersReducedMotion } from './usePrefersReducedMotion.ts'
 
-const GLYPHS = '01!#$%&*+-/<=>?@[]^_{}|~\\:;'
+const GLYPHS = '░▒▓█▀▄▌▐◢◣◤◥◇◆◈⌬⌁∆∇∴∵⊕⊗※¤§±×÷'
 
 function randomGlyph() {
   return GLYPHS[Math.floor(Math.random() * GLYPHS.length)]
