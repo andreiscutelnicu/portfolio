@@ -136,13 +136,15 @@ function GridWarp() {
     const draw = () => {
       const width = window.innerWidth
       const height = window.innerHeight
-      const color = getComputedStyle(document.documentElement)
-        .getPropertyValue('--line')
-        .trim()
+      const styles = getComputedStyle(document.documentElement)
+      const color = styles.getPropertyValue('--grid-line').trim()
+      const alpha = Number.parseFloat(
+        styles.getPropertyValue('--grid-alpha').trim(),
+      )
       context.globalAlpha = 1
       context.clearRect(0, 0, width, height)
       context.strokeStyle = color
-      context.globalAlpha = 0.04
+      context.globalAlpha = Number.isFinite(alpha) ? alpha : 0.04
       context.lineWidth = 1
 
       for (let x = -spacing; x <= width + spacing; x += spacing) {
