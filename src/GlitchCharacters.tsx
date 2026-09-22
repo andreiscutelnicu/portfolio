@@ -27,9 +27,11 @@ function scramble(text: string) {
 function GlitchCharacters({
   text,
   className,
+  delay = 0,
 }: {
   text: string
   className?: string
+  delay?: number
 }) {
   const reduceMotion = usePrefersReducedMotion()
   const { ref, inView } = useInView<HTMLSpanElement>(0.4)
@@ -42,26 +44,34 @@ function GlitchCharacters({
 
     const totalFrames = 18
     let frame = 0
-    const id = setInterval(() => {
-      frame += 1
-      setDisplay(
-        text
-          .split('')
-          .map((char, i) => {
-            if (char === ' ') return ' '
-            const revealAt = (i / text.length) * totalFrames
-            return frame >= revealAt + totalFrames * 0.4 ? char : randomGlyph()
-          })
-          .join(''),
-      )
-      if (frame >= totalFrames * 1.4) {
-        clearInterval(id)
-        setDisplay(text)
-      }
-    }, 40)
+    let intervalId: ReturnType<typeof setInterval> | undefined
+    const timeoutId = setTimeout(() => {
+      intervalId = setInterval(() => {
+        frame += 1
+        setDisplay(
+          text
+            .split('')
+            .map((char, i) => {
+              if (char === ' ') return ' '
+              const revealAt = (i / text.length) * totalFrames
+              return frame >= revealAt + totalFrames * 0.4
+                ? char
+                : randomGlyph()
+            })
+            .join(''),
+        )
+        if (frame >= totalFrames * 1.4) {
+          if (intervalId) clearInterval(intervalId)
+          setDisplay(text)
+        }
+      }, 40)
+    }, delay)
 
-    return () => clearInterval(id)
-  }, [inView, reduceMotion, text])
+    return () => {
+      clearTimeout(timeoutId)
+      if (intervalId) clearInterval(intervalId)
+    }
+  }, [delay, inView, reduceMotion, text])
 
   const classes = ['glitch-characters', className].filter(Boolean).join(' ')
 

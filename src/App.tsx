@@ -6,7 +6,7 @@ import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
 import './App.css'
 
-function ProjectCard({ project }: { project: Project }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const content = (
     <>
       <span className="project-shimmer" aria-hidden="true" />
@@ -23,7 +23,7 @@ function ProjectCard({ project }: { project: Project }) {
       </div>
       <div className="project-body">
         <h3>
-          <GlitchCharacters text={project.title} />
+          <GlitchCharacters text={project.title} delay={index * 1050} />
         </h3>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
@@ -187,9 +187,9 @@ function App() {
             Selected work
           </SectionHeading>
           <ul className="projects">
-            {projects.map((project) => (
+            {projects.map((project, index) => (
               <li key={project.title}>
-                <ProjectCard project={project} />
+                <ProjectCard project={project} index={index} />
               </li>
             ))}
           </ul>
