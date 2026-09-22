@@ -689,35 +689,6 @@ a.project:hover {
   }
 }
 
-@keyframes glitch-reveal {
-  0% {
-    opacity: 0;
-    filter: blur(5px) contrast(1.25);
-    transform: translateY(18px) skewX(-1deg);
-    clip-path: inset(0 0 14% 0);
-  }
-  24% {
-    opacity: 0.7;
-    filter: blur(2px) contrast(1.15);
-    transform: translate(-3px, 8px) skewX(0.5deg);
-    clip-path: inset(8% 0 5% 0);
-  }
-  34% {
-    opacity: 0.85;
-    transform: translate(2px, 3px) skewX(-0.25deg);
-    clip-path: inset(2% 0 2% 0);
-  }
-  48% {
-    transform: translate(-1px, 0) skewX(0);
-  }
-  100% {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    clip-path: inset(0);
-  }
-}
-
 @keyframes wipe {
   from {
     opacity: 0;
@@ -769,16 +740,15 @@ a.project:hover {
     animation-delay: 0.4s;
   }
 
-  /* Glitch-fade reveal on scroll. Where scroll-driven animations are
+  /* Reveal on scroll, with no JavaScript. Where scroll-driven animations are
      unsupported these rules do not apply and content is simply visible. */
   @supports (animation-timeline: view()) {
     .section-head,
     .about > *,
-    #contact > :not(.section-head),
-    .projects > li {
-      animation: glitch-reveal linear both;
+    #contact > :not(.section-head) {
+      animation: rise linear both;
       animation-timeline: view();
-      animation-range: entry 0% entry 34%;
+      animation-range: entry 0% entry 30%;
     }
   }
 }
