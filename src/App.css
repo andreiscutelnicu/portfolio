@@ -1,6 +1,40 @@
 /* Layout and components for the portfolio page.
    Industrial HUD look: hard lines, chamfered corners, mono labels. */
 
+/* Ambient CRT-style scanline, drifting down the whole page. Fixed and
+   pointer-events: none so it never gets in the way; opacity is low enough
+   to read as texture, not decoration you consciously notice. */
+.scanline-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  height: 10rem;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    color-mix(in srgb, var(--accent) 45%, transparent),
+    transparent
+  );
+  opacity: 0.05;
+  pointer-events: none;
+  animation: scanline-drift 9s linear infinite;
+}
+
+@keyframes scanline-drift {
+  from {
+    transform: translateY(-10rem);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scanline-overlay {
+    display: none;
+  }
+}
+
 main > section,
 .footer-inner {
   width: min(100% - 2 * var(--gutter), var(--measure));
@@ -97,6 +131,94 @@ main > section,
   color: var(--on-accent);
 }
 
+/* Glitch: a chromatic-aberration burst on hover/focus. Two extra copies of
+   the same text (via data-text) fly off in cyan and magenta and snap back.
+   The real text never moves, so layout and accessibility are unaffected;
+   this is a momentary decoration, not a state change. */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.glitch::before {
+  color: #ff2e63;
+  mix-blend-mode: screen;
+}
+
+.glitch::after {
+  color: #00e5ff;
+  mix-blend-mode: screen;
+}
+
+@media (hover: hover) {
+  .glitch:hover::before,
+  .glitch:focus-visible::before {
+    opacity: 0.85;
+    animation: glitch-a 0.4s steps(3, jump-none);
+  }
+
+  .glitch:hover::after,
+  .glitch:focus-visible::after {
+    opacity: 0.85;
+    animation: glitch-b 0.4s steps(3, jump-none);
+  }
+}
+
+.glitch:focus-visible::before,
+.glitch:focus-visible::after {
+  opacity: 0.85;
+  animation: glitch-a 0.4s steps(3, jump-none);
+}
+
+@keyframes glitch-a {
+  0% {
+    clip-path: inset(0 0 88% 0);
+    transform: translate(-3px, -1px);
+  }
+  35% {
+    clip-path: inset(30% 0 40% 0);
+    transform: translate(3px, 1px);
+  }
+  65% {
+    clip-path: inset(65% 0 10% 0);
+    transform: translate(-2px, 1px);
+  }
+  100% {
+    clip-path: inset(0 0 100% 0);
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
+@keyframes glitch-b {
+  0% {
+    clip-path: inset(85% 0 0 0);
+    transform: translate(3px, 1px);
+  }
+  35% {
+    clip-path: inset(15% 0 55% 0);
+    transform: translate(-3px, -1px);
+  }
+  65% {
+    clip-path: inset(0 0 75% 0);
+    transform: translate(2px, -1px);
+  }
+  100% {
+    clip-path: inset(100% 0 0 0);
+    transform: translate(0);
+    opacity: 0;
+  }
+}
+
 /* Sections */
 
 main > section {
@@ -132,10 +254,39 @@ main > section + section {
 /* Hero */
 
 .hero {
+  position: relative;
   display: grid;
   gap: 1.75rem;
   justify-items: start;
   padding-block: clamp(3.5rem, 10vw, 8rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cursor-following spotlight, tracked via --x/--y written on mousemove
+   (see App.tsx). Hover-only so touch devices never get a glow stuck at the
+   last tap position. */
+@media (hover: hover) {
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      380px circle at var(--x, 50%) var(--y, 20%),
+      color-mix(in srgb, var(--accent) 20%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+
+  .hero:hover::before {
+    opacity: 1;
+  }
 }
 
 .hero-tags {
@@ -146,6 +297,8 @@ main > section + section {
 }
 
 .chip {
+  position: relative;
+  overflow: hidden;
   padding: 0.5rem 1rem 0.5rem 0.7rem;
   font: 700 0.7rem/1 var(--mono);
   letter-spacing: 0.12em;
@@ -153,6 +306,37 @@ main > section + section {
   background: var(--accent);
   color: var(--on-accent);
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+}
+
+/* ID-badge sheen: a light band sweeps across the role chip on a loop. */
+.chip::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgb(255 255 255 / 65%) 50%,
+    transparent 70%
+  );
+  transform: translateX(-120%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .chip::after {
+    animation: chip-sheen 3.6s ease-in-out infinite;
+  }
+}
+
+@keyframes chip-sheen {
+  0%,
+  15% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
 }
 
 .status {
@@ -357,6 +541,12 @@ a.project:hover {
     6px 6px 0 1px var(--line);
 }
 
+.project-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+
 .project-image {
   display: block;
   width: 100%;
@@ -364,7 +554,6 @@ a.project:hover {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top;
-  border-bottom: 1px solid var(--line);
   transition:
     transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1),
     filter 0.3s ease;
@@ -382,6 +571,72 @@ a.project:hover {
 
   a.project:hover .project-image {
     transform: scale(1.04);
+  }
+
+  /* A diagonal scan sweeps across the screenshot, like a target lock. */
+  .project-media::after {
+    content: '';
+    position: absolute;
+    inset: -20% -20%;
+    background: linear-gradient(
+      100deg,
+      transparent 42%,
+      color-mix(in srgb, var(--accent) 65%, transparent) 50%,
+      transparent 58%
+    );
+    transform: translateX(-140%);
+    pointer-events: none;
+  }
+
+  .project:hover .project-media::after {
+    animation: scan-sweep 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  /* Reticle brackets: hidden until hover, then snap into a HUD frame
+     around the screenshot. The index tab already occupies the top-left
+     corner, so only the other three are drawn. */
+  .reticle-corner {
+    position: absolute;
+    z-index: 1;
+    width: 0.9rem;
+    height: 0.9rem;
+    opacity: 0;
+    transform: scale(0.5);
+    transition:
+      opacity 0.2s ease,
+      transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .reticle-corner.tr {
+    top: 0.4rem;
+    right: 0.4rem;
+    border-top: 2px solid var(--accent);
+    border-right: 2px solid var(--accent);
+  }
+
+  .reticle-corner.bl {
+    bottom: 0.4rem;
+    left: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    border-left: 2px solid var(--accent);
+  }
+
+  .reticle-corner.br {
+    right: 0.4rem;
+    bottom: 0.4rem;
+    border-right: 2px solid var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }
+
+  .project:hover .reticle-corner {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scan-sweep {
+  to {
+    transform: translateX(140%);
   }
 }
 
@@ -615,6 +870,24 @@ a.project:hover {
 
   /* The ticker only repeats the skills list, so drop it entirely. */
   .ticker {
+    display: none;
+  }
+
+  /* Hover motion added for the "go crazy" pass: keep the colour/visibility
+     changes (instant) but drop every transform and CSS animation. */
+  a.project:hover .project-image,
+  .reticle-corner {
+    transition: none;
+    transform: none;
+  }
+
+  .project:hover .reticle-corner {
+    transform: none;
+  }
+
+  .project-media::after,
+  .glitch::before,
+  .glitch::after {
     display: none;
   }
 }

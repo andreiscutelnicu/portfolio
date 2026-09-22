@@ -1,21 +1,45 @@
+import { useRef, type MouseEvent } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
+import ScrambleText from './ScrambleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import './App.css'
+
+// A short hover burst that RGB-splits the text into a glitch, on top of
+// whatever text is really there. Purely decorative: the pseudo-elements
+// that render the split copies read from data-text and are never exposed
+// to assistive tech, so the real, visible text carries accessibility as
+// normal.
+function Glitch({ text }: { text: string }) {
+  return (
+    <span className="glitch" data-text={text}>
+      {text}
+    </span>
+  )
+}
 
 function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
-      <img
-        className="project-image"
-        src={project.image}
-        alt={`Screenshot of ${project.title}`}
-        width={1600}
-        height={1000}
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="project-media">
+        <img
+          className="project-image"
+          src={project.image}
+          alt={`Screenshot of ${project.title}`}
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+        />
+        {/* Reticle brackets: the index tab already marks the top-left
+            corner, so these three complete the HUD targeting frame. */}
+        <span className="reticle-corner tr" aria-hidden="true" />
+        <span className="reticle-corner bl" aria-hidden="true" />
+        <span className="reticle-corner br" aria-hidden="true" />
+      </div>
       <div className="project-body">
-        <h3>{project.title}</h3>
+        <h3>
+          <ScrambleText text={project.title} />
+        </h3>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
           {project.tags.map((tag) => (
@@ -50,7 +74,9 @@ function SectionHeading({
       <span className="section-index" aria-hidden="true">
         {index}
       </span>
-      <h2 id={id}>{children}</h2>
+      <h2 id={id}>
+        <ScrambleText text={children} />
+      </h2>
     </div>
   )
 }
@@ -74,24 +100,48 @@ function Ticker({ items }: { items: string[] }) {
 }
 
 function App() {
+  const heroRef = useRef<HTMLElement>(null)
+
+  // Tracks the pointer for the hero's cursor-following spotlight. Plain
+  // style writes, no rAF loop: this only runs on actual mousemove events,
+  // so there is nothing animating while the pointer is still.
+  const handleHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const rect = heroRef.current?.getBoundingClientRect()
+    if (!rect) return
+    heroRef.current?.style.setProperty('--x', `${event.clientX - rect.left}px`)
+    heroRef.current?.style.setProperty('--y', `${event.clientY - rect.top}px`)
+  }
+
   return (
     <>
+      <div className="scanline-overlay" aria-hidden="true" />
+
       <header className="site-header">
         <a className="brand" href="#top">
           {profile.name}
         </a>
         <div className="header-actions">
           <nav aria-label="Primary">
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#work">
+              <Glitch text="Work" />
+            </a>
+            <a href="#about">
+              <Glitch text="About" />
+            </a>
+            <a href="#contact">
+              <Glitch text="Contact" />
+            </a>
           </nav>
           <ThemeToggle />
         </div>
       </header>
 
       <main id="top">
-        <section className="hero">
+        <section
+          className="hero"
+          ref={heroRef}
+          onMouseMove={handleHeroMouseMove}
+        >
           <div className="hero-tags">
             <span className="chip">{profile.role}</span>
             <span className="status">
@@ -99,20 +149,24 @@ function App() {
               Open to work
             </span>
           </div>
-          <h1>{profile.tagline}</h1>
+          <h1>
+            <ScrambleText text={profile.tagline} />
+          </h1>
           <div className="hero-actions">
             <a className="button" href="#contact">
               Say hello
             </a>
             <a className="link-arrow" href="#work">
-              View work <span aria-hidden="true">↓</span>
+              <Glitch text="View work" /> <span aria-hidden="true">↓</span>
             </a>
           </div>
           <dl className="stats">
             {profile.stats.map((stat) => (
               <div key={stat.label}>
                 <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
+                <dd>
+                  <ScrambleText text={stat.value} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -163,7 +217,7 @@ function App() {
             {profile.links.map((link) => (
               <li key={link.href}>
                 <a href={link.href} rel="noreferrer">
-                  {link.label}
+                  <Glitch text={link.label} />
                 </a>
               </li>
             ))}
