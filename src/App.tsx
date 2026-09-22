@@ -176,6 +176,12 @@ function GridWarp() {
       })
     }
 
+    const themeObserver = new MutationObserver(requestDraw)
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    })
+
     const handleMouseMove = (event: globalThis.MouseEvent) => {
       pointer.x = event.clientX
       pointer.y = event.clientY
@@ -198,6 +204,7 @@ function GridWarp() {
     window.addEventListener('resize', handleResize)
     return () => {
       if (frame) cancelAnimationFrame(frame)
+      themeObserver.disconnect()
       window.removeEventListener('mousemove', handleMouseMove)
       window.removeEventListener('resize', handleResize)
     }
