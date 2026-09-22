@@ -159,46 +159,36 @@ main > section,
   mix-blend-mode: screen;
 }
 
-/* Loops for as long as hover/focus lasts: mostly idle (opacity 0), with a
-   brief burst every ~1.7s. Not `animation-fill-mode: both`/`forwards` and
-   not `infinite` was the earlier version's bug -- once the one-shot
-   animation ended, the pseudo-elements fell back to their static
-   opacity: 0.85 and just sat there, fully visible and motionless, instead
-   of settling at the keyframe's own opacity: 0 end state. */
 @media (hover: hover) {
   .glitch:hover::before,
   .glitch:focus-visible::before {
-    animation: glitch-a 1.7s steps(2, jump-none) infinite;
+    opacity: 0.85;
+    animation: glitch-a 0.4s steps(3, jump-none);
   }
 
   .glitch:hover::after,
   .glitch:focus-visible::after {
-    animation: glitch-b 1.7s steps(2, jump-none) infinite;
+    opacity: 0.85;
+    animation: glitch-b 0.4s steps(3, jump-none);
   }
 }
 
 .glitch:focus-visible::before,
 .glitch:focus-visible::after {
-  animation: glitch-a 1.7s steps(2, jump-none) infinite;
+  opacity: 0.85;
+  animation: glitch-a 0.4s steps(3, jump-none);
 }
 
 @keyframes glitch-a {
-  0%,
-  76% {
-    clip-path: inset(0 0 100% 0);
-    transform: translate(0);
-    opacity: 0;
-  }
-  79% {
+  0% {
     clip-path: inset(0 0 88% 0);
     transform: translate(-3px, -1px);
-    opacity: 0.85;
   }
-  86% {
+  35% {
     clip-path: inset(30% 0 40% 0);
     transform: translate(3px, 1px);
   }
-  93% {
+  65% {
     clip-path: inset(65% 0 10% 0);
     transform: translate(-2px, 1px);
   }
@@ -210,22 +200,15 @@ main > section,
 }
 
 @keyframes glitch-b {
-  0%,
-  76% {
-    clip-path: inset(100% 0 0 0);
-    transform: translate(0);
-    opacity: 0;
-  }
-  79% {
+  0% {
     clip-path: inset(85% 0 0 0);
     transform: translate(3px, 1px);
-    opacity: 0.85;
   }
-  86% {
+  35% {
     clip-path: inset(15% 0 55% 0);
     transform: translate(-3px, -1px);
   }
-  93% {
+  65% {
     clip-path: inset(0 0 75% 0);
     transform: translate(2px, -1px);
   }
@@ -515,6 +498,7 @@ main > section + section {
   display: flex;
   flex-direction: column;
   width: 100%;
+  overflow: hidden;
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--line);
@@ -691,13 +675,13 @@ a.project:hover {
   align-items: start;
 }
 
-.about > .reveal > div {
+.about > div {
   display: grid;
   gap: 1rem;
   max-width: 62ch;
 }
 
-.about > .reveal > div p:first-child {
+.about > div p:first-child {
   font-size: 1.15rem;
   color: var(--text-h);
 }
@@ -864,22 +848,17 @@ a.project:hover {
     animation-delay: 0.4s;
   }
 
-  /* Reveal on scroll (.reveal/.is-visible, toggled by useInView in
-     App.tsx). This used to be done with the native
-     `animation-timeline: view()`, which turned out to leave whole project
-     cards permanently stuck invisible for some grid columns in real
-     testing -- see App.tsx's Reveal component for the full story. */
-  .reveal {
-    opacity: 0;
-    transform: translateY(14px);
-    transition:
-      opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
-      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-
-  .reveal.is-visible {
-    opacity: 1;
-    transform: translateY(0);
+  /* Reveal on scroll, with no JavaScript. Where scroll-driven animations are
+     unsupported these rules do not apply and content is simply visible. */
+  @supports (animation-timeline: view()) {
+    .projects > li,
+    .section-head,
+    .about > *,
+    #contact > :not(.section-head) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 30%;
+    }
   }
 }
 
