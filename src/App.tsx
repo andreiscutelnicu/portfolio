@@ -1,5 +1,6 @@
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
+import GlitchHover from './GlitchHover.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import './App.css'
 
@@ -87,9 +88,15 @@ function App() {
         </a>
         <div className="header-actions">
           <nav aria-label="Primary">
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#work">
+              <GlitchHover text="Work" />
+            </a>
+            <a href="#about">
+              <GlitchHover text="About" />
+            </a>
+            <a href="#contact">
+              <GlitchHover text="Contact" />
+            </a>
           </nav>
           <ThemeToggle />
         </div>
@@ -112,7 +119,7 @@ function App() {
               Say hello
             </a>
             <a className="link-arrow" href="#work">
-              View work <span aria-hidden="true">↓</span>
+              <GlitchHover text="View work" /> <span aria-hidden="true">↓</span>
             </a>
           </div>
           <dl className="stats">
@@ -170,7 +177,7 @@ function App() {
             {profile.links.map((link) => (
               <li key={link.href}>
                 <a href={link.href} rel="noreferrer">
-                  {link.label}
+                  <GlitchHover text={link.label} />
                 </a>
               </li>
             ))}
