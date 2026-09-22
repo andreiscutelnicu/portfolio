@@ -68,7 +68,7 @@ body::after {
   content: '';
   position: fixed;
   inset: -15%;
-  z-index: -2;
+  z-index: -1;
   background-image:
     linear-gradient(var(--grid) 1px, transparent 1px),
     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
@@ -79,9 +79,9 @@ body::after {
 }
 
 /* Cursor-following glow, page-wide. --cursor-x/--cursor-y are written on
-  mousemove in App.tsx, in viewport coordinates; this is position: fixed,
-  so it's already in the same coordinate space and never needs to
-  recalculate on scroll. Sits above the grid but behind real content.
+   mousemove in App.tsx, in viewport coordinates; this is position: fixed,
+   so it's already in the same coordinate space and never needs to
+   recalculate on scroll. Sits behind all real content (z-index: -1).
    Hover-only so touch devices never get a glow stuck at the last tap
    position; body:hover covers the whole page (min-height: 100vh above),
    so it fades in/out with no extra JS. */
@@ -91,19 +91,11 @@ body::after {
     position: fixed;
     inset: 0;
     z-index: -1;
-    background-image:
-      radial-gradient(
-        420px circle at var(--cursor-x, 50%) var(--cursor-y, 20%),
-        color-mix(in srgb, var(--accent) 22%, transparent),
-        transparent 70%
-      ),
-      radial-gradient(
-        180px circle at var(--cursor-x, 50%) var(--cursor-y, 20%),
-        var(--bg) 0 28%,
-        color-mix(in srgb, var(--bg) 88%, transparent) 52%,
-        transparent 78%
-      );
-    background-blend-mode: screen, normal;
+    background: radial-gradient(
+      420px circle at var(--cursor-x, 50%) var(--cursor-y, 20%),
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 70%
+    );
     opacity: 0;
     transition: opacity 0.4s ease;
     pointer-events: none;
