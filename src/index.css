@@ -43,7 +43,7 @@
 :root[data-theme='dark'] {
   color-scheme: dark;
   --grid-line: #ffffff;
-  --grid-alpha: 1;
+  --grid-alpha: 0.18;
 }
 
 *,
