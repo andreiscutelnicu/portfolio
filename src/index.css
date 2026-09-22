@@ -13,7 +13,7 @@
   --line: light-dark(#0a0a0a, #e6e6dd);
   --grid: light-dark(rgb(10 10 10 / 4%), rgb(255 255 255 / 4%));
   --grid-line: light-dark(#0a0a0a, #ffffff);
-  --grid-alpha: light-dark(0.04, 0.25);
+  --grid-alpha: light-dark(0.04, 1);
   --accent: #ffe600;
   --on-accent: #0a0a0a;
   --ink: #0a0a0a;
