@@ -46,6 +46,8 @@ function GlitchCharacters({
     let frame = 0
     let intervalId: ReturnType<typeof setInterval> | undefined
     let timeoutId: ReturnType<typeof setTimeout> | undefined
+    let lastScrollY = window.scrollY
+    let lastScrollTime = performance.now()
 
     const startAnimation = () => {
       intervalId = setInterval(() => {
@@ -70,7 +72,14 @@ function GlitchCharacters({
     }
 
     const handleScroll = () => {
-      if (timeoutId) {
+      const now = performance.now()
+      const elapsed = Math.max(now - lastScrollTime, 1)
+      const velocity = Math.abs(window.scrollY - lastScrollY) / elapsed
+      lastScrollY = window.scrollY
+      lastScrollTime = now
+
+      // Keep the stagger during normal scrolling; fast jumps skip a long wait.
+      if (timeoutId && velocity > 2) {
         clearTimeout(timeoutId)
         timeoutId = undefined
         startAnimation()
