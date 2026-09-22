@@ -234,10 +234,41 @@ main > section + section {
 /* Hero */
 
 .hero {
+  position: relative;
   display: grid;
   gap: 1.75rem;
   justify-items: start;
   padding-block: clamp(3.5rem, 10vw, 8rem) clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Cursor-following glow, tracked via --x/--y written on mousemove (see
+   App.tsx). Hover-only so touch devices never get a glow stuck at the
+   last tap position, and only fades in/out (no animation loop) so it
+   costs nothing while the pointer is still. */
+@media (hover: hover) {
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient(
+      380px circle at var(--x, 50%) var(--y, 20%),
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  .hero:hover::before {
+    opacity: 1;
+  }
 }
 
 .hero-tags {

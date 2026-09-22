@@ -1,3 +1,4 @@
+import { useRef, type MouseEvent } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
@@ -80,6 +81,18 @@ function Ticker({ items }: { items: string[] }) {
 }
 
 function App() {
+  const heroRef = useRef<HTMLElement>(null)
+
+  // Tracks the pointer for the hero's cursor-following glow. A plain style
+  // write on mousemove, no rAF loop -- nothing animates while the pointer
+  // is still.
+  const handleHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
+    const rect = heroRef.current?.getBoundingClientRect()
+    if (!rect) return
+    heroRef.current?.style.setProperty('--x', `${event.clientX - rect.left}px`)
+    heroRef.current?.style.setProperty('--y', `${event.clientY - rect.top}px`)
+  }
+
   return (
     <>
       <header className="site-header">
@@ -103,7 +116,11 @@ function App() {
       </header>
 
       <main id="top">
-        <section className="hero">
+        <section
+          className="hero"
+          ref={heroRef}
+          onMouseMove={handleHeroMouseMove}
+        >
           <div className="hero-tags">
             <span className="chip">{profile.role}</span>
             <span className="status">
