@@ -1,21 +1,28 @@
+import { useEffect } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
+import GlitchCharacters from './GlitchCharacters.tsx'
+import GlitchHover from './GlitchHover.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import './App.css'
 
 function ProjectCard({ project }: { project: Project }) {
   const content = (
     <>
-      <img
-        className="project-image"
-        src={project.image}
-        alt={`Screenshot of ${project.title}`}
-        width={1600}
-        height={1000}
-        loading="lazy"
-        decoding="async"
-      />
+      <div className="project-media">
+        <img
+          className="project-image"
+          src={project.image}
+          alt={`Screenshot of ${project.title}`}
+          width={1600}
+          height={1000}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
       <div className="project-body">
-        <h3>{project.title}</h3>
+        <h3>
+          <GlitchCharacters text={project.title} />
+        </h3>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
           {project.tags.map((tag) => (
@@ -50,7 +57,9 @@ function SectionHeading({
       <span className="section-index" aria-hidden="true">
         {index}
       </span>
-      <h2 id={id}>{children}</h2>
+      <h2 id={id}>
+        <GlitchCharacters text={children} />
+      </h2>
     </div>
   )
 }
@@ -74,6 +83,26 @@ function Ticker({ items }: { items: string[] }) {
 }
 
 function App() {
+  // Tracks the pointer for the page-wide cursor glow (see body::before in
+  // index.css). clientX/clientY are viewport-relative, and the glow is
+  // position: fixed, so this never needs to recalculate on scroll -- both
+  // already live in the same coordinate space. Plain style writes, no rAF
+  // loop, so nothing animates while the pointer is still.
+  useEffect(() => {
+    const handleMouseMove = (event: globalThis.MouseEvent) => {
+      document.documentElement.style.setProperty(
+        '--cursor-x',
+        `${event.clientX}px`,
+      )
+      document.documentElement.style.setProperty(
+        '--cursor-y',
+        `${event.clientY}px`,
+      )
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [])
+
   return (
     <>
       <header className="site-header">
@@ -82,9 +111,15 @@ function App() {
         </a>
         <div className="header-actions">
           <nav aria-label="Primary">
-            <a href="#work">Work</a>
-            <a href="#about">About</a>
-            <a href="#contact">Contact</a>
+            <a href="#work">
+              <GlitchHover text="Work" />
+            </a>
+            <a href="#about">
+              <GlitchHover text="About" />
+            </a>
+            <a href="#contact">
+              <GlitchHover text="Contact" />
+            </a>
           </nav>
           <ThemeToggle />
         </div>
@@ -99,13 +134,15 @@ function App() {
               Open to work
             </span>
           </div>
-          <h1>{profile.tagline}</h1>
+          <h1>
+            <GlitchCharacters text={profile.tagline} />
+          </h1>
           <div className="hero-actions">
             <a className="button" href="#contact">
               Say hello
             </a>
             <a className="link-arrow" href="#work">
-              View work <span aria-hidden="true">↓</span>
+              <GlitchHover text="View work" /> <span aria-hidden="true">↓</span>
             </a>
           </div>
           <dl className="stats">
@@ -163,7 +200,7 @@ function App() {
             {profile.links.map((link) => (
               <li key={link.href}>
                 <a href={link.href} rel="noreferrer">
-                  {link.label}
+                  <GlitchHover text={link.label} />
                 </a>
               </li>
             ))}
