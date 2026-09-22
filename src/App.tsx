@@ -1,4 +1,4 @@
-import { useRef, type MouseEvent } from 'react'
+import { useEffect } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
@@ -81,17 +81,25 @@ function Ticker({ items }: { items: string[] }) {
 }
 
 function App() {
-  const heroRef = useRef<HTMLElement>(null)
-
-  // Tracks the pointer for the hero's cursor-following glow. A plain style
-  // write on mousemove, no rAF loop -- nothing animates while the pointer
-  // is still.
-  const handleHeroMouseMove = (event: MouseEvent<HTMLElement>) => {
-    const rect = heroRef.current?.getBoundingClientRect()
-    if (!rect) return
-    heroRef.current?.style.setProperty('--x', `${event.clientX - rect.left}px`)
-    heroRef.current?.style.setProperty('--y', `${event.clientY - rect.top}px`)
-  }
+  // Tracks the pointer for the page-wide cursor glow (see body::before in
+  // index.css). clientX/clientY are viewport-relative, and the glow is
+  // position: fixed, so this never needs to recalculate on scroll -- both
+  // already live in the same coordinate space. Plain style writes, no rAF
+  // loop, so nothing animates while the pointer is still.
+  useEffect(() => {
+    const handleMouseMove = (event: globalThis.MouseEvent) => {
+      document.documentElement.style.setProperty(
+        '--cursor-x',
+        `${event.clientX}px`,
+      )
+      document.documentElement.style.setProperty(
+        '--cursor-y',
+        `${event.clientY}px`,
+      )
+    }
+    window.addEventListener('mousemove', handleMouseMove)
+    return () => window.removeEventListener('mousemove', handleMouseMove)
+  }, [])
 
   return (
     <>
@@ -116,11 +124,7 @@ function App() {
       </header>
 
       <main id="top">
-        <section
-          className="hero"
-          ref={heroRef}
-          onMouseMove={handleHeroMouseMove}
-        >
+        <section className="hero">
           <div className="hero-tags">
             <span className="chip">{profile.role}</span>
             <span className="status">

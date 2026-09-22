@@ -68,6 +68,34 @@ body {
   background-size: 3rem 3rem;
 }
 
+/* Cursor-following glow, page-wide. --cursor-x/--cursor-y are written on
+   mousemove in App.tsx, in viewport coordinates; this is position: fixed,
+   so it's already in the same coordinate space and never needs to
+   recalculate on scroll. Sits behind all real content (z-index: -1).
+   Hover-only so touch devices never get a glow stuck at the last tap
+   position; body:hover covers the whole page (min-height: 100vh above),
+   so it fades in/out with no extra JS. */
+@media (hover: hover) {
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient(
+      420px circle at var(--cursor-x, 50%) var(--cursor-y, 20%),
+      color-mix(in srgb, var(--accent) 22%, transparent),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    pointer-events: none;
+  }
+
+  body:hover::before {
+    opacity: 1;
+  }
+}
+
 ::selection {
   background: var(--accent);
   color: var(--on-accent);
