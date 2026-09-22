@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
@@ -107,6 +107,101 @@ function Ticker({ items }: { items: string[] }) {
   )
 }
 
+function GridWarp() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+
+  useEffect(() => {
+    const canvas = canvasRef.current
+    const context = canvas?.getContext('2d')
+    if (!canvas || !context) return
+
+    const pointer = { x: 0, y: 0, active: false }
+    const spacing = 48
+    const radius = 230
+    let frame = 0
+
+    const warp = (x: number, y: number) => {
+      if (!pointer.active) return { x, y }
+      const offsetX = x - pointer.x
+      const offsetY = y - pointer.y
+      const distance = Math.hypot(offsetX, offsetY)
+      const influence = Math.exp(-(distance * distance) / (2 * radius ** 2))
+      const factor = 1 + influence * 0.28
+      return {
+        x: pointer.x + offsetX * factor,
+        y: pointer.y + offsetY * factor,
+      }
+    }
+
+    const draw = () => {
+      const width = window.innerWidth
+      const height = window.innerHeight
+      const color = getComputedStyle(document.documentElement)
+        .getPropertyValue('--grid')
+        .trim()
+      context.clearRect(0, 0, width, height)
+      context.strokeStyle = color
+      context.lineWidth = 1
+
+      for (let x = -spacing; x <= width + spacing; x += spacing) {
+        context.beginPath()
+        for (let y = -spacing; y <= height + spacing; y += 12) {
+          const point = warp(x, y)
+          if (y === -spacing) context.moveTo(point.x, point.y)
+          else context.lineTo(point.x, point.y)
+        }
+        context.stroke()
+      }
+
+      for (let y = -spacing; y <= height + spacing; y += spacing) {
+        context.beginPath()
+        for (let x = -spacing; x <= width + spacing; x += 12) {
+          const point = warp(x, y)
+          if (x === -spacing) context.moveTo(point.x, point.y)
+          else context.lineTo(point.x, point.y)
+        }
+        context.stroke()
+      }
+    }
+
+    const requestDraw = () => {
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        draw()
+      })
+    }
+
+    const handleMouseMove = (event: globalThis.MouseEvent) => {
+      pointer.x = event.clientX
+      pointer.y = event.clientY
+      pointer.active = true
+      requestDraw()
+    }
+
+    const handleResize = () => {
+      const pixelRatio = Math.min(window.devicePixelRatio || 1, 2)
+      canvas.width = window.innerWidth * pixelRatio
+      canvas.height = window.innerHeight * pixelRatio
+      canvas.style.width = `${window.innerWidth}px`
+      canvas.style.height = `${window.innerHeight}px`
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+      draw()
+    }
+
+    handleResize()
+    window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('resize', handleResize)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className="grid-warp" aria-hidden="true" />
+}
+
 function App() {
   // Tracks the pointer for the page-wide cursor glow (see body::before in
   // index.css). clientX/clientY are viewport-relative, and the glow is
@@ -144,6 +239,7 @@ function App() {
 
   return (
     <>
+      <GridWarp />
       <header className="site-header">
         <a className="brand" href="#top">
           {profile.name}
