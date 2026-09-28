@@ -24,7 +24,7 @@ export const profile = {
   ],
   email: 'andreiscutelnicu88@gmail.com',
   links: [
-    { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
+    // { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
     {
       label: 'LinkedIn',
       href: 'https://www.linkedin.com/in/andrei-scutelnicu/',
@@ -43,50 +43,50 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'Great John Street Hotel',
+    title: 'GREAT JOHN STREET HOTEL',
     description:
-      'Front-end work for a UK hotel site within THG’s hospitality group, turning design files into responsive, consistent cross-browser pages.',
-    tags: ['Front-end', 'Responsive', 'Cross-browser'],
+      "Luxury hotel site for THG's hospitality group. Photography-led editorial layout, implemented from the design files and made responsive and consistent across browsers.",
+    tags: ['HTML', 'CSS', 'JAVASCRIPT'],
     image: greatJohnStreetImg,
     href: 'https://www.greatjohnstreethotel.co.uk',
   },
   {
-    title: 'King Street Townhouse',
+    title: 'KING STREET TOWNHOUSE',
     description:
-      'Front-end work for a UK hotel site within THG’s hospitality group, part of the same body of work as Great John Street Hotel and Hale Country Club.',
-    tags: ['Front-end', 'Responsive', 'Cross-browser'],
+      'A second hotel within the same group, built on a custom CMS. Alongside the front-end, I built the editable sections the content team works in day to day.',
+    tags: ['CUSTOM CMS', 'CSS', 'JAVASCRIPT'],
     image: kingStreetTownhouseImg,
     href: 'https://www.kingstreettownhouse.co.uk',
   },
   {
-    title: 'Hale Country Club',
+    title: 'HALE COUNTRY CLUB & SPA',
     description:
-      'Front-end work for a UK country club site, also part of THG’s hospitality group, built to stay maintainable as the project grew.',
-    tags: ['Front-end', 'CSS architecture', 'Responsive'],
+      "Members' club and spa in the same group, also CMS-driven. A wider range of content types than the hotels, so the CSS architecture had to stay readable as new sections were added over time.",
+    tags: ['CUSTOM CMS', 'CSS ARCHITECTURE'],
     image: haleImg,
     href: 'https://www.halecountryclub.co.uk',
   },
   {
-    title: 'Lumin',
+    title: 'LUMIN',
     description:
-      'Custom Shopify theme built from scratch for a US direct-to-consumer brand: Liquid sections and components, responsive layouts and UI animation, including the front-end for the brand relaunch.',
-    tags: ['Shopify', 'Liquid', 'UI motion'],
+      'Custom Shopify theme built from scratch for a US direct-to-consumer skincare brand, including the front-end for their brand relaunch. Liquid sections and components, responsive layouts and UI animation throughout the storefront.',
+    tags: ['SHOPIFY', 'LIQUID', 'UI MOTION'],
     image: luminImg,
     href: 'https://www.luminskin.com',
   },
   {
-    title: 'Meridian',
+    title: 'MERIDIAN',
     description:
-      'Second custom Shopify theme built from scratch for a US direct-to-consumer brand, again including the front-end for the brand relaunch.',
-    tags: ['Shopify', 'Liquid', 'UI motion'],
+      "A second Shopify theme, also built from scratch, for the grooming brand in the same company's portfolio. Its own visual identity and storefront structure, built to the same standard as Lumin and maintained alongside it.",
+    tags: ['SHOPIFY', 'LIQUID', 'UI MOTION'],
     image: meridianImg,
     href: 'https://meridiangrooming.com',
   },
   {
     title: 'CIBO',
     description:
-      'UI implementation from Figma designs, including all of the site’s animations.',
-    tags: ['Figma', 'UI motion', 'Animation'],
+      "Restaurant discovery platform. UI implementation from the Figma designs: layout, responsive behaviour across breakpoints, and all of the site's animations.",
+    tags: ['FIGMA', 'UI MOTION', 'ANIMATION'],
     image: ciboImg,
     href: 'https://www.cibo.ro',
   },

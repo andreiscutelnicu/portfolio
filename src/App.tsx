@@ -37,7 +37,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   // Projects without a public URL render as a plain card, not a dead link.
   return project.href ? (
-    <a className="project" href={project.href}>
+    <a className="project" href={project.href} target="_blank">
       {content}
     </a>
   ) : (
@@ -281,7 +281,13 @@ function App() {
             </span>
           </div>
           <h1>
-            <GlitchCharacters text={profile.tagline} />
+            <span className="hero-title-layout" aria-hidden="true">
+              {profile.tagline}
+            </span>
+            <GlitchCharacters
+              className="hero-title-glitch"
+              text={profile.tagline}
+            />
           </h1>
           <div className="hero-actions">
             <a className="button" href="#contact">
@@ -345,7 +351,7 @@ function App() {
           <ul className="links">
             {profile.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} rel="noreferrer">
+                <a href={link.href} rel="noreferrer" target="_blank">
                   <GlitchHover text={link.label} />
                 </a>
               </li>
