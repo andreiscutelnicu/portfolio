@@ -211,11 +211,15 @@ main > section + section {
 
 .scroll-section {
   opacity: 0;
-  transform: translateY(1.25rem);
+  transform: translateY(10rem);
+  transition:
+    opacity 1.2s ease-out,
+    transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .scroll-section.is-visible {
-  animation: section-glitch-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .section-head {
@@ -285,8 +289,22 @@ main > section + section {
 }
 
 .hero h1 {
-  max-width: 16ch;
+  position: relative;
+  max-width: 640px;
+  max-height: 5.7em;
+  overflow: hidden;
   text-wrap: balance;
+}
+
+.hero-title-layout {
+  display: block;
+  visibility: hidden;
+}
+
+.hero-title-glitch {
+  position: absolute;
+  inset: 0;
+  display: block;
 }
 
 .hero-actions {
@@ -341,6 +359,9 @@ main > section + section {
   font: 700 0.8rem/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
+  text-decoration: none;
+  border-bottom: 2px solid;
+  line-height:42px;
 }
 
 .stats {
@@ -695,34 +716,6 @@ a.project:hover {
   from {
     opacity: 0;
     transform: translateY(14px);
-  }
-}
-
-@keyframes section-glitch-in {
-  0% {
-    opacity: 0;
-    filter: blur(4px) contrast(1.15);
-    transform: translateY(1.25rem) skewX(-0.5deg);
-    clip-path: inset(0 0 10% 0);
-  }
-  18% {
-    opacity: 0.65;
-    transform: translate(-3px, 0.7rem) skewX(0.35deg);
-    clip-path: inset(5% 0 4% 0);
-  }
-  32% {
-    opacity: 0.85;
-    transform: translate(2px, 0.2rem) skewX(-0.2deg);
-    clip-path: inset(2% 0 2% 0);
-  }
-  48% {
-    transform: translate(-1px) skewX(0);
-  }
-  100% {
-    opacity: 1;
-    filter: none;
-    transform: none;
-    clip-path: inset(0);
   }
 }
 
