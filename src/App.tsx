@@ -356,6 +356,11 @@ function App() {
                 </a>
               </li>
             ))}
+            <li>
+              <a href="/Andrei_Scutelnicu_CV.pdf" download>
+                <GlitchHover text="Download CV" />
+              </a>
+            </li>
           </ul>
         </ScrollSection>
       </main>
