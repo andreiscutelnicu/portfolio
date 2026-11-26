@@ -1,15 +1,15 @@
 /* Layout and components for the portfolio page.
    Industrial HUD look: hard lines, chamfered corners, mono labels. */
 
-main > section,
-.footer-inner {
+:where(.portfolio-page) main > section,
+:where(.portfolio-page) .footer-inner {
   width: min(100% - 2 * var(--gutter), var(--measure));
   margin-inline: auto;
 }
 
 /* Header */
 
-.site-header {
+:where(.portfolio-page) .site-header {
   position: sticky;
   top: 0;
   z-index: 10;
@@ -24,7 +24,7 @@ main > section,
   border-bottom: 1px solid var(--line);
 }
 
-.brand {
+:where(.portfolio-page) .brand {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -34,7 +34,7 @@ main > section,
   text-decoration: none;
 }
 
-.brand::before {
+:where(.portfolio-page) .brand::before {
   content: '';
   width: 1rem;
   height: 1rem;
@@ -43,20 +43,20 @@ main > section,
   clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
 }
 
-.header-actions {
+:where(.portfolio-page) .header-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.5rem;
 }
 
-.site-header nav {
+:where(.portfolio-page) .site-header nav {
   display: flex;
   gap: 1.25rem;
   counter-reset: nav;
 }
 
-.site-header nav a {
+:where(.portfolio-page) .site-header nav a {
   counter-increment: nav;
   padding: 0.4rem 0.15rem;
   font: 600 0.75rem/1 var(--mono);
@@ -65,12 +65,12 @@ main > section,
   text-decoration: none;
 }
 
-.site-header nav a::before {
+:where(.portfolio-page) .site-header nav a::before {
   content: counter(nav, decimal-leading-zero) '/ ';
   opacity: 0.5;
 }
 
-.theme-toggle {
+:where(.portfolio-page) .theme-toggle {
   padding: 0.55rem 0.75rem;
   font: 600 0.7rem/1 var(--mono);
   letter-spacing: 0.12em;
@@ -84,15 +84,15 @@ main > section,
     color 0.15s ease;
 }
 
-.theme-toggle b {
+:where(.portfolio-page) .theme-toggle b {
   font-weight: 800;
 }
 
 /* Text links get a signal-yellow highlight on hover. */
-.site-header nav a:hover,
-.links a:hover,
-.contact-email:hover,
-.theme-toggle:hover {
+:where(.portfolio-page) .site-header nav a:hover,
+:where(.portfolio-page) .links a:hover,
+:where(.portfolio-page) .contact-email:hover,
+:where(.portfolio-page) .theme-toggle:hover {
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -102,13 +102,13 @@ main > section,
    cyan and snap back. The real text never moves, so layout and
    accessibility are unaffected -- this is a momentary decoration, not a
    state change. */
-.glitch-hover {
+:where(.portfolio-page) .glitch-hover {
   position: relative;
   display: inline-block;
 }
 
-.glitch-hover::before,
-.glitch-hover::after {
+:where(.portfolio-page) .glitch-hover::before,
+:where(.portfolio-page) .glitch-hover::after {
   content: attr(data-text);
   position: absolute;
   inset: 0;
@@ -116,32 +116,32 @@ main > section,
   pointer-events: none;
 }
 
-.glitch-hover::before {
+:where(.portfolio-page) .glitch-hover::before {
   color: #ff2e63;
   mix-blend-mode: screen;
 }
 
-.glitch-hover::after {
+:where(.portfolio-page) .glitch-hover::after {
   color: #00e5ff;
   mix-blend-mode: screen;
 }
 
 @media (hover: hover) {
-  .glitch-hover:hover::before,
-  .glitch-hover:focus-visible::before {
+  :where(.portfolio-page) .glitch-hover:hover::before,
+  :where(.portfolio-page) .glitch-hover:focus-visible::before {
     opacity: 0.85;
     animation: glitch-hover-a 1.4s steps(3, jump-none) infinite;
   }
 
-  .glitch-hover:hover::after,
-  .glitch-hover:focus-visible::after {
+  :where(.portfolio-page) .glitch-hover:hover::after,
+  :where(.portfolio-page) .glitch-hover:focus-visible::after {
     opacity: 0.85;
     animation: glitch-hover-b 1.4s steps(3, jump-none) infinite;
   }
 }
 
-.glitch-hover:focus-visible::before,
-.glitch-hover:focus-visible::after {
+:where(.portfolio-page) .glitch-hover:focus-visible::before,
+:where(.portfolio-page) .glitch-hover:focus-visible::after {
   opacity: 0.85;
   animation: glitch-hover-a 1.4s steps(3, jump-none) infinite;
 }
@@ -193,23 +193,23 @@ main > section,
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .glitch-hover::before,
-  .glitch-hover::after {
+  :where(.portfolio-page) .glitch-hover::before,
+  :where(.portfolio-page) .glitch-hover::after {
     display: none;
   }
 }
 
 /* Sections */
 
-main > section {
+:where(.portfolio-page) main > section {
   padding-block: clamp(3rem, 8vw, 6rem);
 }
 
-main > section + section {
+:where(.portfolio-page) main > section + section {
   border-top: 1px solid var(--line);
 }
 
-.scroll-section {
+:where(.portfolio-page) .scroll-section {
   opacity: 0;
   transform: translateY(10rem);
   transition:
@@ -217,26 +217,26 @@ main > section + section {
     transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.scroll-section.is-visible {
+:where(.portfolio-page) .scroll-section.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
 
-.section-head {
+:where(.portfolio-page) .section-head {
   display: flex;
   align-items: center;
   gap: 1rem;
   margin-bottom: 2.25rem;
 }
 
-.section-head::after {
+:where(.portfolio-page) .section-head::after {
   content: '';
   flex: 1;
   height: 1px;
   background: var(--line);
 }
 
-.section-index {
+:where(.portfolio-page) .section-index {
   padding: 0.4rem 0.55rem;
   font: 700 0.75rem/1 var(--mono);
   letter-spacing: 0.1em;
@@ -246,21 +246,21 @@ main > section + section {
 
 /* Hero */
 
-.hero {
+:where(.portfolio-page) .hero {
   display: grid;
   gap: 1.75rem;
   justify-items: start;
   padding-block: clamp(3.5rem, 10vw, 8rem) clamp(2.5rem, 6vw, 4.5rem);
 }
 
-.hero-tags {
+:where(.portfolio-page) .hero-tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem 1.25rem;
 }
 
-.chip {
+:where(.portfolio-page) .chip {
   padding: 0.5rem 1rem 0.5rem 0.7rem;
   font: 700 0.7rem/1 var(--mono);
   letter-spacing: 0.12em;
@@ -270,7 +270,7 @@ main > section + section {
   clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
 }
 
-.status {
+:where(.portfolio-page) .status {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -280,7 +280,7 @@ main > section + section {
   color: var(--text-h);
 }
 
-.status-dot {
+:where(.portfolio-page) .status-dot {
   width: 0.55rem;
   height: 0.55rem;
   background: var(--accent);
@@ -288,7 +288,7 @@ main > section + section {
   animation: pulse 2s ease-out infinite;
 }
 
-.hero h1 {
+:where(.portfolio-page) .hero h1 {
   position: relative;
   max-width: 640px;
   max-height: 5.7em;
@@ -296,25 +296,25 @@ main > section + section {
   text-wrap: balance;
 }
 
-.hero-title-layout {
+:where(.portfolio-page) .hero-title-layout {
   display: block;
   visibility: hidden;
 }
 
-.hero-title-glitch {
+:where(.portfolio-page) .hero-title-glitch {
   position: absolute;
   inset: 0;
   display: block;
 }
 
-.hero-actions {
+:where(.portfolio-page) .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 1rem 1.75rem;
 }
 
-.button {
+:where(.portfolio-page) .button {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
@@ -341,21 +341,21 @@ main > section + section {
     color 0.3s ease;
 }
 
-.button::after {
+:where(.portfolio-page) .button::after {
   content: '→';
   transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-.button:hover {
+:where(.portfolio-page) .button:hover {
   background-size: 100% 100%;
   color: var(--bg);
 }
 
-.button:hover::after {
+:where(.portfolio-page) .button:hover::after {
   transform: translateX(4px);
 }
 
-.link-arrow {
+:where(.portfolio-page) .link-arrow {
   font: 700 0.8rem/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -364,7 +364,7 @@ main > section + section {
   line-height:42px;
 }
 
-.stats {
+:where(.portfolio-page) .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
   gap: 0 1.5rem;
@@ -373,18 +373,18 @@ main > section + section {
   border-top: 1px solid var(--line);
 }
 
-.stats > div {
+:where(.portfolio-page) .stats > div {
   padding-top: 1rem;
 }
 
-.stats dt {
+:where(.portfolio-page) .stats dt {
   margin-bottom: 0.5rem;
   font: 600 0.68rem/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.stats dd {
+:where(.portfolio-page) .stats dd {
   margin: 0;
   font: 800 1.05rem/1.2 var(--display);
   text-transform: uppercase;
@@ -393,27 +393,27 @@ main > section + section {
 
 /* Skills ticker */
 
-.ticker {
+:where(.portfolio-page) .ticker {
   overflow: hidden;
   background: var(--ink);
   color: var(--accent);
   border-block: 1px solid var(--line);
 }
 
-.ticker-track {
+:where(.portfolio-page) .ticker-track {
   display: flex;
   width: max-content;
   animation: ticker 45s linear infinite;
 }
 
-.ticker ul {
+:where(.portfolio-page) .ticker ul {
   display: flex;
   flex-shrink: 0;
   gap: 2rem;
   padding: 0.85rem 2rem 0.85rem 0;
 }
 
-.ticker li {
+:where(.portfolio-page) .ticker li {
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -423,25 +423,25 @@ main > section + section {
   white-space: nowrap;
 }
 
-.ticker li::after {
+:where(.portfolio-page) .ticker li::after {
   content: '//';
   opacity: 0.5;
 }
 
 /* Projects */
 
-.projects {
+:where(.portfolio-page) .projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
   gap: 1.75rem;
   counter-reset: project;
 }
 
-.projects > li {
+:where(.portfolio-page) .projects > li {
   display: flex;
 }
 
-.project {
+:where(.portfolio-page) .project {
   position: relative;
   display: flex;
   flex-direction: column;
@@ -457,7 +457,7 @@ main > section + section {
 }
 
 /* Index tab (top-left) and corner cut (bottom-right). */
-.project::before {
+:where(.portfolio-page) .project::before {
   counter-increment: project;
   content: counter(project, decimal-leading-zero);
   position: absolute;
@@ -471,7 +471,7 @@ main > section + section {
   color: var(--on-accent);
 }
 
-.project::after {
+:where(.portfolio-page) .project::after {
   content: '';
   position: absolute;
   right: 0;
@@ -482,20 +482,20 @@ main > section + section {
   clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }
 
-a.project:hover {
+:where(.portfolio-page) a.project:hover {
   transform: translate(-4px, -4px);
   box-shadow:
     6px 6px 0 var(--accent),
     6px 6px 0 1px var(--line);
 }
 
-.project-media {
+:where(.portfolio-page) .project-media {
   position: relative;
   overflow: hidden;
   border-bottom: 1px solid var(--line);
 }
 
-.project-shimmer {
+:where(.portfolio-page) .project-shimmer {
   position: absolute;
   inset: -20%;
   z-index: 2;
@@ -511,7 +511,7 @@ a.project:hover {
   pointer-events: none;
 }
 
-.project-image {
+:where(.portfolio-page) .project-image {
   display: block;
   width: 100%;
   height: auto;
@@ -525,19 +525,19 @@ a.project:hover {
 
 /* Screenshots sit in greyscale until hovered (only where hover exists). */
 @media (hover: hover) {
-  .project-image {
+  :where(.portfolio-page) .project-image {
     filter: grayscale(1) contrast(1.05);
   }
 
-  .project:hover .project-image {
+  :where(.portfolio-page) .project:hover .project-image {
     filter: none;
   }
 
-  a.project:hover .project-image {
+  :where(.portfolio-page) a.project:hover .project-image {
     transform: scale(1.04);
   }
 
-  .project:hover .project-shimmer {
+  :where(.portfolio-page) .project:hover .project-shimmer {
     animation: shine-sweep 2.34s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 }
@@ -553,16 +553,16 @@ a.project:hover {
      it stays; only the transforms and the sweep animation go. This also
      restores a reduced-motion override for the image's hover-scale that
      had quietly gone missing on this page. */
-  a.project:hover .project-image {
+  :where(.portfolio-page) a.project:hover .project-image {
     transform: none;
   }
 
-  .project-shimmer {
+  :where(.portfolio-page) .project-shimmer {
     display: none;
   }
 }
 
-.project-body {
+:where(.portfolio-page) .project-body {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -570,7 +570,7 @@ a.project:hover {
   padding: 1.25rem 1.5rem 1.75rem;
 }
 
-.tags {
+:where(.portfolio-page) .tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
@@ -578,8 +578,8 @@ a.project:hover {
   padding-top: 0.5rem;
 }
 
-.tags li,
-.skills li {
+:where(.portfolio-page) .tags li,
+:where(.portfolio-page) .skills li {
   padding: 0.35rem 0.5rem;
   font: 600 0.68rem/1 var(--mono);
   letter-spacing: 0.1em;
@@ -590,56 +590,56 @@ a.project:hover {
 
 /* About */
 
-.about {
+:where(.portfolio-page) .about {
   display: grid;
   gap: 2.5rem;
   grid-template-columns: 1.4fr 1fr;
   align-items: start;
 }
 
-.about > div {
+:where(.portfolio-page) .about > div {
   display: grid;
   gap: 1rem;
   max-width: 62ch;
 }
 
-.about > div p:first-child {
+:where(.portfolio-page) .about > div p:first-child {
   font-size: 1.15rem;
   color: var(--text-h);
 }
 
-.skills {
+:where(.portfolio-page) .skills {
   display: flex;
   flex-wrap: wrap;
   gap: 0.6rem;
 }
 
-.skills li {
+:where(.portfolio-page) .skills li {
   padding: 0.5rem 0.7rem;
   font-size: 0.75rem;
 }
 
-.skills li::before {
+:where(.portfolio-page) .skills li::before {
   content: '// ';
   opacity: 0.5;
 }
 
 @media (max-width: 720px) {
-  .about {
+  :where(.portfolio-page) .about {
     grid-template-columns: 1fr;
   }
 }
 
 /* Contact */
 
-.contact-lead {
+:where(.portfolio-page) .contact-lead {
   margin-bottom: 0.75rem;
   font: 600 0.8rem/1 var(--mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.contact-email {
+:where(.portfolio-page) .contact-email {
   display: inline-block;
   font: 800 clamp(1.4rem, 5.2vw, 3.25rem) / 1.05 var(--display);
   letter-spacing: -0.02em;
@@ -647,14 +647,14 @@ a.project:hover {
   text-decoration-thickness: 0.06em;
 }
 
-.links {
+:where(.portfolio-page) .links {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 1.75rem;
+  margin-top: 2rem !important;
 }
 
-.links a {
+:where(.portfolio-page) .links a {
   display: inline-block;
   padding: 0.7rem 1rem;
   font: 700 0.75rem/1 var(--mono);
@@ -664,17 +664,17 @@ a.project:hover {
   border: 1px solid var(--line);
 }
 
-.links a::after {
+:where(.portfolio-page) .links a::after {
   content: ' ↗';
 }
 
 /* Footer */
 
-.site-footer {
+:where(.portfolio-page) .site-footer {
   margin-top: 2rem;
 }
 
-.hazard {
+:where(.portfolio-page) .hazard {
   height: 0.7rem;
   background: repeating-linear-gradient(
     -45deg,
@@ -684,7 +684,7 @@ a.project:hover {
   border-block: 1px solid var(--line);
 }
 
-.footer-inner {
+:where(.portfolio-page) .footer-inner {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -696,7 +696,7 @@ a.project:hover {
   text-transform: uppercase;
 }
 
-.barcode {
+:where(.portfolio-page) .barcode {
   width: 9rem;
   height: 1.5rem;
   background: repeating-linear-gradient(
@@ -752,30 +752,30 @@ a.project:hover {
 
 @media (prefers-reduced-motion: no-preference) {
   /* Staggered entrance for the hero on load. */
-  .hero > * {
+  :where(.portfolio-page) .hero > * {
     animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   }
 
-  .hero > :nth-child(2) {
+  :where(.portfolio-page) .hero > :nth-child(2) {
     animation-name: wipe;
     animation-duration: 0.9s;
     animation-delay: 0.1s;
   }
 
-  .hero > :nth-child(3) {
+  :where(.portfolio-page) .hero > :nth-child(3) {
     animation-delay: 0.3s;
   }
 
-  .hero > :nth-child(4) {
+  :where(.portfolio-page) .hero > :nth-child(4) {
     animation-delay: 0.4s;
   }
 
   /* Reveal on scroll, with no JavaScript. Where scroll-driven animations are
      unsupported these rules do not apply and content is simply visible. */
   @supports (animation-timeline: view()) {
-    .section-head,
-    .about > *,
-    #contact > :not(.section-head) {
+    :where(.portfolio-page) .section-head,
+    :where(.portfolio-page) .about > *,
+    :where(.portfolio-page) #contact > :not(.section-head) {
       animation: rise linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 30%;
@@ -784,9 +784,9 @@ a.project:hover {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ticker,
-  .status-dot,
-  .scroll-section {
+  :where(.portfolio-page) .ticker,
+  :where(.portfolio-page) .status-dot,
+  :where(.portfolio-page) .scroll-section {
     animation: none;
     opacity: 1;
     transform: none;
@@ -795,7 +795,7 @@ a.project:hover {
   }
 
   /* The ticker only repeats the skills list, so drop it entirely. */
-  .ticker {
+  :where(.portfolio-page) .ticker {
     display: none;
   }
 }

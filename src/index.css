@@ -1,8 +1,8 @@
-/* Global theme: tokens, reset and base typography.
+/* Portfolio theme: tokens, reset and base typography.
    Look: industrial HUD in white and signal yellow. Hard lines, mono labels,
    uppercase display type. */
 
-:root {
+.portfolio-page {
   /* light-dark() resolves per colour-scheme, so each colour is defined once.
      Yellow stays the same in both schemes; it is only ever used as a fill
      (with dark text on top) or, in dark mode, as text on near-black. */
@@ -26,6 +26,8 @@
   --measure: 70rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
 
+  min-height: 100vh;
+  isolation: isolate;
   font: 1rem/1.65 var(--sans);
   color-scheme: light dark;
   color: var(--text);
@@ -35,12 +37,11 @@
   -webkit-font-smoothing: antialiased;
 }
 
-/* The header toggle sets data-theme to override the system preference. */
-:root[data-theme='light'] {
+.portfolio-page[data-theme='light'] {
   color-scheme: light;
 }
 
-:root[data-theme='dark'] {
+.portfolio-page[data-theme='dark'] {
   color-scheme: dark;
   --grid-line: #ffffff;
   --grid-alpha: 0.04;
@@ -52,13 +53,13 @@
   box-sizing: border-box;
 }
 
-html {
+html:has(.portfolio-page) {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:has(.portfolio-page) {
     scroll-behavior: auto;
   }
 }
@@ -68,7 +69,7 @@ body {
   margin: 0;
 }
 
-.grid-warp {
+.portfolio-page .grid-warp {
   position: fixed;
   inset: 0;
   width: 100%;
@@ -84,10 +85,10 @@ body {
    so it's already in the same coordinate space and never needs to
    recalculate on scroll. Sits behind all real content (z-index: -1).
    Hover-only so touch devices never get a glow stuck at the last tap
-   position; body:hover covers the whole page (min-height: 100vh above),
+   position; .portfolio-page:hover covers the page,
    so it fades in/out with no extra JS. */
 @media (hover: hover) {
-  body::before {
+  .portfolio-page::before {
     content: '';
     position: fixed;
     inset: 0;
@@ -102,19 +103,19 @@ body {
     pointer-events: none;
   }
 
-  body:hover::before {
+  .portfolio-page:hover::before {
     opacity: 1;
   }
 }
 
-::selection {
+.portfolio-page ::selection {
   background: var(--accent);
   color: var(--on-accent);
 }
 
-h1,
-h2,
-h3 {
+.portfolio-page h1,
+.portfolio-page h2,
+.portfolio-page h3 {
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
@@ -123,46 +124,46 @@ h3 {
   color: var(--text-h);
 }
 
-h1 {
+.portfolio-page h1 {
   font-size: clamp(2.4rem, 7vw, 5rem);
   letter-spacing: -0.03em;
   line-height: 0.95;
 }
 
-h2 {
+.portfolio-page h2 {
   font-size: clamp(1.6rem, 3.6vw, 2.5rem);
   letter-spacing: -0.02em;
 }
 
-h3 {
+.portfolio-page h3 {
   font-size: 1.15rem;
   line-height: 1.15;
 }
 
-p {
+.portfolio-page p {
   margin: 0;
 }
 
-a {
+.portfolio-page a {
   color: var(--text-h);
   text-decoration-thickness: 0.1em;
   text-underline-offset: 0.2em;
 }
 
-ul {
+.portfolio-page ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
-:focus-visible {
+.portfolio-page :focus-visible {
   outline: 2px solid var(--line);
   outline-offset: 3px;
 }
 
 /* Visually hidden but present for assistive tech (e.g. the real text behind
    the glitch-characters decrypt effect). */
-.sr-only {
+.portfolio-page .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;

@@ -1,0 +1,120 @@
+.lab-page {
+  min-height: 100vh;
+  color: #171717;
+  background: #fff;
+  font-family: verdana, sans-serif;
+}
+
+.lab-page h1,
+.lab-page h2 {
+  margin: 0;
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.lab-page .lab-main > .lab-hero {
+  height: 3000px;
+  view-timeline-name: --lab-hero-scroll;
+  view-timeline-axis: block;
+}
+
+.lab-header {
+  padding: 1rem 1.5rem;
+  background: #fff;
+}
+
+.lab-header a {
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lab-hero__sticky {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #f00b51 0%, #7366ff 100%);
+}
+
+.lab-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lab-hero__text {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: max-content;
+  margin: 0;
+  transform: translateY(-50%);
+  font-size: clamp(3rem, 9vw, 7rem);
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.lab-hero__text--filled {
+  color: #fff;
+}
+
+.lab-hero__text--outlined {
+  color: transparent;
+  -webkit-text-stroke: 2px #fff;
+}
+
+.lab-hero__text--outlined-black {
+  color: transparent;
+  -webkit-text-stroke: 4px #000;
+}
+
+.lab-page .lab-main > .lab-slider-section,
+.lab-page .lab-main > .lab-section-three {
+  padding: 4rem 1.5rem;
+}
+
+.lab-slider-section h2,
+.lab-section-three h2 {
+  margin-bottom: 2rem;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.lab-footer {
+  padding: 1.5rem;
+  color: #555;
+  text-align: center;
+}
+
+@keyframes lab-hero-scroll {
+  from {
+    transform: translate(100vw, -50%);
+  }
+
+  to {
+    transform: translate(-100%, -50%);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .lab-hero__text {
+    animation: lab-hero-scroll 1s linear both;
+    animation-timeline: --lab-hero-scroll;
+    animation-range: entry 100% exit 0%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-hero__text {
+    animation: none;
+  }
+}

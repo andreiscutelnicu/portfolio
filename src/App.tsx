@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
+import LabPage from './lab/LabPage.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
 import './App.css'
@@ -37,7 +38,11 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
 
   // Projects without a public URL render as a plain card, not a dead link.
   return project.href ? (
-    <a className="project" href={project.href} target="_blank">
+    <a
+      className="project"
+      href={project.href}
+      target={project.href.startsWith('/') ? undefined : '_blank'}
+    >
       {content}
     </a>
   ) : (
@@ -113,7 +118,8 @@ function GridWarp() {
   useEffect(() => {
     const canvas = canvasRef.current
     const context = canvas?.getContext('2d')
-    if (!canvas || !context) return
+    const page = canvas?.closest<HTMLElement>('.portfolio-page')
+    if (!canvas || !context || !page) return
 
     const pointer = { x: 0, y: 0, active: false }
     const spacing = 48
@@ -136,7 +142,7 @@ function GridWarp() {
     const draw = () => {
       const width = window.innerWidth
       const height = window.innerHeight
-      const styles = getComputedStyle(document.documentElement)
+      const styles = getComputedStyle(page)
       const color = styles.getPropertyValue('--grid-line').trim()
       const alpha = Number.parseFloat(
         styles.getPropertyValue('--grid-alpha').trim(),
@@ -177,7 +183,7 @@ function GridWarp() {
     }
 
     const themeObserver = new MutationObserver(requestDraw)
-    themeObserver.observe(document.documentElement, {
+    themeObserver.observe(page, {
       attributes: true,
       attributeFilter: ['data-theme'],
     })
@@ -213,43 +219,30 @@ function GridWarp() {
   return <canvas ref={canvasRef} className="grid-warp" aria-hidden="true" />
 }
 
-function App() {
-  // Tracks the pointer for the page-wide cursor glow (see body::before in
+function PortfolioPage() {
+  // Tracks the pointer for the page-wide cursor glow (see .portfolio-page::before in
   // index.css). clientX/clientY are viewport-relative, and the glow is
   // position: fixed, so this never needs to recalculate on scroll -- both
   // already live in the same coordinate space. Plain style writes, no rAF
   // loop, so nothing animates while the pointer is still.
   useEffect(() => {
     const handleMouseMove = (event: globalThis.MouseEvent) => {
-      document.documentElement.style.setProperty(
-        '--cursor-x',
-        `${event.clientX}px`,
-      )
-      document.documentElement.style.setProperty(
-        '--cursor-y',
-        `${event.clientY}px`,
-      )
+      const page = document.querySelector<HTMLElement>('.portfolio-page')
+      if (!page) return
+      page.style.setProperty('--cursor-x', `${event.clientX}px`)
+      page.style.setProperty('--cursor-y', `${event.clientY}px`)
       const horizontal = event.clientX / Math.max(window.innerWidth, 1) - 0.5
       const vertical = event.clientY / Math.max(window.innerHeight, 1) - 0.5
-      document.documentElement.style.setProperty(
-        '--grid-tilt-x',
-        `${vertical * -3}deg`,
-      )
-      document.documentElement.style.setProperty(
-        '--grid-tilt-y',
-        `${horizontal * 3}deg`,
-      )
-      document.documentElement.style.setProperty(
-        '--grid-shear',
-        `${horizontal * -4}deg`,
-      )
+      page.style.setProperty('--grid-tilt-x', `${vertical * -3}deg`)
+      page.style.setProperty('--grid-tilt-y', `${horizontal * 3}deg`)
+      page.style.setProperty('--grid-shear', `${horizontal * -4}deg`)
     }
     window.addEventListener('mousemove', handleMouseMove)
     return () => window.removeEventListener('mousemove', handleMouseMove)
   }, [])
 
   return (
-    <>
+    <div className="portfolio-page">
       <GridWarp />
       <header className="site-header">
         <a className="brand" href="#top">
@@ -374,7 +367,15 @@ function App() {
           <span className="barcode" aria-hidden="true" />
         </div>
       </footer>
-    </>
+    </div>
+  )
+}
+
+function App() {
+  return window.location.pathname.replace(/\/+$/, '') === '/lab' ? (
+    <LabPage />
+  ) : (
+    <PortfolioPage />
   )
 }
 

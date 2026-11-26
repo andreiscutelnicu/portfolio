@@ -43,12 +43,20 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'GREAT JOHN STREET HOTEL',
+    title: 'SANDBOX',
     description:
-      "Luxury hotel site for THG's hospitality group. Photography-led editorial layout, implemented from the design files and made responsive and consistent across browsers.",
-    tags: ['HTML', 'CSS', 'JAVASCRIPT'],
-    image: greatJohnStreetImg,
-    href: 'https://www.greatjohnstreethotel.co.uk',
+      "A playground for interaction and visual experiments. Check out what I'm working on.",
+    tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
+    image: '/lab-images/model3.png',
+    href: '/lab',
+  },
+  {
+    title: 'HALE COUNTRY CLUB & SPA',
+    description:
+      "Members' club and spa in the same group, also CMS-driven. A wider range of content types than the hotels, so the CSS architecture had to stay readable as new sections were added over time.",
+    tags: ['CUSTOM CMS', 'CSS ARCHITECTURE'],
+    image: haleImg,
+    href: 'https://www.halecountryclub.co.uk',
   },
   {
     title: 'KING STREET TOWNHOUSE',
@@ -59,12 +67,12 @@ export const projects: Project[] = [
     href: 'https://www.kingstreettownhouse.co.uk',
   },
   {
-    title: 'HALE COUNTRY CLUB & SPA',
+    title: 'GREAT JOHN STREET HOTEL',
     description:
-      "Members' club and spa in the same group, also CMS-driven. A wider range of content types than the hotels, so the CSS architecture had to stay readable as new sections were added over time.",
-    tags: ['CUSTOM CMS', 'CSS ARCHITECTURE'],
-    image: haleImg,
-    href: 'https://www.halecountryclub.co.uk',
+      "Luxury hotel site for THG's hospitality group. Photography-led editorial layout, implemented from the design files and made responsive and consistent across browsers.",
+    tags: ['HTML', 'CSS', 'JAVASCRIPT'],
+    image: greatJohnStreetImg,
+    href: 'https://www.greatjohnstreethotel.co.uk',
   },
   {
     title: 'LUMIN',
