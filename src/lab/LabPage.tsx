@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { profile } from '../content.ts'
 import LabSlider from './LabSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
 import LabArticles from './LabArticles.tsx'
@@ -20,7 +21,7 @@ function LabPage() {
 
   return (
     <div className="lab-page">
-      <header className="lab-header">
+      <header className="lab-header" id="top">
         <a href="/">Portfolio</a>
       </header>
       <main className="lab-main">
@@ -48,7 +49,7 @@ function LabPage() {
           </div>
         </section>
         <section className="lab-slider-section">
-          <h2>Section 2</h2>
+          <h2>Slider</h2>
           <LabSlider />
         </section>
         <section className="lab-section-three">
@@ -63,7 +64,43 @@ function LabPage() {
           <LabArticles />
         </section>
       </main>
-      <footer className="lab-footer">Lab</footer>
+      <footer className="lab-footer">
+        <div className="lab-footer__inner">
+          <div className="lab-footer__brand">
+            <a className="lab-footer__name" href="/">
+              Andrei Scutelnicu<span>.</span>
+            </a>
+            <p>A space for experiments, notes, and work in progress.</p>
+          </div>
+          <nav className="lab-footer__nav" aria-label="Footer navigation">
+            <p className="lab-footer__label">Explore</p>
+            <a href="/">Portfolio</a>
+            <a href="/#work">Selected work</a>
+            <a href="/#about">About</a>
+            <a href="/#contact">Contact</a>
+          </nav>
+          <div className="lab-footer__contact">
+            <p className="lab-footer__label">Get in touch</p>
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>
+            {profile.links.map((link) => (
+              <a
+                href={link.href}
+                key={link.href}
+                rel="noreferrer"
+                target="_blank"
+              >
+                {link.label}
+              </a>
+            ))}
+          </div>
+        </div>
+        <div className="lab-footer__bottom">
+          <p>
+            © {new Date().getFullYear()} {profile.name}. All rights reserved.
+          </p>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </footer>
       {showWelcome && (
         <div
           className="lab-welcome-overlay"

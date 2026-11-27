@@ -1,15 +1,24 @@
+body:has(.lab-page) {
+  background-color: #fefaf0;
+}
+
 .lab-page {
   min-height: 100vh;
   color: #171717;
-  background: #fff;
   font-family: verdana, sans-serif;
 }
 
+.lab-page p {
+  font-family: 'Viaoda Libre', serif;
+}
+
 .lab-page h1,
-.lab-page h2 {
+.lab-page h2,
+.lab-page h3 {
   margin: 0;
-  font-family: inherit;
+  font-family: 'Calistoga', serif;
   font-weight: 700;
+  letter-spacing: 0.2px;
   line-height: 1.2;
   text-transform: none;
 }
@@ -22,7 +31,6 @@
 
 .lab-header {
   padding: 1rem 1.5rem;
-  background: #fff;
 }
 
 .lab-header a {
@@ -51,15 +59,17 @@
   object-fit: contain;
 }
 
-.lab-hero__text {
+.lab-page .lab-hero__text {
   position: absolute;
   top: 50%;
   left: 0;
   width: max-content;
   margin: 0;
   transform: translateY(-50%);
+  font-family: inherit;
   font-size: clamp(3rem, 9vw, 7rem);
   font-weight: 700;
+  letter-spacing: normal;
   line-height: 1;
   white-space: nowrap;
 }
@@ -90,9 +100,142 @@
 }
 
 .lab-footer {
-  padding: 1.5rem;
-  color: #555;
-  text-align: center;
+  background: #171717;
+  color: #f5f5f5;
+}
+
+.lab-footer__inner,
+.lab-footer__bottom {
+  max-width: 76rem;
+  margin: 0 auto;
+  padding-right: 1.5rem;
+  padding-left: 1.5rem;
+}
+
+.lab-footer__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 7vw, 6rem);
+  padding-top: clamp(3rem, 8vw, 6rem);
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}
+
+.lab-footer__brand {
+  max-width: 24rem;
+}
+
+.lab-footer__name {
+  display: inline-block;
+  color: inherit;
+  font-family: 'Calistoga', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 0.2px;
+  line-height: 1.1;
+  text-decoration: none;
+}
+
+.lab-footer__name span {
+  color: #ed4b3e;
+}
+
+.lab-footer__brand p {
+  max-width: 20rem;
+  margin: 1rem 0 0;
+  color: #aaa;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.lab-footer__nav,
+.lab-footer__contact {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.lab-footer__label {
+  margin: 0 0 0.35rem;
+  color: #ed4b3e;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.lab-footer__nav a,
+.lab-footer__contact a,
+.lab-footer__bottom a {
+  color: #f5f5f5;
+  font-size: 0.9rem;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.lab-footer__nav a:hover,
+.lab-footer__contact a:hover,
+.lab-footer__bottom a:hover {
+  color: #ff8a24;
+}
+
+.lab-footer__nav a:focus-visible,
+.lab-footer__contact a:focus-visible,
+.lab-footer__bottom a:focus-visible,
+.lab-footer__name:focus-visible {
+  outline: 2px solid #ff8a24;
+  outline-offset: 4px;
+}
+
+.lab-footer__bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 15%);
+  color: #aaa;
+}
+
+.lab-footer__bottom p {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.lab-footer__bottom a {
+  color: #aaa;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 48rem) {
+  .lab-footer__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .lab-footer__brand {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 32rem) {
+  .lab-footer__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lab-footer__brand {
+    grid-column: auto;
+  }
+
+  .lab-footer__bottom {
+    flex-direction: column;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-footer__nav a,
+  .lab-footer__contact a,
+  .lab-footer__bottom a {
+    transition: none;
+  }
 }
 
 .lab-welcome-overlay {
@@ -109,12 +252,13 @@
   animation: lab-welcome-overlay-out 500ms ease 5s forwards;
 }
 
-.lab-welcome-overlay__text {
+.lab-page .lab-welcome-overlay__text {
   margin: 0;
   padding: 1.5rem;
   font-family: 'Calistoga', serif;
   font-size: clamp(2rem, 6vw, 4rem);
   font-weight: 700;
+  letter-spacing: 0.2px;
   line-height: 1.2;
   text-align: center;
 }

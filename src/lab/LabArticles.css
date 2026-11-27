@@ -1,6 +1,5 @@
 .lab-page .lab-articles-section {
   padding: 4rem 1.5rem;
-  background: #f2f2f2;
 }
 
 .lab-page .lab-articles-section > h2 {
@@ -95,7 +94,7 @@
 .lab-page .lab-article-card__subtitle {
   margin: 0.35rem 0 1rem;
   color: #ed6258;
-  font-size: 1rem;
+  font-size: .9rem;
   line-height: 1.35;
 }
 
@@ -103,7 +102,7 @@
   max-height: 8em;
   margin: 0;
   color: #666;
-  font-size: 0.9rem;
+  font-size: 1rem;
   line-height: 1.65;
   opacity: 1;
   transition:

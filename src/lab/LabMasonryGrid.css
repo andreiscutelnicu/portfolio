@@ -42,12 +42,13 @@
 
 .lab-page .lab-masonry__title {
   margin: 0 0 0.4rem;
-  font: 700 1rem/1.2 Verdana, sans-serif;
+  font: 700 1rem/1.2 'Calistoga', serif;
+  letter-spacing: 0.2px;
 }
 
 .lab-page .lab-masonry__description {
   margin: 0;
-  font: 400 0.875rem/1.45 Roboto, Arial, sans-serif;
+  font: 400 0.875rem/1.45 'Viaoda Libre', serif;
 }
 
 .lab-page .lab-masonry > li:hover .lab-masonry__caption,
