@@ -95,6 +95,45 @@
   text-align: center;
 }
 
+.lab-welcome-overlay {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  width: 100%;
+  height: 100%;
+  place-items: center;
+  overflow: hidden;
+  background: #000;
+  color: #fff;
+  animation: lab-welcome-overlay-out 500ms ease 5s forwards;
+}
+
+.lab-welcome-overlay__text {
+  margin: 0;
+  padding: 1.5rem;
+  font-family: 'Calistoga', serif;
+  font-size: clamp(2rem, 6vw, 4rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.lab-welcome-overlay__letter {
+  display: inline-block;
+  opacity: 0;
+  animation: lab-welcome-letter-in 450ms ease-out both;
+}
+
+.lab-welcome-overlay__letter--accent {
+  color: #ff8a24;
+}
+
+.lab-welcome-overlay__dot {
+  display: inline-block;
+  animation: lab-welcome-dot-bounce 600ms ease-in-out infinite;
+}
+
 @keyframes lab-hero-scroll {
   from {
     transform: translate(100vw, -50%);
@@ -102,6 +141,35 @@
 
   to {
     transform: translate(-100%, -50%);
+  }
+}
+
+@keyframes lab-welcome-letter-in {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes lab-welcome-overlay-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes lab-welcome-dot-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-0.3em);
   }
 }
 
@@ -116,5 +184,18 @@
 @media (prefers-reduced-motion: reduce) {
   .lab-hero__text {
     animation: none;
+  }
+
+  .lab-welcome-overlay__letter {
+    opacity: 1;
+    animation: none;
+  }
+
+  .lab-welcome-overlay__dot {
+    animation: none;
+  }
+
+  .lab-welcome-overlay {
+    animation-duration: 1ms;
   }
 }

@@ -1,12 +1,18 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import LabSlider from './LabSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
 import './LabPage.css'
 
 const heroText =
   'NULLA FACILISI. CRAS NON VELIT NEC NISI VULPUTATE NONUMMY. MAECENAS TINCIDUNT LACUS AT VELIT. VIVAMUS VEL NULLA EGET EROS ELEMENTUM PELLENTESQUE.'
+const welcomeText = 'Welcome to my sandbox.\nWork in progress...'
+const sandboxWord = 'sandbox'
+const sandboxStart = welcomeText.indexOf(sandboxWord)
+const dotsStart = welcomeText.lastIndexOf('...')
 
 function LabPage() {
+  const [showWelcome, setShowWelcome] = useState(true)
+
   useEffect(() => {
     document.title = 'Lab — Andrei Scutelnicu'
   }, [])
@@ -50,6 +56,49 @@ function LabPage() {
         </section>
       </main>
       <footer className="lab-footer">Lab</footer>
+      {showWelcome && (
+        <div
+          className="lab-welcome-overlay"
+          onAnimationEnd={(event) => {
+            if (event.animationName === 'lab-welcome-overlay-out') {
+              setShowWelcome(false)
+            }
+          }}
+        >
+          <p className="lab-welcome-overlay__text">
+            {[...welcomeText].map((letter, index) => {
+              if (letter === '\n') return <br key={index} />
+
+              const isSandbox = index >= sandboxStart && index < sandboxStart + sandboxWord.length
+              const dotIndex = index - dotsStart
+              const isBounceDot = dotIndex >= 0 && dotIndex < 3
+
+              return (
+                <span
+                  className={`lab-welcome-overlay__letter${isSandbox ? ' lab-welcome-overlay__letter--accent' : ''}`}
+                  key={index}
+                  style={{ animationDelay: `${index * 30}ms` }}
+                >
+                  {isBounceDot ? (
+                    <span
+                      className="lab-welcome-overlay__dot"
+                      style={{
+                        animationDelay: `${index * 30 + 450 + dotIndex * 180}ms`,
+                      }}
+                    >
+                      {letter}
+                    </span>
+                  ) : letter === ' ' ? (
+                    '\u00a0'
+                  ) : (
+                    letter
+                  )}
+                </span>
+              )
+            })}
+          </p>
+        </div>
+      )}
     </div>
   )
 }
