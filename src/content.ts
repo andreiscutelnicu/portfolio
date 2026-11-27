@@ -1,7 +1,6 @@
 // All copy lives here.
 
 import ciboImg from './assets/projects/cibo.jpg'
-import greatJohnStreetImg from './assets/projects/great-john-street.jpg'
 import haleImg from './assets/projects/hale.jpg'
 import kingStreetTownhouseImg from './assets/projects/king-street-townhouse.jpg'
 import luminImg from './assets/projects/lumin.jpg'
@@ -65,14 +64,6 @@ export const projects: Project[] = [
     tags: ['CUSTOM CMS', 'CSS', 'JAVASCRIPT'],
     image: kingStreetTownhouseImg,
     href: 'https://www.kingstreettownhouse.co.uk',
-  },
-  {
-    title: 'GREAT JOHN STREET HOTEL',
-    description:
-      "Luxury hotel site for THG's hospitality group. Photography-led editorial layout, implemented from the design files and made responsive and consistent across browsers.",
-    tags: ['HTML', 'CSS', 'JAVASCRIPT'],
-    image: greatJohnStreetImg,
-    href: 'https://www.greatjohnstreethotel.co.uk',
   },
   {
     title: 'LUMIN',
