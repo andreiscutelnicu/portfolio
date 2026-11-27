@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import LabSlider from './LabSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
+import LabArticles from './LabArticles.tsx'
 import './LabPage.css'
 
 const heroText =
@@ -54,6 +55,13 @@ function LabPage() {
           <h2>Masonry grid</h2>
           <LabMasonryGrid />
         </section>
+        <section
+          className="lab-articles-section"
+          aria-labelledby="lab-articles-heading"
+        >
+          <h2 id="lab-articles-heading">Articles</h2>
+          <LabArticles />
+        </section>
       </main>
       <footer className="lab-footer">Lab</footer>
       {showWelcome && (
@@ -83,7 +91,7 @@ function LabPage() {
                     <span
                       className="lab-welcome-overlay__dot"
                       style={{
-                        animationDelay: `${index * 30 + 450 + dotIndex * 180}ms`,
+                        animationDelay: `${index * 30 + 1500 + dotIndex * 180}ms`,
                       }}
                     >
                       {letter}

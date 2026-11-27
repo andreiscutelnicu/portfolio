@@ -122,7 +122,7 @@
 .lab-welcome-overlay__letter {
   display: inline-block;
   opacity: 0;
-  animation: lab-welcome-letter-in 450ms ease-out both;
+  animation: lab-welcome-letter-in 1.5s cubic-bezier(0, 0, 0, 1) both;
 }
 
 .lab-welcome-overlay__letter--accent {
