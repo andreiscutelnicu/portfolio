@@ -2,6 +2,7 @@
   width: 100%;
   overflow-x: auto;
   cursor: grab;
+  scroll-snap-type: x mandatory;
   scrollbar-width: none;
   touch-action: pan-y;
 }
@@ -15,6 +16,11 @@
   user-select: none;
 }
 
+.lab-page .lab-slider--dragging,
+.lab-page .lab-slider--settling {
+  scroll-snap-type: none;
+}
+
 .lab-page .lab-slider__track {
   display: flex;
   gap: 1rem;
@@ -25,6 +31,7 @@
   aspect-ratio: 3 / 4;
   overflow: hidden;
   padding: 2rem 1rem;
+  scroll-snap-align: center;
 }
 
 .lab-page .lab-slider__item img {

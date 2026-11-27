@@ -5,6 +5,7 @@ import './LabSlider.css'
 function LabSlider() {
   const sliderRef = useRef<HTMLDivElement>(null)
   const animationFrame = useRef<number | null>(null)
+  const isSettling = useRef(false)
   const drag = useRef<{
     pointerId: number
     startX: number
@@ -14,13 +15,20 @@ function LabSlider() {
     velocity: number
   } | null>(null)
   const [isDragging, setIsDragging] = useState(false)
+  const [isSettlingSlide, setIsSettlingSlide] = useState(false)
 
   useEffect(() => {
     const slider = sliderRef.current
     const items = slider?.querySelectorAll<HTMLElement>('.lab-slider__item')
 
     if (slider && items) {
-      slider.scrollLeft = items[slides.length].offsetLeft
+      const firstSlide = items[slides.length]
+      const sliderCenter =
+        slider.getBoundingClientRect().left + slider.clientWidth / 2
+      const firstSlideRect = firstSlide.getBoundingClientRect()
+
+      slider.scrollLeft +=
+        firstSlideRect.left + firstSlideRect.width / 2 - sliderCenter
       updateSlides(slider)
     }
 
@@ -53,18 +61,110 @@ function LabSlider() {
       })
   }
 
+  function getSlideScrollPosition(
+    slider: HTMLDivElement,
+    item: HTMLElement,
+  ) {
+    const sliderCenter =
+      slider.getBoundingClientRect().left + slider.clientWidth / 2
+    const rect = item.getBoundingClientRect()
+
+    return slider.scrollLeft + rect.left + rect.width / 2 - sliderCenter
+  }
+
   function wrapPosition(slider: HTMLDivElement) {
     const items = slider.querySelectorAll<HTMLElement>('.lab-slider__item')
     const firstSlide = items[slides.length]
+    const previousSlide = items[slides.length - 1]
     const trailingSlides = items[slides.length * 2]
-    const cycleWidth = trailingSlides.offsetLeft - firstSlide.offsetLeft
+    const previousTrailingSlide = items[slides.length * 2 - 1]
+    if (!firstSlide || !previousSlide || !trailingSlides || !previousTrailingSlide) {
+      return
+    }
+
+    const cycleWidth =
+      getSlideScrollPosition(slider, trailingSlides) -
+      getSlideScrollPosition(slider, firstSlide)
+    const firstSlideBoundary =
+      (getSlideScrollPosition(slider, previousSlide) +
+        getSlideScrollPosition(slider, firstSlide)) /
+      2
+    const trailingSlidesBoundary =
+      (getSlideScrollPosition(slider, previousTrailingSlide) +
+        getSlideScrollPosition(slider, trailingSlides)) /
+      2
 
     if (!cycleWidth) return
-    if (slider.scrollLeft < firstSlide.offsetLeft) {
+    if (slider.scrollLeft < firstSlideBoundary) {
       slider.scrollLeft += cycleWidth
-    } else if (slider.scrollLeft >= trailingSlides.offsetLeft) {
+    } else if (slider.scrollLeft >= trailingSlidesBoundary) {
       slider.scrollLeft -= cycleWidth
     }
+  }
+
+  function snapToNearestSlide(slider: HTMLDivElement, velocity: number) {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    const projectedPosition =
+      slider.scrollLeft + (prefersReducedMotion ? 0 : velocity / 0.004)
+    const nearestSlide = Array.from(
+      slider.querySelectorAll<HTMLElement>('.lab-slider__item'),
+    )
+      .map((item) => ({
+        position: getSlideScrollPosition(slider, item),
+      }))
+      .reduce<{ position: number } | null>((nearest, item) => {
+        if (!nearest) return item
+
+        return Math.abs(item.position - projectedPosition) <
+          Math.abs(nearest.position - projectedPosition)
+          ? item
+          : nearest
+      }, null)
+
+    if (!nearestSlide) return
+
+    const targetPosition = nearestSlide.position
+    const startPosition = slider.scrollLeft
+    const distance = targetPosition - startPosition
+    if (prefersReducedMotion || Math.abs(distance) < 1) {
+      slider.scrollLeft = targetPosition
+      wrapPosition(slider)
+      updateSlides(slider)
+      return
+    }
+
+    isSettling.current = true
+    setIsSettlingSlide(true)
+    const duration = Math.min(
+      500,
+      Math.max(180, (Math.abs(distance) / Math.max(Math.abs(velocity), 0.4)) * 1.25),
+    )
+    let startTime: number | null = null
+
+    function animateToSlide(time: number) {
+      if (startTime === null) startTime = time
+      const progress = Math.min((time - startTime) / duration, 1)
+      const easedProgress = 1 - (1 - progress) ** 3
+
+      slider.scrollLeft =
+        startPosition + distance * easedProgress
+
+      if (progress < 1) {
+        animationFrame.current = requestAnimationFrame(animateToSlide)
+        return
+      }
+
+      slider.scrollLeft = targetPosition
+      wrapPosition(slider)
+      animationFrame.current = null
+      isSettling.current = false
+      setIsSettlingSlide(false)
+      updateSlides(slider)
+    }
+
+    animationFrame.current = requestAnimationFrame(animateToSlide)
   }
 
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
@@ -73,6 +173,8 @@ function LabSlider() {
       cancelAnimationFrame(animationFrame.current)
       animationFrame.current = null
     }
+    isSettling.current = false
+    setIsSettlingSlide(false)
 
     drag.current = {
       pointerId: event.pointerId,
@@ -106,43 +208,27 @@ function LabSlider() {
   }
 
   function handlePointerEnd() {
-    let velocity = drag.current?.velocity ?? 0
+    const activeDrag = drag.current
+    if (!activeDrag) return
+
+    const velocity = activeDrag.velocity
     drag.current = null
     setIsDragging(false)
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const activeSlider = sliderRef.current
+    if (!activeSlider) return
 
-    let previousTime = performance.now()
-    function coast(time: number) {
-      const slider = sliderRef.current
-      if (!slider) return
-
-      const elapsed = Math.min(time - previousTime, 32)
-      previousTime = time
-      slider.scrollLeft += velocity * elapsed
-      wrapPosition(slider)
-      velocity *= Math.exp(-0.004 * elapsed)
-
-      if (Math.abs(velocity) > 0.02) {
-        animationFrame.current = requestAnimationFrame(coast)
-      } else {
-        animationFrame.current = null
-      }
-    }
-
-    if (Math.abs(velocity) > 0.02) {
-      animationFrame.current = requestAnimationFrame(coast)
-    }
+    snapToNearestSlide(activeSlider, velocity)
   }
 
   function handleScroll(event: UIEvent<HTMLDivElement>) {
-    wrapPosition(event.currentTarget)
+    if (!isSettling.current) wrapPosition(event.currentTarget)
     updateSlides(event.currentTarget)
   }
 
   return (
     <div
       ref={sliderRef}
-      className={`lab-slider${isDragging ? ' lab-slider--dragging' : ''}`}
+      className={`lab-slider${isDragging ? ' lab-slider--dragging' : ''}${isSettlingSlide ? ' lab-slider--settling' : ''}`}
       onPointerDown={handlePointerDown}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerEnd}
