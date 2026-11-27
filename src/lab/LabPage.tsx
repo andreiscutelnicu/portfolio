@@ -3,6 +3,7 @@ import { profile } from '../content.ts'
 import LabSlider from './LabSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
 import LabArticles from './LabArticles.tsx'
+import LabTestimonials from './LabTestimonials.tsx'
 import './LabPage.css'
 
 const heroText =
@@ -46,22 +47,54 @@ function LabPage() {
             <h1 className="lab-hero__text lab-hero__text--outlined">
               {heroText}
             </h1>
+            <p className="lab-hero__description">
+              A visual playground for fashion studies, experiments, and ideas
+              still taking shape.
+            </p>
           </div>
         </section>
         <section className="lab-slider-section">
-          <h2>Slider</h2>
+          <div className="lab-section__intro">
+            <h2>Slider</h2>
+            <p>
+              A looping gallery of fashion moments. Drag to browse and watch
+              the focus follow.
+            </p>
+          </div>
           <LabSlider />
         </section>
         <section className="lab-section-three">
-          <h2>Masonry grid</h2>
+          <div className="lab-section__intro">
+            <h2>Masonry grid</h2>
+            <p>
+              A collage of ten fashion studies. Hover or focus a frame to
+              reveal its caption.
+            </p>
+          </div>
           <LabMasonryGrid />
         </section>
         <section
           className="lab-articles-section"
           aria-labelledby="lab-articles-heading"
         >
-          <h2 id="lab-articles-heading">Articles</h2>
+          <div className="lab-section__intro">
+            <h2 id="lab-articles-heading">Articles</h2>
+            <p>
+              Notes on light, movement, color, and the little details that make
+              an image stay with you.
+            </p>
+          </div>
           <LabArticles />
+        </section>
+        <section
+          className="lab-testimonials-section"
+          aria-labelledby="lab-testimonials-heading"
+        >
+          <div className="lab-section__intro">
+            <h2 id="lab-testimonials-heading">Testimonials</h2>
+            <p>"Real" reviews from the models themselves. No models consulted in the making of this section.</p>
+          </div>
+          <LabTestimonials />
         </section>
       </main>
       <footer className="lab-footer">

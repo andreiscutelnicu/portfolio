@@ -1,0 +1,116 @@
+.lab-page .lab-testimonials-section {
+  padding: 4rem 1.5rem;
+}
+
+.lab-page .lab-testimonials {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.lab-page .lab-testimonial {
+  min-width: 0;
+  padding: 1.5rem;
+  background: #fff;
+  box-shadow: 0 0.5rem 1.5rem rgb(0 0 0 / 8%);
+}
+
+.lab-page .lab-testimonial__header {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.lab-page .lab-testimonial__avatar {
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  flex: 0 0 3rem;
+  place-items: center;
+  border: 2px solid #ed6258;
+  border-radius: 50%;
+  background: #fff4f1;
+  overflow: hidden;
+}
+
+.lab-page .lab-testimonial__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lab-page .lab-testimonial__avatar--claude {
+  border-color: #b76a45;
+  background: #f7eee8;
+}
+
+.lab-page .lab-testimonial__avatar--gemini {
+  border-color: #6273c7;
+  background: #edf0ff;
+}
+
+.lab-page .lab-testimonial__avatar--deepseek {
+  border-color: #3a8bb5;
+  background: #eaf6fb;
+}
+
+.lab-page .lab-testimonial__avatar--grok {
+  border-color: #333;
+  background: #efefef;
+}
+
+.lab-page .lab-testimonial__avatar--steve img {
+  object-fit: cover;
+}
+
+.lab-page .lab-testimonial__identity {
+  min-width: 0;
+}
+
+.lab-page .lab-testimonial__identity h3 {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+
+.lab-page .lab-testimonial__identity p {
+  margin: 0.2rem 0 0;
+  color: #ed6258;
+  font-size: 0.85rem;
+}
+
+.lab-page .lab-testimonial__rating {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 0.12rem;
+  margin-left: auto;
+  font-family: Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.lab-page .lab-testimonial__star {
+  color: #d7d2ce;
+}
+
+.lab-page .lab-testimonial__star--filled {
+  color: #ed6258;
+}
+
+.lab-page .lab-testimonial__quote {
+  margin: 1.4rem 0 0;
+}
+
+.lab-page .lab-testimonial__quote p {
+  color: #666;
+  font-size: 0.95rem;
+  line-height: 1.55;
+}
+
+@media (max-width: 42rem) {
+  .lab-page .lab-testimonials {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
