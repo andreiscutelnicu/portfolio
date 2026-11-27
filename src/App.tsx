@@ -80,7 +80,7 @@ function ScrollSection({
   labelledBy: string
   children: ReactNode
 }) {
-  const { ref, inView } = useInView<HTMLElement>(0.3)
+  const { ref, inView } = useInView<HTMLElement>(0)
 
   return (
     <section
