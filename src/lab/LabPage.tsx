@@ -6,8 +6,28 @@ import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
 import './LabPage.css'
 
-const heroText =
-  'NULLA FACILISI. CRAS NON VELIT NEC NISI VULPUTATE NONUMMY. MAECENAS TINCIDUNT LACUS AT VELIT. VIVAMUS VEL NULLA EGET EROS ELEMENTUM PELLENTESQUE.'
+const heroRows = [
+  {
+    id: 'one',
+    text: "YOUR EXCUSES HAVE BETTER STORIES THAN YOUR PLANS. STOP PERFECTING THE REASONS YOU CAN'T AND TAKE ONE SMALL STEP TOWARD WHAT YOU WANT. START TODAY.",
+  },
+  {
+    id: 'two',
+    text: "SOMEONE WITH LESS CERTAINTY IS ALREADY TRYING. THEY'RE NOT MORE READY THAN YOU; THEY JUST STOPPED WAITING FOR PERMISSION TO BEGIN. START ANYWAY.",
+  },
+  {
+    id: 'three',
+    text: "MAKE THE CHOICE. TAKE THE RISK. LEARN SOMETHING. CHANGE YOUR MIND. KEEP BECOMING SOMEONE YOU ACTUALLY LIKE ALONG THE WAY, EVEN WHEN IT'S MESSY.",
+  },
+  {
+    id: 'four',
+    text: 'THE UNIVERSE IS NOT SENDING A SIGN. THIS IS THE SIGN. START BEFORE YOU FEEL READY, THEN FIGURE OUT THE REST AS YOU GO. YOU CAN START SMALL.',
+  },
+  {
+    id: 'five',
+    text: "REST IS NOT A REWARD FOR FINISHING EVERYTHING. TAKE A BREATH, CALL SOMEONE YOU LOVE, THEN GET BACK TO THE LIFE YOU'RE BUILDING. THE WORLD CAN WAIT.",
+  },
+] as const
 const welcomeText = 'Welcome to my sandbox.\nWork in progress...'
 const sandboxWord = 'sandbox'
 const sandboxStart = welcomeText.indexOf(sandboxWord)
@@ -22,35 +42,54 @@ function LabPage() {
 
   return (
     <div className="lab-page">
-      <header className="lab-header" id="top">
+      {/* <header className="lab-header" id="top">
         <a href="/">Portfolio</a>
-      </header>
+      </header> */}
       <main className="lab-main">
         <section className="lab-hero">
           <div className="lab-hero__sticky">
-            <div className="lab-hero__text lab-hero__text--filled" aria-hidden="true">
-              {heroText}
-            </div>
+            {heroRows.map((row) => (
+              <div
+                className={`lab-hero__text lab-hero__text--filled lab-hero__text--row-${row.id}`}
+                key={`filled-${row.id}`}
+                aria-hidden="true"
+              >
+                {row.text}
+              </div>
+            ))}
             <img
               className="lab-hero__image"
-              src="/lab-images/model3.png"
+              src="/lab-images/running_man.png"
               alt=""
-              width="2000"
-              height="3000"
+              width="4016"
+              height="4224"
             />
-            <span
-              className="lab-hero__text lab-hero__text--outlined-black"
-              aria-hidden="true"
-            >
-              {heroText}
-            </span>
-            <h1 className="lab-hero__text lab-hero__text--outlined">
-              {heroText}
-            </h1>
-            <p className="lab-hero__description">
-              A visual playground for fashion studies, experiments, and ideas
-              still taking shape.
-            </p>
+            {heroRows.map((row) => (
+              <span
+                className={`lab-hero__text lab-hero__text--outlined-black lab-hero__text--row-${row.id}`}
+                key={`black-${row.id}`}
+                aria-hidden="true"
+              >
+                {row.text}
+              </span>
+            ))}
+            {heroRows.map((row) => {
+              const className = `lab-hero__text lab-hero__text--outlined lab-hero__text--row-${row.id}`
+
+              return row.id === 'three' ? (
+                <h1 className={className} key={`white-${row.id}`}>
+                  {row.text}
+                </h1>
+              ) : (
+                <span
+                  className={className}
+                  key={`white-${row.id}`}
+                  aria-hidden="true"
+                >
+                  {row.text}
+                </span>
+              )
+            })}
           </div>
         </section>
         <section className="lab-slider-section">
