@@ -144,7 +144,12 @@ body:has(.lab-page) {
   padding: 4rem 1.5rem;
 }
 .lab-page .lab-main > .lab-slider-section {
+  width: 100%;
   padding: 4rem 0;
+}
+.lab-page .lab-main > .lab-slider-section--images {
+  max-width: 75rem;
+  margin-inline: auto;
 }
 .lab-slider-section > .lab-section__intro {
   padding: 0 1.5rem;

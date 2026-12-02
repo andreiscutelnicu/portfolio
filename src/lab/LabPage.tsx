@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { profile } from '../content.ts'
 import LabSlider from './LabSlider.tsx'
+import LabCardSlider from './LabCardSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
 import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
@@ -92,7 +93,7 @@ function LabPage() {
             })}
           </div>
         </section>
-        <section className="lab-slider-section">
+        <section className="lab-slider-section lab-slider-section--images">
           <div className="lab-section__intro">
             <h2>Slider</h2>
             <p>
@@ -101,6 +102,16 @@ function LabPage() {
             </p>
           </div>
           <LabSlider />
+        </section>
+        <section className="lab-slider-section lab-slider-section--cards">
+          <div className="lab-section__intro">
+            <h2>Card studies</h2>
+            <p>
+              Ten small studies in timing, balance, and everyday measures.
+              Drag or scroll through the cards; hover to reveal more.
+            </p>
+          </div>
+          <LabCardSlider />
         </section>
         <section className="lab-section-three">
           <div className="lab-section__intro">
