@@ -2,10 +2,25 @@ import { useEffect, useRef, useState, type PointerEvent, type UIEvent } from 're
 import { labImages as slides } from './labImages.ts'
 import './LabSlider.css'
 
+const slideTitles = [
+  'Window Seat',
+  'City Tailoring',
+  'After Dark',
+  'Golden Light',
+  'Color in Motion',
+  'Off the Court',
+  'Neon After Hours',
+  'Through the Lens',
+  'Graphic Lines',
+  'Street Portrait',
+]
+
 function LabSlider() {
   const sliderRef = useRef<HTMLDivElement>(null)
   const animationFrame = useRef<number | null>(null)
   const isSettling = useRef(false)
+  const wrapTimeout = useRef<number | null>(null)
+  const activeIndexRef = useRef(0)
   const drag = useRef<{
     pointerId: number
     startX: number
@@ -16,6 +31,14 @@ function LabSlider() {
   } | null>(null)
   const [isDragging, setIsDragging] = useState(false)
   const [isSettlingSlide, setIsSettlingSlide] = useState(false)
+  const [progress, setProgress] = useState<{
+    from: number
+    to: number
+    direction: 'up' | 'down'
+  }>({ from: 0, to: 0, direction: 'up' })
+  const [likedSlides, setLikedSlides] = useState<Set<number>>(() => new Set())
+  const [burstingItem, setBurstingItem] = useState<string | null>(null)
+  const burstTimeout = useRef<number | null>(null)
 
   useEffect(() => {
     const slider = sliderRef.current
@@ -36,29 +59,87 @@ function LabSlider() {
       if (animationFrame.current !== null) {
         cancelAnimationFrame(animationFrame.current)
       }
+      if (wrapTimeout.current !== null) {
+        window.clearTimeout(wrapTimeout.current)
+      }
+      if (burstTimeout.current !== null) {
+        window.clearTimeout(burstTimeout.current)
+      }
     }
   }, [])
+
+  function toggleLike(index: number, itemId: string) {
+    const isLiked = likedSlides.has(index)
+
+    setLikedSlides((currentLikes) => {
+      const nextLikes = new Set(currentLikes)
+      if (isLiked) {
+        nextLikes.delete(index)
+      } else {
+        nextLikes.add(index)
+      }
+      return nextLikes
+    })
+
+    if (burstTimeout.current !== null) {
+      window.clearTimeout(burstTimeout.current)
+      burstTimeout.current = null
+    }
+
+    if (!isLiked) {
+      setBurstingItem(itemId)
+      burstTimeout.current = window.setTimeout(() => {
+        setBurstingItem(null)
+        burstTimeout.current = null
+      }, 1000)
+    } else {
+      setBurstingItem(null)
+    }
+  }
 
   function updateSlides(slider: HTMLDivElement) {
     const center = slider.getBoundingClientRect().left + slider.clientWidth / 2
     const maxDistance = slider.clientWidth / 2
     const scaleExponent = 4
     const scaleRange = Math.expm1(scaleExponent)
+    let nearestDistance = Number.POSITIVE_INFINITY
+    let nearestIndex = 0
 
     slider
-      .querySelectorAll<HTMLImageElement>('.lab-slider__item img')
-      .forEach((image) => {
-        const rect = image.getBoundingClientRect()
+      .querySelectorAll<HTMLElement>('.lab-slider__visual')
+      .forEach((visual, visualIndex) => {
+        const rect = visual.getBoundingClientRect()
+        const slideDistance = Math.abs(
+          center - (rect.left + rect.width / 2),
+        )
         const distance = Math.min(
-          Math.abs(center - (rect.left + rect.width / 2)) / maxDistance,
+          slideDistance / maxDistance,
           1,
         )
         const scaleProgress =
           Math.expm1(scaleExponent * (1 - distance)) / scaleRange
 
-        image.style.scale = String(1 + 0.2 * scaleProgress)
-        image.style.filter = `grayscale(${distance})`
+        visual.style.scale = String(1 + 0.2 * scaleProgress)
+        const image = visual.querySelector('img')
+        if (image) image.style.filter = `grayscale(${distance})`
+
+        if (slideDistance < nearestDistance) {
+          nearestDistance = slideDistance
+          nearestIndex = visualIndex % slides.length
+        }
       })
+
+    if (activeIndexRef.current !== nearestIndex) {
+      const previousIndex = activeIndexRef.current
+      const forwardDistance =
+        (nearestIndex - previousIndex + slides.length) % slides.length
+      setProgress({
+        from: previousIndex,
+        to: nearestIndex,
+        direction: forwardDistance <= slides.length / 2 ? 'up' : 'down',
+      })
+      activeIndexRef.current = nearestIndex
+    }
   }
 
   function getSlideScrollPosition(
@@ -95,9 +176,31 @@ function LabSlider() {
       2
 
     if (!cycleWidth) return
+
+    function syncCycleStyles(sourceStart: number, targetStart: number) {
+      for (let index = 0; index < slides.length; index += 1) {
+        const source = items[sourceStart + index]?.querySelector<HTMLElement>(
+          '.lab-slider__visual',
+        )
+        const target = items[targetStart + index]?.querySelector<HTMLElement>(
+          '.lab-slider__visual',
+        )
+        if (!source || !target) continue
+
+        target.style.scale = source.style.scale
+        const sourceImage = source.querySelector('img')
+        const targetImage = target.querySelector('img')
+        if (sourceImage && targetImage) {
+          targetImage.style.filter = sourceImage.style.filter
+        }
+      }
+    }
+
     if (slider.scrollLeft < firstSlideBoundary) {
+      syncCycleStyles(0, slides.length * 2)
       slider.scrollLeft += cycleWidth
     } else if (slider.scrollLeft >= trailingSlidesBoundary) {
+      syncCycleStyles(slides.length * 2, slides.length)
       slider.scrollLeft -= cycleWidth
     }
   }
@@ -221,38 +324,121 @@ function LabSlider() {
   }
 
   function handleScroll(event: UIEvent<HTMLDivElement>) {
-    if (!isSettling.current) wrapPosition(event.currentTarget)
-    updateSlides(event.currentTarget)
+    const slider = event.currentTarget
+
+    if (!isSettling.current && drag.current === null) {
+      if (wrapTimeout.current !== null) {
+        window.clearTimeout(wrapTimeout.current)
+      }
+
+      wrapTimeout.current = window.setTimeout(() => {
+        wrapTimeout.current = null
+        if (isSettling.current || drag.current !== null) return
+
+        wrapPosition(slider)
+        updateSlides(slider)
+      }, 120)
+    }
+
+    updateSlides(slider)
   }
 
   return (
-    <div
-      ref={sliderRef}
-      className={`lab-slider${isDragging ? ' lab-slider--dragging' : ''}${isSettlingSlide ? ' lab-slider--settling' : ''}`}
-      onPointerDown={handlePointerDown}
-      onPointerMove={handlePointerMove}
-      onPointerUp={handlePointerEnd}
-      onPointerCancel={handlePointerEnd}
-      onScroll={handleScroll}
-    >
-      <div className="lab-slider__track">
-        {[-1, 0, 1].map((copy) =>
-          slides.map((slide, index) => (
-            <div
-              className="lab-slider__item"
-              key={`${copy}-${slide}`}
-              aria-hidden={copy !== 0}
-            >
-              <img
-                src={slide}
-                alt={copy === 0 ? `Fashion slide ${index + 1}` : ''}
-                draggable="false"
-              />
-            </div>
-          )),
-        )}
+    <>
+      <div
+        ref={sliderRef}
+        className={`lab-slider${isDragging ? ' lab-slider--dragging' : ''}${isSettlingSlide ? ' lab-slider--settling' : ''}`}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={handlePointerEnd}
+        onPointerCancel={handlePointerEnd}
+        onScroll={handleScroll}
+      >
+        <div className="lab-slider__track">
+          {[-1, 0, 1].map((copy) =>
+            slides.map((slide, index) => (
+              <div
+                className="lab-slider__item"
+                key={`${copy}-${slide}`}
+                aria-hidden={copy !== 0}
+              >
+                <div className="lab-slider__visual">
+                  <img
+                    src={slide}
+                    alt={copy === 0 ? `Fashion slide ${index + 1}` : ''}
+                    draggable="false"
+                  />
+                  <div className="lab-slider__caption">
+                    <span className="lab-slider__eyebrow">
+                      STUDY {String(index + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="lab-slider__title">{slideTitles[index]}</h3>
+                  </div>
+                  <button
+                    type="button"
+                    className={`lab-slider__heart${likedSlides.has(index) ? ' lab-slider__heart--liked' : ''}${burstingItem === `${copy}-${index}` ? ' lab-slider__heart--bursting' : ''}`}
+                    aria-label={`${likedSlides.has(index) ? 'Unlike' : 'Like'} fashion slide ${index + 1}`}
+                    aria-pressed={likedSlides.has(index)}
+                    tabIndex={copy === 0 ? 0 : -1}
+                    onPointerDown={(event) => event.stopPropagation()}
+                    onClick={(event) => {
+                      event.stopPropagation()
+                      toggleLike(index, `${copy}-${index}`)
+                    }}
+                  >
+                    <span
+                      className="lab-slider__heart-bloom"
+                      aria-hidden="true"
+                    />
+                    <svg
+                      className="lab-slider__heart-icon"
+                      viewBox="0 0 24 24"
+                      aria-hidden="true"
+                    >
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z" />
+                    </svg>
+                    {Array.from({ length: 14 }, (_, sparkIndex) => (
+                      <span
+                        className="lab-slider__heart-spark"
+                        key={sparkIndex}
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </button>
+                </div>
+              </div>
+            )),
+          )}
+        </div>
       </div>
-    </div>
+
+      <p
+        className="lab-slider__progress"
+        role="status"
+        aria-label={`Slide ${progress.to + 1} of ${slides.length}`}
+      >
+        <span className="lab-slider__progress-number-window" aria-hidden="true">
+          {progress.from !== progress.to && (
+            <span
+              className={`lab-slider__progress-number lab-slider__progress-number--exit-${progress.direction}`}
+              key={`exit-${progress.from}-${progress.to}`}
+            >
+              {String(progress.from + 1).padStart(2, '0')}
+            </span>
+          )}
+          <span
+            className={`lab-slider__progress-number${progress.from === progress.to ? ' lab-slider__progress-number--static' : ` lab-slider__progress-number--enter-${progress.direction}`}`}
+            key={`current-${progress.to}`}
+          >
+            {String(progress.to + 1).padStart(2, '0')}
+          </span>
+        </span>
+        <span className="lab-slider__progress-divider" aria-hidden="true">
+          /
+        </span>
+        <span aria-hidden="true">{String(slides.length).padStart(2, '0')}</span>
+      </p>
+    </>
   )
 }
 

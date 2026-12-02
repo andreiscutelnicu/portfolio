@@ -139,11 +139,16 @@ body:has(.lab-page) {
   line-height: 1.5;
 }
 
-.lab-page .lab-main > .lab-slider-section,
+
 .lab-page .lab-main > .lab-section-three {
   padding: 4rem 1.5rem;
 }
-
+.lab-page .lab-main > .lab-slider-section {
+  padding: 4rem 0;
+}
+.lab-slider-section > .lab-section__intro {
+  padding: 0 1.5rem;
+}
 .lab-page .lab-section__intro {
   margin-bottom: 2rem;
 }
