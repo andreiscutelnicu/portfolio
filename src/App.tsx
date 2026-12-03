@@ -3,6 +3,7 @@ import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
 import LabPage from './lab/LabPage.tsx'
+import RippleText from './RippleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
 import './App.css'
@@ -29,7 +30,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
           {project.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
+            <li key={tag}>
+              <RippleText text={tag} />
+            </li>
           ))}
         </ul>
       </div>
@@ -246,17 +249,17 @@ function PortfolioPage() {
       <GridWarp />
       <header className="site-header">
         <a className="brand" href="#top">
-          {profile.name}
+          <RippleText text={profile.name} />
         </a>
         <div className="header-actions">
           <nav aria-label="Primary">
-            <a href="#work">
+            <a href="#work" aria-label="Work">
               <GlitchHover text="Work" />
             </a>
-            <a href="#about">
+            <a href="#about" aria-label="About">
               <GlitchHover text="About" />
             </a>
-            <a href="#contact">
+            <a href="#contact" aria-label="Contact">
               <GlitchHover text="Contact" />
             </a>
           </nav>
@@ -267,10 +270,12 @@ function PortfolioPage() {
       <main id="top">
         <section className="hero">
           <div className="hero-tags">
-            <span className="chip">{profile.role}</span>
+            <span className="chip">
+              <RippleText text={profile.role} />
+            </span>
             <span className="status">
               <span className="status-dot" aria-hidden="true" />
-              Open to work
+              <RippleText text="Open to work" />
             </span>
           </div>
           <h1>
@@ -284,17 +289,21 @@ function PortfolioPage() {
           </h1>
           <div className="hero-actions">
             <a className="button" href="#contact">
-              Say hello
+              <RippleText text="Say hello" />
             </a>
-            <a className="link-arrow" href="#work">
+            <a className="link-arrow" href="#work" aria-label="View work">
               <GlitchHover text="View work" /> <span aria-hidden="true">↓</span>
             </a>
           </div>
           <dl className="stats">
             {profile.stats.map((stat) => (
               <div key={stat.label}>
-                <dt>{stat.label}</dt>
-                <dd>{stat.value}</dd>
+                <dt>
+                  <RippleText text={stat.label} />
+                </dt>
+                <dd>
+                  <RippleText text={stat.value} />
+                </dd>
               </div>
             ))}
           </dl>
@@ -327,7 +336,9 @@ function PortfolioPage() {
             </div>
             <ul className="skills" aria-label="Skills">
               {skills.map((skill) => (
-                <li key={skill}>{skill}</li>
+                <li key={skill}>
+                  <RippleText text={skill} />
+                </li>
               ))}
             </ul>
           </div>
@@ -337,20 +348,31 @@ function PortfolioPage() {
           <SectionHeading index="03" id="contact-title">
             Contact
           </SectionHeading>
-          <p className="contact-lead">Have something in mind?</p>
+          <p className="contact-lead">
+            <RippleText text="Have something in mind?" />
+          </p>
           <a className="contact-email" href={`mailto:${profile.email}`}>
             {profile.email}
           </a>
           <ul className="links">
             {profile.links.map((link) => (
               <li key={link.href}>
-                <a href={link.href} rel="noreferrer" target="_blank">
+                <a
+                  href={link.href}
+                  rel="noreferrer"
+                  target="_blank"
+                  aria-label={link.label}
+                >
                   <GlitchHover text={link.label} />
                 </a>
               </li>
             ))}
             <li>
-              <a href="/Andrei_Scutelnicu_CV.pdf" download>
+              <a
+                href="/Andrei_Scutelnicu_CV.pdf"
+                download
+                aria-label="Download CV"
+              >
                 <GlitchHover text="Download CV" />
               </a>
             </li>
@@ -362,7 +384,9 @@ function PortfolioPage() {
         <div className="hazard" aria-hidden="true" />
         <div className="footer-inner">
           <p>
-            © {new Date().getFullYear()} {profile.name}
+            <RippleText
+              text={`© ${new Date().getFullYear()} ${profile.name}`}
+            />
           </p>
           <span className="barcode" aria-hidden="true" />
         </div>

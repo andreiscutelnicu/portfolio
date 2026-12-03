@@ -1,4 +1,5 @@
 import { useTheme } from './useTheme.ts'
+import RippleText from './RippleText.tsx'
 
 function ThemeToggle() {
   const { theme, toggle } = useTheme()
@@ -12,7 +13,7 @@ function ThemeToggle() {
       aria-label={`Switch to ${next} theme`}
     >
       <span aria-hidden="true">
-        Mode / <b>{theme}</b>
+        <RippleText text={`Mode / ${theme}`} />
       </span>
     </button>
   )

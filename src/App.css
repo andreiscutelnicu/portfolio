@@ -97,6 +97,11 @@
   color: var(--on-accent);
 }
 
+:where(.portfolio-page) .ripple-able {
+  display: inline-block;
+  white-space: nowrap;
+}
+
 /* Glitch hover: a one-shot chromatic-aberration burst on hover/focus. Two
    extra copies of the same text (via data-text) fly off in magenta and
    cyan and snap back. The real text never moves, so layout and
