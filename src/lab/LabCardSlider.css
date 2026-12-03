@@ -175,6 +175,14 @@
   inset: 0;
 }
 
+.lab-page .lab-card-slider__icon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  translate: var(--icon-magnetic-x, 0px) var(--icon-magnetic-y, 0px);
+  transition: translate 180ms ease-out;
+}
+
 .lab-page .lab-card-slider__grid span {
   position: absolute;
   display: block;
@@ -498,6 +506,8 @@
   flex-direction: column;
   color: var(--card-ink);
   pointer-events: none;
+  translate: var(--text-magnetic-x, 0px) var(--text-magnetic-y, 0px);
+  transition: translate 180ms ease-out;
 }
 
 .lab-page .lab-card-slider__meta {
@@ -573,23 +583,23 @@
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__frame {
   opacity: 0.8;
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__frame
   span {
   transform: scale(1);
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__grid
   span {
   transform: scale(1);
@@ -597,8 +607,8 @@
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__shape {
   translate: 0 0;
   scale: 1;
@@ -606,56 +616,56 @@
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__meta-line {
   transform: scaleX(1);
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__metric,
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__title,
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__subtitle,
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__description {
   opacity: 1;
   transform: translateY(0);
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__metric {
   transition-delay: 80ms;
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__title {
   transition-delay: 140ms;
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__subtitle {
   transition-delay: 200ms;
 }
 
 .lab-page
-  .lab-card-slider:not(.lab-card-slider--dragging):not(.lab-card-slider--settling)
-  .lab-card-slider__item:is(:hover, :focus-visible)
+  .lab-card-slider:not(.lab-card-slider--settling)
+  .lab-card-slider__item:is(:hover, :focus-visible, :active)
   .lab-card-slider__description {
   transition-delay: 260ms;
 }
@@ -683,6 +693,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .lab-page .lab-card-slider__visual,
+  .lab-page .lab-card-slider__icon,
+  .lab-page .lab-card-slider__content,
   .lab-page .lab-card-slider__frame,
   .lab-page .lab-card-slider__frame span,
   .lab-page .lab-card-slider__grid span,

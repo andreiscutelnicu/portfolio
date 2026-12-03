@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useState } from 'react'
 import { profile } from '../content.ts'
 import LabSlider from './LabSlider.tsx'
 import LabCardSlider from './LabCardSlider.tsx'
@@ -37,6 +37,10 @@ const dotsStart = welcomeText.lastIndexOf('...')
 function LabPage() {
   const [showWelcome, setShowWelcome] = useState(true)
 
+  useLayoutEffect(() => {
+    if (showWelcome) window.scrollTo(0, 0)
+  }, [showWelcome])
+
   useEffect(() => {
     document.title = 'Lab — Andrei Scutelnicu'
   }, [])
@@ -65,15 +69,6 @@ function LabPage() {
               width="4016"
               height="4224"
             />
-            {heroRows.map((row) => (
-              <span
-                className={`lab-hero__text lab-hero__text--outlined-black lab-hero__text--row-${row.id}`}
-                key={`black-${row.id}`}
-                aria-hidden="true"
-              >
-                {row.text}
-              </span>
-            ))}
             {heroRows.map((row) => {
               const className = `lab-hero__text lab-hero__text--outlined lab-hero__text--row-${row.id}`
 

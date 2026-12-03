@@ -2,6 +2,11 @@ body:has(.lab-page) {
   background-color: #fefaf0;
 }
 
+html:has(.lab-welcome-overlay),
+body:has(.lab-welcome-overlay) {
+  overflow: hidden;
+}
+
 .lab-page {
   min-height: 100vh;
   color: #171717;
@@ -44,7 +49,7 @@ body:has(.lab-page) {
   top: 0;
   display: flex;
   height: 100vh;
-  height: 100svh;
+  height: 100dvh;
   align-items: center;
   justify-content: center;
   overflow: hidden;
@@ -90,7 +95,6 @@ body:has(.lab-page) {
 .lab-hero__text--filled {
   z-index: 0;
   color: #fff;
-  text-shadow:0 0 10px #767676;
 }
 
 .lab-hero__text--outlined {
@@ -99,30 +103,29 @@ body:has(.lab-page) {
   -webkit-text-stroke: 2px #fff;
 }
 
-.lab-hero__text--outlined-black {
-  z-index: 2;
-  color: transparent;
-  -webkit-text-stroke: 4px #eee;
-}
-
 .lab-page .lab-hero__text--row-one {
   top: 15%;
+  font-size: clamp(2.5rem, 6vw, 5.5rem);
 }
 
 .lab-page .lab-hero__text--row-two {
   top: 32.5%;
+  font-size: clamp(2.1rem, 4.5vw, 4.25rem);
 }
 
 .lab-page .lab-hero__text--row-three {
   top: 50%;
+  font-size: clamp(3rem, 7vw, 6.5rem);
 }
 
 .lab-page .lab-hero__text--row-four {
   top: 67.5%;
+  font-size: clamp(1.85rem, 3.8vw, 3.5rem);
 }
 
 .lab-page .lab-hero__text--row-five {
   top: 85%;
+  font-size: clamp(2.4rem, 5.5vw, 5rem);
 }
 
 .lab-page .lab-hero__description {

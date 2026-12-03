@@ -113,6 +113,8 @@ function LabCardSlider() {
     pointerId: number
     startX: number
     scrollLeft: number
+    item: HTMLElement | null
+    isMouse: boolean
     lastX: number
     lastTime: number
     velocity: number
@@ -146,22 +148,38 @@ function LabCardSlider() {
     }
   }, [])
 
-  function handleMagneticMove(event: PointerEvent<HTMLElement>) {
-    if (event.pointerType !== 'mouse' || drag.current) return
-
-    const visual = event.currentTarget.querySelector<HTMLElement>(
+  function setMagneticPosition(item: HTMLElement, clientX: number, clientY: number) {
+    const visual = item.querySelector<HTMLElement>(
       '.lab-card-slider__visual',
     )
     if (!visual) return
 
-    const rect = event.currentTarget.getBoundingClientRect()
-    const x = ((event.clientX - rect.left) / rect.width - 0.5) * 2
-    const y = ((event.clientY - rect.top) / rect.height - 0.5) * 2
-    const magneticX = Math.max(-1, Math.min(1, x)) * 4
-    const magneticY = Math.max(-1, Math.min(1, y)) * 4
+    const rect = item.getBoundingClientRect()
+    if (rect.width === 0 || rect.height === 0) return
+
+    const x = ((clientX - rect.left) / rect.width - 0.5) * 2
+    const y = ((clientY - rect.top) / rect.height - 0.5) * 2
+    const directionX = Math.max(-1, Math.min(1, x))
+    const directionY = Math.max(-1, Math.min(1, y))
+    const magneticX = directionX * 4
+    const magneticY = directionY * 4
 
     visual.style.setProperty('--magnetic-x', `${magneticX}px`)
     visual.style.setProperty('--magnetic-y', `${magneticY}px`)
+    visual.style.setProperty('--text-magnetic-x', `${directionX * 6}px`)
+    visual.style.setProperty('--text-magnetic-y', `${directionY * 6}px`)
+    visual.style.setProperty('--icon-magnetic-x', `${directionX * 20}px`)
+    visual.style.setProperty('--icon-magnetic-y', `${directionY * 20}px`)
+  }
+
+  function handleMagneticMove(event: PointerEvent<HTMLElement>) {
+    if (event.pointerType !== 'mouse' || drag.current) return
+
+    setMagneticPosition(
+      event.currentTarget,
+      event.clientX,
+      event.clientY,
+    )
   }
 
   function resetMagneticPosition(event: PointerEvent<HTMLElement>) {
@@ -170,6 +188,10 @@ function LabCardSlider() {
     )
     visual?.style.setProperty('--magnetic-x', '0px')
     visual?.style.setProperty('--magnetic-y', '0px')
+    visual?.style.setProperty('--text-magnetic-x', '0px')
+    visual?.style.setProperty('--text-magnetic-y', '0px')
+    visual?.style.setProperty('--icon-magnetic-x', '0px')
+    visual?.style.setProperty('--icon-magnetic-y', '0px')
   }
 
   function getSlideScrollPosition(
@@ -291,6 +313,11 @@ function LabCardSlider() {
       pointerId: event.pointerId,
       startX: event.clientX,
       scrollLeft: event.currentTarget.scrollLeft,
+      item:
+        event.target instanceof Element
+          ? event.target.closest<HTMLElement>('.lab-card-slider__item')
+          : null,
+      isMouse: event.pointerType === 'mouse',
       lastX: event.clientX,
       lastTime: event.timeStamp,
       velocity: 0,
@@ -306,6 +333,9 @@ function LabCardSlider() {
     event.currentTarget.scrollLeft =
       activeDrag.scrollLeft - (event.clientX - activeDrag.startX)
     wrapPosition(event.currentTarget)
+    if (activeDrag.isMouse && activeDrag.item) {
+      setMagneticPosition(activeDrag.item, event.clientX, event.clientY)
+    }
 
     const elapsed = event.timeStamp - activeDrag.lastTime
     if (elapsed > 0) {
@@ -368,7 +398,6 @@ function LabCardSlider() {
               tabIndex={copy === 0 ? 0 : -1}
               onPointerMove={handleMagneticMove}
               onPointerLeave={resetMagneticPosition}
-              onPointerDown={resetMagneticPosition}
             >
               <div
                 className="lab-card-slider__visual"
@@ -383,9 +412,11 @@ function LabCardSlider() {
                     <span />
                     <span />
                   </div>
-                  <span className="lab-card-slider__shape lab-card-slider__shape--primary" />
-                  <span className="lab-card-slider__shape lab-card-slider__shape--secondary" />
-                  <span className="lab-card-slider__shape lab-card-slider__shape--tertiary" />
+                  <div className="lab-card-slider__icon">
+                    <span className="lab-card-slider__shape lab-card-slider__shape--primary" />
+                    <span className="lab-card-slider__shape lab-card-slider__shape--secondary" />
+                    <span className="lab-card-slider__shape lab-card-slider__shape--tertiary" />
+                  </div>
                 </div>
                 <div className="lab-card-slider__frame" aria-hidden="true">
                   <span />
