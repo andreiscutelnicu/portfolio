@@ -3,6 +3,10 @@
     {
       "source": "/lab",
       "destination": "/"
+    },
+    {
+      "source": "/aden",
+      "destination": "/"
     }
   ]
 }
