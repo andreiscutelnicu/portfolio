@@ -1,0 +1,707 @@
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
+import './AdenPage.css'
+
+const sites = [
+  {
+    number: '01',
+    name: 'The Threshold',
+    kind: 'Western gate · 4,820 m',
+    image: '/79205be8ba49743317eb3792b3d13151.jpg',
+    className: 'aden-site--feature',
+  },
+  {
+    number: '02',
+    name: 'The Quiet Between',
+    kind: 'Pilgrim road · 2 days east',
+    image: '/5086209e02495d21b7faf503df95b99b.jpg',
+    className: '',
+  },
+  {
+    number: '03',
+    name: 'The Last Watch',
+    kind: 'The high ruin · 6,104 m',
+    image: '/images.jpeg',
+    className: '',
+  },
+]
+
+const chronicles = [
+  {
+    number: '01',
+    chapter: 'THE WESTERN REACH',
+    title: 'The stones that point nowhere.',
+    description:
+      'Every pillar faces a different horizon. The old guides called it a compass for a country that no longer exists.',
+    detail: 'FIELD NOTE 03 · 6 MIN READ',
+    image: '/inca-mayan-design-sculpted-stones_23-2151628411.avif',
+    caption: 'PLATE 03 / THE WESTERN REACH',
+  },
+  {
+    number: '02',
+    chapter: 'THE HIGH QUARTER',
+    title: 'A light left burning.',
+    description:
+      'At dusk, the upper windows hold a color no sky has. No one remembers who lit the lamps. No one volunteers to put them out.',
+    detail: 'FIELD NOTE 11 · 4 MIN READ',
+    image: '/694c36745f660.jpeg',
+    caption: 'PLATE 11 / THE HIGH QUARTER',
+  },
+  {
+    number: '03',
+    chapter: 'THE PILGRIM ROAD',
+    title: 'The pilgrim’s last letter.',
+    description:
+      'Its paper survived the rain, the snow and the long walk out. The final line names a place the mapmakers have never agreed upon.',
+    detail: 'FIELD NOTE 18 · 8 MIN READ',
+    image: '/f136d24b153cdbb68ccd78983ec4d5f3.jpg',
+    caption: 'PLATE 18 / THE PILGRIM ROAD',
+  },
+]
+
+const watches = [
+  {
+    id: 'dusk',
+    label: 'Dusk',
+    time: '18:42',
+    constellation: 'THE PILGRIM’S LANTERN',
+    title: 'One light, facing west.',
+    description:
+      'The first star appears above the western gate. Travelers once followed it until the road fell away.',
+    bearing: 'WEST · 261°',
+  },
+  {
+    id: 'night',
+    label: 'Deep night',
+    time: '02:16',
+    constellation: 'THE BROKEN CROWN',
+    title: 'A crown with no king.',
+    description:
+      'Seven pale points hang above the old quarter. The eighth is said to return only for the homesick.',
+    bearing: 'NORTH · 014°',
+  },
+  {
+    id: 'dawn',
+    label: 'Before dawn',
+    time: '04:51',
+    constellation: 'THE SLEEPING GIANT',
+    title: 'The mountain turns.',
+    description:
+      'For a moment before morning, the stars settle into the outline of something too large to name.',
+    bearing: 'EAST · 086°',
+  },
+] as const
+
+const OBSERVATION_ANIMATION_DURATION = 4000
+const CLOCK_ANIMATION_STEPS = 28
+
+function cubicBezierCoordinate(position: number, firstControl: number, secondControl: number) {
+  const inverse = 1 - position
+  return (
+    3 * inverse ** 2 * position * firstControl +
+    3 * inverse * position ** 2 * secondControl +
+    position ** 3
+  )
+}
+
+function getClockStepTime(progress: number) {
+  let lower = 0
+  let upper = 1
+
+  for (let iteration = 0; iteration < 16; iteration += 1) {
+    const midpoint = (lower + upper) / 2
+    if (cubicBezierCoordinate(midpoint, 0, 1) < progress) {
+      lower = midpoint
+    } else {
+      upper = midpoint
+    }
+  }
+
+  return cubicBezierCoordinate((lower + upper) / 2, 0.42, 0.58)
+}
+
+function ObservatoryClock({ time }: { time: string }) {
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const [frame, setFrame] = useState({
+    from: time,
+    to: time,
+    duration: 0,
+    tick: 0,
+    settling: false,
+  })
+  const previousTime = useRef(time)
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      previousTime.current = time
+      const timeoutId = window.setTimeout(() => {
+        setFrame((current) => ({
+          from: time,
+          to: time,
+          duration: 0,
+          tick: current.tick + 1,
+          settling: true,
+        }))
+      }, 0)
+      return () => window.clearTimeout(timeoutId)
+    }
+
+    if (previousTime.current === time) {
+      return
+    }
+
+    previousTime.current = time
+
+    const targetMinutes =
+      Number(time.slice(0, 2)) * 60 + Number(time.slice(3, 5))
+    const timeoutIds: number[] = []
+
+    for (let step = 1; step <= CLOCK_ANIMATION_STEPS; step += 1) {
+      const progress = step / CLOCK_ANIMATION_STEPS
+      const settledAt = Math.round(
+        getClockStepTime(progress) * OBSERVATION_ANIMATION_DURATION,
+      )
+      const startedAt =
+        step === 1
+          ? 0
+          : Math.round(
+              getClockStepTime((step - 1) / CLOCK_ANIMATION_STEPS) *
+                OBSERVATION_ANIMATION_DURATION,
+            )
+      const rollDuration = settledAt - startedAt
+
+      timeoutIds.push(
+        window.setTimeout(() => {
+          const nextTime =
+            step === CLOCK_ANIMATION_STEPS
+              ? time
+              : (() => {
+                  const range = Math.ceil(720 * (1 - progress))
+                  const offset =
+                    Math.floor(Math.random() * (range * 2 + 1)) - range
+                  const randomMinutes = (targetMinutes + offset + 1440) % 1440
+                  const hours = String(Math.floor(randomMinutes / 60)).padStart(
+                    2,
+                    '0',
+                  )
+                  const minutes = String(randomMinutes % 60).padStart(2, '0')
+                  return `${hours}:${minutes}`
+                })()
+
+          setFrame((current) => ({
+            from: current.to,
+            to: nextTime,
+            duration: rollDuration,
+            tick: current.tick + 1,
+            settling: step === CLOCK_ANIMATION_STEPS,
+          }))
+        }, startedAt),
+      )
+    }
+
+    return () => timeoutIds.forEach(window.clearTimeout)
+  }, [prefersReducedMotion, time])
+
+  const fromTime = prefersReducedMotion ? time : frame.from
+  const visibleTime = prefersReducedMotion ? time : frame.to
+  const speed =
+    frame.duration < 75 ? 'fast' : frame.duration < 180 ? 'medium' : 'slow'
+
+  return (
+    <p className="aden-observatory__time" aria-hidden="true">
+      <span className="aden-observatory__time-value">
+        {Array.from(visibleTime, (character, index) => {
+          if (character === ':') {
+            return (
+              <span className="aden-observatory__time-separator" key={index}>
+                {character}
+              </span>
+            )
+          }
+
+          const previousCharacter = fromTime[index] ?? character
+          const direction = (index < 2 ? index : index - 1) % 2 === 0
+            ? 'up'
+            : 'down'
+
+          return (
+            <span
+              className="aden-observatory__time-digit"
+              data-direction={direction}
+              data-settling={frame.settling}
+              data-speed={speed}
+              key={`${index}-${frame.tick}`}
+            >
+              {previousCharacter === character ? (
+                character
+              ) : (
+                <>
+                  <span
+                    className="aden-observatory__time-digit-out"
+                    style={{ animationDuration: `${frame.duration}ms` }}
+                  >
+                    {previousCharacter}
+                  </span>
+                  <span
+                    className="aden-observatory__time-digit-in"
+                    style={{ animationDuration: `${frame.duration}ms` }}
+                  >
+                    {character}
+                  </span>
+                </>
+              )}
+            </span>
+          )
+        })}
+      </span>
+      <span className="aden-observatory__time-label">LOCAL MEAN TIME</span>
+    </p>
+  )
+}
+
+function moveCard(event: PointerEvent<HTMLElement>) {
+  if (event.pointerType !== 'mouse') return
+
+  const card = event.currentTarget
+  const bounds = card.getBoundingClientRect()
+  if (!bounds.width || !bounds.height) return
+
+  const x = Math.max(
+    -1,
+    Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2),
+  )
+  const y = Math.max(
+    -1,
+    Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2),
+  )
+
+  card.style.setProperty('--aden-image-x', `${x * 8}px`)
+  card.style.setProperty('--aden-image-y', `${y * 8}px`)
+  card.style.setProperty('--aden-copy-x', `${x * 5}px`)
+  card.style.setProperty('--aden-copy-y', `${y * 5}px`)
+}
+
+function resetCard(event: PointerEvent<HTMLElement>) {
+  const card = event.currentTarget
+  card.style.setProperty('--aden-image-x', '0px')
+  card.style.setProperty('--aden-image-y', '0px')
+  card.style.setProperty('--aden-copy-x', '0px')
+  card.style.setProperty('--aden-copy-y', '0px')
+}
+
+function AdenPage() {
+  const [selectedWatch, setSelectedWatch] = useState(0)
+  const [dialRotation, setDialRotation] = useState(0)
+  const prefersReducedMotion = usePrefersReducedMotion()
+  const watch = watches[selectedWatch]
+
+  useEffect(() => {
+    document.title = 'Aden — Atlas of a Forgotten World'
+  }, [])
+
+  useEffect(() => {
+    if (prefersReducedMotion) return
+
+    const frameId = window.requestAnimationFrame(() => {
+      setDialRotation((rotation) => rotation + 12)
+    })
+
+    return () => window.cancelAnimationFrame(frameId)
+  }, [prefersReducedMotion])
+
+  function selectWatch(index: number) {
+    if (index === selectedWatch) return
+
+    setSelectedWatch(index)
+    if (!prefersReducedMotion) {
+      setDialRotation((rotation) => rotation + 12)
+    }
+  }
+
+  return (
+    <div className="aden-page">
+      <main>
+        <section className="aden-hero" id="aden-top" aria-labelledby="aden-title">
+          <div className="aden-hero__landscape" aria-hidden="true">
+            <div className="aden-hero__photo" />
+            <div className="aden-hero__portal">
+              <span className="aden-hero__portal-light" />
+            </div>
+            <div className="aden-hero__monolith aden-hero__monolith--left" />
+            <div className="aden-hero__monolith aden-hero__monolith--right" />
+            <div className="aden-hero__mist aden-hero__mist--low" />
+            <div className="aden-hero__mist aden-hero__mist--high" />
+          </div>
+
+          <header className="aden-header">
+            <a className="aden-brand" href="#aden-top" aria-label="Aden, home">
+              <span className="aden-brand__sigil" aria-hidden="true">A</span>
+              <span>
+                <strong>ADEN</strong>
+                <small>ATLAS OF THE LOST</small>
+              </span>
+            </a>
+            <nav className="aden-nav" aria-label="Main navigation">
+              <a href="#atlas">The atlas</a>
+              <a href="#relics">Relics</a>
+              <a href="#chronicles">Chronicles</a>
+              <a href="#observatory">Observatory</a>
+              <a href="#dispatch">Field notes</a>
+            </nav>
+            <a className="aden-header__link" href="#collaborate">
+              Work with me <span aria-hidden="true">↗</span>
+            </a>
+          </header>
+
+          <div className="aden-hero__copy">
+            <p className="aden-eyebrow">
+              <span aria-hidden="true" />
+              A field guide to the forgotten
+            </p>
+            <h1 id="aden-title">
+              Where the
+              <br />
+              <em>old world</em>
+              <br />
+              still listens.
+            </h1>
+            <p className="aden-hero__intro">
+              Beyond the last marked road, stone remembers what history
+              abandoned.
+            </p>
+            <a className="aden-button" href="#atlas">
+              <span>Follow the silence</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+
+          <div className="aden-hero__coordinates" aria-hidden="true">
+            <span>39° 18&apos; N</span>
+            <span>THE GREY MARCHES</span>
+          </div>
+          <div className="aden-hero__bottom">
+            <span>AN UNFINISHED ATLAS</span>
+            <span>THE AGE OF KINGS HAS PASSED</span>
+            <a href="#atlas">Scroll to wander <span aria-hidden="true">↓</span></a>
+          </div>
+          <span className="aden-hero__index" aria-hidden="true">I — VII</span>
+        </section>
+
+        <section className="aden-atlas" id="atlas" aria-labelledby="aden-atlas-title">
+          <div className="aden-atlas__index">
+            <span>01</span>
+            <span>THE SHAPE OF ABSENCE</span>
+          </div>
+          <div className="aden-atlas__body">
+            <h2 id="aden-atlas-title">
+              A civilization
+              <br />
+              <em>without an end.</em>
+            </h2>
+            <div className="aden-atlas__note">
+              <p>
+                They raised their monuments before there were names for stone.
+                No road leads here. No map agrees on the way back.
+              </p>
+              <a href="#relics">Read the fragments <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div className="aden-atlas__rule" aria-hidden="true">
+            <span />
+          </div>
+          <p className="aden-atlas__caption">
+            SOME PLACES DO NOT WANT TO BE FOUND.
+          </p>
+        </section>
+
+        <section className="aden-relics" id="relics" aria-labelledby="aden-relics-title">
+          <div className="aden-section-heading">
+            <div>
+              <p className="aden-eyebrow">02 / Places that remain</p>
+              <h2 id="aden-relics-title">Relics of the <em>unremembered.</em></h2>
+            </div>
+            <p>
+              Three traces from a country that no longer appears on any
+              living map.
+            </p>
+          </div>
+
+          <div className="aden-sites">
+            {sites.map((site) => (
+              <a
+                className={`aden-site ${site.className}`}
+                href="#dispatch"
+                key={site.number}
+                onPointerMove={moveCard}
+                onPointerLeave={resetCard}
+              >
+                <div className="aden-site__image">
+                  <img src={site.image} alt="" loading="lazy" />
+                  <span className="aden-site__veil" aria-hidden="true" />
+                  <span className="aden-site__number">{site.number} / 03</span>
+                  <span className="aden-site__mark" aria-hidden="true">✳</span>
+                  <div className="aden-site__copy">
+                    <p>{site.kind}</p>
+                    <h3>{site.name}</h3>
+                    <span className="aden-site__discover">
+                      Open field note <span aria-hidden="true">↗</span>
+                    </span>
+                  </div>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="aden-journal"
+          id="chronicles"
+          aria-labelledby="aden-journal-title"
+        >
+          <div className="aden-journal__header">
+            <div>
+              <p className="aden-eyebrow">03 / The written record</p>
+              <h2 id="aden-journal-title">
+                Fragments from
+                <br />
+                <em>a vanished age.</em>
+              </h2>
+            </div>
+            <p>
+              Field notes, half-kept histories, and the things that survived
+              their authors.
+            </p>
+          </div>
+
+          <div className="aden-journal__entries">
+            {chronicles.map((entry, index) => (
+              <article
+                className="aden-journal__entry"
+                key={entry.number}
+              >
+                <div className="aden-journal__copy">
+                  <p className="aden-journal__chapter">
+                    <span>{entry.number}</span>
+                    {entry.chapter}
+                  </p>
+                  <h3>{entry.title}</h3>
+                  <p className="aden-journal__description">
+                    {entry.description}
+                  </p>
+                  <p className="aden-journal__detail">{entry.detail}</p>
+                </div>
+                <figure className="aden-journal__figure">
+                  <img src={entry.image} alt="" loading="lazy" decoding="async" />
+                  <span className="aden-journal__frame" aria-hidden="true" />
+                  <figcaption>{entry.caption}</figcaption>
+                </figure>
+                <span className="aden-journal__index" aria-hidden="true">
+                  0{index + 1}
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section
+          className="aden-observatory"
+          id="observatory"
+          aria-labelledby="aden-observatory-title"
+        >
+          <div className="aden-observatory__intro">
+            <p className="aden-eyebrow">04 / The night watch</p>
+            <h2 id="aden-observatory-title">
+              A sky for
+              <br />
+              <em>the unreturned.</em>
+            </h2>
+            <p className="aden-observatory__description">
+              The old paths were measured by starlight. Choose an hour and
+              look for the mark the travelers left behind.
+            </p>
+
+            <div className="aden-observatory__reading">
+              <ObservatoryClock time={watch.time} />
+              <p className="sr-only" aria-live="polite" aria-atomic="true">
+                Local mean time {watch.time}. {watch.constellation}. {watch.title}
+              </p>
+              <p className="aden-observatory__constellation">
+                {watch.constellation}
+              </p>
+              <h3>{watch.title}</h3>
+              <p className="aden-observatory__note">{watch.description}</p>
+            </div>
+
+            <div
+              className="aden-observatory__controls"
+              role="group"
+              aria-label="Choose an hour to observe"
+            >
+              {watches.map((option, index) => (
+                <button
+                  type="button"
+                  aria-pressed={selectedWatch === index}
+                  key={option.id}
+                  onClick={() => selectWatch(index)}
+                >
+                  {option.label}
+                </button>
+              ))}
+            </div>
+            <p className="aden-observatory__bearing">
+              <span>RECORDED BEARING</span>
+              {watch.bearing}
+            </p>
+          </div>
+
+          <div className="aden-observatory__instrument">
+            <div
+              className={`aden-observatory__chart aden-observatory__chart--${watch.id}`}
+              aria-hidden="true"
+            >
+              <svg
+                viewBox="0 0 600 600"
+                focusable="false"
+                style={{ transform: `rotate(${dialRotation}deg)` }}
+              >
+                <circle className="aden-observatory__ring" cx="300" cy="300" r="258" />
+                <circle className="aden-observatory__ring" cx="300" cy="300" r="214" />
+                <circle className="aden-observatory__ring" cx="300" cy="300" r="138" />
+                <circle className="aden-observatory__ring aden-observatory__ring--inner" cx="300" cy="300" r="58" />
+                <g
+                  className="aden-observatory__crosshair"
+                  style={{ transform: `rotate(${-dialRotation * 2}deg)` }}
+                >
+                  <path d="M300 24v54m0 424v54M24 300h54m424 0h54" />
+                </g>
+                <g className="aden-observatory__constellation aden-observatory__constellation--dusk">
+                  <path pathLength="1" d="M142 350 214 246l87 34 71-119 96 65" />
+                  <circle cx="142" cy="350" r="4" />
+                  <circle cx="214" cy="246" r="3" />
+                  <circle cx="301" cy="280" r="5" />
+                  <circle cx="372" cy="161" r="3" />
+                  <circle cx="468" cy="226" r="4" />
+                </g>
+                <g className="aden-observatory__constellation aden-observatory__constellation--night">
+                  <path pathLength="1" d="M155 204 232 314l84-72 93 118 63-124 34 72" />
+                  <circle cx="155" cy="204" r="4" />
+                  <circle cx="232" cy="314" r="3" />
+                  <circle cx="316" cy="242" r="4" />
+                  <circle cx="409" cy="360" r="5" />
+                  <circle cx="472" cy="236" r="3" />
+                  <circle cx="506" cy="308" r="4" />
+                </g>
+                <g className="aden-observatory__constellation aden-observatory__constellation--dawn">
+                  <path pathLength="1" d="M112 286 202 174l58 159 88-78 93 118 65-121" />
+                  <circle cx="112" cy="286" r="4" />
+                  <circle cx="202" cy="174" r="3" />
+                  <circle cx="260" cy="333" r="5" />
+                  <circle cx="348" cy="255" r="3" />
+                  <circle cx="441" cy="373" r="4" />
+                  <circle cx="506" cy="252" r="3" />
+                </g>
+              </svg>
+              <span className="aden-observatory__north">N · 39° 18′</span>
+              <span className="aden-observatory__south">S · THE GREY MARCHES</span>
+              <span className="aden-observatory__star" />
+              <span className="aden-observatory__chart-label">
+                {watch.constellation}
+              </span>
+            </div>
+            <p className="aden-observatory__caption">
+              SKY PLATE 07 <span>·</span> NO KNOWN NORTH
+            </p>
+          </div>
+        </section>
+
+        <section className="aden-dispatch" id="dispatch" aria-labelledby="aden-dispatch-title">
+          <div className="aden-dispatch__seal" aria-hidden="true">
+            <span>ADEN</span>
+            <span>39° N</span>
+          </div>
+          <div>
+            <p className="aden-eyebrow">05 / A note from the margins</p>
+            <h2 id="aden-dispatch-title">
+              Not every ruin
+              <br />
+              <em>wants to be found.</em>
+            </h2>
+          </div>
+          <p className="aden-dispatch__text">
+            The wind carries no voices here. Only the patient feeling that
+            someone stood in this very place, a long time ago, and looked
+            toward the same pale horizon.
+          </p>
+          <a className="aden-dispatch__back" href="#aden-top">
+            Return to the beginning <span aria-hidden="true">↑</span>
+          </a>
+        </section>
+
+        <section
+          className="aden-workshop"
+          id="collaborate"
+          aria-labelledby="aden-workshop-title"
+        >
+          <div className="aden-workshop__meta">
+            <p>06 / THE PRACTICE</p>
+            <p>DESIGN <span aria-hidden="true">/</span> CODE <span aria-hidden="true">/</span> CURIOSITY</p>
+          </div>
+          <div className="aden-workshop__statement">
+            <h2 id="aden-workshop-title">
+              Make it
+              <br />
+              <em>matter.</em>
+            </h2>
+            <div>
+              <p className="aden-workshop__aside">FOR THE NEXT BRAVE IDEA</p>
+              <p className="aden-workshop__intro">
+                I pair clear visual direction with careful frontend craft to
+                make digital experiences people remember.
+              </p>
+            </div>
+          </div>
+
+          <ol className="aden-workshop__steps">
+            <li>
+              <span>01 / DISCOVER</span>
+              <h3>Find the signal.</h3>
+              <p>A sharp idea, a clear purpose, and a point of view.</p>
+            </li>
+            <li>
+              <span>02 / DESIGN</span>
+              <h3>Give it shape.</h3>
+              <p>A visual language and interactions that feel effortless.</p>
+            </li>
+            <li>
+              <span>03 / BUILD</span>
+              <h3>Make it real.</h3>
+              <p>Thoughtful frontend that turns direction into detail.</p>
+            </li>
+          </ol>
+
+          <div className="aden-workshop__footer">
+            <p>HAVE SOMETHING IN MIND? <span>I&apos;D LIKE TO HEAR IT.</span></p>
+            <a href="/#contact">
+              Let&apos;s make it matter
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <footer className="aden-footer">
+        <a className="aden-brand" href="#aden-top" aria-label="Aden, back to top">
+          <span className="aden-brand__sigil" aria-hidden="true">A</span>
+          <span>
+            <strong>ADEN</strong>
+            <small>THE WORLD REMAINS</small>
+          </span>
+        </a>
+        <p>AN ATLAS OF PLACES THAT TIME LEFT BEHIND</p>
+        <a href="/">Leave the atlas <span aria-hidden="true">↗</span></a>
+      </footer>
+    </div>
+  )
+}
+
+export default AdenPage

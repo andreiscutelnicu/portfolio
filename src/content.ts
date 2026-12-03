@@ -50,6 +50,14 @@ export const projects: Project[] = [
     href: '/lab',
   },
   {
+    title: 'ADEN',
+    description:
+      'A personal project exploring an eerie, megalithic world through atmospheric art direction, editorial storytelling, and custom interactive motion.',
+    tags: ['PERSONAL PROJECT', 'ART DIRECTION', 'INTERACTION'],
+    image: '/NzsvaDQB6Pai3QjeHTScja.jpg',
+    href: '/aden',
+  },
+  {
     title: 'HALE COUNTRY CLUB & SPA',
     description:
       "Members' club and spa in the same group, also CMS-driven. A wider range of content types than the hotels, so the CSS architecture had to stay readable as new sections were added over time.",

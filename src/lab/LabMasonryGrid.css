@@ -44,11 +44,13 @@
   margin: 0 0 0.4rem;
   font: 700 1rem/1.2 'Calistoga', serif;
   letter-spacing: 0.2px;
+  color:#ed6258;
 }
 
 .lab-page .lab-masonry__description {
   margin: 0;
   font: 400 0.875rem/1.45 'Viaoda Libre', serif;
+  color:#666;
 }
 
 .lab-page .lab-masonry > li:hover .lab-masonry__caption,

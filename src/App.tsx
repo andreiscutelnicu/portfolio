@@ -1,5 +1,6 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
+import AdenPage from './aden/AdenPage.tsx'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
 import LabPage from './lab/LabPage.tsx'
@@ -16,7 +17,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         <img
           className="project-image"
           src={project.image}
-          alt={`Screenshot of ${project.title}`}
+          alt={`Project preview for ${project.title}`}
           width={1600}
           height={1000}
           loading="lazy"
@@ -396,11 +397,10 @@ function PortfolioPage() {
 }
 
 function App() {
-  return window.location.pathname.replace(/\/+$/, '') === '/lab' ? (
-    <LabPage />
-  ) : (
-    <PortfolioPage />
-  )
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
+  if (pathname === '/lab') return <LabPage />
+  if (pathname === '/aden') return <AdenPage />
+  return <PortfolioPage />
 }
 
 export default App
