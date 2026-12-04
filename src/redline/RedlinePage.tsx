@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
-import DecodeText from './DecodeText.tsx'
 import RedlineAccess from './RedlineAccess.tsx'
 import RedlineAnatomy from './RedlineAnatomy.tsx'
+import RedlineHeader from './RedlineHeader.tsx'
 import RedlineHero from './RedlineHero.tsx'
 import RedlineIntelligence from './RedlineIntelligence.tsx'
 import RedlineStatement from './RedlineStatement.tsx'
@@ -13,19 +13,8 @@ function RedlinePage() {
   }, [])
 
   return (
-    <div className="redline-page" id="top">
-      <header className="redline-header">
-        <a className="redline-wordmark" href="/redline" aria-label="REDLINE home">
-          <span className="redline-wordmark__mark" aria-hidden="true" />
-          REDLINE
-        </a>
-        <p className="redline-header__meta">
-          <DecodeText text="R-01 / AUTONOMOUS ENVIRONMENTAL INTELLIGENCE" delay={600} duration={1100} />
-        </p>
-        <a className="redline-header__link" href="#early-access">
-          <DecodeText text="EARLY ACCESS" delay={900} /> <span aria-hidden="true">→</span>
-        </a>
-      </header>
+    <div className="redline-page">
+      <RedlineHeader />
 
       <main>
         <RedlineHero />
@@ -36,12 +25,12 @@ function RedlinePage() {
       </main>
 
       <footer className="redline-footer">
-        <a className="redline-wordmark" href="#top" aria-label="Back to top">
+        <a className="redline-wordmark" href="#overview" aria-label="Back to top">
           <span className="redline-wordmark__mark" aria-hidden="true" />
           REDLINE
         </a>
         <p>R-01 IS A FICTIONAL PRODUCT · A DESIGN STUDY BY ANDREI SCUTELNICU</p>
-        <a className="redline-footer__top" href="#top">
+        <a className="redline-footer__top" href="#overview">
           BACK TO TOP <span aria-hidden="true">↑</span>
         </a>
       </footer>

@@ -1,3 +1,7 @@
+html:has(.redline-page) {
+  scroll-behavior: smooth;
+}
+
 body:has(.redline-page) {
   background: #090a0c;
 }
@@ -52,16 +56,106 @@ body:has(.redline-page) {
 /* Header ------------------------------------------------------------------ */
 
 .redline-header {
-  position: absolute;
-  z-index: 10;
+  position: fixed;
+  z-index: 50;
   inset: 0 0 auto;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   padding: 1.6rem var(--redline-gutter);
+  border-bottom: 1px solid transparent;
   font: 500 0.66rem/1 var(--redline-mono);
   letter-spacing: 0.14em;
+  transition:
+    padding 0.6s var(--redline-ease),
+    background-color 0.6s ease,
+    border-color 0.6s ease,
+    backdrop-filter 0.6s ease;
   animation: redline-fade 1.2s ease 0.4s both;
+}
+
+/* Past the top of the hero: a compact glass bar that reads over dark or light. */
+.redline-header.is-scrolled {
+  padding-block: 0.95rem;
+  border-bottom-color: var(--redline-hairline);
+  background-color: rgb(9 10 12 / 72%);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+/* Reading progress along the bar's base. */
+.redline-header::after {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: var(--redline-signal-hot);
+  box-shadow: 0 0 8px rgb(200 16 32 / 80%);
+  content: '';
+  opacity: 0;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
+  transition: opacity 0.6s ease;
+}
+
+.redline-header.is-scrolled::after {
+  opacity: 1;
+}
+
+/* The tagline and the section index share one slot and swap on scroll. */
+.redline-header__center {
+  display: grid;
+  justify-items: center;
+}
+
+.redline-header__center > * {
+  grid-area: 1 / 1;
+  transition:
+    opacity 0.5s ease,
+    translate 0.6s var(--redline-ease);
+}
+
+.redline-header__nav {
+  display: flex;
+  gap: 1.8rem;
+}
+
+.redline-header__nav a {
+  display: inline-flex;
+  gap: 0.5rem;
+  color: var(--redline-muted);
+  transition: color 0.3s ease;
+}
+
+.redline-header__nav a span {
+  color: rgb(213 213 208 / 30%);
+  transition: color 0.3s ease;
+}
+
+.redline-header__nav a:hover,
+.redline-header__nav a.is-active {
+  color: var(--redline-white);
+}
+
+.redline-header__nav a.is-active span {
+  color: var(--redline-signal-hot);
+}
+
+.redline-header__current {
+  display: none;
+  margin: 0;
+}
+
+.redline-header__current span {
+  color: var(--redline-signal-hot);
+}
+
+.redline-header:not(.is-scrolled) .redline-header__nav,
+.redline-header:not(.is-scrolled) .redline-header__current,
+.redline-header.is-scrolled .redline-header__meta {
+  opacity: 0;
+  translate: 0 -6px;
+  pointer-events: none;
 }
 
 .redline-wordmark {
@@ -71,6 +165,11 @@ body:has(.redline-page) {
   justify-self: start;
   font: 400 1.35rem/1 var(--redline-display);
   letter-spacing: 0.08em;
+  transition: font-size 0.6s var(--redline-ease);
+}
+
+.redline-header.is-scrolled .redline-wordmark {
+  font-size: 1.15rem;
 }
 
 .redline-wordmark__mark {
@@ -1764,6 +1863,14 @@ body:has(.redline-page) {
 }
 
 @media (max-width: 960px) {
+  .redline-header__nav {
+    display: none;
+  }
+
+  .redline-header__current {
+    display: block;
+  }
+
   .redline-intelligence__body,
   .redline-access {
     grid-template-columns: 1fr;
@@ -1771,8 +1878,26 @@ body:has(.redline-page) {
 }
 
 @media (max-width: 760px) {
+  /* Phones: the access link and the current-section label share one slot. */
   .redline-header {
+    grid-template-areas: 'brand slot';
     grid-template-columns: 1fr auto;
+  }
+
+  .redline-header .redline-wordmark {
+    grid-area: brand;
+  }
+
+  .redline-header__center,
+  .redline-header__link {
+    grid-area: slot;
+    justify-self: end;
+    transition: opacity 0.5s ease;
+  }
+
+  .redline-header.is-scrolled .redline-header__link {
+    opacity: 0;
+    pointer-events: none;
   }
 
   .redline-header__meta,

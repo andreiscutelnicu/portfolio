@@ -38,7 +38,12 @@ function RedlineStatement() {
   }, [prefersReducedMotion])
 
   return (
-    <section className="redline-statement" aria-labelledby="redline-statement-title" ref={sectionRef}>
+    <section
+      className="redline-statement"
+      id="statement"
+      aria-labelledby="redline-statement-title"
+      ref={sectionRef}
+    >
       <div className="redline-statement__stage">
         <p className="redline-statement__label" aria-hidden="true">04 — STATEMENT</p>
 

@@ -53,6 +53,7 @@ function RedlineHero() {
   return (
     <section
       className="redline-hero"
+      id="overview"
       aria-labelledby="redline-hero-title"
       onPointerMove={trackPointer}
       onPointerLeave={releasePointer}
