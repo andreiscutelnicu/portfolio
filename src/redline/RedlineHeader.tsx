@@ -6,6 +6,7 @@ const SECTIONS = [
   { id: 'anatomy', label: 'ANATOMY' },
   { id: 'intelligence', label: 'INTELLIGENCE' },
   { id: 'statement', label: 'STATEMENT' },
+  { id: 'deployments', label: 'FIELD' },
   { id: 'early-access', label: 'ACCESS' },
 ] as const
 

@@ -1,6 +1,7 @@
 import { useEffect } from 'react'
 import RedlineAccess from './RedlineAccess.tsx'
 import RedlineAnatomy from './RedlineAnatomy.tsx'
+import RedlineDeployments from './RedlineDeployments.tsx'
 import RedlineHeader from './RedlineHeader.tsx'
 import RedlineHero from './RedlineHero.tsx'
 import RedlineIntelligence from './RedlineIntelligence.tsx'
@@ -21,6 +22,7 @@ function RedlinePage() {
         <RedlineAnatomy />
         <RedlineIntelligence />
         <RedlineStatement />
+        <RedlineDeployments />
         <RedlineAccess />
       </main>
 

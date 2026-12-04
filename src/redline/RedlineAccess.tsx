@@ -42,7 +42,7 @@ function RedlineAccess() {
     >
       <div className="redline-access__intro">
         <p className="redline-eyebrow">
-          <span>05</span> EARLY ACCESS
+          <span>06</span> EARLY ACCESS
         </p>
         <h2 className="redline-access__title" id="redline-access-title">
           <span className="redline-reveal-line"><span>Twelve units.</span></span>
