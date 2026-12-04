@@ -1,4 +1,8 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import ReflectionEffect from '../ReflectionEffect.tsx'
+import AdenAtlas from './AdenAtlas.tsx'
+import AdenPathBanner from './AdenPathBanner.tsx'
+import { revealDelay, useScrollReveal } from './useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
 
@@ -94,6 +98,8 @@ const watches = [
 
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
+const LOADER_MINIMUM_DURATION = 3000
+const LOADER_FADE_DURATION = 650
 
 function cubicBezierCoordinate(position: number, firstControl: number, secondControl: number) {
   const inverse = 1 - position
@@ -289,11 +295,168 @@ function resetCard(event: PointerEvent<HTMLElement>) {
   card.style.setProperty('--aden-copy-y', '0px')
 }
 
+function AdenLoadingOverlay() {
+  const [isVisible, setIsVisible] = useState(true)
+  const [isLeaving, setIsLeaving] = useState(false)
+
+  useEffect(() => {
+    const startedAt = window.performance.now()
+    let fadeTimeout: number | undefined
+    let removeTimeout: number | undefined
+
+    const finishLoading = () => {
+      const prefersReducedMotion = window.matchMedia(
+        '(prefers-reduced-motion: reduce)',
+      ).matches
+      const minimumDuration = prefersReducedMotion ? 0 : LOADER_MINIMUM_DURATION
+      const fadeDuration = prefersReducedMotion ? 0 : LOADER_FADE_DURATION
+      const remainingDuration = Math.max(
+        0,
+        minimumDuration - (window.performance.now() - startedAt),
+      )
+
+      fadeTimeout = window.setTimeout(() => {
+        setIsLeaving(true)
+        removeTimeout = window.setTimeout(
+          () => setIsVisible(false),
+          fadeDuration,
+        )
+      }, remainingDuration)
+    }
+
+    if (document.readyState === 'complete') {
+      finishLoading()
+    } else {
+      window.addEventListener('load', finishLoading, { once: true })
+    }
+
+    return () => {
+      window.removeEventListener('load', finishLoading)
+      if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout)
+      if (removeTimeout !== undefined) window.clearTimeout(removeTimeout)
+    }
+  }, [])
+
+  if (!isVisible) return null
+
+  return (
+    <div
+      className={`aden-loader${isLeaving ? ' aden-loader--leaving' : ''}`}
+      role="status"
+      aria-hidden={isLeaving}
+    >
+      <span className="aden-loader__announcement">Loading the Aden atlas</span>
+      <div className="aden-loader__mark" aria-hidden="true">
+        <span className="aden-loader__ripple" />
+        <span className="aden-loader__ripple aden-loader__ripple--second" />
+        <span className="aden-loader__ripple aden-loader__ripple--third" />
+        <svg
+          className="aden-loader__glyph"
+          viewBox="0 0 120 120"
+          focusable="false"
+        >
+          <circle className="aden-loader__orbit" cx="60" cy="60" r="45" />
+          <g className="aden-loader__rotation">
+            <g className="aden-loader__branches">
+              <g className="aden-loader__branch aden-loader__sequence--north">
+                <path pathLength="1" d="M60 60 60 21" />
+                <path pathLength="1" d="M60 21 47 10" />
+                <path pathLength="1" d="M60 21 73 10" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--north-east">
+                <path pathLength="1" d="M60 60 87 33" />
+                <path pathLength="1" d="M87 33 103 33" />
+                <path pathLength="1" d="M87 33 96 19" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--east">
+                <path pathLength="1" d="M60 60 99 60" />
+                <path pathLength="1" d="M99 60 109 48" />
+                <path pathLength="1" d="M99 60 109 72" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--south-east">
+                <path pathLength="1" d="M60 60 87 87" />
+                <path pathLength="1" d="M87 87 103 87" />
+                <path pathLength="1" d="M87 87 96 101" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--south">
+                <path pathLength="1" d="M60 60 60 99" />
+                <path pathLength="1" d="M60 99 47 110" />
+                <path pathLength="1" d="M60 99 73 110" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--south-west">
+                <path pathLength="1" d="M60 60 33 87" />
+                <path pathLength="1" d="M33 87 17 87" />
+                <path pathLength="1" d="M33 87 24 101" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--west">
+                <path pathLength="1" d="M60 60 21 60" />
+                <path pathLength="1" d="M21 60 11 48" />
+                <path pathLength="1" d="M21 60 11 72" />
+              </g>
+              <g className="aden-loader__branch aden-loader__sequence--north-west">
+                <path pathLength="1" d="M60 60 33 33" />
+                <path pathLength="1" d="M33 33 17 33" />
+                <path pathLength="1" d="M33 33 24 19" />
+              </g>
+            </g>
+            <g className="aden-loader__nodes">
+              <circle className="aden-loader__node aden-loader__node--core" cx="60" cy="60" r="2.6" />
+              <g className="aden-loader__node-group aden-loader__sequence--north">
+                <circle cx="60" cy="21" r="1.6" />
+                <circle cx="47" cy="10" r="1.4" />
+                <circle cx="73" cy="10" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--north-east">
+                <circle cx="87" cy="33" r="1.6" />
+                <circle cx="103" cy="33" r="1.4" />
+                <circle cx="96" cy="19" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--east">
+                <circle cx="99" cy="60" r="1.6" />
+                <circle cx="109" cy="48" r="1.4" />
+                <circle cx="109" cy="72" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--south-east">
+                <circle cx="87" cy="87" r="1.6" />
+                <circle cx="103" cy="87" r="1.4" />
+                <circle cx="96" cy="101" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--south">
+                <circle cx="60" cy="99" r="1.6" />
+                <circle cx="47" cy="110" r="1.4" />
+                <circle cx="73" cy="110" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--south-west">
+                <circle cx="33" cy="87" r="1.6" />
+                <circle cx="17" cy="87" r="1.4" />
+                <circle cx="24" cy="101" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--west">
+                <circle cx="21" cy="60" r="1.6" />
+                <circle cx="11" cy="48" r="1.4" />
+                <circle cx="11" cy="72" r="1.4" />
+              </g>
+              <g className="aden-loader__node-group aden-loader__sequence--north-west">
+                <circle cx="33" cy="33" r="1.6" />
+                <circle cx="17" cy="33" r="1.4" />
+                <circle cx="24" cy="19" r="1.4" />
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 function AdenPage() {
   const [selectedWatch, setSelectedWatch] = useState(0)
   const [dialRotation, setDialRotation] = useState(0)
   const prefersReducedMotion = usePrefersReducedMotion()
+  const pageRef = useRef<HTMLDivElement>(null)
   const watch = watches[selectedWatch]
+
+  useScrollReveal(pageRef)
 
   useEffect(() => {
     document.title = 'Aden — Atlas of a Forgotten World'
@@ -318,10 +481,130 @@ function AdenPage() {
     }
   }
 
+  function moveHero(event: PointerEvent<HTMLElement>) {
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return
+
+    const hero = event.currentTarget
+    const bounds = hero.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+
+    const x = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2),
+    )
+    const y = Math.max(
+      -1,
+      Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2),
+    )
+
+    hero.style.setProperty(
+      '--aden-light-x',
+      `${((event.clientX - bounds.left) / bounds.width) * 100}%`,
+    )
+    hero.style.setProperty(
+      '--aden-light-y',
+      `${((event.clientY - bounds.top) / bounds.height) * 100}%`,
+    )
+    hero.style.setProperty('--aden-light-opacity', '1')
+    hero.style.setProperty('--aden-distant-x', `${-x * 8}px`)
+    hero.style.setProperty('--aden-distant-y', `${-y * 5}px`)
+    hero.style.setProperty('--aden-mid-x', `${-x * 14}px`)
+    hero.style.setProperty('--aden-mid-y', `${-y * 9}px`)
+    hero.style.setProperty('--aden-near-x', `${-x * 20}px`)
+    hero.style.setProperty('--aden-near-y', `${-y * 13}px`)
+  }
+
+  function resetHero(event: PointerEvent<HTMLElement>) {
+    const hero = event.currentTarget
+    hero.style.setProperty('--aden-light-opacity', '0')
+    for (const property of [
+      '--aden-light-x',
+      '--aden-light-y',
+      '--aden-distant-x',
+      '--aden-distant-y',
+      '--aden-mid-x',
+      '--aden-mid-y',
+      '--aden-near-x',
+      '--aden-near-y',
+    ]) {
+      hero.style.removeProperty(property)
+    }
+  }
+
+  function moveImagePlate(event: PointerEvent<HTMLElement>) {
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return
+
+    const plate = event.currentTarget
+    const bounds = plate.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+
+    const frame = plate.querySelector('.aden-image-plate__frame')
+    const frameBounds = frame?.getBoundingClientRect()
+    if (!frameBounds?.width || !frameBounds.height) return
+
+    const horizontalPosition = ((event.clientX - bounds.left) / bounds.width) * 2 - 1
+    const verticalPosition = ((event.clientY - bounds.top) / bounds.height) * 2 - 1
+    const shineHorizontalPosition = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - frameBounds.left) / frameBounds.width) * 2 - 1),
+    )
+    const shineVerticalPosition = Math.max(
+      -1,
+      Math.min(1, ((event.clientY - frameBounds.top) / frameBounds.height) * 2 - 1),
+    )
+    const pointerAngle =
+      (Math.atan2(shineHorizontalPosition, -shineVerticalPosition) * 180) /
+      Math.PI
+    const shineAngle = (pointerAngle + 360) % 360
+    const shineOpacity =
+      Math.min(
+        1,
+        Math.hypot(shineHorizontalPosition, shineVerticalPosition),
+      ) * 0.85
+
+    plate.style.setProperty(
+      '--aden-plate-tilt-x',
+      `${-verticalPosition * 6}deg`,
+    )
+    plate.style.setProperty(
+      '--aden-plate-tilt-y',
+      `${horizontalPosition * 6}deg`,
+    )
+    plate.style.setProperty('--aden-plate-shine-angle', `${shineAngle}deg`)
+    plate.style.setProperty(
+      '--aden-plate-shine-x',
+      `${((1 + shineHorizontalPosition) / 2) * 100}%`,
+    )
+    plate.style.setProperty(
+      '--aden-plate-shine-y',
+      `${((1 + shineVerticalPosition) / 2) * 100}%`,
+    )
+    plate.style.setProperty('--aden-plate-shine-opacity', `${shineOpacity}`)
+  }
+
+  function resetImagePlate(event: PointerEvent<HTMLElement>) {
+    // Leave the shine's position and angle in place so it fades out where the
+    // cursor left it, rather than snapping to the centre while fading.
+    for (const property of [
+      '--aden-plate-tilt-x',
+      '--aden-plate-tilt-y',
+      '--aden-plate-shine-opacity',
+    ]) {
+      event.currentTarget.style.removeProperty(property)
+    }
+  }
+
   return (
-    <div className="aden-page">
+    <div className="aden-page" ref={pageRef}>
+      <AdenLoadingOverlay />
       <main>
-        <section className="aden-hero" id="aden-top" aria-labelledby="aden-title">
+        <section
+          className="aden-hero"
+          id="aden-top"
+          aria-labelledby="aden-title"
+          onPointerMove={moveHero}
+          onPointerLeave={resetHero}
+        >
           <div className="aden-hero__landscape" aria-hidden="true">
             <div className="aden-hero__photo" />
             <div className="aden-hero__portal">
@@ -331,6 +614,7 @@ function AdenPage() {
             <div className="aden-hero__monolith aden-hero__monolith--right" />
             <div className="aden-hero__mist aden-hero__mist--low" />
             <div className="aden-hero__mist aden-hero__mist--high" />
+            <span className="aden-hero__cursor-light" />
           </div>
 
           <header className="aden-header">
@@ -348,8 +632,8 @@ function AdenPage() {
               <a href="#observatory">Observatory</a>
               <a href="#dispatch">Field notes</a>
             </nav>
-            <a className="aden-header__link" href="#collaborate">
-              Work with me <span aria-hidden="true">↗</span>
+            <a className="aden-header__link" href="#aden-epilogue">
+              The epilogue <span aria-hidden="true">↗</span>
             </a>
           </header>
 
@@ -369,7 +653,7 @@ function AdenPage() {
               Beyond the last marked road, stone remembers what history
               abandoned.
             </p>
-            <a className="aden-button" href="#atlas">
+            <a className="aden-button" href="#aden-image-plate">
               <span>Follow the silence</span>
               <span aria-hidden="true">↓</span>
             </a>
@@ -382,54 +666,72 @@ function AdenPage() {
           <div className="aden-hero__bottom">
             <span>AN UNFINISHED ATLAS</span>
             <span>THE AGE OF KINGS HAS PASSED</span>
-            <a href="#atlas">Scroll to wander <span aria-hidden="true">↓</span></a>
+            <a href="#aden-image-plate">
+              Scroll to wander <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <span className="aden-hero__index" aria-hidden="true">I — VII</span>
         </section>
 
-        <section className="aden-atlas" id="atlas" aria-labelledby="aden-atlas-title">
-          <div className="aden-atlas__index">
-            <span>01</span>
-            <span>THE SHAPE OF ABSENCE</span>
-          </div>
-          <div className="aden-atlas__body">
-            <h2 id="aden-atlas-title">
-              A civilization
-              <br />
-              <em>without an end.</em>
+        <AdenPathBanner />
+
+        <section
+          className="aden-image-plate"
+          id="aden-image-plate"
+          aria-labelledby="aden-image-plate-title"
+        >
+          <div className="aden-image-plate__copy" data-reveal="mist">
+            <p className="aden-eyebrow">FIELD STUDY / THE FLOODPLAIN</p>
+            <h2 id="aden-image-plate-title">
+              A bridge built to <em>outlast the river.</em>
             </h2>
-            <div className="aden-atlas__note">
-              <p>
-                They raised their monuments before there were names for stone.
-                No road leads here. No map agrees on the way back.
-              </p>
-              <a href="#relics">Read the fragments <span aria-hidden="true">↗</span></a>
-            </div>
+            <p>
+              Water threads the old road and vanishes beneath the stonework.
+            </p>
           </div>
-          <div className="aden-atlas__rule" aria-hidden="true">
-            <span />
-          </div>
-          <p className="aden-atlas__caption">
-            SOME PLACES DO NOT WANT TO BE FOUND.
-          </p>
+          <figure
+            className="aden-image-plate__figure"
+            data-reveal="mist"
+            style={revealDelay(0.2)}
+            onPointerMove={moveImagePlate}
+            onPointerLeave={resetImagePlate}
+          >
+            <figcaption className="aden-image-plate__caption">
+              <span>THE OLD CAUSEWAY</span>
+              <span>AFTER THE LAST RAIN</span>
+            </figcaption>
+            <ReflectionEffect className="aden-image-plate__reflection">
+              <div className="aden-image-plate__frame">
+                <img
+                  src="/f136d24b153cdbb68ccd78983ec4d5f3.jpg"
+                  alt="An ancient stone causeway crossing a green, mist-filled ravine."
+                  loading="lazy"
+                />
+              </div>
+            </ReflectionEffect>
+          </figure>
         </section>
+
+        <AdenAtlas />
 
         <section className="aden-relics" id="relics" aria-labelledby="aden-relics-title">
           <div className="aden-section-heading">
-            <div>
+            <div data-reveal="mist">
               <p className="aden-eyebrow">02 / Places that remain</p>
               <h2 id="aden-relics-title">Relics of the <em>unremembered.</em></h2>
             </div>
-            <p>
+            <p data-reveal="mist" style={revealDelay(0.2)}>
               Three traces from a country that no longer appears on any
               living map.
             </p>
           </div>
 
           <div className="aden-sites">
-            {sites.map((site) => (
+            {sites.map((site, index) => (
               <a
                 className={`aden-site ${site.className}`}
+                data-reveal="plate"
+                style={revealDelay(index * 0.18)}
                 href="#dispatch"
                 key={site.number}
                 onPointerMove={moveCard}
@@ -459,7 +761,7 @@ function AdenPage() {
           aria-labelledby="aden-journal-title"
         >
           <div className="aden-journal__header">
-            <div>
+            <div data-reveal="mist">
               <p className="aden-eyebrow">03 / The written record</p>
               <h2 id="aden-journal-title">
                 Fragments from
@@ -467,7 +769,7 @@ function AdenPage() {
                 <em>a vanished age.</em>
               </h2>
             </div>
-            <p>
+            <p data-reveal="mist" style={revealDelay(0.2)}>
               Field notes, half-kept histories, and the things that survived
               their authors.
             </p>
@@ -477,9 +779,15 @@ function AdenPage() {
             {chronicles.map((entry, index) => (
               <article
                 className="aden-journal__entry"
+                data-reveal="line"
                 key={entry.number}
               >
-                <div className="aden-journal__copy">
+                <div className="aden-journal__copy" data-reveal="mist">
+                  {/* Anchored to the copy so it follows the text when even
+                      entries flip the image to the left (or stack on mobile). */}
+                  <span className="aden-journal__index" aria-hidden="true">
+                    0{index + 1}
+                  </span>
                   <p className="aden-journal__chapter">
                     <span>{entry.number}</span>
                     {entry.chapter}
@@ -490,14 +798,15 @@ function AdenPage() {
                   </p>
                   <p className="aden-journal__detail">{entry.detail}</p>
                 </div>
-                <figure className="aden-journal__figure">
+                <figure
+                  className="aden-journal__figure"
+                  data-reveal="plate"
+                  style={revealDelay(0.15)}
+                >
                   <img src={entry.image} alt="" loading="lazy" decoding="async" />
                   <span className="aden-journal__frame" aria-hidden="true" />
                   <figcaption>{entry.caption}</figcaption>
                 </figure>
-                <span className="aden-journal__index" aria-hidden="true">
-                  0{index + 1}
-                </span>
               </article>
             ))}
           </div>
@@ -508,7 +817,7 @@ function AdenPage() {
           id="observatory"
           aria-labelledby="aden-observatory-title"
         >
-          <div className="aden-observatory__intro">
+          <div className="aden-observatory__intro" data-reveal="mist">
             <p className="aden-eyebrow">04 / The night watch</p>
             <h2 id="aden-observatory-title">
               A sky for
@@ -554,7 +863,11 @@ function AdenPage() {
             </p>
           </div>
 
-          <div className="aden-observatory__instrument">
+          <div
+            className="aden-observatory__instrument"
+            data-reveal="mist"
+            style={revealDelay(0.25)}
+          >
             <div
               className={`aden-observatory__chart aden-observatory__chart--${watch.id}`}
               aria-hidden="true"
@@ -615,11 +928,11 @@ function AdenPage() {
         </section>
 
         <section className="aden-dispatch" id="dispatch" aria-labelledby="aden-dispatch-title">
-          <div className="aden-dispatch__seal" aria-hidden="true">
+          <div className="aden-dispatch__seal" aria-hidden="true" data-reveal="seal">
             <span>ADEN</span>
             <span>39° N</span>
           </div>
-          <div>
+          <div data-reveal="mist" style={revealDelay(0.15)}>
             <p className="aden-eyebrow">05 / A note from the margins</p>
             <h2 id="aden-dispatch-title">
               Not every ruin
@@ -627,7 +940,7 @@ function AdenPage() {
               <em>wants to be found.</em>
             </h2>
           </div>
-          <p className="aden-dispatch__text">
+          <p className="aden-dispatch__text" data-reveal="mist" style={revealDelay(0.3)}>
             The wind carries no voices here. Only the patient feeling that
             someone stood in this very place, a long time ago, and looked
             toward the same pale horizon.
@@ -638,52 +951,52 @@ function AdenPage() {
         </section>
 
         <section
-          className="aden-workshop"
-          id="collaborate"
-          aria-labelledby="aden-workshop-title"
+          className="aden-epilogue"
+          id="aden-epilogue"
+          aria-labelledby="aden-epilogue-title"
         >
-          <div className="aden-workshop__meta">
-            <p>06 / THE PRACTICE</p>
-            <p>DESIGN <span aria-hidden="true">/</span> CODE <span aria-hidden="true">/</span> CURIOSITY</p>
+          <div className="aden-epilogue__meta" data-reveal="mist">
+            <p>06 / THE FINAL RECORD</p>
+            <p>NO ROAD BEYOND THE RIVER</p>
           </div>
-          <div className="aden-workshop__statement">
-            <h2 id="aden-workshop-title">
-              Make it
+          <div className="aden-epilogue__statement">
+            <h2 id="aden-epilogue-title" data-reveal="mist">
+              When the last light
               <br />
-              <em>matter.</em>
+              <em>went out.</em>
             </h2>
-            <div>
-              <p className="aden-workshop__aside">FOR THE NEXT BRAVE IDEA</p>
-              <p className="aden-workshop__intro">
-                I pair clear visual direction with careful frontend craft to
-                make digital experiences people remember.
+            <div data-reveal="mist" style={revealDelay(0.2)}>
+              <p className="aden-epilogue__aside">A FRAGMENT FROM THE FINAL PAGE</p>
+              <p className="aden-epilogue__intro">
+                By morning, the causeway had vanished beneath the river. No
+                footprints crossed the far bank.
               </p>
             </div>
           </div>
 
-          <ol className="aden-workshop__steps">
-            <li>
-              <span>01 / DISCOVER</span>
-              <h3>Find the signal.</h3>
-              <p>A sharp idea, a clear purpose, and a point of view.</p>
+          <ol className="aden-epilogue__steps" data-reveal="line">
+            <li data-reveal="mist" style={revealDelay(0.15)}>
+              <span>01 / THE LAST WATCH</span>
+              <h3>One lamp stayed lit.</h3>
+              <p>It burned atop the western tower long after the streets below fell silent.</p>
             </li>
-            <li>
-              <span>02 / DESIGN</span>
-              <h3>Give it shape.</h3>
-              <p>A visual language and interactions that feel effortless.</p>
+            <li data-reveal="mist" style={revealDelay(0.30)}>
+              <span>02 / THE CROSSING</span>
+              <h3>The river took the road.</h3>
+              <p>By dawn, water covered the causeway, though the rain had stopped at midnight.</p>
             </li>
-            <li>
-              <span>03 / BUILD</span>
-              <h3>Make it real.</h3>
-              <p>Thoughtful frontend that turns direction into detail.</p>
+            <li data-reveal="mist" style={revealDelay(0.45)}>
+              <span>03 / THE BLANK PAGE</span>
+              <h3>No name survived.</h3>
+              <p>Every map kept the river. None could place the city beyond it.</p>
             </li>
           </ol>
 
-          <div className="aden-workshop__footer">
-            <p>HAVE SOMETHING IN MIND? <span>I&apos;D LIKE TO HEAR IT.</span></p>
-            <a href="/#contact">
-              Let&apos;s make it matter
-              <span aria-hidden="true">↗</span>
+          <div className="aden-epilogue__footer" data-reveal="line">
+            <p>THE LAST ENTRY <span>NO NAME REMAINED.</span></p>
+            <a href="#aden-top">
+              Return to the first mark
+              <span aria-hidden="true">↑</span>
             </a>
           </div>
         </section>
