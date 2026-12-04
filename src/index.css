@@ -115,7 +115,8 @@ body {
 
 .portfolio-page h1,
 .portfolio-page h2,
-.portfolio-page h3 {
+.portfolio-page h3,
+.portfolio-page h4 {
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
@@ -136,6 +137,11 @@ body {
 }
 
 .portfolio-page h3 {
+  font-size: 1.15rem;
+  line-height: 1.15;
+}
+
+.portfolio-page h4 {
   font-size: 1.15rem;
   line-height: 1.15;
 }

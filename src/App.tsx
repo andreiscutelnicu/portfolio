@@ -9,6 +9,19 @@ import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
 import './App.css'
 
+const projectGroups = [
+  {
+    id: 'personal-projects',
+    title: 'Personal projects',
+    projects: projects.filter((project) => project.category === 'personal'),
+  },
+  {
+    id: 'client-work',
+    title: 'Client work',
+    projects: projects.filter((project) => project.category === 'client'),
+  },
+]
+
 function ProjectCard({ project, index }: { project: Project; index: number }) {
   const content = (
     <>
@@ -25,9 +38,9 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         />
       </div>
       <div className="project-body">
-        <h3>
+        <h4>
           <GlitchCharacters text={project.title} delay={(index % 3) * 300} />
-        </h3>
+        </h4>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
           {project.tags.map((tag) => (
@@ -316,13 +329,26 @@ function PortfolioPage() {
           <SectionHeading index="01" id="work-title">
             Selected work
           </SectionHeading>
-          <ul className="projects">
-            {projects.map((project, index) => (
-              <li key={project.title}>
-                <ProjectCard project={project} index={index} />
-              </li>
+          <div className="project-groups">
+            {projectGroups.map(({ id, title, projects: groupProjects }) => (
+              <section
+                className="project-group"
+                aria-labelledby={`${id}-title`}
+                key={id}
+              >
+                <h3 className="project-group__title" id={`${id}-title`}>
+                  {title}
+                </h3>
+                <ul className="projects">
+                  {groupProjects.map((project, index) => (
+                    <li key={project.title}>
+                      <ProjectCard project={project} index={index} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
             ))}
-          </ul>
+          </div>
         </ScrollSection>
 
         <ScrollSection id="about" labelledBy="about-title">

@@ -435,6 +435,23 @@
 
 /* Projects */
 
+.portfolio-page .project-groups {
+  display: grid;
+  gap: 3.5rem;
+}
+
+.portfolio-page .project-group {
+  min-width: 0;
+}
+
+.portfolio-page .project-group__title {
+  margin-bottom: 1.25rem;
+  color: var(--text-h);
+  font: 700 0.8rem/1 var(--mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
 :where(.portfolio-page) .projects {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));

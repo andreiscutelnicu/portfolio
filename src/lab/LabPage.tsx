@@ -1,5 +1,11 @@
-import { useEffect, useLayoutEffect, useState } from 'react'
+import {
+  useEffect,
+  useLayoutEffect,
+  useState,
+  type PointerEvent as ReactPointerEvent,
+} from 'react'
 import { profile } from '../content.ts'
+import ReflectionEffect from '../ReflectionEffect.tsx'
 import LabSlider from './LabSlider.tsx'
 import LabCardSlider from './LabCardSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
@@ -33,9 +39,55 @@ const welcomeText = 'Welcome to my sandbox.\nWork in progress...'
 const sandboxWord = 'sandbox'
 const sandboxStart = welcomeText.indexOf(sandboxWord)
 const dotsStart = welcomeText.lastIndexOf('...')
+const maxReflectionCardTilt = 8
 
 function LabPage() {
   const [showWelcome, setShowWelcome] = useState(true)
+
+  const handleReflectionPointerMove = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.pointerType === 'touch') return
+
+    const { left, top, width, height } =
+      event.currentTarget.getBoundingClientRect()
+    if (!width || !height) return
+
+    const horizontalPosition = ((event.clientX - left) / width) * 2 - 1
+    const verticalPosition = ((event.clientY - top) / height) * 2 - 1
+    event.currentTarget.style.setProperty(
+      '--card-tilt-x',
+      `${-verticalPosition * maxReflectionCardTilt}deg`,
+    )
+    event.currentTarget.style.setProperty(
+      '--card-tilt-y',
+      `${horizontalPosition * maxReflectionCardTilt}deg`,
+    )
+    const pointerAngle =
+      (Math.atan2(horizontalPosition, -verticalPosition) * 180) / Math.PI
+    const shineAngle = (pointerAngle + 540) % 360
+    const shineOpacity = Math.min(
+      1,
+      Math.hypot(horizontalPosition, verticalPosition),
+    )
+    event.currentTarget.style.setProperty(
+      '--border-shine-angle',
+      `${shineAngle}deg`,
+    )
+    event.currentTarget.style.setProperty(
+      '--border-shine-opacity',
+      `${shineOpacity}`,
+    )
+  }
+
+  const handleReflectionPointerLeave = (
+    event: ReactPointerEvent<HTMLDivElement>,
+  ) => {
+    event.currentTarget.style.setProperty('--card-tilt-x', '0deg')
+    event.currentTarget.style.setProperty('--card-tilt-y', '0deg')
+    event.currentTarget.style.setProperty('--border-shine-angle', '0deg')
+    event.currentTarget.style.setProperty('--border-shine-opacity', '0')
+  }
 
   useLayoutEffect(() => {
     if (showWelcome) window.scrollTo(0, 0)
@@ -117,6 +169,44 @@ function LabPage() {
             </p>
           </div>
           <LabMasonryGrid />
+        </section>
+        <section
+          className="lab-reflection-section"
+          aria-labelledby="lab-reflection-heading"
+        >
+          <div className="lab-reflection-section__inner">
+            <div className="lab-section__intro">
+              <h2 id="lab-reflection-heading">Reflection study</h2>
+              <ReflectionEffect className="lab-reflection-copy">
+                <p>
+                  A mirrored image card, fading back into the dark like light
+                  on a polished surface.
+                </p>
+              </ReflectionEffect>
+            </div>
+            <div
+              className="lab-reflection-section__stage"
+              onPointerMove={handleReflectionPointerMove}
+              onPointerLeave={handleReflectionPointerLeave}
+            >
+              <ReflectionEffect className="lab-reflection">
+                <figure className="lab-reflection-card">
+                  <img
+                    src="/lab-images/slider_model1.jpg"
+                    alt="Fashion portrait beside a bright window"
+                    width="910"
+                    height="1365"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <figcaption>
+                    <span>STUDY 01</span>
+                    <span>GOLDEN HOUR</span>
+                  </figcaption>
+                </figure>
+              </ReflectionEffect>
+            </div>
+          </div>
         </section>
         <section
           className="lab-articles-section"

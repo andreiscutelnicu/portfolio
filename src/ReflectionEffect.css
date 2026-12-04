@@ -1,0 +1,54 @@
+.reflection-effect {
+  --reflection-opacity: 0.55;
+  --reflection-background: #fff;
+  --reflection-fade-start: 0%;
+  --reflection-fade-end: 100%;
+  --reflection-blur: 0.6px;
+  --reflection-gap: 0px;
+  --reflection-horizontal-bleed: 24px;
+  --reflection-vertical-bleed: 8px;
+  position: relative;
+  isolation: isolate;
+}
+
+.reflection-effect__source {
+  position: relative;
+  z-index: 1;
+}
+
+.reflection-effect__mirror {
+  position: absolute;
+  top: calc(100% + var(--reflection-gap));
+  left: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: inset(
+    calc(0px - var(--reflection-vertical-bleed))
+    calc(0px - var(--reflection-horizontal-bleed))
+  );
+  pointer-events: none;
+}
+
+.reflection-effect__mirror-content {
+  position: absolute;
+  inset: 0;
+  opacity: var(--reflection-opacity);
+  filter: blur(var(--reflection-blur));
+  transform: scaleY(-1);
+  transform-origin: center;
+}
+
+.reflection-effect__mirror::after {
+  position: absolute;
+  inset:
+    calc(0px - var(--reflection-vertical-bleed))
+    calc(0px - var(--reflection-horizontal-bleed));
+  background: linear-gradient(
+    to bottom,
+    transparent var(--reflection-fade-start),
+    var(--reflection-background) var(--reflection-fade-end)
+  );
+  content: '';
+  pointer-events: none;
+}

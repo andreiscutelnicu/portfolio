@@ -33,6 +33,7 @@ export const profile = {
 
 export interface Project {
   title: string
+  category: 'personal' | 'client'
   description: string
   tags: string[]
   image: string
@@ -43,6 +44,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     title: 'SANDBOX',
+    category: 'personal',
     description:
       "A playground for interaction and visual experiments. Check out what I'm working on.",
     tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
@@ -51,6 +53,7 @@ export const projects: Project[] = [
   },
   {
     title: 'ADEN',
+    category: 'personal',
     description:
       'A personal project exploring an eerie, megalithic world through atmospheric art direction, editorial storytelling, and custom interactive motion.',
     tags: ['PERSONAL PROJECT', 'ART DIRECTION', 'INTERACTION'],
@@ -59,6 +62,7 @@ export const projects: Project[] = [
   },
   {
     title: 'HALE COUNTRY CLUB & SPA',
+    category: 'client',
     description:
       "Members' club and spa in the same group, also CMS-driven. A wider range of content types than the hotels, so the CSS architecture had to stay readable as new sections were added over time.",
     tags: ['CUSTOM CMS', 'CSS ARCHITECTURE'],
@@ -67,6 +71,7 @@ export const projects: Project[] = [
   },
   {
     title: 'KING STREET TOWNHOUSE',
+    category: 'client',
     description:
       'A second hotel within the same group, built on a custom CMS. Alongside the front-end, I built the editable sections the content team works in day to day.',
     tags: ['CUSTOM CMS', 'CSS', 'JAVASCRIPT'],
@@ -75,6 +80,7 @@ export const projects: Project[] = [
   },
   {
     title: 'LUMIN',
+    category: 'client',
     description:
       'Custom Shopify theme built from scratch for a US direct-to-consumer skincare brand, including the front-end for their brand relaunch. Liquid sections and components, responsive layouts and UI animation throughout the storefront.',
     tags: ['SHOPIFY', 'LIQUID', 'UI MOTION'],
@@ -83,6 +89,7 @@ export const projects: Project[] = [
   },
   {
     title: 'MERIDIAN',
+    category: 'client',
     description:
       "A second Shopify theme, also built from scratch, for the grooming brand in the same company's portfolio. Its own visual identity and storefront structure, built to the same standard as Lumin and maintained alongside it.",
     tags: ['SHOPIFY', 'LIQUID', 'UI MOTION'],
@@ -91,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     title: 'CIBO',
+    category: 'client',
     description:
       "Restaurant discovery platform. UI implementation from the Figma designs: layout, responsive behaviour across breakpoints, and all of the site's animations.",
     tags: ['FIGMA', 'UI MOTION', 'ANIMATION'],
