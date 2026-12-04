@@ -476,11 +476,106 @@ function AdenPage() {
   const [selectedWatch, setSelectedWatch] = useState(0)
   const [dialRotation, setDialRotation] = useState(0)
   const prefersReducedMotion = usePrefersReducedMotion()
+  const atlasRef = useRef<HTMLElement>(null)
   const watch = watches[selectedWatch]
 
   useEffect(() => {
     document.title = 'Aden — Atlas of a Forgotten World'
   }, [])
+
+  useEffect(() => {
+    const atlas = atlasRef.current
+    if (!atlas || prefersReducedMotion) return
+
+    // Reveal the copy once, and tie the rule's marker to scroll position.
+    atlas.classList.add('is-armed')
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        atlas.classList.add('is-revealed')
+        observer.disconnect()
+      },
+      { threshold: 0.3 },
+    )
+    observer.observe(atlas)
+
+    let frameId = 0
+    function updateProgress() {
+      frameId = 0
+      const rect = atlas!.getBoundingClientRect()
+      const viewport = window.innerHeight
+      const raw = (viewport - rect.top) / (viewport + rect.height)
+      const progress = Math.max(0, Math.min(1, (raw - 0.2) / 0.55))
+      atlas!.style.setProperty('--aden-atlas-progress', progress.toFixed(4))
+    }
+    function requestUpdate() {
+      if (!frameId) frameId = window.requestAnimationFrame(updateProgress)
+    }
+
+    // Scroll speed stirs the heading like water over the causeway: an SVG
+    // displacement filter whose strength follows scroll speed and settles
+    // once scrolling stops. The filter is only attached while it's moving.
+    const heading = atlas.querySelector<HTMLElement>('h2')
+    const noise = atlas.querySelector<SVGFETurbulenceElement>('.aden-atlas__ripple-noise')
+    const displacement = atlas.querySelector<SVGFEDisplacementMapElement>(
+      '.aden-atlas__ripple-map',
+    )
+    let ripple = 0
+    let rippleFrame = 0
+    let lastScrollY = window.scrollY
+    let lastScrollTime = performance.now()
+
+    function resetRipple() {
+      displacement?.setAttribute('scale', '0')
+      if (heading) heading.style.filter = ''
+    }
+
+    function tickRipple(now: number) {
+      ripple *= 0.95
+      if (ripple < 0.02 || !heading || !noise || !displacement) {
+        ripple = 0
+        rippleFrame = 0
+        resetRipple()
+        return
+      }
+
+      const drift = now / 1000
+      heading.style.filter = 'url(#aden-atlas-ripple)'
+      noise.setAttribute(
+        'baseFrequency',
+        `${0.004 + Math.sin(drift * 0.8) * 0.0015} ${0.05 + Math.sin(drift * 1.3) * 0.012}`,
+      )
+      displacement.setAttribute('scale', (ripple * 26).toFixed(2))
+      rippleFrame = window.requestAnimationFrame(tickRipple)
+    }
+
+    function handleScroll() {
+      requestUpdate()
+      const now = performance.now()
+      const distance = Math.abs(window.scrollY - lastScrollY)
+      const elapsed = Math.max(16, now - lastScrollTime)
+      lastScrollY = window.scrollY
+      lastScrollTime = now
+      // sqrt lifts normal scroll speeds into a clearly visible range.
+      ripple = Math.max(ripple, Math.min(1, Math.sqrt(distance / elapsed / 1.2)))
+      if (!rippleFrame && ripple > 0.02) {
+        rippleFrame = window.requestAnimationFrame(tickRipple)
+      }
+    }
+
+    updateProgress()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', requestUpdate)
+    return () => {
+      observer.disconnect()
+      window.cancelAnimationFrame(frameId)
+      window.cancelAnimationFrame(rippleFrame)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', requestUpdate)
+      resetRipple()
+      atlas.classList.remove('is-armed', 'is-revealed')
+    }
+  }, [prefersReducedMotion])
 
   useEffect(() => {
     if (prefersReducedMotion) return
@@ -893,23 +988,58 @@ function AdenPage() {
           </figure>
         </section>
 
-        <section className="aden-atlas" id="atlas" aria-labelledby="aden-atlas-title">
+        <section
+          className="aden-atlas"
+          id="atlas"
+          aria-labelledby="aden-atlas-title"
+          ref={atlasRef}
+        >
+          <svg className="aden-atlas__filters" aria-hidden="true" focusable="false">
+            <filter
+              id="aden-atlas-ripple"
+              x="-5%"
+              y="-20%"
+              width="110%"
+              height="140%"
+              colorInterpolationFilters="sRGB"
+            >
+              <feTurbulence
+                className="aden-atlas__ripple-noise"
+                type="fractalNoise"
+                baseFrequency="0.004 0.05"
+                numOctaves="2"
+                seed="7"
+              />
+              <feDisplacementMap
+                className="aden-atlas__ripple-map"
+                in="SourceGraphic"
+                scale="0"
+                xChannelSelector="R"
+                yChannelSelector="G"
+              />
+            </filter>
+          </svg>
           <div className="aden-atlas__index">
             <span>01</span>
             <span>THE SHAPE OF ABSENCE</span>
           </div>
           <div className="aden-atlas__body">
             <h2 id="aden-atlas-title">
-              A civilization
-              <br />
-              <em>without an end.</em>
+              <span className="aden-atlas__line">
+                <span>A civilization</span>
+              </span>
+              <span className="aden-atlas__line">
+                <em>without an end.</em>
+              </span>
             </h2>
             <div className="aden-atlas__note">
               <p>
                 They raised their monuments before there were names for stone.
                 No road leads here. No map agrees on the way back.
               </p>
-              <a href="#relics">Read the fragments <span aria-hidden="true">↗</span></a>
+              <a href="#relics">
+                Read the fragments <span aria-hidden="true">↗</span>
+              </a>
             </div>
           </div>
           <div className="aden-atlas__rule" aria-hidden="true">

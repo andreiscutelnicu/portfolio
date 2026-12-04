@@ -11,6 +11,7 @@ import LabCardSlider from './LabCardSlider.tsx'
 import LabMasonryGrid from './LabMasonryGrid.tsx'
 import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
+import LabGlitchText from './LabGlitchText.tsx'
 import './LabPage.css'
 
 const heroRows = [
@@ -230,6 +231,19 @@ function LabPage() {
             <p>"Real" reviews from the models themselves. No models consulted in the making of this section.</p>
           </div>
           <LabTestimonials />
+        </section>
+        <section
+          className="lab-glitch-section"
+          aria-labelledby="lab-glitch-heading"
+        >
+          <div className="lab-section__intro">
+            <h2 id="lab-glitch-heading">Scroll glitch</h2>
+            <p>
+              Type that tears into offset slices while you scroll. The faster
+              you go, the harder it breaks, then it settles back into place.
+            </p>
+          </div>
+          <LabGlitchText />
         </section>
       </main>
       <footer className="lab-footer">

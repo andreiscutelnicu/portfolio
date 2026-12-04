@@ -153,6 +153,20 @@ body:has(.lab-welcome-overlay) {
   background: #171717;
 }
 
+.lab-page .lab-glitch-section {
+  padding: 6rem 1.5rem 8rem;
+  color: #fefaf0;
+  background: #171717;
+}
+
+.lab-page .lab-glitch-section .lab-section__intro h2 {
+  color: #fefaf0;
+}
+
+.lab-page .lab-glitch-section .lab-section__intro p {
+  color: rgb(254 250 240 / 68%);
+}
+
 .lab-page .lab-reflection-section__inner {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(18rem, 26rem);

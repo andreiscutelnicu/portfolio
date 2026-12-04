@@ -1,0 +1,62 @@
+.lab-glitch {
+  overflow: hidden;
+}
+
+.lab-glitch__type {
+  margin: 0;
+  font-size: clamp(3rem, 9vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+
+.lab-glitch__line {
+  display: block;
+}
+
+.lab-glitch__text {
+  position: relative;
+  display: inline-block;
+  skew: var(--glitch-skew, 0deg) 0deg;
+}
+
+.lab-glitch__text::before,
+.lab-glitch__text::after {
+  position: absolute;
+  inset: 0;
+  content: attr(data-text);
+  content: attr(data-text) / '';
+  opacity: calc(var(--glitch, 0) * 3);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+/* Solid band that cuts out its strip of text and shifts it sideways. */
+.lab-glitch__text::before {
+  background: #171717;
+  color: #ff4d5e;
+  clip-path: inset(
+    var(--glitch-a-top, 0%) 0
+    calc(100% - var(--glitch-a-top, 0%) - var(--glitch-a-height, 0%)) 0
+  );
+  translate: var(--glitch-a-shift, 0px) 0;
+}
+
+/* Translucent ghost slice offset the other way. */
+.lab-glitch__text::after {
+  color: #34d5e8;
+  mix-blend-mode: screen;
+  clip-path: inset(
+    var(--glitch-b-top, 0%) 0
+    calc(100% - var(--glitch-b-top, 0%) - var(--glitch-b-height, 0%)) 0
+  );
+  translate: var(--glitch-b-shift, 0px) 0;
+}
+
+.lab-glitch__hint {
+  margin: 2rem 0 0;
+  color: rgb(254 250 240 / 50%);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
