@@ -4,6 +4,7 @@ import AdenPage from './aden/AdenPage.tsx'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
 import LabPage from './lab/LabPage.tsx'
+import RedlinePage from './redline/RedlinePage.tsx'
 import RippleText from './RippleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
@@ -426,6 +427,7 @@ function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
   if (pathname === '/lab') return <LabPage />
   if (pathname === '/aden') return <AdenPage />
+  if (pathname === '/redline') return <RedlinePage />
   return <PortfolioPage />
 }
 

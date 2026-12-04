@@ -7,6 +7,10 @@
     {
       "source": "/aden",
       "destination": "/"
+    },
+    {
+      "source": "/redline",
+      "destination": "/"
     }
   ]
 }
