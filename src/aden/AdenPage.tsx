@@ -93,6 +93,32 @@ const watches = [
   },
 ] as const
 
+const PATH_BANNER_STARS = [
+  [0, 30],
+  [160, 30],
+  [310, 30],
+  [460, 30],
+  [610, 30],
+  [760, 30],
+  [910, 30],
+  [1060, 30],
+  [1210, 30],
+  [1440, 30],
+  [240, 12],
+  [380, 12],
+  [250, 48],
+  [400, 48],
+  [560, 48],
+  [690, 12],
+  [830, 12],
+  [840, 48],
+  [1000, 48],
+  [1130, 12],
+  [1300, 12],
+  [1140, 48],
+  [1290, 48],
+] as const
+
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
 const LOADER_MINIMUM_DURATION = 3000
@@ -459,6 +485,99 @@ function AdenPage() {
   useEffect(() => {
     if (prefersReducedMotion) return
 
+    const banner = document.querySelector<HTMLElement>('.aden-path-banner')
+    const track = document.querySelector<HTMLElement>('.aden-path-banner__track')
+    if (!banner || !track) return
+
+    // The route is one 1440px tile repeated end to end. A traveller moves along
+    // it at the same speed the tiles scroll, so it holds a fixed spot on screen
+    // while drawn lines trail behind it and scroll out of view on the left.
+    // Timing is driven purely by x, so lines meeting at a dot arrive together.
+    const tileWidth = 1440
+    const scrollSpeed = tileWidth / 32000 // px per ms
+    const travellerPosition = 0.72 // fraction of banner width
+    const tiles = Array.from(
+      track.querySelectorAll<SVGSVGElement>('.aden-path-banner__network'),
+    ).map((network) => ({
+      paths: Array.from(
+        network.querySelectorAll<SVGPathElement>('.aden-path-banner__route path'),
+      ).map((element) => {
+        const coords = (element.getAttribute('d') ?? '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? []
+        return { element, startX: coords[0] ?? 0, endX: coords[coords.length - 2] ?? 0 }
+      }),
+      stars: Array.from(
+        network.querySelectorAll<SVGGElement>('.aden-path-banner__star'),
+      ).map((element, index) => ({
+        halo: element.querySelector<SVGCircleElement>('.aden-path-banner__star-halo')!,
+        core: element.querySelector<SVGCircleElement>('.aden-path-banner__star-core')!,
+        x: PATH_BANNER_STARS[index][0],
+        // Stable per-star phase so lit stars twinkle out of step with each other.
+        phase: PATH_BANNER_STARS[index][0] * 0.037 + PATH_BANNER_STARS[index][1] * 0.61,
+      })),
+    }))
+
+    let bannerWidth = banner.clientWidth
+    const resizeObserver = new ResizeObserver(() => {
+      bannerWidth = banner.clientWidth
+    })
+    resizeObserver.observe(banner)
+
+    const smoothstep = (value: number) => {
+      const t = Math.max(0, Math.min(1, value))
+      return t * t * (3 - 2 * t)
+    }
+
+    let frameId = 0
+    const startedAt = performance.now()
+
+    function animatePathBanner(now: number) {
+      const scrolled = (now - startedAt) * scrollSpeed
+      const tileOffset = scrolled % tileWidth
+      const travellerX = tileOffset + bannerWidth * travellerPosition
+
+      track!.style.transform = `translate3d(${-tileOffset}px, 0, 0)`
+
+      const seconds = (now - startedAt) / 1000
+
+      tiles.forEach(({ paths, stars }, tileIndex) => {
+        const headX = travellerX - tileIndex * tileWidth
+
+        paths.forEach(({ element: path, startX, endX }) => {
+          const progress = Math.max(0, Math.min(1, (headX - startX) / (endX - startX)))
+
+          path.style.strokeDashoffset = `${100 - progress * 100}`
+          const settle = smoothstep((headX - endX) / 160)
+          path.style.opacity = progress > 0 ? `${0.95 - settle * 0.67}` : '0'
+        })
+
+        stars.forEach(({ halo, core, x, phase }) => {
+          // Distance the traveller has passed this star (negative = still ahead).
+          const sinceArrival = headX - x
+          const lit = smoothstep((sinceArrival + 30) / 60)
+          const shine = sinceArrival < 20
+            ? smoothstep((sinceArrival + 30) / 50)
+            : 1 - smoothstep((sinceArrival - 20) / 140)
+          const twinkle = lit * Math.sin(seconds * 0.9 + phase)
+
+          core.style.opacity = `${0.3 + lit * 0.6 + twinkle * 0.06}`
+          halo.style.opacity = `${lit * 0.35 + shine * 0.45 + twinkle * 0.05}`
+          halo.style.transform = `scale(${0.8 + shine * 0.35})`
+        })
+      })
+
+      frameId = window.requestAnimationFrame(animatePathBanner)
+    }
+
+    frameId = window.requestAnimationFrame(animatePathBanner)
+    return () => {
+      window.cancelAnimationFrame(frameId)
+      resizeObserver.disconnect()
+    }
+  }, [prefersReducedMotion])
+
+  useEffect(() => {
+    if (prefersReducedMotion) return
+
     const frameId = window.requestAnimationFrame(() => {
       setDialRotation((rotation) => rotation + 12)
     })
@@ -670,35 +789,69 @@ function AdenPage() {
 
         <div className="aden-path-banner" aria-hidden="true">
           <div className="aden-path-banner__track">
-            {[0, 1].map((copy) => (
+            {[0, 1, 2].map((copy) => (
               <svg
                 key={copy}
                 className="aden-path-banner__network"
                 viewBox="0 0 1440 60"
-                preserveAspectRatio="none"
                 focusable="false"
               >
-                <path className="aden-path-banner__spine" d="M0 30H1440" />
-                <g className="aden-path-banner__branch aden-path-banner__sequence--one">
-                  <path pathLength="1" d="M240 30 320 12" />
-                  <circle cx="240" cy="30" r="2" />
-                  <circle cx="320" cy="12" r="2.2" />
+                <g className="aden-path-banner__route">
+                  <g className="aden-path-banner__route-main">
+                    <path pathLength="100" d="M0 30 160 30" />
+                    <path pathLength="100" d="M160 30 310 30" />
+                    <path pathLength="100" d="M310 30 460 30" />
+                    <path pathLength="100" d="M460 30 610 30" />
+                    <path pathLength="100" d="M610 30 760 30" />
+                    <path pathLength="100" d="M760 30 910 30" />
+                    <path pathLength="100" d="M910 30 1060 30" />
+                    <path pathLength="100" d="M1060 30 1210 30" />
+                    <path pathLength="100" d="M1210 30 1440 30" />
+                  </g>
+                  <g className="aden-path-banner__route-branches">
+                    <path pathLength="100" d="M160 30 240 12" />
+                    <path pathLength="100" d="M240 12 380 12" />
+                    <path pathLength="100" d="M380 12 460 30" />
+                    <path pathLength="100" d="M160 30 250 48" />
+                    <path pathLength="100" d="M250 48 400 48" />
+                    <path pathLength="100" d="M400 48 560 48" />
+                    <path pathLength="100" d="M560 48 610 30" />
+                    <path pathLength="100" d="M610 30 690 12" />
+                    <path pathLength="100" d="M690 12 830 12" />
+                    <path pathLength="100" d="M830 12 910 30" />
+                    <path pathLength="100" d="M760 30 840 48" />
+                    <path pathLength="100" d="M840 48 1000 48" />
+                    <path pathLength="100" d="M1000 48 1060 30" />
+                    <path pathLength="100" d="M1060 30 1130 12" />
+                    <path pathLength="100" d="M1130 12 1300 12" />
+                    <path pathLength="100" d="M1300 12 1440 30" />
+                    <path pathLength="100" d="M1060 30 1140 48" />
+                    <path pathLength="100" d="M1140 48 1290 48" />
+                    <path pathLength="100" d="M1290 48 1440 30" />
+                  </g>
                 </g>
-                <g className="aden-path-banner__branch aden-path-banner__sequence--two">
-                  <path pathLength="1" d="M720 30 720 50" />
-                  <circle cx="720" cy="30" r="2" />
-                  <circle cx="720" cy="50" r="2.2" />
-                </g>
-                <g className="aden-path-banner__branch aden-path-banner__sequence--three">
-                  <path pathLength="1" d="M1200 30 1280 12" />
-                  <circle cx="1200" cy="30" r="2" />
-                  <circle cx="1280" cy="12" r="2.2" />
-                </g>
+                <defs>
+                  <radialGradient id={`aden-star-halo-${copy}`}>
+                    <stop offset="0%" stopColor="#e6e0d1" stopOpacity="0.7" />
+                    <stop offset="35%" stopColor="#d4bd90" stopOpacity="0.28" />
+                    <stop offset="100%" stopColor="#d4bd90" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
                 <g className="aden-path-banner__dots">
-                  <circle cx="0" cy="30" r="2" />
-                  <circle cx="480" cy="30" r="2" />
-                  <circle cx="960" cy="30" r="2" />
-                  <circle cx="1440" cy="30" r="2" />
+                  {PATH_BANNER_STARS.map(([x, y]) => (
+                    <g
+                      key={`${x}-${y}`}
+                      className="aden-path-banner__star"
+                      transform={`translate(${x} ${y})`}
+                    >
+                      <circle
+                        className="aden-path-banner__star-halo"
+                        r="6"
+                        fill={`url(#aden-star-halo-${copy})`}
+                      />
+                      <circle className="aden-path-banner__star-core" r="1.5" />
+                    </g>
+                  ))}
                 </g>
               </svg>
             ))}
