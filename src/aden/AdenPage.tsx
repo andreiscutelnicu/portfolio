@@ -1,5 +1,8 @@
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import ReflectionEffect from '../ReflectionEffect.tsx'
+import AdenAtlas from './AdenAtlas.tsx'
+import AdenPathBanner from './AdenPathBanner.tsx'
+import { revealDelay, useScrollReveal } from './useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
 
@@ -92,37 +95,6 @@ const watches = [
     bearing: 'EAST · 086°',
   },
 ] as const
-
-const PATH_BANNER_STARS = [
-  [0, 30],
-  [160, 30],
-  [310, 30],
-  [460, 30],
-  [610, 30],
-  [760, 30],
-  [910, 30],
-  [1060, 30],
-  [1210, 30],
-  [1440, 30],
-  [240, 12],
-  [380, 12],
-  [250, 48],
-  [400, 48],
-  [560, 48],
-  [690, 12],
-  [830, 12],
-  [840, 48],
-  [1000, 48],
-  [1130, 12],
-  [1300, 12],
-  [1140, 48],
-  [1290, 48],
-] as const
-
-/** Stagger for elements revealed on scroll (see the data-reveal effect). */
-function revealDelay(seconds: number) {
-  return { '--aden-reveal-delay': `${seconds}s` } as CSSProperties
-}
 
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
@@ -481,238 +453,14 @@ function AdenPage() {
   const [selectedWatch, setSelectedWatch] = useState(0)
   const [dialRotation, setDialRotation] = useState(0)
   const prefersReducedMotion = usePrefersReducedMotion()
-  const atlasRef = useRef<HTMLElement>(null)
+  const pageRef = useRef<HTMLDivElement>(null)
   const watch = watches[selectedWatch]
+
+  useScrollReveal(pageRef)
 
   useEffect(() => {
     document.title = 'Aden — Atlas of a Forgotten World'
   }, [])
-
-  useEffect(() => {
-    const page = document.querySelector<HTMLElement>('.aden-page')
-    if (!page || prefersReducedMotion) return
-
-    // Elements start hidden only once this class is present, so without JS or
-    // with reduced motion everything simply renders in place.
-    page.classList.add('is-reveal-armed')
-
-    // IntersectionObserver honours an element's own clip-path, and plates start
-    // fully clipped, so they would never register as visible. Watch their
-    // (unclipped) parent instead and reveal the plate when it enters.
-    const revealTargets = new Map<Element, Element[]>()
-    page.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
-      const watched = element.dataset.reveal === 'plate' && element.parentElement
-        ? element.parentElement
-        : element
-      revealTargets.set(watched, [...(revealTargets.get(watched) ?? []), element])
-    })
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return
-          revealTargets.get(entry.target)?.forEach((element) => {
-            element.classList.add('is-revealed')
-          })
-          observer.unobserve(entry.target)
-        })
-      },
-      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
-    )
-    revealTargets.forEach((_, watched) => observer.observe(watched))
-
-    return () => {
-      observer.disconnect()
-      page.classList.remove('is-reveal-armed')
-    }
-  }, [prefersReducedMotion])
-
-  useEffect(() => {
-    const atlas = atlasRef.current
-    if (!atlas || prefersReducedMotion) return
-
-    // Reveal the copy once, and tie the rule's marker to scroll position.
-    atlas.classList.add('is-armed')
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return
-        atlas.classList.add('is-revealed')
-        observer.disconnect()
-      },
-      { threshold: 0.3 },
-    )
-    observer.observe(atlas)
-
-    let frameId = 0
-    function updateProgress() {
-      frameId = 0
-      const rect = atlas!.getBoundingClientRect()
-      const viewport = window.innerHeight
-      const raw = (viewport - rect.top) / (viewport + rect.height)
-      const progress = Math.max(0, Math.min(1, (raw - 0.2) / 0.55))
-      atlas!.style.setProperty('--aden-atlas-progress', progress.toFixed(4))
-    }
-    function requestUpdate() {
-      if (!frameId) frameId = window.requestAnimationFrame(updateProgress)
-    }
-
-    // Scroll speed stirs the heading like water over the causeway: an SVG
-    // displacement filter whose strength follows scroll speed and settles
-    // once scrolling stops. The filter is only attached while it's moving.
-    const heading = atlas.querySelector<HTMLElement>('h2')
-    const noise = atlas.querySelector<SVGFETurbulenceElement>('.aden-atlas__ripple-noise')
-    const displacement = atlas.querySelector<SVGFEDisplacementMapElement>(
-      '.aden-atlas__ripple-map',
-    )
-    let ripple = 0
-    let rippleFrame = 0
-    let lastScrollY = window.scrollY
-    let lastScrollTime = performance.now()
-
-    function resetRipple() {
-      displacement?.setAttribute('scale', '0')
-      if (heading) heading.style.filter = ''
-    }
-
-    function tickRipple(now: number) {
-      ripple *= 0.95
-      if (ripple < 0.02 || !heading || !noise || !displacement) {
-        ripple = 0
-        rippleFrame = 0
-        resetRipple()
-        return
-      }
-
-      const drift = now / 1000
-      heading.style.filter = 'url(#aden-atlas-ripple)'
-      noise.setAttribute(
-        'baseFrequency',
-        `${0.004 + Math.sin(drift * 0.8) * 0.0015} ${0.05 + Math.sin(drift * 1.3) * 0.012}`,
-      )
-      displacement.setAttribute('scale', (ripple * 26).toFixed(2))
-      rippleFrame = window.requestAnimationFrame(tickRipple)
-    }
-
-    function handleScroll() {
-      requestUpdate()
-      const now = performance.now()
-      const distance = Math.abs(window.scrollY - lastScrollY)
-      const elapsed = Math.max(16, now - lastScrollTime)
-      lastScrollY = window.scrollY
-      lastScrollTime = now
-      // sqrt lifts normal scroll speeds into a clearly visible range.
-      ripple = Math.max(ripple, Math.min(1, Math.sqrt(distance / elapsed / 1.2)))
-      if (!rippleFrame && ripple > 0.02) {
-        rippleFrame = window.requestAnimationFrame(tickRipple)
-      }
-    }
-
-    updateProgress()
-    window.addEventListener('scroll', handleScroll, { passive: true })
-    window.addEventListener('resize', requestUpdate)
-    return () => {
-      observer.disconnect()
-      window.cancelAnimationFrame(frameId)
-      window.cancelAnimationFrame(rippleFrame)
-      window.removeEventListener('scroll', handleScroll)
-      window.removeEventListener('resize', requestUpdate)
-      resetRipple()
-      atlas.classList.remove('is-armed', 'is-revealed')
-    }
-  }, [prefersReducedMotion])
-
-  useEffect(() => {
-    if (prefersReducedMotion) return
-
-    const banner = document.querySelector<HTMLElement>('.aden-path-banner')
-    const track = document.querySelector<HTMLElement>('.aden-path-banner__track')
-    if (!banner || !track) return
-
-    // The route is one 1440px tile repeated end to end. A traveller moves along
-    // it at the same speed the tiles scroll, so it holds a fixed spot on screen
-    // while drawn lines trail behind it and scroll out of view on the left.
-    // Timing is driven purely by x, so lines meeting at a dot arrive together.
-    const tileWidth = 1440
-    const scrollSpeed = tileWidth / 32000 // px per ms
-    const travellerPosition = 0.72 // fraction of banner width
-    const tiles = Array.from(
-      track.querySelectorAll<SVGSVGElement>('.aden-path-banner__network'),
-    ).map((network) => ({
-      paths: Array.from(
-        network.querySelectorAll<SVGPathElement>('.aden-path-banner__route path'),
-      ).map((element) => {
-        const coords = (element.getAttribute('d') ?? '').match(/-?\d+(\.\d+)?/g)?.map(Number) ?? []
-        return { element, startX: coords[0] ?? 0, endX: coords[coords.length - 2] ?? 0 }
-      }),
-      stars: Array.from(
-        network.querySelectorAll<SVGGElement>('.aden-path-banner__star'),
-      ).map((element, index) => ({
-        halo: element.querySelector<SVGCircleElement>('.aden-path-banner__star-halo')!,
-        core: element.querySelector<SVGCircleElement>('.aden-path-banner__star-core')!,
-        x: PATH_BANNER_STARS[index][0],
-        // Stable per-star phase so lit stars twinkle out of step with each other.
-        phase: PATH_BANNER_STARS[index][0] * 0.037 + PATH_BANNER_STARS[index][1] * 0.61,
-      })),
-    }))
-
-    let bannerWidth = banner.clientWidth
-    const resizeObserver = new ResizeObserver(() => {
-      bannerWidth = banner.clientWidth
-    })
-    resizeObserver.observe(banner)
-
-    const smoothstep = (value: number) => {
-      const t = Math.max(0, Math.min(1, value))
-      return t * t * (3 - 2 * t)
-    }
-
-    let frameId = 0
-    const startedAt = performance.now()
-
-    function animatePathBanner(now: number) {
-      const scrolled = (now - startedAt) * scrollSpeed
-      const tileOffset = scrolled % tileWidth
-      const travellerX = tileOffset + bannerWidth * travellerPosition
-
-      track!.style.transform = `translate3d(${-tileOffset}px, 0, 0)`
-
-      const seconds = (now - startedAt) / 1000
-
-      tiles.forEach(({ paths, stars }, tileIndex) => {
-        const headX = travellerX - tileIndex * tileWidth
-
-        paths.forEach(({ element: path, startX, endX }) => {
-          const progress = Math.max(0, Math.min(1, (headX - startX) / (endX - startX)))
-
-          path.style.strokeDashoffset = `${100 - progress * 100}`
-          const settle = smoothstep((headX - endX) / 160)
-          path.style.opacity = progress > 0 ? `${0.95 - settle * 0.67}` : '0'
-        })
-
-        stars.forEach(({ halo, core, x, phase }) => {
-          // Distance the traveller has passed this star (negative = still ahead).
-          const sinceArrival = headX - x
-          const lit = smoothstep((sinceArrival + 30) / 60)
-          const shine = sinceArrival < 20
-            ? smoothstep((sinceArrival + 30) / 50)
-            : 1 - smoothstep((sinceArrival - 20) / 140)
-          const twinkle = lit * Math.sin(seconds * 0.9 + phase)
-
-          core.style.opacity = `${0.3 + lit * 0.6 + twinkle * 0.06}`
-          halo.style.opacity = `${lit * 0.35 + shine * 0.45 + twinkle * 0.05}`
-          halo.style.transform = `scale(${0.8 + shine * 0.35})`
-        })
-      })
-
-      frameId = window.requestAnimationFrame(animatePathBanner)
-    }
-
-    frameId = window.requestAnimationFrame(animatePathBanner)
-    return () => {
-      window.cancelAnimationFrame(frameId)
-      resizeObserver.disconnect()
-    }
-  }, [prefersReducedMotion])
 
   useEffect(() => {
     if (prefersReducedMotion) return
@@ -807,7 +555,7 @@ function AdenPage() {
     const pointerAngle =
       (Math.atan2(shineHorizontalPosition, -shineVerticalPosition) * 180) /
       Math.PI
-    const shineAngle = (pointerAngle + 540) % 360
+    const shineAngle = (pointerAngle + 360) % 360
     const shineOpacity =
       Math.min(
         1,
@@ -825,22 +573,21 @@ function AdenPage() {
     plate.style.setProperty('--aden-plate-shine-angle', `${shineAngle}deg`)
     plate.style.setProperty(
       '--aden-plate-shine-x',
-      `${((1 - shineHorizontalPosition) / 2) * 100}%`,
+      `${((1 + shineHorizontalPosition) / 2) * 100}%`,
     )
     plate.style.setProperty(
       '--aden-plate-shine-y',
-      `${((1 - shineVerticalPosition) / 2) * 100}%`,
+      `${((1 + shineVerticalPosition) / 2) * 100}%`,
     )
     plate.style.setProperty('--aden-plate-shine-opacity', `${shineOpacity}`)
   }
 
   function resetImagePlate(event: PointerEvent<HTMLElement>) {
+    // Leave the shine's position and angle in place so it fades out where the
+    // cursor left it, rather than snapping to the centre while fading.
     for (const property of [
       '--aden-plate-tilt-x',
       '--aden-plate-tilt-y',
-      '--aden-plate-shine-angle',
-      '--aden-plate-shine-x',
-      '--aden-plate-shine-y',
       '--aden-plate-shine-opacity',
     ]) {
       event.currentTarget.style.removeProperty(property)
@@ -848,7 +595,7 @@ function AdenPage() {
   }
 
   return (
-    <div className="aden-page">
+    <div className="aden-page" ref={pageRef}>
       <AdenLoadingOverlay />
       <main>
         <section
@@ -926,76 +673,7 @@ function AdenPage() {
           <span className="aden-hero__index" aria-hidden="true">I — VII</span>
         </section>
 
-        <div className="aden-path-banner" aria-hidden="true">
-          <div className="aden-path-banner__track">
-            {[0, 1, 2].map((copy) => (
-              <svg
-                key={copy}
-                className="aden-path-banner__network"
-                viewBox="0 0 1440 60"
-                focusable="false"
-              >
-                <g className="aden-path-banner__route">
-                  <g className="aden-path-banner__route-main">
-                    <path pathLength="100" d="M0 30 160 30" />
-                    <path pathLength="100" d="M160 30 310 30" />
-                    <path pathLength="100" d="M310 30 460 30" />
-                    <path pathLength="100" d="M460 30 610 30" />
-                    <path pathLength="100" d="M610 30 760 30" />
-                    <path pathLength="100" d="M760 30 910 30" />
-                    <path pathLength="100" d="M910 30 1060 30" />
-                    <path pathLength="100" d="M1060 30 1210 30" />
-                    <path pathLength="100" d="M1210 30 1440 30" />
-                  </g>
-                  <g className="aden-path-banner__route-branches">
-                    <path pathLength="100" d="M160 30 240 12" />
-                    <path pathLength="100" d="M240 12 380 12" />
-                    <path pathLength="100" d="M380 12 460 30" />
-                    <path pathLength="100" d="M160 30 250 48" />
-                    <path pathLength="100" d="M250 48 400 48" />
-                    <path pathLength="100" d="M400 48 560 48" />
-                    <path pathLength="100" d="M560 48 610 30" />
-                    <path pathLength="100" d="M610 30 690 12" />
-                    <path pathLength="100" d="M690 12 830 12" />
-                    <path pathLength="100" d="M830 12 910 30" />
-                    <path pathLength="100" d="M760 30 840 48" />
-                    <path pathLength="100" d="M840 48 1000 48" />
-                    <path pathLength="100" d="M1000 48 1060 30" />
-                    <path pathLength="100" d="M1060 30 1130 12" />
-                    <path pathLength="100" d="M1130 12 1300 12" />
-                    <path pathLength="100" d="M1300 12 1440 30" />
-                    <path pathLength="100" d="M1060 30 1140 48" />
-                    <path pathLength="100" d="M1140 48 1290 48" />
-                    <path pathLength="100" d="M1290 48 1440 30" />
-                  </g>
-                </g>
-                <defs>
-                  <radialGradient id={`aden-star-halo-${copy}`}>
-                    <stop offset="0%" stopColor="#e6e0d1" stopOpacity="0.7" />
-                    <stop offset="35%" stopColor="#d4bd90" stopOpacity="0.28" />
-                    <stop offset="100%" stopColor="#d4bd90" stopOpacity="0" />
-                  </radialGradient>
-                </defs>
-                <g className="aden-path-banner__dots">
-                  {PATH_BANNER_STARS.map(([x, y]) => (
-                    <g
-                      key={`${x}-${y}`}
-                      className="aden-path-banner__star"
-                      transform={`translate(${x} ${y})`}
-                    >
-                      <circle
-                        className="aden-path-banner__star-halo"
-                        r="6"
-                        fill={`url(#aden-star-halo-${copy})`}
-                      />
-                      <circle className="aden-path-banner__star-core" r="1.5" />
-                    </g>
-                  ))}
-                </g>
-              </svg>
-            ))}
-          </div>
-        </div>
+        <AdenPathBanner />
 
         <section
           className="aden-image-plate"
@@ -1034,67 +712,7 @@ function AdenPage() {
           </figure>
         </section>
 
-        <section
-          className="aden-atlas"
-          id="atlas"
-          aria-labelledby="aden-atlas-title"
-          ref={atlasRef}
-        >
-          <svg className="aden-atlas__filters" aria-hidden="true" focusable="false">
-            <filter
-              id="aden-atlas-ripple"
-              x="-5%"
-              y="-20%"
-              width="110%"
-              height="140%"
-              colorInterpolationFilters="sRGB"
-            >
-              <feTurbulence
-                className="aden-atlas__ripple-noise"
-                type="fractalNoise"
-                baseFrequency="0.004 0.05"
-                numOctaves="2"
-                seed="7"
-              />
-              <feDisplacementMap
-                className="aden-atlas__ripple-map"
-                in="SourceGraphic"
-                scale="0"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </svg>
-          <div className="aden-atlas__index">
-            <span>01</span>
-            <span>THE SHAPE OF ABSENCE</span>
-          </div>
-          <div className="aden-atlas__body">
-            <h2 id="aden-atlas-title">
-              <span className="aden-atlas__line">
-                <span>A civilization</span>
-              </span>
-              <span className="aden-atlas__line">
-                <em>without an end.</em>
-              </span>
-            </h2>
-            <div className="aden-atlas__note">
-              <p>
-                They raised their monuments before there were names for stone.
-                No road leads here. No map agrees on the way back.
-              </p>
-              <a href="#relics">
-                Read the fragments <span aria-hidden="true">↗</span>
-              </a>
-            </div>
-          </div>
-          <div className="aden-atlas__rule" aria-hidden="true">
-            <span />
-          </div>
-          <p className="aden-atlas__caption">
-            SOME PLACES DO NOT WANT TO BE FOUND.
-          </p>
-        </section>
+        <AdenAtlas />
 
         <section className="aden-relics" id="relics" aria-labelledby="aden-relics-title">
           <div className="aden-section-heading">

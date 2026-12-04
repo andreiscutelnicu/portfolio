@@ -290,14 +290,14 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-path-banner {
-      position: relative;
-    z-index: 1;
-    height: 60px;
-    overflow: hidden;
-    background: #1e2120;
-    box-shadow: inset 0 0 10px color(srgb 0 0 0 / 0.8);
-    border: solid color(srgb 1 1 1 / 0.18);
-    border-width: 1px 0;
+  position: relative;
+  z-index: 1;
+  height: 60px;
+  overflow: hidden;
+  background: #1e2120;
+  box-shadow: inset 0 0 10px color(srgb 0 0 0 / 0.8);
+  border: solid color(srgb 1 1 1 / 0.18);
+  border-width: 1px 0;
 }
 
 .aden-page .aden-path-banner__track {
@@ -1011,17 +1011,17 @@ body:has(.aden-page) {
   transition-delay: 0.7s;
 }
 
-.aden-page .aden-atlas.is-armed:not(.is-revealed) .aden-atlas__line > * {
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__line > * {
   transform: translateY(105%);
 }
 
-.aden-page .aden-atlas.is-armed:not(.is-revealed) .aden-atlas__note,
-.aden-page .aden-atlas.is-armed:not(.is-revealed) .aden-atlas__index {
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__note,
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__index {
   opacity: 0;
   transform: translateY(14px);
 }
 
-.aden-page .aden-atlas.is-armed:not(.is-revealed) .aden-atlas__caption {
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__caption {
   opacity: 0;
   letter-spacing: 0.42em;
 }
@@ -2652,7 +2652,6 @@ body:has(.aden-page) {
   }
 
   .aden-page .aden-path-banner__route path {
-    animation: none;
     opacity: 0.9;
     stroke-dashoffset: 0;
   }
@@ -2691,6 +2690,8 @@ body:has(.aden-page) {
  * page adds from JS when motion is allowed; IntersectionObserver then adds
  * .is-revealed to each [data-reveal] element as it enters the viewport.
  * Stagger comes from --aden-reveal-delay (set inline via revealDelay()).
+ * The Atlas section (data-reveal="atlas") choreographs its own children in
+ * the Atlas rules above.
  */
 .aden-page.is-reveal-armed [data-reveal] {
   --aden-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
