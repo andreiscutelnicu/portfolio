@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import DecodeText from './DecodeText.tsx'
+import RedlineAnatomy from './RedlineAnatomy.tsx'
 import RedlineHero from './RedlineHero.tsx'
 import './RedlinePage.css'
 
@@ -25,6 +26,7 @@ function RedlinePage() {
 
       <main>
         <RedlineHero />
+        <RedlineAnatomy />
       </main>
     </div>
   )

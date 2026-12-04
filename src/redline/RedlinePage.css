@@ -533,6 +533,414 @@ body:has(.redline-page) {
   color: var(--redline-white);
 }
 
+/* Shared section pieces --------------------------------------------------- */
+
+.redline-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 0;
+  font: 500 0.68rem/1 var(--redline-mono);
+  letter-spacing: 0.18em;
+}
+
+.redline-eyebrow span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  color: var(--redline-signal);
+}
+
+.redline-eyebrow span::after {
+  width: 2.5rem;
+  height: 1px;
+  background: currentColor;
+  content: '';
+}
+
+/* A line of display type that rises out of a mask once its section is visible. */
+.redline-reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-top: 0.04em;
+}
+
+.redline-reveal-line > span {
+  display: block;
+  translate: 0 105%;
+  transition: translate 1.1s var(--redline-ease);
+}
+
+.redline-reveal-line + .redline-reveal-line > span {
+  transition-delay: 0.08s;
+}
+
+.is-visible .redline-reveal-line > span {
+  translate: 0 0;
+}
+
+/* Anatomy ----------------------------------------------------------------- */
+
+.redline-anatomy {
+  --redline-ink: #090a0c;
+  --redline-ink-line: rgb(9 10 12 / 16%);
+  --redline-ink-muted: rgb(9 10 12 / 52%);
+  --redline-plate: #dcdcd7;
+  position: relative;
+  isolation: isolate;
+  padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter) clamp(6rem, 10vw, 9rem);
+  color: var(--redline-ink);
+  background: var(--redline-white);
+}
+
+/* The same six-column engineering grid as the hero, inked on paper. */
+.redline-anatomy::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 var(--redline-gutter);
+  background: linear-gradient(to right, rgb(9 10 12 / 7%) 1px, transparent 1px) 0 0 /
+    calc(100% / 6) 100%;
+  border-right: 1px solid rgb(9 10 12 / 7%);
+  content: '';
+}
+
+.redline-anatomy__header {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: end;
+  gap: 2.2rem var(--redline-gutter);
+}
+
+.redline-anatomy__header .redline-eyebrow {
+  grid-column: 1 / -1;
+}
+
+.redline-anatomy__title {
+  grid-column: 1 / span 8;
+  margin: 0;
+  font: 400 clamp(3.2rem, 8.2vw, 9.5rem)/0.88 var(--redline-display);
+  text-transform: uppercase;
+}
+
+.redline-anatomy__intro {
+  grid-column: 9 / -1;
+  max-width: 24rem;
+  margin: 0 0 0.6rem;
+  color: var(--redline-ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+  opacity: 0;
+  transition: opacity 1.2s ease 0.4s;
+}
+
+.is-visible .redline-anatomy__intro {
+  opacity: 1;
+}
+
+.redline-anatomy__explorer {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  align-items: start;
+  gap: clamp(2.5rem, 5vw, 6rem);
+  margin-top: clamp(4rem, 7vw, 7rem);
+}
+
+/* Figure plate -------------------------------------------------------------- */
+
+.redline-plate {
+  --mark: rgb(9 10 12 / 45%);
+  position: relative;
+  margin: 0;
+  background:
+    linear-gradient(var(--mark), var(--mark)) top left / 16px 1px,
+    linear-gradient(var(--mark), var(--mark)) top left / 1px 16px,
+    linear-gradient(var(--mark), var(--mark)) top right / 16px 1px,
+    linear-gradient(var(--mark), var(--mark)) top right / 1px 16px,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 16px 1px,
+    linear-gradient(var(--mark), var(--mark)) bottom left / 1px 16px,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 16px 1px,
+    linear-gradient(var(--mark), var(--mark)) bottom right / 1px 16px,
+    var(--redline-plate);
+  background-repeat: no-repeat;
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.3s var(--redline-ease) 0.2s;
+}
+
+.is-visible .redline-plate {
+  clip-path: inset(0);
+}
+
+.redline-plate__images {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 6 / 5;
+}
+
+/* Studio-white renders: multiply drops their backdrop into the plate tone.
+   Inset so the dimension lines and caption keep a clear margin, and
+   vignetted so a tightly cropped macro fades into the plate instead of
+   ending on a hard edge. */
+.redline-plate__images img {
+  position: absolute;
+  inset: 12% 10% 11%;
+  width: 80%;
+  height: 77%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  mask: radial-gradient(closest-side, black 72%, transparent);
+  opacity: 0;
+}
+
+.redline-plate__images img.is-previous {
+  z-index: 1;
+  opacity: 1;
+  animation: redline-plate-out 0.9s var(--redline-ease) both;
+}
+
+.redline-plate__images img.is-active {
+  z-index: 2;
+  opacity: 1;
+  animation: redline-plate-in 0.9s var(--redline-ease) both;
+}
+
+/* A red line rides the leading edge of each plate change. */
+.redline-plate__wipe {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  /* Travels the image's span (inset 10% each side) to stay on the clip edge. */
+  left: 90%;
+  width: 1px;
+  background: var(--redline-signal);
+  box-shadow: 0 0 12px rgb(200 16 32 / 70%);
+  animation:
+    redline-wipe 0.9s var(--redline-ease) both,
+    redline-wipe-fade 0.9s linear both;
+}
+
+.redline-plate__crosshair {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 26px;
+  height: 26px;
+  translate: -50% -50%;
+  background:
+    linear-gradient(var(--redline-signal), var(--redline-signal)) center / 100% 1px,
+    linear-gradient(var(--redline-signal), var(--redline-signal)) center / 1px 100%;
+  background-repeat: no-repeat;
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+.redline-plate__measure {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--redline-ink);
+  font: 500 0.6rem/1 var(--redline-mono);
+  letter-spacing: 0.14em;
+  pointer-events: none;
+}
+
+/* A dimension line with end ticks, the label sitting in a gap at its centre. */
+.redline-plate__measure--x {
+  top: 1.4rem;
+  right: 14%;
+  left: 14%;
+  height: 9px;
+  border-inline: 1px solid var(--redline-ink-muted);
+  background: linear-gradient(var(--redline-ink-muted), var(--redline-ink-muted)) center / 100% 1px
+    no-repeat;
+}
+
+.redline-plate__measure--x > span:last-child,
+.redline-plate__measure--y > span {
+  padding: 0 0.7rem;
+  background: var(--redline-plate);
+}
+
+.redline-plate__measure--y {
+  top: 18%;
+  bottom: 18%;
+  left: 1.4rem;
+  width: 9px;
+  border-block: 1px solid var(--redline-ink-muted);
+  background: linear-gradient(var(--redline-ink-muted), var(--redline-ink-muted)) center / 1px 100%
+    no-repeat;
+}
+
+.redline-plate__measure--y > span {
+  padding: 0.7rem 0;
+  writing-mode: vertical-rl;
+  rotate: 180deg;
+}
+
+.redline-plate__caption {
+  position: absolute;
+  bottom: 1.3rem;
+  left: 1.4rem;
+  display: flex;
+  gap: 1rem;
+  font: 500 0.64rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-plate__caption span:first-child {
+  color: var(--redline-signal);
+}
+
+/* Subsystem list ------------------------------------------------------------ */
+
+.redline-subsystems {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--redline-ink-line);
+  list-style: none;
+}
+
+.redline-subsystem {
+  position: relative;
+  border-top: 1px solid var(--redline-ink-line);
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 0.9s ease calc(0.5s + var(--index) * 0.1s),
+    translate 0.9s var(--redline-ease) calc(0.5s + var(--index) * 0.1s);
+}
+
+.is-visible .redline-subsystem {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Signal bar that marks the open subsystem. */
+.redline-subsystem::before {
+  position: absolute;
+  top: -1px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--redline-signal);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--redline-ease);
+}
+
+.redline-subsystem.is-active::before {
+  transform: scaleX(1);
+}
+
+.redline-subsystem__trigger {
+  display: grid;
+  grid-template-columns: 3rem 1fr auto;
+  align-items: center;
+  width: 100%;
+  padding: 1.6rem 0;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.redline-subsystem__trigger:focus-visible {
+  outline: 1px solid var(--redline-signal);
+  outline-offset: 4px;
+}
+
+.redline-subsystem__id {
+  color: var(--redline-ink-muted);
+  font: 500 0.7rem/1 var(--redline-mono);
+  letter-spacing: 0.14em;
+  transition: color 0.4s ease;
+}
+
+.redline-subsystem__name {
+  font: 400 clamp(1.7rem, 2.6vw, 2.6rem)/1 var(--redline-display);
+  text-transform: uppercase;
+  opacity: 0.38;
+  transition: opacity 0.4s ease;
+}
+
+.redline-subsystem__arrow {
+  font: 500 1rem/1 var(--redline-mono);
+  opacity: 0.38;
+  transition:
+    opacity 0.4s ease,
+    rotate 0.6s var(--redline-ease),
+    color 0.4s ease;
+}
+
+.redline-subsystem__trigger:hover .redline-subsystem__name,
+.redline-subsystem__trigger:hover .redline-subsystem__arrow,
+.redline-subsystem.is-active .redline-subsystem__name {
+  opacity: 1;
+}
+
+.redline-subsystem.is-active .redline-subsystem__id,
+.redline-subsystem.is-active .redline-subsystem__arrow {
+  color: var(--redline-signal);
+}
+
+.redline-subsystem.is-active .redline-subsystem__arrow {
+  opacity: 1;
+  rotate: 90deg;
+}
+
+/* Expands to its content height without measuring it in JS. */
+.redline-subsystem__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.7s var(--redline-ease);
+}
+
+.redline-subsystem.is-active .redline-subsystem__panel {
+  grid-template-rows: 1fr;
+}
+
+.redline-subsystem__panel > div {
+  overflow: hidden;
+  padding-left: 3rem;
+}
+
+.redline-subsystem__panel p {
+  max-width: 30rem;
+  margin: 0;
+  color: var(--redline-ink-muted);
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.redline-subsystem__specs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.6rem 0 1.9rem;
+}
+
+.redline-subsystem__specs div {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--redline-ink-line);
+}
+
+.redline-subsystem__specs dt {
+  margin-bottom: 0.55rem;
+  color: var(--redline-ink-muted);
+  font: 500 0.58rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-subsystem__specs dd {
+  margin: 0;
+  font: 500 1rem/1 var(--redline-mono);
+  letter-spacing: 0.04em;
+}
+
 /* Motion ------------------------------------------------------------------ */
 
 @keyframes redline-fade {
@@ -595,6 +1003,45 @@ body:has(.redline-page) {
   }
 }
 
+@keyframes redline-plate-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+    scale: 1.06;
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+/* The outgoing plate retracts on the exact complement of the incoming clip,
+   so the two never overlap (multiply would show both at once). */
+@keyframes redline-plate-out {
+  from {
+    clip-path: inset(0);
+  }
+
+  to {
+    clip-path: inset(0 100% 0 0);
+  }
+}
+
+@keyframes redline-wipe {
+  to {
+    left: 10%;
+  }
+}
+
+@keyframes redline-wipe-fade {
+  85% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
 @keyframes redline-draw {
   from {
     transform: scaleX(0);
@@ -650,6 +1097,19 @@ body:has(.redline-page) {
 
   .redline-hero__title {
     font-size: clamp(2.9rem, 15vw, 4.4rem);
+  }
+
+  .redline-anatomy__title,
+  .redline-anatomy__intro {
+    grid-column: 1 / -1;
+  }
+
+  .redline-anatomy__explorer {
+    grid-template-columns: 1fr;
+  }
+
+  .redline-subsystem__panel > div {
+    padding-left: 0;
   }
 }
 
