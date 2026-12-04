@@ -95,10 +95,12 @@ body:has(.aden-page) {
   bottom: -7%;
   width: min(52vw, 760px);
   height: 88%;
+  translate: var(--aden-distant-x, 0px) var(--aden-distant-y, 0px);
   opacity: 0.58;
   background: url('/NzsvaDQB6Pai3QjeHTScja.jpg') center 18% / cover no-repeat;
   filter: grayscale(0.8) sepia(0.4) brightness(0.62) contrast(1.08);
   mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 78%, transparent 100%);
+  transition: translate 850ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .aden-page .aden-hero__portal {
@@ -111,11 +113,13 @@ body:has(.aden-page) {
   border: clamp(24px, 4vw, 64px) solid rgb(173 162 135 / 38%);
   border-bottom: 0;
   border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  translate: var(--aden-mid-x, 0px) var(--aden-mid-y, 0px);
   box-shadow:
     inset 18px 0 24px rgb(226 214 185 / 11%),
     14px 0 26px rgb(18 22 21 / 24%),
     0 0 80px rgb(185 167 130 / 10%);
   opacity: 0.72;
+  transition: translate 650ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .aden-page .aden-hero__portal::before {
@@ -143,10 +147,12 @@ body:has(.aden-page) {
   bottom: -4%;
   width: clamp(54px, 8vw, 130px);
   height: 55%;
+  translate: var(--aden-near-x, 0px) var(--aden-near-y, 0px);
   background:
     linear-gradient(90deg, rgb(224 210 180 / 22%), transparent 14% 75%, rgb(14 18 17 / 34%)),
     linear-gradient(180deg, #716f61, #444943 82%);
   box-shadow: inset 0 0 0 1px rgb(221 211 188 / 16%);
+  transition: translate 500ms cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 .aden-page .aden-hero__monolith::before {
@@ -178,10 +184,26 @@ body:has(.aden-page) {
   right: -10%;
   left: -10%;
   height: 18%;
+  translate: var(--aden-mid-x, 0px) var(--aden-mid-y, 0px);
   opacity: 0.28;
   background: linear-gradient(180deg, transparent, rgb(187 192 179 / 44%), transparent);
   filter: blur(22px);
   pointer-events: none;
+  transition: translate 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.aden-page .aden-hero__cursor-light {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 340px 260px at var(--aden-light-x, 64%) var(--aden-light-y, 42%),
+    rgb(204 183 146 / 18%),
+    transparent 78%
+  );
+  opacity: var(--aden-light-opacity, 0);
+  pointer-events: none;
+  transition: opacity 400ms ease;
 }
 
 .aden-page .aden-hero__mist--low {
@@ -406,6 +428,135 @@ body:has(.aden-page) {
   bottom: 6rem;
   color: rgb(230 224 209 / 55%);
   writing-mode: vertical-rl;
+}
+
+.aden-page .aden-image-plate {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  padding: clamp(6rem, 10vw, 10rem) clamp(1.5rem, 12vw, 12rem) clamp(15rem, 23vw, 22rem);
+  border-top: 1px solid rgb(230 224 209 / 12%);
+  color: var(--aden-paper);
+  background:
+    radial-gradient(ellipse at 72% 24%, rgb(119 132 138 / 10%), transparent 48%),
+    var(--aden-night);
+}
+
+.aden-page .aden-image-plate__copy {
+  max-width: 390px;
+}
+
+.aden-page .aden-image-plate__copy h2 {
+  margin: 1.6rem 0 1.2rem;
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+
+.aden-page .aden-image-plate__copy h2 em {
+  color: #b6b9aa;
+  font-weight: 400;
+}
+
+.aden-page .aden-image-plate__copy > p:last-child {
+  max-width: 310px;
+  margin: 0;
+  color: rgb(230 224 209 / 68%);
+  font: 400 0.9rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-image-plate__figure {
+  width: 100%;
+  max-width: 900px;
+  margin: 0;
+  justify-self: end;
+}
+
+.aden-page .aden-image-plate__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: rgb(230 224 209 / 56%);
+  font: 700 0.56rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.aden-page .aden-image-plate__reflection {
+  --reflection-opacity: 0.42;
+  --reflection-background: var(--aden-night);
+  --reflection-fade-start: 8%;
+  --reflection-fade-end: 76%;
+  --reflection-blur: 0.8px;
+  --reflection-gap: 0.35rem;
+  --reflection-horizontal-bleed: 32px;
+  --reflection-vertical-bleed: 18px;
+}
+
+.aden-page .aden-image-plate__reflection .reflection-effect__mirror-content {
+  transform: perspective(1100px) rotateX(8deg) scaleX(1.025) scaleY(-1.02);
+}
+
+.aden-page .aden-image-plate__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(198 202 190 / 42%);
+  padding: clamp(0.35rem, 0.8vw, 0.7rem);
+  background: rgb(230 224 209 / 3%);
+  box-shadow: 0 28px 72px rgb(0 0 0 / 24%);
+  transform:
+    perspective(1000px)
+    rotateX(var(--aden-plate-tilt-x, 0deg))
+    rotateY(var(--aden-plate-tilt-y, 0deg));
+  transition: transform 180ms ease-out;
+}
+
+.aden-page .aden-image-plate__frame::before,
+.aden-page .aden-image-plate__frame::after {
+  position: absolute;
+  z-index: 1;
+  content: '';
+  pointer-events: none;
+  opacity: var(--aden-plate-shine-opacity, 0);
+  transition: opacity 180ms ease-out;
+}
+
+.aden-page .aden-image-plate__frame::before {
+  inset: 0;
+  background: radial-gradient(
+    ellipse 45% 48% at var(--aden-plate-shine-x, 50%) var(--aden-plate-shine-y, 50%),
+    rgb(84 255 228 / 52%),
+    rgb(91 218 213 / 22%) 38%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.aden-page .aden-image-plate__frame::after {
+  z-index: 2;
+  inset: 0;
+  border: 2px solid transparent;
+  border-image: conic-gradient(
+    from calc(var(--aden-plate-shine-angle, 0deg) - 45deg),
+    transparent 0deg 8deg,
+    rgb(56 231 211 / 54%) 22deg,
+    rgb(126 255 238 / 100%) 38deg,
+    rgb(56 231 211 / 78%) 56deg,
+    transparent 82deg 360deg
+  ) 1;
+  filter: drop-shadow(0 0 7px rgb(56 231 211 / 75%));
+}
+
+.aden-page .aden-image-plate__frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: grayscale(0.45) sepia(0.14) brightness(0.82) contrast(1.08);
 }
 
 .aden-page .aden-atlas {
@@ -1479,62 +1630,63 @@ body:has(.aden-page) {
   text-transform: uppercase;
 }
 
-.aden-page .aden-workshop {
+.aden-page .aden-epilogue {
   position: relative;
   isolation: isolate;
   overflow: hidden;
   padding: clamp(5rem, 9vw, 9rem) clamp(1.5rem, 8vw, 8rem);
-  color: #f0e4d5;
-  background: #a36148;
+  border-top: 1px solid rgb(60 62 56 / 16%);
+  color: var(--aden-ink);
+  background: var(--aden-limestone);
 }
 
-.aden-page .aden-workshop::before {
+.aden-page .aden-epilogue::before {
   position: absolute;
   z-index: 0;
   right: -0.08em;
   bottom: -0.22em;
-  color: rgb(39 41 37 / 8%);
-  content: 'WORK';
-  font: 800 clamp(18rem, 39vw, 43rem)/0.7 system-ui, sans-serif;
-  letter-spacing: -0.11em;
+  color: rgb(116 119 104 / 7%);
+  content: 'VI';
+  font: 400 clamp(18rem, 39vw, 43rem)/0.7 'Viaoda Libre', Georgia, serif;
+  letter-spacing: -0.08em;
   pointer-events: none;
 }
 
-.aden-page .aden-workshop__meta,
-.aden-page .aden-workshop__statement,
-.aden-page .aden-workshop__steps,
-.aden-page .aden-workshop__footer {
+.aden-page .aden-epilogue__meta,
+.aden-page .aden-epilogue__statement,
+.aden-page .aden-epilogue__steps,
+.aden-page .aden-epilogue__footer {
   position: relative;
   z-index: 1;
 }
 
-.aden-page .aden-workshop__meta,
-.aden-page .aden-workshop__footer {
+.aden-page .aden-epilogue__meta,
+.aden-page .aden-epilogue__footer {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
 }
 
-.aden-page .aden-workshop__meta p,
-.aden-page .aden-workshop__aside,
-.aden-page .aden-workshop__steps li > span,
-.aden-page .aden-workshop__footer p {
+.aden-page .aden-epilogue__meta p,
+.aden-page .aden-epilogue__aside,
+.aden-page .aden-epilogue__steps li > span,
+.aden-page .aden-epilogue__footer p {
   margin: 0;
   font: 700 0.56rem/1.4 system-ui, sans-serif;
   letter-spacing: 0.16em;
 }
 
-.aden-page .aden-workshop__meta p:last-child {
-  color: rgb(240 228 213 / 68%);
+.aden-page .aden-epilogue__meta p:last-child {
+  color: rgb(41 43 40 / 62%);
 }
 
-.aden-page .aden-workshop__meta p span {
+.aden-page .aden-epilogue__meta p span {
   padding-inline: 0.35rem;
-  color: #342f29;
+  color: var(--aden-olive);
 }
 
-.aden-page .aden-workshop__statement {
+.aden-page .aden-epilogue__statement {
   display: grid;
   grid-template-columns: minmax(0, 1.3fr) minmax(230px, 0.7fr);
   align-items: end;
@@ -1542,107 +1694,110 @@ body:has(.aden-page) {
   margin: clamp(4rem, 8vw, 8rem) 0 clamp(3rem, 6vw, 6rem);
 }
 
-.aden-page .aden-workshop__statement h2 {
+.aden-page .aden-epilogue__statement h2 {
   margin: 0;
-  color: #f0e4d5;
-  font: 800 clamp(4.5rem, 11vw, 10rem)/0.76 system-ui, sans-serif;
-  letter-spacing: -0.1em;
-  text-transform: uppercase;
+  color: var(--aden-ink);
+  font: 400 clamp(3rem, 7vw, 7rem)/0.9 'Viaoda Libre', Georgia, serif;
+  letter-spacing: -0.045em;
 }
 
-.aden-page .aden-workshop__statement h2 em {
-  color: #292d29;
-  font-style: normal;
+.aden-page .aden-epilogue__statement h2 em {
+  color: var(--aden-olive);
 }
 
-.aden-page .aden-workshop__aside {
+.aden-page .aden-epilogue__aside {
   margin-bottom: 0.9rem;
-  color: #302f2a;
+  color: var(--aden-ochre);
 }
 
-.aden-page .aden-workshop__intro {
+.aden-page .aden-epilogue__intro {
   max-width: 430px;
   margin: 0;
-  color: rgb(240 228 213 / 82%);
+  color: #686a62;
   font: 400 0.94rem/1.85 system-ui, sans-serif;
 }
 
-.aden-page .aden-workshop__steps {
+.aden-page .aden-epilogue__steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
   padding: 0;
-  border-top: 1px solid rgb(240 228 213 / 35%);
+  border-top: 1px solid rgb(60 62 56 / 24%);
   list-style: none;
 }
 
-.aden-page .aden-workshop__steps li {
+.aden-page .aden-epilogue__steps li {
   min-width: 0;
   padding: 1.3rem clamp(1rem, 2.5vw, 2.5rem) 0 0;
 }
 
-.aden-page .aden-workshop__steps li + li {
+.aden-page .aden-epilogue__steps li + li {
   padding-left: clamp(1rem, 2.5vw, 2.5rem);
-  border-left: 1px solid rgb(240 228 213 / 25%);
+  border-left: 1px solid rgb(60 62 56 / 18%);
 }
 
-.aden-page .aden-workshop__steps li > span {
-  color: #342f29;
+.aden-page .aden-epilogue__steps li > span {
+  color: var(--aden-ochre);
   font-size: 0.5rem;
 }
 
-.aden-page .aden-workshop__steps h3 {
+.aden-page .aden-epilogue__steps h3 {
   margin: 1.2rem 0 0.55rem;
-  color: #f0e4d5;
+  color: var(--aden-ink);
   font-size: clamp(1.65rem, 2.2vw, 2.5rem);
   font-weight: 400;
 }
 
-.aden-page .aden-workshop__steps p {
+.aden-page .aden-epilogue__steps p {
   max-width: 290px;
   margin: 0;
-  color: rgb(240 228 213 / 75%);
+  color: #686a62;
   font: 400 0.82rem/1.7 system-ui, sans-serif;
 }
 
-.aden-page .aden-workshop__footer {
+.aden-page .aden-epilogue__footer {
   margin-top: clamp(3rem, 6vw, 6rem);
   padding-top: 1.4rem;
-  border-top: 1px solid rgb(240 228 213 / 35%);
+  border-top: 1px solid rgb(60 62 56 / 24%);
 }
 
-.aden-page .aden-workshop__footer p {
-  color: rgb(240 228 213 / 72%);
+.aden-page .aden-epilogue__footer p {
+  color: var(--aden-muted);
 }
 
-.aden-page .aden-workshop__footer p span {
-  color: #302f2a;
+.aden-page .aden-epilogue__footer p span {
+  color: var(--aden-olive);
 }
 
-.aden-page .aden-workshop__footer a {
+.aden-page .aden-epilogue__footer a {
   display: inline-flex;
   min-height: 54px;
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
   padding: 0.9rem 1.1rem;
-  color: #f0e4d5;
-  background: #292d29;
+  border: 1px solid rgb(41 43 40 / 42%);
+  color: var(--aden-ink);
+  background: transparent;
   font: 700 0.6rem/1.3 system-ui, sans-serif;
   letter-spacing: 0.13em;
   text-transform: uppercase;
   transition:
+    border-color 200ms ease,
+    color 200ms ease,
     background-color 200ms ease,
     transform 200ms ease;
 }
 
-.aden-page .aden-workshop__footer a:hover {
-  background: #3a4039;
+.aden-page .aden-epilogue__footer a:hover {
+  border-color: var(--aden-night);
+  color: var(--aden-paper);
+  background: var(--aden-night);
   transform: translateY(-2px);
 }
 
-.aden-page .aden-workshop__footer a span {
-  color: #d9bd92;
+.aden-page .aden-epilogue__footer a span {
+  color: var(--aden-ochre);
   font-size: 1rem;
 }
 
@@ -1734,6 +1889,20 @@ body:has(.aden-page) {
     display: none;
   }
 
+  .aden-page .aden-image-plate {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 6rem clamp(1.5rem, 8vw, 4rem) 15rem;
+  }
+
+  .aden-page .aden-image-plate__copy {
+    max-width: 480px;
+  }
+
+  .aden-page .aden-image-plate__figure {
+    max-width: none;
+  }
+
   .aden-page .aden-atlas {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1806,41 +1975,41 @@ body:has(.aden-page) {
     gap: 3rem;
   }
 
-  .aden-page .aden-workshop__statement {
+  .aden-page .aden-epilogue__statement {
     grid-template-columns: 1fr;
     gap: 2.5rem;
     margin-block: 4rem;
   }
 
-  .aden-page .aden-workshop__statement h2 {
-    font-size: clamp(4.5rem, 13vw, 7.5rem);
+  .aden-page .aden-epilogue__statement h2 {
+    font-size: clamp(3.5rem, 12vw, 6.3rem);
   }
 
-  .aden-page .aden-workshop__steps {
+  .aden-page .aden-epilogue__steps {
     grid-template-columns: 1fr;
   }
 
-  .aden-page .aden-workshop__steps li,
-  .aden-page .aden-workshop__steps li + li {
+  .aden-page .aden-epilogue__steps li,
+  .aden-page .aden-epilogue__steps li + li {
     display: grid;
     grid-template-columns: 110px minmax(0, 1fr);
     gap: 0 1rem;
     padding: 1.2rem 0;
     border-left: 0;
-    border-bottom: 1px solid rgb(240 228 213 / 25%);
+    border-bottom: 1px solid rgb(60 62 56 / 18%);
   }
 
-  .aden-page .aden-workshop__steps li > span {
+  .aden-page .aden-epilogue__steps li > span {
     grid-column: 1;
     grid-row: 1 / span 2;
   }
 
-  .aden-page .aden-workshop__steps h3 {
+  .aden-page .aden-epilogue__steps h3 {
     grid-column: 2;
     margin: 0 0 0.4rem;
   }
 
-  .aden-page .aden-workshop__steps p {
+  .aden-page .aden-epilogue__steps p {
     grid-column: 2;
   }
 
@@ -1945,15 +2114,15 @@ body:has(.aden-page) {
     padding-inline: 1.5rem;
   }
 
-  .aden-page .aden-workshop {
+  .aden-page .aden-epilogue {
     padding-inline: 1.5rem;
   }
 
-  .aden-page .aden-workshop__statement h2 {
-    font-size: clamp(4rem, 17vw, 6.6rem);
+  .aden-page .aden-epilogue__statement h2 {
+    font-size: clamp(3.2rem, 15vw, 4.6rem);
   }
 
-  .aden-page .aden-workshop__footer {
+  .aden-page .aden-epilogue__footer {
     align-items: flex-start;
     flex-direction: column;
   }
@@ -2046,5 +2215,25 @@ body:has(.aden-page) {
   .aden-page .aden-observatory__constellation circle {
     opacity: 1;
     transform: none;
+  }
+
+  .aden-page .aden-hero__photo,
+  .aden-page .aden-hero__portal,
+  .aden-page .aden-hero__monolith,
+  .aden-page .aden-hero__mist {
+    translate: 0 0;
+  }
+
+  .aden-page .aden-hero__cursor-light {
+    display: none;
+  }
+
+  .aden-page .aden-image-plate__frame {
+    transform: none;
+  }
+
+  .aden-page .aden-image-plate__frame::before,
+  .aden-page .aden-image-plate__frame::after {
+    opacity: 0;
   }
 }

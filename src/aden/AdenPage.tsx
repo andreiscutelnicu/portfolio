@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import ReflectionEffect from '../ReflectionEffect.tsx'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
 
@@ -318,10 +319,130 @@ function AdenPage() {
     }
   }
 
+  function moveHero(event: PointerEvent<HTMLElement>) {
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return
+
+    const hero = event.currentTarget
+    const bounds = hero.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+
+    const x = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - bounds.left) / bounds.width - 0.5) * 2),
+    )
+    const y = Math.max(
+      -1,
+      Math.min(1, ((event.clientY - bounds.top) / bounds.height - 0.5) * 2),
+    )
+
+    hero.style.setProperty(
+      '--aden-light-x',
+      `${((event.clientX - bounds.left) / bounds.width) * 100}%`,
+    )
+    hero.style.setProperty(
+      '--aden-light-y',
+      `${((event.clientY - bounds.top) / bounds.height) * 100}%`,
+    )
+    hero.style.setProperty('--aden-light-opacity', '1')
+    hero.style.setProperty('--aden-distant-x', `${-x * 8}px`)
+    hero.style.setProperty('--aden-distant-y', `${-y * 5}px`)
+    hero.style.setProperty('--aden-mid-x', `${-x * 14}px`)
+    hero.style.setProperty('--aden-mid-y', `${-y * 9}px`)
+    hero.style.setProperty('--aden-near-x', `${-x * 20}px`)
+    hero.style.setProperty('--aden-near-y', `${-y * 13}px`)
+  }
+
+  function resetHero(event: PointerEvent<HTMLElement>) {
+    const hero = event.currentTarget
+    hero.style.setProperty('--aden-light-opacity', '0')
+    for (const property of [
+      '--aden-light-x',
+      '--aden-light-y',
+      '--aden-distant-x',
+      '--aden-distant-y',
+      '--aden-mid-x',
+      '--aden-mid-y',
+      '--aden-near-x',
+      '--aden-near-y',
+    ]) {
+      hero.style.removeProperty(property)
+    }
+  }
+
+  function moveImagePlate(event: PointerEvent<HTMLElement>) {
+    if (prefersReducedMotion || event.pointerType !== 'mouse') return
+
+    const plate = event.currentTarget
+    const bounds = plate.getBoundingClientRect()
+    if (!bounds.width || !bounds.height) return
+
+    const frame = plate.querySelector('.aden-image-plate__frame')
+    const frameBounds = frame?.getBoundingClientRect()
+    if (!frameBounds?.width || !frameBounds.height) return
+
+    const horizontalPosition = ((event.clientX - bounds.left) / bounds.width) * 2 - 1
+    const verticalPosition = ((event.clientY - bounds.top) / bounds.height) * 2 - 1
+    const shineHorizontalPosition = Math.max(
+      -1,
+      Math.min(1, ((event.clientX - frameBounds.left) / frameBounds.width) * 2 - 1),
+    )
+    const shineVerticalPosition = Math.max(
+      -1,
+      Math.min(1, ((event.clientY - frameBounds.top) / frameBounds.height) * 2 - 1),
+    )
+    const pointerAngle =
+      (Math.atan2(shineHorizontalPosition, -shineVerticalPosition) * 180) /
+      Math.PI
+    const shineAngle = (pointerAngle + 540) % 360
+    const shineOpacity =
+      Math.min(
+        1,
+        Math.hypot(shineHorizontalPosition, shineVerticalPosition),
+      ) * 0.85
+
+    plate.style.setProperty(
+      '--aden-plate-tilt-x',
+      `${-verticalPosition * 6}deg`,
+    )
+    plate.style.setProperty(
+      '--aden-plate-tilt-y',
+      `${horizontalPosition * 6}deg`,
+    )
+    plate.style.setProperty('--aden-plate-shine-angle', `${shineAngle}deg`)
+    plate.style.setProperty(
+      '--aden-plate-shine-x',
+      `${((1 - shineHorizontalPosition) / 2) * 100}%`,
+    )
+    plate.style.setProperty(
+      '--aden-plate-shine-y',
+      `${((1 - shineVerticalPosition) / 2) * 100}%`,
+    )
+    plate.style.setProperty('--aden-plate-shine-opacity', `${shineOpacity}`)
+  }
+
+  function resetImagePlate(event: PointerEvent<HTMLElement>) {
+    for (const property of [
+      '--aden-plate-tilt-x',
+      '--aden-plate-tilt-y',
+      '--aden-plate-shine-angle',
+      '--aden-plate-shine-x',
+      '--aden-plate-shine-y',
+      '--aden-plate-shine-opacity',
+    ]) {
+      event.currentTarget.style.removeProperty(property)
+    }
+  }
+
   return (
     <div className="aden-page">
       <main>
-        <section className="aden-hero" id="aden-top" aria-labelledby="aden-title">
+        <section
+          className="aden-hero"
+          id="aden-top"
+          aria-labelledby="aden-title"
+          onPointerMove={moveHero}
+          onPointerLeave={resetHero}
+        >
           <div className="aden-hero__landscape" aria-hidden="true">
             <div className="aden-hero__photo" />
             <div className="aden-hero__portal">
@@ -331,6 +452,7 @@ function AdenPage() {
             <div className="aden-hero__monolith aden-hero__monolith--right" />
             <div className="aden-hero__mist aden-hero__mist--low" />
             <div className="aden-hero__mist aden-hero__mist--high" />
+            <span className="aden-hero__cursor-light" />
           </div>
 
           <header className="aden-header">
@@ -348,8 +470,8 @@ function AdenPage() {
               <a href="#observatory">Observatory</a>
               <a href="#dispatch">Field notes</a>
             </nav>
-            <a className="aden-header__link" href="#collaborate">
-              Work with me <span aria-hidden="true">↗</span>
+            <a className="aden-header__link" href="#aden-epilogue">
+              The epilogue <span aria-hidden="true">↗</span>
             </a>
           </header>
 
@@ -369,7 +491,7 @@ function AdenPage() {
               Beyond the last marked road, stone remembers what history
               abandoned.
             </p>
-            <a className="aden-button" href="#atlas">
+            <a className="aden-button" href="#aden-image-plate">
               <span>Follow the silence</span>
               <span aria-hidden="true">↓</span>
             </a>
@@ -382,9 +504,46 @@ function AdenPage() {
           <div className="aden-hero__bottom">
             <span>AN UNFINISHED ATLAS</span>
             <span>THE AGE OF KINGS HAS PASSED</span>
-            <a href="#atlas">Scroll to wander <span aria-hidden="true">↓</span></a>
+            <a href="#aden-image-plate">
+              Scroll to wander <span aria-hidden="true">↓</span>
+            </a>
           </div>
           <span className="aden-hero__index" aria-hidden="true">I — VII</span>
+        </section>
+
+        <section
+          className="aden-image-plate"
+          id="aden-image-plate"
+          aria-labelledby="aden-image-plate-title"
+        >
+          <div className="aden-image-plate__copy">
+            <p className="aden-eyebrow">FIELD STUDY / THE FLOODPLAIN</p>
+            <h2 id="aden-image-plate-title">
+              A bridge built to <em>outlast the river.</em>
+            </h2>
+            <p>
+              Water threads the old road and vanishes beneath the stonework.
+            </p>
+          </div>
+          <figure
+            className="aden-image-plate__figure"
+            onPointerMove={moveImagePlate}
+            onPointerLeave={resetImagePlate}
+          >
+            <figcaption className="aden-image-plate__caption">
+              <span>THE OLD CAUSEWAY</span>
+              <span>AFTER THE LAST RAIN</span>
+            </figcaption>
+            <ReflectionEffect className="aden-image-plate__reflection">
+              <div className="aden-image-plate__frame">
+                <img
+                  src="/f136d24b153cdbb68ccd78983ec4d5f3.jpg"
+                  alt="An ancient stone causeway crossing a green, mist-filled ravine."
+                  loading="lazy"
+                />
+              </div>
+            </ReflectionEffect>
+          </figure>
         </section>
 
         <section className="aden-atlas" id="atlas" aria-labelledby="aden-atlas-title">
@@ -638,52 +797,52 @@ function AdenPage() {
         </section>
 
         <section
-          className="aden-workshop"
-          id="collaborate"
-          aria-labelledby="aden-workshop-title"
+          className="aden-epilogue"
+          id="aden-epilogue"
+          aria-labelledby="aden-epilogue-title"
         >
-          <div className="aden-workshop__meta">
-            <p>06 / THE PRACTICE</p>
-            <p>DESIGN <span aria-hidden="true">/</span> CODE <span aria-hidden="true">/</span> CURIOSITY</p>
+          <div className="aden-epilogue__meta">
+            <p>06 / THE FINAL RECORD</p>
+            <p>NO ROAD BEYOND THE RIVER</p>
           </div>
-          <div className="aden-workshop__statement">
-            <h2 id="aden-workshop-title">
-              Make it
+          <div className="aden-epilogue__statement">
+            <h2 id="aden-epilogue-title">
+              When the last light
               <br />
-              <em>matter.</em>
+              <em>went out.</em>
             </h2>
             <div>
-              <p className="aden-workshop__aside">FOR THE NEXT BRAVE IDEA</p>
-              <p className="aden-workshop__intro">
-                I pair clear visual direction with careful frontend craft to
-                make digital experiences people remember.
+              <p className="aden-epilogue__aside">A FRAGMENT FROM THE FINAL PAGE</p>
+              <p className="aden-epilogue__intro">
+                By morning, the causeway had vanished beneath the river. No
+                footprints crossed the far bank.
               </p>
             </div>
           </div>
 
-          <ol className="aden-workshop__steps">
+          <ol className="aden-epilogue__steps">
             <li>
-              <span>01 / DISCOVER</span>
-              <h3>Find the signal.</h3>
-              <p>A sharp idea, a clear purpose, and a point of view.</p>
+              <span>01 / THE LAST WATCH</span>
+              <h3>One lamp stayed lit.</h3>
+              <p>It burned atop the western tower long after the streets below fell silent.</p>
             </li>
             <li>
-              <span>02 / DESIGN</span>
-              <h3>Give it shape.</h3>
-              <p>A visual language and interactions that feel effortless.</p>
+              <span>02 / THE CROSSING</span>
+              <h3>The river took the road.</h3>
+              <p>By dawn, water covered the causeway, though the rain had stopped at midnight.</p>
             </li>
             <li>
-              <span>03 / BUILD</span>
-              <h3>Make it real.</h3>
-              <p>Thoughtful frontend that turns direction into detail.</p>
+              <span>03 / THE BLANK PAGE</span>
+              <h3>No name survived.</h3>
+              <p>Every map kept the river. None could place the city beyond it.</p>
             </li>
           </ol>
 
-          <div className="aden-workshop__footer">
-            <p>HAVE SOMETHING IN MIND? <span>I&apos;D LIKE TO HEAR IT.</span></p>
-            <a href="/#contact">
-              Let&apos;s make it matter
-              <span aria-hidden="true">↗</span>
+          <div className="aden-epilogue__footer">
+            <p>THE LAST ENTRY <span>NO NAME REMAINED.</span></p>
+            <a href="#aden-top">
+              Return to the first mark
+              <span aria-hidden="true">↑</span>
             </a>
           </div>
         </section>
