@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 import ReflectionEffect from '../ReflectionEffect.tsx'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
@@ -118,6 +118,11 @@ const PATH_BANNER_STARS = [
   [1140, 48],
   [1290, 48],
 ] as const
+
+/** Stagger for elements revealed on scroll (see the data-reveal effect). */
+function revealDelay(seconds: number) {
+  return { '--aden-reveal-delay': `${seconds}s` } as CSSProperties
+}
 
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
@@ -482,6 +487,45 @@ function AdenPage() {
   useEffect(() => {
     document.title = 'Aden — Atlas of a Forgotten World'
   }, [])
+
+  useEffect(() => {
+    const page = document.querySelector<HTMLElement>('.aden-page')
+    if (!page || prefersReducedMotion) return
+
+    // Elements start hidden only once this class is present, so without JS or
+    // with reduced motion everything simply renders in place.
+    page.classList.add('is-reveal-armed')
+
+    // IntersectionObserver honours an element's own clip-path, and plates start
+    // fully clipped, so they would never register as visible. Watch their
+    // (unclipped) parent instead and reveal the plate when it enters.
+    const revealTargets = new Map<Element, Element[]>()
+    page.querySelectorAll<HTMLElement>('[data-reveal]').forEach((element) => {
+      const watched = element.dataset.reveal === 'plate' && element.parentElement
+        ? element.parentElement
+        : element
+      revealTargets.set(watched, [...(revealTargets.get(watched) ?? []), element])
+    })
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return
+          revealTargets.get(entry.target)?.forEach((element) => {
+            element.classList.add('is-revealed')
+          })
+          observer.unobserve(entry.target)
+        })
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -8% 0px' },
+    )
+    revealTargets.forEach((_, watched) => observer.observe(watched))
+
+    return () => {
+      observer.disconnect()
+      page.classList.remove('is-reveal-armed')
+    }
+  }, [prefersReducedMotion])
 
   useEffect(() => {
     const atlas = atlasRef.current
@@ -958,7 +1002,7 @@ function AdenPage() {
           id="aden-image-plate"
           aria-labelledby="aden-image-plate-title"
         >
-          <div className="aden-image-plate__copy">
+          <div className="aden-image-plate__copy" data-reveal="mist">
             <p className="aden-eyebrow">FIELD STUDY / THE FLOODPLAIN</p>
             <h2 id="aden-image-plate-title">
               A bridge built to <em>outlast the river.</em>
@@ -969,6 +1013,8 @@ function AdenPage() {
           </div>
           <figure
             className="aden-image-plate__figure"
+            data-reveal="mist"
+            style={revealDelay(0.2)}
             onPointerMove={moveImagePlate}
             onPointerLeave={resetImagePlate}
           >
@@ -1052,20 +1098,22 @@ function AdenPage() {
 
         <section className="aden-relics" id="relics" aria-labelledby="aden-relics-title">
           <div className="aden-section-heading">
-            <div>
+            <div data-reveal="mist">
               <p className="aden-eyebrow">02 / Places that remain</p>
               <h2 id="aden-relics-title">Relics of the <em>unremembered.</em></h2>
             </div>
-            <p>
+            <p data-reveal="mist" style={revealDelay(0.2)}>
               Three traces from a country that no longer appears on any
               living map.
             </p>
           </div>
 
           <div className="aden-sites">
-            {sites.map((site) => (
+            {sites.map((site, index) => (
               <a
                 className={`aden-site ${site.className}`}
+                data-reveal="plate"
+                style={revealDelay(index * 0.18)}
                 href="#dispatch"
                 key={site.number}
                 onPointerMove={moveCard}
@@ -1095,7 +1143,7 @@ function AdenPage() {
           aria-labelledby="aden-journal-title"
         >
           <div className="aden-journal__header">
-            <div>
+            <div data-reveal="mist">
               <p className="aden-eyebrow">03 / The written record</p>
               <h2 id="aden-journal-title">
                 Fragments from
@@ -1103,7 +1151,7 @@ function AdenPage() {
                 <em>a vanished age.</em>
               </h2>
             </div>
-            <p>
+            <p data-reveal="mist" style={revealDelay(0.2)}>
               Field notes, half-kept histories, and the things that survived
               their authors.
             </p>
@@ -1113,9 +1161,15 @@ function AdenPage() {
             {chronicles.map((entry, index) => (
               <article
                 className="aden-journal__entry"
+                data-reveal="line"
                 key={entry.number}
               >
-                <div className="aden-journal__copy">
+                <div className="aden-journal__copy" data-reveal="mist">
+                  {/* Anchored to the copy so it follows the text when even
+                      entries flip the image to the left (or stack on mobile). */}
+                  <span className="aden-journal__index" aria-hidden="true">
+                    0{index + 1}
+                  </span>
                   <p className="aden-journal__chapter">
                     <span>{entry.number}</span>
                     {entry.chapter}
@@ -1126,14 +1180,15 @@ function AdenPage() {
                   </p>
                   <p className="aden-journal__detail">{entry.detail}</p>
                 </div>
-                <figure className="aden-journal__figure">
+                <figure
+                  className="aden-journal__figure"
+                  data-reveal="plate"
+                  style={revealDelay(0.15)}
+                >
                   <img src={entry.image} alt="" loading="lazy" decoding="async" />
                   <span className="aden-journal__frame" aria-hidden="true" />
                   <figcaption>{entry.caption}</figcaption>
                 </figure>
-                <span className="aden-journal__index" aria-hidden="true">
-                  0{index + 1}
-                </span>
               </article>
             ))}
           </div>
@@ -1144,7 +1199,7 @@ function AdenPage() {
           id="observatory"
           aria-labelledby="aden-observatory-title"
         >
-          <div className="aden-observatory__intro">
+          <div className="aden-observatory__intro" data-reveal="mist">
             <p className="aden-eyebrow">04 / The night watch</p>
             <h2 id="aden-observatory-title">
               A sky for
@@ -1190,7 +1245,11 @@ function AdenPage() {
             </p>
           </div>
 
-          <div className="aden-observatory__instrument">
+          <div
+            className="aden-observatory__instrument"
+            data-reveal="mist"
+            style={revealDelay(0.25)}
+          >
             <div
               className={`aden-observatory__chart aden-observatory__chart--${watch.id}`}
               aria-hidden="true"
@@ -1251,11 +1310,11 @@ function AdenPage() {
         </section>
 
         <section className="aden-dispatch" id="dispatch" aria-labelledby="aden-dispatch-title">
-          <div className="aden-dispatch__seal" aria-hidden="true">
+          <div className="aden-dispatch__seal" aria-hidden="true" data-reveal="seal">
             <span>ADEN</span>
             <span>39° N</span>
           </div>
-          <div>
+          <div data-reveal="mist" style={revealDelay(0.15)}>
             <p className="aden-eyebrow">05 / A note from the margins</p>
             <h2 id="aden-dispatch-title">
               Not every ruin
@@ -1263,7 +1322,7 @@ function AdenPage() {
               <em>wants to be found.</em>
             </h2>
           </div>
-          <p className="aden-dispatch__text">
+          <p className="aden-dispatch__text" data-reveal="mist" style={revealDelay(0.3)}>
             The wind carries no voices here. Only the patient feeling that
             someone stood in this very place, a long time ago, and looked
             toward the same pale horizon.
@@ -1278,17 +1337,17 @@ function AdenPage() {
           id="aden-epilogue"
           aria-labelledby="aden-epilogue-title"
         >
-          <div className="aden-epilogue__meta">
+          <div className="aden-epilogue__meta" data-reveal="mist">
             <p>06 / THE FINAL RECORD</p>
             <p>NO ROAD BEYOND THE RIVER</p>
           </div>
           <div className="aden-epilogue__statement">
-            <h2 id="aden-epilogue-title">
+            <h2 id="aden-epilogue-title" data-reveal="mist">
               When the last light
               <br />
               <em>went out.</em>
             </h2>
-            <div>
+            <div data-reveal="mist" style={revealDelay(0.2)}>
               <p className="aden-epilogue__aside">A FRAGMENT FROM THE FINAL PAGE</p>
               <p className="aden-epilogue__intro">
                 By morning, the causeway had vanished beneath the river. No
@@ -1297,25 +1356,25 @@ function AdenPage() {
             </div>
           </div>
 
-          <ol className="aden-epilogue__steps">
-            <li>
+          <ol className="aden-epilogue__steps" data-reveal="line">
+            <li data-reveal="mist" style={revealDelay(0.15)}>
               <span>01 / THE LAST WATCH</span>
               <h3>One lamp stayed lit.</h3>
               <p>It burned atop the western tower long after the streets below fell silent.</p>
             </li>
-            <li>
+            <li data-reveal="mist" style={revealDelay(0.30)}>
               <span>02 / THE CROSSING</span>
               <h3>The river took the road.</h3>
               <p>By dawn, water covered the causeway, though the rain had stopped at midnight.</p>
             </li>
-            <li>
+            <li data-reveal="mist" style={revealDelay(0.45)}>
               <span>03 / THE BLANK PAGE</span>
               <h3>No name survived.</h3>
               <p>Every map kept the river. None could place the city beyond it.</p>
             </li>
           </ol>
 
-          <div className="aden-epilogue__footer">
+          <div className="aden-epilogue__footer" data-reveal="line">
             <p>THE LAST ENTRY <span>NO NAME REMAINED.</span></p>
             <a href="#aden-top">
               Return to the first mark
