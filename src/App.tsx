@@ -1,4 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
@@ -421,13 +422,23 @@ function PortfolioPage() {
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
   const standalone = standalonePages[pathname as keyof typeof standalonePages]
-  if (!standalone) return <PortfolioPage />
+  if (!standalone) {
+    return (
+      <>
+        <PortfolioPage />
+        <Analytics />
+      </>
+    )
+  }
 
   const { Page, background } = standalone
   return (
-    <Suspense fallback={<div style={{ minHeight: '100vh', background }} />}>
-      <Page />
-    </Suspense>
+    <>
+      <Suspense fallback={<div style={{ minHeight: '100vh', background }} />}>
+        <Page />
+      </Suspense>
+      <Analytics />
+    </>
   )
 }
 
