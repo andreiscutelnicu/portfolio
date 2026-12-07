@@ -1527,7 +1527,8 @@ body:has(.redline-page) {
 }
 
 .redline-statement__label {
-  top: 2.2rem;
+  /* Clears the sticky header bar. */
+  top: 6.5rem;
   left: var(--redline-gutter);
   color: var(--redline-signal-hot);
 }
@@ -2395,33 +2396,28 @@ body:has(.redline-page) {
     font-size: 70vw;
   }
 
-  /* Phones: the machine up top, its story below. */
+  /* Phones: a column. The title block and controls reserve their space and
+     the machine takes whatever height is left, so no screen height overlaps. */
+  .redline-deployment {
+    display: flex;
+    flex-direction: column;
+    padding: 9.25rem var(--redline-gutter) 6rem;
+  }
+
   .redline-deployment__image,
   .redline-deployment--portrait .redline-deployment__image,
   .redline-deployment--landscape .redline-deployment__image {
-    top: 19svh;
-    right: 0;
-    bottom: auto;
-    left: 0;
-    width: auto;
-    height: 26svh;
-    margin-inline: auto;
-  }
-
-  .redline-deployment--portrait .redline-deployment__image {
-    top: 18svh;
-    height: 29svh;
-  }
-
-  .redline-deployment--landscape .redline-deployment__image {
-    top: 23svh;
-    width: 88vw;
+    position: static;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
     height: auto;
+    object-fit: contain;
   }
 
   .redline-deployment__copy {
-    right: var(--redline-gutter);
-    bottom: 6.5rem;
+    position: static;
+    margin-top: 1.4rem;
   }
 
   .redline-deployment__name {
@@ -2446,6 +2442,14 @@ body:has(.redline-page) {
   }
 
   .redline-deployments__progress {
+    display: none;
+  }
+}
+
+/* Short phones (toolbars showing): drop the paragraph so the machine keeps
+   a readable size; title, site and stats still carry the story. */
+@media (max-width: 760px) and (max-height: 720px) {
+  .redline-deployment__description {
     display: none;
   }
 
