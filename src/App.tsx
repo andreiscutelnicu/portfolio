@@ -1,14 +1,20 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
 import { profile, projects, skills, type Project } from './content.ts'
-import AdenPage from './aden/AdenPage.tsx'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import GlitchHover from './GlitchHover.tsx'
-import LabPage from './lab/LabPage.tsx'
-import RedlinePage from './redline/RedlinePage.tsx'
 import RippleText from './RippleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
 import './App.css'
+
+/* Standalone pages are split into their own chunks, so each route only
+   downloads its own code. While a chunk loads, the screen holds that page's
+   background colour rather than flashing the portfolio's. */
+const standalonePages = {
+  '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')), background: '#fefaf0' },
+  '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')), background: '#d7d0bf' },
+  '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')), background: '#090a0c' },
+}
 
 const projectGroups = [
   {
@@ -425,10 +431,15 @@ function PortfolioPage() {
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
-  if (pathname === '/lab') return <LabPage />
-  if (pathname === '/aden') return <AdenPage />
-  if (pathname === '/redline') return <RedlinePage />
-  return <PortfolioPage />
+  const standalone = standalonePages[pathname as keyof typeof standalonePages]
+  if (!standalone) return <PortfolioPage />
+
+  const { Page, background } = standalone
+  return (
+    <Suspense fallback={<div style={{ minHeight: '100vh', background }} />}>
+      <Page />
+    </Suspense>
+  )
 }
 
 export default App
