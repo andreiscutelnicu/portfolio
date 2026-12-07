@@ -1,4 +1,6 @@
 html:has(.redline-page) {
+  /* Leaves room for the sticky header when focus or an anchor scrolls. */
+  scroll-padding-top: 4.5rem;
   scroll-behavior: smooth;
 }
 
@@ -1929,6 +1931,7 @@ body:has(.redline-page) {
 .redline-access__field input:focus {
   border-color: var(--redline-signal-hot);
   outline: none;
+  box-shadow: inset 0 0 0 1px var(--redline-signal-hot);
 }
 
 .redline-access__confirmation {
@@ -2468,6 +2471,10 @@ body:has(.redline-page) {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  html:has(.redline-page) {
+    scroll-behavior: auto;
+  }
+
   .redline-page *,
   .redline-page *::before,
   .redline-page *::after {
