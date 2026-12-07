@@ -350,7 +350,8 @@ body:has(.aden-page) {
 .aden-page .aden-hero {
   position: relative;
   display: flex;
-  min-height: 740px;
+  min-height: calc(100vh - 60px);
+  min-height: calc(100dvh - 60px);
   max-height: 1100px;
   flex-direction: column;
   justify-content: space-between;
@@ -1415,6 +1416,215 @@ body:has(.aden-page) {
   }
 }
 
+.aden-page .aden-listening-field {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 8vw, 8rem);
+  color: var(--aden-ink);
+  background:
+    radial-gradient(ellipse at 18% 42%, rgb(148 128 88 / 12%), transparent 34%),
+    var(--aden-paper);
+}
+
+.aden-page .aden-listening-field__header,
+.aden-page .aden-listening-field__body {
+  position: relative;
+  z-index: 1;
+}
+
+.aden-page .aden-listening-field__header {
+  max-width: 44rem;
+}
+
+.aden-page .aden-listening-field__header h2 {
+  margin: 1.3rem 0 1.2rem;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.aden-page .aden-listening-field__header h2 em {
+  color: var(--aden-olive);
+  font-style: italic;
+}
+
+.aden-page .aden-listening-field__header > p:last-child {
+  margin: 0 0 0.4rem;
+  color: #686a62;
+  font: 400 0.92rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-listening-field__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(260px, 0.75fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 7rem);
+  margin-top: clamp(3rem, 6vw, 6rem);
+}
+
+.aden-page .aden-listening-field__map {
+  position: relative;
+  min-height: clamp(360px, 45vw, 580px);
+  overflow: hidden;
+  border: 1px solid rgb(60 62 56 / 24%);
+  background: #d8d1c1;
+  box-shadow: inset 0 0 0 12px rgb(230 224 209 / 24%), 0 24px 60px rgb(60 62 56 / 10%);
+}
+
+.aden-page .aden-listening-field__terrain {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgb(60 62 56 / 24%);
+  stroke-width: 1;
+}
+
+.aden-page .aden-listening-field__terrain .aden-listening-field__river {
+  stroke: rgb(83 111 108 / 72%);
+  stroke-width: 2.5;
+}
+
+.aden-page .aden-listening-field__terrain .aden-listening-field__route {
+  stroke: var(--aden-ochre);
+  stroke-dasharray: 4 8;
+  stroke-width: 1.5;
+}
+
+.aden-page .aden-listening-field__map-label {
+  position: absolute;
+  color: rgb(60 62 56 / 55%);
+  font: 700 0.52rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  pointer-events: none;
+}
+
+.aden-page .aden-listening-field__map-label--north {
+  top: 1.5rem;
+  left: 1.5rem;
+}
+
+.aden-page .aden-listening-field__map-label--south {
+  right: 1.5rem;
+  bottom: 1.5rem;
+}
+
+.aden-page .aden-listening-field__marker {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.7rem;
+  height: 2.7rem;
+  border: 1px solid rgb(60 62 56 / 55%);
+  border-radius: 50%;
+  color: var(--aden-ink);
+  background: rgb(230 224 209 / 78%);
+  cursor: pointer;
+  font: 700 0.56rem/1 system-ui, sans-serif;
+  translate: -50% -50%;
+  transition: color 300ms ease, background 300ms ease, border-color 300ms ease;
+}
+
+.aden-page .aden-listening-field__marker::before {
+  position: absolute;
+  inset: -0.45rem;
+  border: 1px solid var(--aden-ochre);
+  border-radius: 50%;
+  content: '';
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 400ms ease, scale 500ms var(--aden-reveal-ease);
+}
+
+.aden-page .aden-listening-field__marker.is-active {
+  border-color: var(--aden-ochre);
+  color: var(--aden-paper);
+  background: var(--aden-night);
+}
+
+.aden-page .aden-listening-field__marker.is-active::before {
+  opacity: 1;
+  scale: 1;
+}
+
+.aden-page .aden-listening-field__marker:focus-visible {
+  outline: 2px solid var(--aden-ochre);
+  outline-offset: 5px;
+}
+
+.aden-page .aden-listening-field__readout {
+  padding: 1.5rem 0 2rem;
+  border-top: 1px solid rgb(60 62 56 / 30%);
+  border-bottom: 1px solid rgb(60 62 56 / 30%);
+  transition:
+    opacity 700ms ease,
+    filter 900ms ease;
+}
+
+.aden-page .aden-listening-field__readout.is-changing {
+  opacity: 0;
+  filter: blur(10px);
+}
+
+.aden-page .aden-listening-field__readout-meta,
+.aden-page .aden-listening-field__coordinates {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: rgb(60 62 56 / 60%);
+  font: 700 0.52rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aden-page .aden-listening-field__signal {
+  margin: 3.5rem 0 1rem;
+  color: var(--aden-ochre);
+  font: italic 400 0.92rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-listening-field__readout h3 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.5rem, 4.4vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.97;
+}
+
+.aden-page .aden-listening-field__readout > p:not(.aden-listening-field__signal) {
+  max-width: 440px;
+  margin: 1.5rem 0 2rem;
+  color: #686a62;
+  font: 400 0.92rem/1.85 system-ui, sans-serif;
+}
+
+.aden-page .aden-listening-field__coordinates {
+  align-items: flex-end;
+  margin-top: 3rem;
+}
+
+.aden-page .aden-listening-field__coordinates strong {
+  color: var(--aden-ink);
+  font: 600 0.65rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.aden-page .aden-listening-field__meter {
+  height: 3px;
+  margin-top: 1rem;
+  overflow: hidden;
+  background: rgb(60 62 56 / 14%);
+}
+
+.aden-page .aden-listening-field__meter span {
+  display: block;
+  height: 100%;
+  background: var(--aden-ochre);
+  transition: width 500ms var(--aden-reveal-ease);
+}
+
 .aden-page .aden-observatory {
   display: grid;
   grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
@@ -2078,7 +2288,7 @@ body:has(.aden-page) {
   right: -0.08em;
   bottom: -0.22em;
   color: rgb(116 119 104 / 7%);
-  content: 'VI';
+  content: 'VII';
   font: 400 clamp(18rem, 39vw, 43rem)/0.7 'Viaoda Libre', Georgia, serif;
   letter-spacing: -0.08em;
   pointer-events: none;
@@ -2784,4 +2994,47 @@ body:has(.aden-page) {
   opacity: 0;
   scale: 1.35;
   rotate: -28deg;
+}
+
+@media (max-width: 900px) {
+  .aden-page .aden-listening-field__body {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .aden-page .aden-listening-field__readout {
+    max-width: 36rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-listening-field {
+    padding-inline: 1.5rem;
+  }
+
+  .aden-page .aden-listening-field__header h2 {
+    font-size: clamp(2.9rem, 14vw, 4.2rem);
+  }
+
+  .aden-page .aden-listening-field__map {
+    min-height: 300px;
+  }
+
+  .aden-page .aden-listening-field__marker {
+    width: 2.35rem;
+    height: 2.35rem;
+  }
+
+  .aden-page .aden-listening-field__map-label {
+    font-size: 0.43rem;
+  }
+
+  .aden-page .aden-listening-field__signal {
+    margin-top: 2.5rem;
+  }
+
+  .aden-page .aden-listening-field__coordinates {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }

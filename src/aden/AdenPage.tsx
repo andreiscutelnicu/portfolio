@@ -97,6 +97,49 @@ const watches = [
   },
 ] as const
 
+const listeningSites = [
+  {
+    id: 'bell-stone',
+    label: 'The Bell Stone',
+    coordinates: '39° 21′ N / 12° 04′ E',
+    signal: 'A faint metallic pulse beneath the rain.',
+    detail:
+      'The first stone answers only after dusk. Put your ear to the western face and wait for the ground to remember its name.',
+    strength: '72%',
+    position: { left: '22%', top: '35%' },
+  },
+  {
+    id: 'ash-cairn',
+    label: 'Ash Cairn',
+    coordinates: '39° 18′ N / 12° 11′ E',
+    signal: 'Warmth held in a cold arrangement of stone.',
+    detail:
+      'No fire has burned here for a century. Still, the centre stone keeps the temperature of a hand that has just left it.',
+    strength: '91%',
+    position: { left: '56%', top: '23%' },
+  },
+  {
+    id: 'water-mark',
+    label: 'The Water Mark',
+    coordinates: '39° 12′ N / 12° 19′ E',
+    signal: 'A low tone travelling upstream.',
+    detail:
+      'The river carries the sound away from the sea. Follow it inland until the reeds stop moving and the old road begins again.',
+    strength: '48%',
+    position: { left: '74%', top: '63%' },
+  },
+  {
+    id: 'last-lantern',
+    label: 'The Last Lantern',
+    coordinates: '39° 07′ N / 12° 08′ E',
+    signal: 'A point of light with no visible source.',
+    detail:
+      'It appears once every thirteen nights above the southern ridge. The maps call it a star. The shepherds do not.',
+    strength: '64%',
+    position: { left: '34%', top: '76%' },
+  },
+] as const
+
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
 const LOADER_MINIMUM_DURATION = 3000
@@ -606,9 +649,13 @@ function useMobileScrollEffects(
 
 function AdenPage() {
   const [selectedWatch, setSelectedWatch] = useState(0)
+  const [selectedListeningSite, setSelectedListeningSite] = useState(0)
+  const [listeningReadoutSite, setListeningReadoutSite] = useState(0)
+  const [isListeningReadoutVisible, setIsListeningReadoutVisible] = useState(true)
   const [dialRotation, setDialRotation] = useState(0)
   const prefersReducedMotion = usePrefersReducedMotion()
   const pageRef = useRef<HTMLDivElement>(null)
+  const listeningReadoutTimer = useRef<number | null>(null)
   const watch = watches[selectedWatch]
 
   useScrollReveal(pageRef)
@@ -616,6 +663,14 @@ function AdenPage() {
 
   useEffect(() => {
     document.title = metaFor('/aden').title
+  }, [])
+
+  useEffect(() => {
+    return () => {
+      if (listeningReadoutTimer.current !== null) {
+        window.clearTimeout(listeningReadoutTimer.current)
+      }
+    }
   }, [])
 
   useEffect(() => {
@@ -635,6 +690,29 @@ function AdenPage() {
     if (!prefersReducedMotion) {
       setDialRotation((rotation) => rotation + 12)
     }
+  }
+
+  function selectListeningSite(index: number) {
+    if (index === selectedListeningSite) return
+
+    setSelectedListeningSite(index)
+
+    if (prefersReducedMotion) {
+      setListeningReadoutSite(index)
+      setIsListeningReadoutVisible(true)
+      return
+    }
+
+    setIsListeningReadoutVisible(false)
+    if (listeningReadoutTimer.current !== null) {
+      window.clearTimeout(listeningReadoutTimer.current)
+    }
+
+    listeningReadoutTimer.current = window.setTimeout(() => {
+      setListeningReadoutSite(index)
+      setIsListeningReadoutVisible(true)
+      listeningReadoutTimer.current = null
+    }, 300)
   }
 
   function moveHero(event: PointerEvent<HTMLElement>) {
@@ -782,8 +860,8 @@ function AdenPage() {
             <nav className="aden-nav" aria-label="Main navigation">
               <a href="#atlas">The atlas</a>
               <a href="#relics">Relics</a>
-              <a href="#chronicles">Chronicles</a>
               <a href="#observatory">Observatory</a>
+              <a href="#listening-field">Field map</a>
               <a href="#dispatch">Field notes</a>
             </nav>
             <a className="aden-header__link" href="#aden-epilogue">
@@ -1079,13 +1157,100 @@ function AdenPage() {
           </div>
         </section>
 
+        <section
+          className="aden-listening-field"
+          id="listening-field"
+          aria-labelledby="aden-listening-field-title"
+        >
+          <div className="aden-listening-field__header" data-reveal="mist">
+            <p className="aden-eyebrow">05 / The listening field</p>
+            <h2 id="aden-listening-field-title">
+              Stones that still
+              <br />
+              <em>answer back.</em>
+            </h2>
+            <p>
+              The surveyors marked four places where the country speaks in
+              frequencies too low for a clean recording.
+            </p>
+          </div>
+
+          <div className="aden-listening-field__body">
+            <div className="aden-listening-field__map" data-reveal="mist">
+              <svg
+                className="aden-listening-field__terrain"
+                viewBox="0 0 720 480"
+                aria-hidden="true"
+              >
+                <path d="M-30 118C70 42 122 95 194 74s102-74 174-32 84 54 164 22 127 14 218-38" />
+                <path d="M-28 214c104-83 160 1 232-38 74-40 119-43 189 8 68 50 126 36 201-5 55-30 97-25 150-3" />
+                <path d="M-20 354c91-52 151-48 218-14 80 40 122 11 193-37 74-49 140-53 218-9 49 28 80 23 137 2" />
+                <path d="M118-18c46 84 34 134 77 191 49 64 43 113-7 183-36 50-38 82-14 144" />
+                <path d="M454-18c-24 64-12 119 35 169 53 57 53 120 4 175-40 45-53 90-34 160" />
+                <path className="aden-listening-field__river" d="M-12 410c86-68 146-89 216-77 82 14 94-31 133-103 40-74 94-83 153-55 71 33 115 24 245-89" />
+                <path className="aden-listening-field__route" d="M70 432c90-28 120-89 180-101 70-15 115 22 169-45 44-54 101-64 203-47" />
+                <circle cx="356" cy="240" r="92" />
+                <circle cx="356" cy="240" r="148" />
+                <circle cx="356" cy="240" r="204" />
+              </svg>
+
+              <span className="aden-listening-field__map-label aden-listening-field__map-label--north">
+                NORTH IS A RUMOUR
+              </span>
+              <span className="aden-listening-field__map-label aden-listening-field__map-label--south">
+                THE GREY MARCHES / SURVEY 07
+              </span>
+
+              {listeningSites.map((site, index) => (
+                <button
+                  type="button"
+                  className={`aden-listening-field__marker${
+                    index === selectedListeningSite ? ' is-active' : ''
+                  }`}
+                  style={site.position}
+                  aria-label={`Read field note for ${site.label}`}
+                  aria-pressed={index === selectedListeningSite}
+                  key={site.id}
+                  onClick={() => selectListeningSite(index)}
+                >
+                  <span>{String(index + 1).padStart(2, '0')}</span>
+                </button>
+              ))}
+            </div>
+
+            <article
+              className={`aden-listening-field__readout${
+                isListeningReadoutVisible ? '' : ' is-changing'
+              }`}
+              aria-live="polite"
+            >
+              <div className="aden-listening-field__readout-meta">
+                <span>FIELD NOTE {String(listeningReadoutSite + 1).padStart(2, '0')}</span>
+                <span>LIVE / {listeningSites[listeningReadoutSite].strength}</span>
+              </div>
+              <p className="aden-listening-field__signal">
+                {listeningSites[listeningReadoutSite].signal}
+              </p>
+              <h3>{listeningSites[listeningReadoutSite].label}</h3>
+              <p>{listeningSites[listeningReadoutSite].detail}</p>
+              <div className="aden-listening-field__coordinates">
+                <span>RECORDED POSITION</span>
+                <strong>{listeningSites[listeningReadoutSite].coordinates}</strong>
+              </div>
+              <div className="aden-listening-field__meter" aria-hidden="true">
+                <span style={{ width: listeningSites[listeningReadoutSite].strength }} />
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section className="aden-dispatch" id="dispatch" aria-labelledby="aden-dispatch-title">
           <div className="aden-dispatch__seal" aria-hidden="true" data-reveal="seal">
             <span>ADEN</span>
             <span>39° N</span>
           </div>
           <div data-reveal="mist" style={revealDelay(0.15)}>
-            <p className="aden-eyebrow">05 / A note from the margins</p>
+            <p className="aden-eyebrow">06 / A note from the margins</p>
             <h2 id="aden-dispatch-title">
               Not every ruin
               <br />
@@ -1108,7 +1273,7 @@ function AdenPage() {
           aria-labelledby="aden-epilogue-title"
         >
           <div className="aden-epilogue__meta" data-reveal="mist">
-            <p>06 / THE FINAL RECORD</p>
+            <p>07 / THE FINAL RECORD</p>
             <p>NO ROAD BEYOND THE RIVER</p>
           </div>
           <div className="aden-epilogue__statement">
