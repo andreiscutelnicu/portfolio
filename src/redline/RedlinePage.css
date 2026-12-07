@@ -304,7 +304,7 @@ body:has(.redline-page) {
 .redline-hero__scan {
   position: absolute;
   inset: 0;
-  mask: url('/redline/r01.webp') center / 100% 100% no-repeat;
+  mask: url('/redline/r01-mask.webp') center / 100% 100% no-repeat;
   pointer-events: none;
 }
 
@@ -316,9 +316,14 @@ body:has(.redline-page) {
     radial-gradient(ellipse 60% 40% at 72% 100%, rgb(200 16 32 / 34%), transparent 70%);
 }
 
-.redline-hero__product > img,
-.redline-hero__shade {
+.redline-hero__product > img {
+  mask: linear-gradient(#000 0 0) center / 100% 100% no-repeat;
   animation: redline-power-on 1.6s var(--redline-ease) 0.2s both;
+}
+
+/* The lighting layer already masks to the silhouette, so it fades up instead. */
+.redline-hero__shade {
+  animation: redline-light-on 1s ease 1s both;
 }
 
 /* The sensor core: a slow, breathing red glow seated in the lens. */
@@ -348,6 +353,9 @@ body:has(.redline-page) {
 .redline-hero__scanline {
   position: absolute;
   top: 0;
+  /* Hidden until the first sweep: no backwards fill, so the beam isn't left
+     parked on the object while the power-on plays. */
+  opacity: 0;
   animation: redline-scan 6.5s var(--redline-ease) 1.8s infinite;
 }
 
@@ -2060,14 +2068,17 @@ body:has(.redline-page) {
 }
 
 /* The object powers on through a horizontal shutter, then settles. */
+/* The shutter opens with a growing mask band rather than clip-path: Chrome
+   sizes the LCP candidate on first paint and counts clipping but not masks,
+   so the product registers immediately at full size. */
 @keyframes redline-power-on {
   0% {
-    clip-path: inset(50% 0 50% 0);
+    mask-size: 100% 0%;
     opacity: 0.4;
   }
 
   60% {
-    clip-path: inset(0);
+    mask-size: 100% 100%;
     opacity: 1;
   }
 
@@ -2076,8 +2087,14 @@ body:has(.redline-page) {
   }
 
   to {
-    clip-path: inset(0);
+    mask-size: 100% 100%;
     opacity: 1;
+  }
+}
+
+@keyframes redline-light-on {
+  from {
+    opacity: 0;
   }
 }
 

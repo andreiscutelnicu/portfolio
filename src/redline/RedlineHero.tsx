@@ -69,6 +69,8 @@ function RedlineHero() {
         <figure className="redline-hero__product">
           <img
             src="/redline/r01.webp"
+            srcSet="/redline/r01-800.webp 800w, /redline/r01.webp 1400w"
+            sizes="(max-width: 760px) 94vw, min(62vh, 52vw)"
             alt="REDLINE R-01: a faceted black machined sphere with a large optical sensor ringed in red."
             width="1400"
             height="1372"

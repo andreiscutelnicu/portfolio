@@ -54,7 +54,16 @@ function RedlineStatement() {
         </h2>
 
         <figure className="redline-statement__product" aria-hidden="true">
-          <img src="/redline/r01.webp" alt="" width="1400" height="1372" loading="lazy" decoding="async" />
+          <img
+            src="/redline/r01.webp"
+            srcSet="/redline/r01-800.webp 800w, /redline/r01.webp 1400w"
+            sizes="(max-width: 760px) 78vw, min(54vw, 84vh)"
+            alt=""
+            width="1400"
+            height="1372"
+            loading="lazy"
+            decoding="async"
+          />
           <span className="redline-statement__core" />
         </figure>
 

@@ -23,6 +23,19 @@
           document.documentElement.dataset.theme = saved
         }
       } catch (e) {}
+
+      // The REDLINE hero image is only discovered once the app renders; start
+      // it alongside the JS bundle instead (same srcset/sizes as the <img>).
+      if (location.pathname.replace(/\/+$/, '') === '/redline') {
+        var hero = document.createElement('link')
+        hero.rel = 'preload'
+        hero.as = 'image'
+        hero.href = '/redline/r01.webp'
+        hero.setAttribute('imagesrcset', '/redline/r01-800.webp 800w, /redline/r01.webp 1400w')
+        hero.setAttribute('imagesizes', '(max-width: 760px) 94vw, min(62vh, 52vw)')
+        hero.setAttribute('fetchpriority', 'high')
+        document.head.appendChild(hero)
+      }
     </script>
   </head>
   <body>
