@@ -42,13 +42,13 @@ export interface Project {
 
 export const projects: Project[] = [
   {
-    title: 'SANDBOX',
+    title: 'REDLINE R-01',
     category: 'personal',
     description:
-      "A playground for interaction and visual experiments. Check out what I'm working on.",
-    tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
-    image: '/lab-images/model3.png',
-    href: '/lab',
+      'A launch page for a fictional autonomous sensing device, exploring dark industrial art direction, technical annotation and precise, mechanical motion.',
+    tags: ['PERSONAL PROJECT', 'PRODUCT LAUNCH', 'INTERACTION'],
+    image: '/redline/r01-cover.jpg',
+    href: '/redline',
   },
   {
     title: 'ADEN',
@@ -60,13 +60,13 @@ export const projects: Project[] = [
     href: '/aden',
   },
   {
-    title: 'REDLINE R-01',
+    title: 'SANDBOX',
     category: 'personal',
     description:
-      'A launch page for a fictional autonomous sensing device, exploring dark industrial art direction, technical annotation and precise, mechanical motion.',
-    tags: ['PERSONAL PROJECT', 'PRODUCT LAUNCH', 'INTERACTION'],
-    image: '/redline/r01-cover.jpg',
-    href: '/redline',
+      "A playground for interaction and visual experiments. Check out what I'm working on.",
+    tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
+    image: '/lab-images/model3.png',
+    href: '/lab',
   },
   {
     title: 'HALE COUNTRY CLUB & SPA',
