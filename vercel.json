@@ -2,15 +2,15 @@
   "rewrites": [
     {
       "source": "/lab",
-      "destination": "/"
+      "destination": "/lab/index.html"
     },
     {
       "source": "/aden",
-      "destination": "/"
+      "destination": "/aden/index.html"
     },
     {
       "source": "/redline",
-      "destination": "/"
+      "destination": "/redline/index.html"
     }
   ]
 }

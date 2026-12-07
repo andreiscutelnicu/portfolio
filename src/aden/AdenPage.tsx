@@ -5,6 +5,7 @@ import AdenPathBanner from './AdenPathBanner.tsx'
 import { revealDelay, useScrollReveal } from './useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
+import { metaFor } from '../routeMeta.ts'
 
 const sites = [
   {
@@ -459,7 +460,7 @@ function AdenPage() {
   useScrollReveal(pageRef)
 
   useEffect(() => {
-    document.title = 'Aden — Atlas of a Forgotten World'
+    document.title = metaFor('/aden').title
   }, [])
 
   useEffect(() => {

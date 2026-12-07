@@ -13,6 +13,7 @@ import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
 import LabGlitchText from './LabGlitchText.tsx'
 import './LabPage.css'
+import { metaFor } from '../routeMeta.ts'
 
 const heroRows = [
   {
@@ -95,7 +96,7 @@ function LabPage() {
   }, [showWelcome])
 
   useEffect(() => {
-    document.title = 'Lab — Andrei Scutelnicu'
+    document.title = metaFor('/lab').title
   }, [])
 
   return (

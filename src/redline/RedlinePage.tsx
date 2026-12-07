@@ -7,10 +7,11 @@ import RedlineHero from './RedlineHero.tsx'
 import RedlineIntelligence from './RedlineIntelligence.tsx'
 import RedlineStatement from './RedlineStatement.tsx'
 import './RedlinePage.css'
+import { metaFor } from '../routeMeta.ts'
 
 function RedlinePage() {
   useEffect(() => {
-    document.title = 'REDLINE R-01 — Autonomous Environmental Intelligence'
+    document.title = metaFor('/redline').title
   }, [])
 
   return (
