@@ -160,7 +160,7 @@ function RedlineDeployments() {
           const isActive = slide === index
           const state = isActive ? 'is-active' : slide === previous ? 'is-previous' : ''
           return (
-            <article
+            <div
               key={deployment.site}
               className={`redline-deployment redline-deployment--${deployment.shape} ${state}`}
               data-direction={direction}
@@ -201,7 +201,7 @@ function RedlineDeployments() {
                   ))}
                 </dl>
               </div>
-            </article>
+            </div>
           )
         })}
         {/* Re-keyed per change so the red edge replays with each wipe. */}

@@ -27,7 +27,7 @@ function RedlinePage() {
       </main>
 
       <footer className="redline-footer">
-        <a className="redline-wordmark" href="#overview" aria-label="Back to top">
+        <a className="redline-wordmark" href="#overview" aria-label="REDLINE, back to top">
           <span className="redline-wordmark__mark" aria-hidden="true" />
           REDLINE
         </a>

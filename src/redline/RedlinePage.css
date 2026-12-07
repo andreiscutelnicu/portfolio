@@ -10,9 +10,11 @@ body:has(.redline-page) {
   --redline-obsidian: #090a0c;
   --redline-signal: #c81020;
   --redline-signal-hot: #ff2a3a;
+  /* Small red text needs 4.5:1, which the brand red only reaches as graphics. */
+  --redline-signal-text: var(--redline-signal-hot);
   --redline-gunmetal: #292c30;
   --redline-white: #d5d5d0;
-  --redline-muted: rgb(213 213 208 / 52%);
+  --redline-muted: rgb(213 213 208 / 60%);
   --redline-hairline: rgb(213 213 208 / 12%);
   --redline-gutter: clamp(1.25rem, 3.6vw, 3.5rem);
   /* Mechanical easing: a firm start and a hard, precise stop. */
@@ -651,7 +653,7 @@ body:has(.redline-page) {
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
-  color: var(--redline-signal);
+  color: var(--redline-signal-text);
 }
 
 .redline-eyebrow span::after {
@@ -685,6 +687,8 @@ body:has(.redline-page) {
 /* Anatomy ----------------------------------------------------------------- */
 
 .redline-anatomy {
+  /* A deeper red keeps small text legible on the cold-white sheet. */
+  --redline-signal-text: #a50b18;
   --redline-ink: #090a0c;
   --redline-ink-line: rgb(9 10 12 / 16%);
   --redline-ink-muted: rgb(9 10 12 / 52%);
@@ -892,7 +896,7 @@ body:has(.redline-page) {
 }
 
 .redline-plate__caption span:first-child {
-  color: var(--redline-signal);
+  color: var(--redline-signal-text);
 }
 
 /* Subsystem list ------------------------------------------------------------ */
@@ -987,7 +991,7 @@ body:has(.redline-page) {
 
 .redline-subsystem.is-active .redline-subsystem__id,
 .redline-subsystem.is-active .redline-subsystem__arrow {
-  color: var(--redline-signal);
+  color: var(--redline-signal-text);
 }
 
 .redline-subsystem.is-active .redline-subsystem__arrow {
