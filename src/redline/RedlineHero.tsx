@@ -4,14 +4,12 @@ import DecodeText from './DecodeText.tsx'
 
 const HEADLINE = 'PERCEPTION IS NO LONGER A LIMITATION.'
 
-/** Points of interest on the product image, as percentages of the image box. */
 const CALLOUTS = [
   { id: '01', label: 'OPTICAL CORE', detail: 'Ø 84 MM · 12-ELEMENT ARRAY', x: 73.2, y: 50.7, side: 'right' },
   { id: '02', label: 'PREDICTIVE MODULE', detail: 'NEURAL LATTICE · 4.1 PFLOPS', x: 60, y: 18.2, side: 'right' },
   { id: '03', label: 'TELEMETRY PORT', detail: 'SEALED · IP69K', x: 8.9, y: 51, side: 'left' },
 ] as const
 
-/** Maps pointer position over the hero to a believable tracking readout. */
 function formatTracking(x: number, y: number) {
   const azimuth = (214.6 + x * 38).toFixed(1)
   const elevation = (-y * 21).toFixed(1)
@@ -38,7 +36,6 @@ function RedlineHero() {
     stageRef.current?.style.setProperty('--redline-tilt-x', `${y * -7}deg`)
     stageRef.current?.style.setProperty('--redline-tilt-y', `${x * 9}deg`)
 
-    // Written straight to the DOM: these change on every pointer move.
     const tracking = formatTracking(x, y)
     if (azimuthRef.current) azimuthRef.current.textContent = tracking.azimuth
     if (elevationRef.current) elevationRef.current.textContent = tracking.elevation

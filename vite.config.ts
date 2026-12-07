@@ -10,7 +10,6 @@ const META_END = '<!-- /route-meta -->'
 const escapeHtml = (value: string) =>
   value.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-/** Title, description, canonical, Open Graph and Twitter tags for one route. */
 function metaTags(route: RouteMeta) {
   const url = `${SITE_URL}${route.path}`
   const image = `${SITE_URL}${route.image}`
@@ -37,12 +36,6 @@ function metaTags(route: RouteMeta) {
   ].join('\n    ')
 }
 
-/**
- * The app is a client-rendered SPA, so link-preview crawlers (which don't run
- * JavaScript) only ever see index.html. This fills its metadata block with the
- * home route's tags, then after the build writes <route>/index.html for every
- * other route with its own tags; vercel.json serves each route its own file.
- */
 function routeMeta(): Plugin {
   let outDir = 'dist'
   let isBuild = false

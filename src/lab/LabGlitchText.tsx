@@ -15,8 +15,6 @@ const glitchVars = [
   '--glitch-skew',
 ]
 
-/** Display type that tears into offset slices while the page scrolls.
- * Strength follows scroll speed and decays back to clean text once it stops. */
 function LabGlitchText() {
   const rootRef = useRef<HTMLDivElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
@@ -42,7 +40,6 @@ function LabGlitchText() {
       }
 
       set('--glitch', glitch.toFixed(3))
-      // Re-roll slices on random frames so the motion stutters.
       if (Math.random() < 0.6) {
         set('--glitch-a-shift', `${(Math.random() - 0.5) * 56 * glitch}px`)
         set('--glitch-a-top', `${Math.random() * 70}%`)
@@ -61,7 +58,6 @@ function LabGlitchText() {
       const elapsed = Math.max(16, now - lastScrollTime)
       lastScrollY = window.scrollY
       lastScrollTime = now
-      // sqrt lifts normal scroll speeds into a clearly visible range.
       glitch = Math.max(glitch, Math.min(1, Math.sqrt(distance / elapsed / 1.2)))
       if (!frameId && glitch > 0.02) frameId = window.requestAnimationFrame(tick)
     }

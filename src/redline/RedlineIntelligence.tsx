@@ -53,13 +53,11 @@ const MODES = [
 const STEP = 360 / MODES.length
 const BEZEL_TICKS = Array.from({ length: 120 }, (_, index) => index * 3)
 
-/** The bezel turns so the selected mode sits under the fixed index at the top. */
 function modeAt(rotation: number) {
   const index = Math.round(-rotation / STEP) % MODES.length
   return (index + MODES.length) % MODES.length
 }
 
-/** Pointer angle around the console centre, in degrees clockwise from the top. */
 function pointerAngle(event: PointerEvent<Element>, svg: SVGSVGElement) {
   const { left, top, width, height } = svg.getBoundingClientRect()
   const x = event.clientX - (left + width / 2)
@@ -77,7 +75,6 @@ function RedlineIntelligence() {
   const { name, description, readouts } = MODES[mode]
   const bearing = Math.round(((-rotation % 360) + 360) % 360)
 
-  /** Turn the shortest way round to the requested mode. */
   function selectMode(index: number) {
     const target = -index * STEP
     const turn = ((((target - rotation) % 360) + 540) % 360) - 180
@@ -94,7 +91,6 @@ function RedlineIntelligence() {
   function drag(event: PointerEvent<SVGCircleElement>) {
     if (dragRef.current === null || !svgRef.current) return
     const angle = pointerAngle(event, svgRef.current)
-    // Unwrap across the ±180° seam so the bezel follows the pointer continuously.
     const delta = ((angle - dragRef.current + 540) % 360) - 180
     dragRef.current = angle
     setRotation((current) => current + delta)
@@ -219,7 +215,6 @@ function RedlineIntelligence() {
               ))}
             </g>
 
-            {/* Invisible grip over the bezel band: drag it, or focus it and use the arrow keys. */}
             <g
               role="slider"
               tabIndex={0}

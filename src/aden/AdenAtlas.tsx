@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 
-/** Section 01. Its copy reveals through the page's data-reveal system; it adds
- * a scroll-linked rule marker and a water ripple on the heading. */
 function AdenAtlas() {
   const sectionRef = useRef<HTMLElement>(null)
   const headingRef = useRef<HTMLHeadingElement>(null)
@@ -10,7 +8,6 @@ function AdenAtlas() {
   const displacementRef = useRef<SVGFEDisplacementMapElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
 
-  // Slide the rule's marker along as the section scrolls through the viewport.
   useEffect(() => {
     const section = sectionRef.current
     if (!section || prefersReducedMotion) return
@@ -38,9 +35,6 @@ function AdenAtlas() {
     }
   }, [prefersReducedMotion])
 
-  // Scrolling stirs the heading like water over the causeway: an SVG
-  // displacement filter whose strength follows scroll speed and settles once
-  // scrolling stops. The filter is only attached while the water is moving.
   useEffect(() => {
     const heading = headingRef.current
     const noise = noiseRef.current
@@ -66,7 +60,6 @@ function AdenAtlas() {
         return
       }
 
-      // Two out-of-step sine waves keep the ripples drifting without repeating.
       const drift = now / 1000
       heading.style.filter = 'url(#aden-atlas-ripple)'
       noise.setAttribute(
@@ -82,7 +75,6 @@ function AdenAtlas() {
       const speed = Math.abs(window.scrollY - lastScrollY) / Math.max(16, now - lastScrollTime)
       lastScrollY = window.scrollY
       lastScrollTime = now
-      // sqrt lifts normal scroll speeds into a clearly visible range.
       strength = Math.max(strength, Math.min(1, Math.sqrt(speed / 1.2)))
       if (!frameId && strength > 0.02) frameId = window.requestAnimationFrame(tick)
     }

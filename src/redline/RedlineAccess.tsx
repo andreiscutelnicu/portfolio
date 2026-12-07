@@ -13,7 +13,6 @@ const SPECIFICATIONS = [
   ['STATUS', 'PROTOTYPE · 004 / 012'],
 ] as const
 
-/** A stable, official-looking reference derived from the submitted address. */
 function referenceFor(email: string) {
   let hash = 2166136261
   for (const character of email.toLowerCase()) {

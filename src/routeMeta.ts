@@ -1,8 +1,3 @@
-/**
- * Per-route metadata, shared by the build (which writes it into each route's
- * HTML so link previews work without JavaScript) and by the pages (which use
- * the same title client-side). Plain data only: vite.config.ts imports it.
- */
 
 export const SITE_URL = 'https://andreiscutelnicu.vercel.app'
 export const SITE_NAME = 'Andrei Scutelnicu'
@@ -11,7 +6,6 @@ export interface RouteMeta {
   path: '/' | '/aden' | '/redline' | '/lab'
   title: string
   description: string
-  /** 1200 × 630 preview image, served from /public. */
   image: string
   imageAlt: string
 }

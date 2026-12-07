@@ -1,11 +1,5 @@
-/* Portfolio theme: tokens, reset and base typography.
-   Look: industrial HUD in white and signal yellow. Hard lines, mono labels,
-   uppercase display type. */
 
 .portfolio-page {
-  /* light-dark() resolves per colour-scheme, so each colour is defined once.
-     Yellow stays the same in both schemes; it is only ever used as a fill
-     (with dark text on top) or, in dark mode, as text on near-black. */
   --bg: light-dark(#f2f2ec, #0b0b0a);
   --surface: light-dark(#ffffff, #151513);
   --text: light-dark(#3b3b36, #b4b4ab);
@@ -80,13 +74,6 @@ body {
   pointer-events: none;
 }
 
-/* Cursor-following glow, page-wide. --cursor-x/--cursor-y are written on
-   mousemove in App.tsx, in viewport coordinates; this is position: fixed,
-   so it's already in the same coordinate space and never needs to
-   recalculate on scroll. Sits behind all real content (z-index: -1).
-   Hover-only so touch devices never get a glow stuck at the last tap
-   position; .portfolio-page:hover covers the page,
-   so it fades in/out with no extra JS. */
 @media (hover: hover) {
   .portfolio-page::before {
     content: '';
@@ -167,8 +154,6 @@ body {
   outline-offset: 3px;
 }
 
-/* Visually hidden but present for assistive tech (e.g. the real text behind
-   the glitch-characters decrypt effect). */
 .portfolio-page .sr-only {
   position: absolute;
   width: 1px;

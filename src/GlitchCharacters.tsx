@@ -12,17 +12,6 @@ function scramble(text: string) {
   return text.replace(/\S/g, randomGlyph)
 }
 
-/** A terminal "decrypt" effect: scrambled glyphs resolve into the real text,
- * left to right, once the element scrolls into view. Runs once.
- *
- * Always renders with the `glitch-characters` class on the outer span, so
- * it's easy to find and remove: to drop the effect from any one spot, just
- * swap `<GlitchCharacters text={x} />` back for plain `{x}` there -- no
- * other place needs to change.
- *
- * The real text is always in the DOM for search/SEO/copy-paste, via a
- * visually-hidden span; only a decorative aria-hidden span animates, so
- * screen readers never hear glyphs mid-decrypt. */
 function GlitchCharacters({
   text,
   className,
@@ -77,7 +66,6 @@ function GlitchCharacters({
       lastScrollY = window.scrollY
       lastScrollTime = now
 
-      // Keep the stagger during normal scrolling; fast jumps skip a long wait.
       if (timeoutId && velocity > 2) {
         clearTimeout(timeoutId)
         timeoutId = undefined

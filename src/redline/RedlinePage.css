@@ -1,5 +1,4 @@
 html:has(.redline-page) {
-  /* Leaves room for the sticky header when focus or an anchor scrolls. */
   scroll-padding-top: 4.5rem;
   scroll-behavior: smooth;
 }
@@ -12,14 +11,12 @@ body:has(.redline-page) {
   --redline-obsidian: #090a0c;
   --redline-signal: #c81020;
   --redline-signal-hot: #ff2a3a;
-  /* Small red text needs 4.5:1, which the brand red only reaches as graphics. */
   --redline-signal-text: var(--redline-signal-hot);
   --redline-gunmetal: #292c30;
   --redline-white: #d5d5d0;
   --redline-muted: rgb(213 213 208 / 60%);
   --redline-hairline: rgb(213 213 208 / 12%);
   --redline-gutter: clamp(1.25rem, 3.6vw, 3.5rem);
-  /* Mechanical easing: a firm start and a hard, precise stop. */
   --redline-ease: cubic-bezier(0.76, 0, 0.24, 1);
   --redline-display: 'Anton', 'Arial Narrow', sans-serif;
   --redline-body: 'Inter', system-ui, sans-serif;
@@ -78,7 +75,6 @@ body:has(.redline-page) {
   animation: redline-fade 1.2s ease 0.4s both;
 }
 
-/* Past the top of the hero: a compact glass bar that reads over dark or light. */
 .redline-header.is-scrolled {
   padding-block: 0.95rem;
   border-bottom-color: var(--redline-hairline);
@@ -86,7 +82,6 @@ body:has(.redline-page) {
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
-/* Reading progress along the bar's base. */
 .redline-header::after {
   position: absolute;
   bottom: -1px;
@@ -106,7 +101,6 @@ body:has(.redline-page) {
   opacity: 1;
 }
 
-/* The tagline and the section index share one slot and swap on scroll. */
 .redline-header__center {
   display: grid;
   justify-items: center;
@@ -214,7 +208,6 @@ body:has(.redline-page) {
     var(--redline-obsidian);
 }
 
-/* Engineering grid: six faint columns that fade out at the edges. */
 .redline-hero::before {
   position: absolute;
   z-index: -1;
@@ -227,7 +220,6 @@ body:has(.redline-page) {
   mask-image: linear-gradient(to bottom, transparent, black 20%, black 70%, transparent);
 }
 
-/* Film grain keeps the black from reading as flat digital fill. */
 .redline-hero::after {
   position: absolute;
   z-index: 5;
@@ -239,7 +231,6 @@ body:has(.redline-page) {
   pointer-events: none;
 }
 
-/* Crop marks in the four corners. */
 .redline-hero__frame {
   --mark: rgb(213 213 208 / 32%);
   position: absolute;
@@ -301,7 +292,6 @@ body:has(.redline-page) {
   filter: brightness(0.84) contrast(1.1) drop-shadow(0 30px 60px rgb(0 0 0 / 70%));
 }
 
-/* Layers that sit exactly on the object reuse the image as their mask. */
 .redline-hero__shade,
 .redline-hero__scan {
   position: absolute;
@@ -310,7 +300,6 @@ body:has(.redline-page) {
   pointer-events: none;
 }
 
-/* Directional light: cool key light from the top left, red rim from below. */
 .redline-hero__shade {
   background:
     linear-gradient(200deg, rgb(213 213 208 / 10%) 0%, transparent 38%),
@@ -323,12 +312,10 @@ body:has(.redline-page) {
   animation: redline-power-on 1.6s var(--redline-ease) 0.2s both;
 }
 
-/* The lighting layer already masks to the silhouette, so it fades up instead. */
 .redline-hero__shade {
   animation: redline-light-on 1s ease 1s both;
 }
 
-/* The sensor core: a slow, breathing red glow seated in the lens. */
 .redline-hero__core {
   position: absolute;
   top: 50.7%;
@@ -350,13 +337,10 @@ body:has(.redline-page) {
     redline-breathe 5s ease-in-out 2.7s infinite;
 }
 
-/* Scanning beam: brightest on the object, a faint line beyond it. */
 .redline-hero__scan::before,
 .redline-hero__scanline {
   position: absolute;
   top: 0;
-  /* Hidden until the first sweep: no backwards fill, so the beam isn't left
-     parked on the object while the power-on plays. */
   opacity: 0;
   animation: redline-scan 6.5s var(--redline-ease) 1.8s infinite;
 }
@@ -423,7 +407,6 @@ body:has(.redline-page) {
   left: -13rem;
 }
 
-/* The leader line draws out from the point toward its label. */
 .redline-callout::after {
   position: absolute;
   inset: 0;
@@ -536,7 +519,6 @@ body:has(.redline-page) {
   justify-content: space-between;
   gap: 3rem;
   padding: 9rem var(--redline-gutter) clamp(2rem, 5svh, 3.25rem);
-  /* Lets the product sink into darkness behind the headline. */
   background: linear-gradient(to top, var(--redline-obsidian) 30%, rgb(9 10 12 / 70%) 62%, transparent);
   pointer-events: none;
 }
@@ -603,7 +585,6 @@ body:has(.redline-page) {
   transition: border-color 0.4s ease;
 }
 
-/* Signal red wipes in behind the label on hover. */
 .redline-button::before {
   position: absolute;
   z-index: -1;
@@ -673,7 +654,6 @@ body:has(.redline-page) {
   content: '';
 }
 
-/* A line of display type that rises out of a mask once its section is visible. */
 .redline-reveal-line {
   display: block;
   overflow: hidden;
@@ -697,7 +677,6 @@ body:has(.redline-page) {
 /* Anatomy ----------------------------------------------------------------- */
 
 .redline-anatomy {
-  /* A deeper red keeps small text legible on the cold-white sheet. */
   --redline-signal-text: #a50b18;
   --redline-ink: #090a0c;
   --redline-ink-line: rgb(9 10 12 / 16%);
@@ -710,7 +689,6 @@ body:has(.redline-page) {
   background: var(--redline-white);
 }
 
-/* The same six-column engineering grid as the hero, inked on paper. */
 .redline-anatomy::before {
   position: absolute;
   z-index: -1;
@@ -793,10 +771,6 @@ body:has(.redline-page) {
   aspect-ratio: 6 / 5;
 }
 
-/* Studio-white renders: multiply drops their backdrop into the plate tone.
-   Inset so the dimension lines and caption keep a clear margin, and
-   vignetted so a tightly cropped macro fades into the plate instead of
-   ending on a hard edge. */
 .redline-plate__images img {
   position: absolute;
   inset: 12% 10% 11%;
@@ -820,9 +794,6 @@ body:has(.redline-page) {
   animation: redline-plate-in 0.9s var(--redline-ease) both;
 }
 
-/* A red line rides the leading edge of each plate change. */
-/* A full-width carrier with the line on its left edge, so it can travel in
-   percentages of the plate with translate instead of animating left. */
 .redline-plate__wipe,
 .redline-deployments__edge {
   position: absolute;
@@ -844,7 +815,6 @@ body:has(.redline-page) {
 }
 
 .redline-plate__wipe {
-  /* Travels the image's span (inset 10% each side) to stay on the clip edge. */
   animation:
     redline-wipe 0.9s var(--redline-ease) both,
     redline-wipe-fade 0.9s linear both;
@@ -876,7 +846,6 @@ body:has(.redline-page) {
   pointer-events: none;
 }
 
-/* A dimension line with end ticks, the label sitting in a gap at its centre. */
 .redline-plate__measure--x {
   top: 1.4rem;
   right: 14%;
@@ -947,7 +916,6 @@ body:has(.redline-page) {
   translate: 0 0;
 }
 
-/* Signal bar that marks the open subsystem. */
 .redline-subsystem::before {
   position: absolute;
   top: -1px;
@@ -1023,7 +991,6 @@ body:has(.redline-page) {
   rotate: 90deg;
 }
 
-/* Expands to its content height without measuring it in JS. */
 .redline-subsystem__panel {
   display: grid;
   grid-template-rows: 0fr;
@@ -1122,7 +1089,6 @@ body:has(.redline-page) {
   text-transform: uppercase;
 }
 
-/* Re-keyed per mode, so each change replays the rise; held until in view. */
 .redline-mode__name .redline-reveal-line > span {
   translate: none;
   animation: redline-rise 0.85s var(--redline-ease) both;
@@ -1250,7 +1216,6 @@ body:has(.redline-page) {
   stroke: rgb(213 213 208 / 9%);
 }
 
-/* The bezel turns as one piece around the console centre. */
 .redline-console__bezel {
   transform: rotate(var(--bezel-rotation, 0deg));
   transform-origin: 300px 300px;
@@ -1321,7 +1286,6 @@ body:has(.redline-page) {
   filter: drop-shadow(0 0 6px rgb(200 16 32 / 80%));
 }
 
-/* Radar sweep across the scope face (r = 204 of 600). */
 .redline-console__sweep {
   position: absolute;
   top: 16%;
@@ -1370,7 +1334,6 @@ body:has(.redline-page) {
   filter: drop-shadow(0 0 4px rgb(200 16 32 / 80%));
 }
 
-/* Dashed traces can't draw with dashoffset, so they fade in instead. */
 .redline-scope__trace.is-dashed {
   stroke-dasharray: 0.012 0.01;
   stroke-dashoffset: 0;
@@ -1471,7 +1434,6 @@ body:has(.redline-page) {
   text-transform: uppercase;
 }
 
-/* Lines drift apart from centre in opposite directions as the section scrolls. */
 .redline-statement__line {
   --direction: 1;
   display: block;
@@ -1488,7 +1450,6 @@ body:has(.redline-page) {
   -webkit-text-stroke: 1.5px var(--redline-white);
 }
 
-/* A poster composition: the machine looms behind the type rather than over it. */
 .redline-statement__product {
   position: relative;
   z-index: 0;
@@ -1529,7 +1490,6 @@ body:has(.redline-page) {
 }
 
 .redline-statement__label {
-  /* Clears the sticky header bar. */
   top: 6.5rem;
   left: var(--redline-gutter);
   color: var(--redline-signal-hot);
@@ -1597,7 +1557,6 @@ body:has(.redline-page) {
   inset: 0;
 }
 
-/* Each slide stages one installation across the full window. */
 .redline-deployment {
   position: absolute;
   inset: 0;
@@ -1747,7 +1706,6 @@ body:has(.redline-page) {
   animation: redline-fade 0.9s ease 0.5s both;
 }
 
-/* A red line rides the leading edge of every wipe. */
 .redline-deployments__edge {
   animation:
     redline-edge 1.1s var(--redline-ease) both,
@@ -1847,7 +1805,6 @@ body:has(.redline-page) {
   background-image: linear-gradient(rgb(213 213 208 / 70%), rgb(213 213 208 / 70%));
 }
 
-/* The active segment's fill is also the autoplay timer. */
 .redline-deployments__progress span {
   position: absolute;
   top: calc(50% - 1px);
@@ -2071,10 +2028,6 @@ body:has(.redline-page) {
   }
 }
 
-/* The object powers on through a horizontal shutter, then settles. */
-/* The shutter opens with a growing mask band rather than clip-path: Chrome
-   sizes the LCP candidate on first paint and counts clipping but not masks,
-   so the product registers immediately at full size. */
 @keyframes redline-power-on {
   0% {
     mask-size: 100% 0%;
@@ -2109,11 +2062,7 @@ body:has(.redline-page) {
   }
 }
 
-/* Sweep top to bottom, then hold out of sight before the next pass. */
 @keyframes redline-scan {
-  /* Moved with translate (not top) so the sweep never registers as layout
-     shift. The beam is 24% of the object tall, so -100% of its own height
-     puts its leading edge at the top and 316.67% (76 / 24) at the bottom. */
   0% {
     translate: 0 -100%;
     opacity: 1;
@@ -2142,8 +2091,6 @@ body:has(.redline-page) {
   }
 }
 
-/* The outgoing plate retracts on the exact complement of the incoming clip,
-   so the two never overlap (multiply would show both at once). */
 @keyframes redline-plate-out {
   from {
     clip-path: inset(0);
@@ -2304,7 +2251,6 @@ body:has(.redline-page) {
 }
 
 @media (max-width: 760px) {
-  /* Phones: the access link and the current-section label share one slot. */
   .redline-header {
     grid-template-areas: 'brand slot';
     grid-template-columns: 1fr auto;
@@ -2399,8 +2345,6 @@ body:has(.redline-page) {
     font-size: 70vw;
   }
 
-  /* Phones: a column. The title block and controls reserve their space and
-     the machine takes whatever height is left, so no screen height overlaps. */
   .redline-deployment {
     display: flex;
     flex-direction: column;
@@ -2449,8 +2393,6 @@ body:has(.redline-page) {
   }
 }
 
-/* Short phones (toolbars showing): drop the paragraph so the machine keeps
-   a readable size; title, site and stats still carry the story. */
 @media (max-width: 760px) and (max-height: 720px) {
   .redline-deployment__description {
     display: none;
@@ -2488,7 +2430,6 @@ body:has(.redline-page) {
     display: none;
   }
 
-  /* Scope drawings rest in their finished state. */
   .redline-scope__trace {
     stroke-dashoffset: 0;
   }

@@ -37,7 +37,6 @@ export interface Project {
   description: string
   tags: string[]
   image: string
-  /** Omit when the project has no public URL. */
   href?: string
 }
 

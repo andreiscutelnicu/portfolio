@@ -88,7 +88,6 @@ function RedlineDeployments() {
   const [isHeld, setIsHeld] = useState(false)
   const isAutoplaying = !prefersReducedMotion && isInView && !isHeld
 
-  // Autoplay only runs while the slider is actually on screen.
   useEffect(() => {
     const section = sectionRef.current
     if (!section) return
@@ -142,7 +141,6 @@ function RedlineDeployments() {
       onPointerDown={startSwipe}
       onPointerUp={endSwipe}
       onPointerCancel={() => (swipeStartRef.current = null)}
-      // Once someone takes the controls (focus lands inside), autoplay yields.
       onFocus={() => setIsHeld(true)}
       onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setIsHeld(false)}
     >
@@ -204,7 +202,6 @@ function RedlineDeployments() {
             </div>
           )
         })}
-        {/* Re-keyed per change so the red edge replays with each wipe. */}
         {previous !== null && (
           <span
             className="redline-deployments__edge"
@@ -237,7 +234,6 @@ function RedlineDeployments() {
                 onClick={() => goTo(slide, slide > index ? 'next' : 'prev')}
               >
                 {slide === index && (
-                  // The fill doubles as the autoplay timer: when it finishes, advance.
                   <span
                     key={index}
                     style={{ animationDuration: `${AUTOPLAY_SECONDS}s` }}

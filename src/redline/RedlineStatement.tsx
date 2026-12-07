@@ -1,11 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 
-/**
- * Section 04. A tall section with a sticky stage: as it scrolls through, the
- * headline lines slide against each other and R-01 turns in front of them.
- * Progress is written to --progress (0 → 1); without motion it rests at 0.5.
- */
 function RedlineStatement() {
   const sectionRef = useRef<HTMLElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()

@@ -5,14 +5,10 @@ const GLYPHS = '0123456789ABCDEFX#/+-'
 
 type DecodeTextProps = {
   text: string
-  /** Milliseconds before decoding starts. */
   delay?: number
-  /** Milliseconds for the whole string to resolve, left to right. */
   duration?: number
 }
 
-/** Monospace text that resolves from placeholder glyphs into its real value.
- * Screen readers get the final text immediately. */
 function DecodeText({ text, delay = 0, duration = 700 }: DecodeTextProps) {
   const prefersReducedMotion = usePrefersReducedMotion()
   const [output, setOutput] = useState(() => text.replace(/\S/g, '_'))

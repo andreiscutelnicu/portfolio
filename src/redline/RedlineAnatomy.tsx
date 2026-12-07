@@ -112,7 +112,6 @@ function RedlineAnatomy() {
                 decoding="async"
               />
             ))}
-            {/* Re-keyed on change so the wipe line replays with each new plate. */}
             {previous !== null && (
               <span className="redline-plate__wipe" key={active} aria-hidden="true" />
             )}

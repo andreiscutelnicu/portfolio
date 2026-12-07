@@ -10,18 +10,12 @@ const SECTIONS = [
   { id: 'early-access', label: 'ACCESS' },
 ] as const
 
-/**
- * Transparent over the hero; once the page scrolls it compacts into a glass
- * bar with a section index and a red reading-progress line along its base.
- */
 function RedlineHeader() {
   const headerRef = useRef<HTMLElement>(null)
   const [isScrolled, setIsScrolled] = useState(false)
   const [active, setActive] = useState(0)
   const current = SECTIONS[active]
 
-  // Scroll state and reading progress. Progress is written straight to a CSS
-  // variable so the bar can follow the scroll without re-rendering.
   useEffect(() => {
     let frameId = 0
     const update = () => {
@@ -45,7 +39,6 @@ function RedlineHeader() {
     }
   }, [])
 
-  // The active section is whichever one crosses the middle of the viewport.
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -87,7 +80,6 @@ function RedlineHeader() {
             </a>
           ))}
         </nav>
-        {/* Compact readout of the current section, used where the index won't fit. */}
         <p className="redline-header__current" aria-hidden="true">
           <span>{String(active + 1).padStart(2, '0')}</span> {current.label}
         </p>

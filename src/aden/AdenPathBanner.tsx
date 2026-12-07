@@ -7,8 +7,6 @@ const TOP = 12
 const MIDDLE = 30
 const BOTTOM = 48
 
-/** One tile of the route as runs of connected points, each read left to right.
- * Every run starts and ends on the middle line so tiles join seamlessly. */
 const ROUTE: readonly (readonly Point[])[] = [
   [[0, MIDDLE], [160, MIDDLE], [310, MIDDLE], [460, MIDDLE], [610, MIDDLE],
     [760, MIDDLE], [910, MIDDLE], [1060, MIDDLE], [1210, MIDDLE], [1440, MIDDLE]],
@@ -24,14 +22,11 @@ const SEGMENTS = ROUTE.flatMap((run) =>
   run.slice(1).map((end, index) => ({ start: run[index], end })),
 )
 
-/** Every distinct point on the route, in first-seen order. */
 const STARS = [...new Map(ROUTE.flat().map((point) => [point.join(), point])).values()]
 
 const TILE_WIDTH = 1440
-/** Enough tiles to cover viewports up to two tiles wide while scrolling one. */
 const TILE_COUNT = 3
-const SCROLL_SPEED = TILE_WIDTH / 32000 // px per ms
-/** Where the traveller holds on screen, as a fraction of the banner width. */
+const SCROLL_SPEED = TILE_WIDTH / 32000
 const TRAVELLER_POSITION = 0.72
 
 function smoothstep(value: number) {
@@ -39,12 +34,6 @@ function smoothstep(value: number) {
   return t * t * (3 - 2 * t)
 }
 
-/**
- * A constellation route that scrolls endlessly between the hero and the first
- * section. A traveller moves along it at the same speed the tiles scroll, so
- * it holds a fixed spot on screen while drawn lines trail behind it. Timing is
- * driven purely by x, so lines meeting at a star arrive together.
- */
 function AdenPathBanner() {
   const bannerRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
@@ -83,7 +72,6 @@ function AdenPathBanner() {
 
         SEGMENTS.forEach(({ start: [startX], end: [endX] }, index) => {
           const progress = Math.min(1, Math.max(0, (headX - startX) / (endX - startX)))
-          // Once drawn, a segment dims gradually to its resting brightness.
           const settle = smoothstep((headX - endX) / 160)
 
           paths[index].style.strokeDashoffset = `${100 - progress * 100}`
@@ -91,13 +79,11 @@ function AdenPathBanner() {
         })
 
         STARS.forEach(([x, y], index) => {
-          // How far the traveller has passed this star (negative = still ahead).
           const sinceArrival = headX - x
           const lit = smoothstep((sinceArrival + 30) / 60)
           const shine = sinceArrival < 20
             ? smoothstep((sinceArrival + 30) / 50)
             : 1 - smoothstep((sinceArrival - 20) / 140)
-          // A fixed per-star phase keeps lit stars twinkling out of step.
           const twinkle = lit * Math.sin(seconds * 0.9 + x * 0.037 + y * 0.61)
 
           cores[index].style.opacity = `${0.3 + lit * 0.6 + twinkle * 0.06}`

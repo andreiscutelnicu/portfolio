@@ -4,10 +4,8 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- Filled per route at build time by the route-meta plugin (vite.config.ts). -->
     <!-- route-meta -->
     <script>
-      // Apply a saved theme before first paint to avoid a flash.
       try {
         var saved = localStorage.getItem('theme')
         if (saved === 'light' || saved === 'dark') {
@@ -15,8 +13,6 @@
         }
       } catch (e) {}
 
-      // The REDLINE hero image is only discovered once the app renders; start
-      // it alongside the JS bundle instead (same srcset/sizes as the <img>).
       if (location.pathname.replace(/\/+$/, '') === '/redline') {
         var hero = document.createElement('link')
         hero.rel = 'preload'
@@ -27,8 +23,6 @@
         hero.setAttribute('fetchpriority', 'high')
         document.head.appendChild(hero)
 
-        // The hero headline is set in Anton; fetching it early avoids a
-        // fallback-to-Anton swap (and layout shift) as the words rise in.
         var display = document.createElement('link')
         display.rel = 'preload'
         display.as = 'font'

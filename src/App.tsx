@@ -7,9 +7,6 @@ import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
 import './App.css'
 
-/* Standalone pages are split into their own chunks, so each route only
-   downloads its own code. While a chunk loads, the screen holds that page's
-   background colour rather than flashing the portfolio's. */
 const standalonePages = {
   '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')), background: '#fefaf0' },
   '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')), background: '#d7d0bf' },
@@ -60,7 +57,6 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     </>
   )
 
-  // Projects without a public URL render as a plain card, not a dead link.
   return project.href ? (
     <a
       className="project"
@@ -118,8 +114,6 @@ function ScrollSection({
   )
 }
 
-// Decorative duplicate of the skills list, so hidden from assistive tech.
-// The list is rendered twice so the CSS scroll can loop seamlessly.
 function Ticker({ items }: { items: string[] }) {
   return (
     <div className="ticker" aria-hidden="true">
@@ -244,11 +238,6 @@ function GridWarp() {
 }
 
 function PortfolioPage() {
-  // Tracks the pointer for the page-wide cursor glow (see .portfolio-page::before in
-  // index.css). clientX/clientY are viewport-relative, and the glow is
-  // position: fixed, so this never needs to recalculate on scroll -- both
-  // already live in the same coordinate space. Plain style writes, no rAF
-  // loop, so nothing animates while the pointer is still.
   useEffect(() => {
     const handleMouseMove = (event: globalThis.MouseEvent) => {
       const page = document.querySelector<HTMLElement>('.portfolio-page')

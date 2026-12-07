@@ -36,7 +36,7 @@ export function useTheme() {
     try {
       localStorage.setItem(STORAGE_KEY, next)
     } catch {
-      // Storage can be blocked (private mode); the toggle still works.
+      /* empty */
     }
   }
 

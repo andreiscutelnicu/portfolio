@@ -584,8 +584,6 @@ function AdenPage() {
   }
 
   function resetImagePlate(event: PointerEvent<HTMLElement>) {
-    // Leave the shine's position and angle in place so it fades out where the
-    // cursor left it, rather than snapping to the centre while fading.
     for (const property of [
       '--aden-plate-tilt-x',
       '--aden-plate-tilt-y',
@@ -784,8 +782,6 @@ function AdenPage() {
                 key={entry.number}
               >
                 <div className="aden-journal__copy" data-reveal="mist">
-                  {/* Anchored to the copy so it follows the text when even
-                      entries flip the image to the left (or stack on mobile). */}
                   <span className="aden-journal__index" aria-hidden="true">
                     0{index + 1}
                   </span>

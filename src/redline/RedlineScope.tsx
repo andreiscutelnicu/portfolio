@@ -1,9 +1,7 @@
 import type { CSSProperties } from 'react'
 
-/* Everything here is drawn in a 600 × 600 viewBox around the scope centre. */
 const CENTER = 300
 
-/** Small deterministic PRNG so generated geometry is identical on every render. */
 function seeded(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0
@@ -15,7 +13,6 @@ function seeded(seed: number) {
 
 const round = (value: number) => Math.round(value * 10) / 10
 
-/* Spatial: terrain contours of a scanned surface, plus its point cloud. */
 const CONTOURS = Array.from({ length: 5 }, (_, ring) => {
   const radius = 34 + ring * 32
   const points = Array.from({ length: 49 }, (_, step) => {
@@ -40,7 +37,6 @@ const POINT_CLOUD = (() => {
   })
 })()
 
-/* Precision: a micrometer scale along both axes. */
 const MICROMETER_TICKS = Array.from({ length: 61 }, (_, index) => {
   const offset = (index - 30) * 5
   return { offset, length: index % 5 === 0 ? 10 : 4 }
@@ -78,7 +74,6 @@ function SpatialView() {
 function PredictiveView() {
   return (
     <g className="redline-scope__view">
-      {/* Cone of likely futures around the dominant prediction. */}
       <path className="redline-scope__cone" d="M300 300 L478 150 L496 214 Z" />
       <path className="redline-scope__trace" d="M128 432 Q196 330 300 300" pathLength={1} style={draw(0)} />
       <path className="redline-scope__trace is-signal is-dashed" d="M300 300 Q380 250 486 182" pathLength={1} style={draw(0.5)} />
@@ -150,7 +145,6 @@ function PrecisionView() {
   )
 }
 
-/** The live visualisation drawn inside the scope for each sensing mode. */
 function RedlineScope({ mode }: { mode: number }) {
   switch (mode) {
     case 1:

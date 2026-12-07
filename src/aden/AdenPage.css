@@ -2685,19 +2685,10 @@ body:has(.aden-page) {
   }
 }
 
-/*
- * Scroll reveals. Hidden states apply only under .is-reveal-armed, which the
- * page adds from JS when motion is allowed; IntersectionObserver then adds
- * .is-revealed to each [data-reveal] element as it enters the viewport.
- * Stagger comes from --aden-reveal-delay (set inline via revealDelay()).
- * The Atlas section (data-reveal="atlas") choreographs its own children in
- * the Atlas rules above.
- */
 .aden-page.is-reveal-armed [data-reveal] {
   --aden-reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Mist: copy emerges from fog, blurred and drifting up. */
 .aden-page.is-reveal-armed [data-reveal='mist'] {
   transition:
     opacity 1.4s ease var(--aden-reveal-delay, 0s),
@@ -2711,10 +2702,6 @@ body:has(.aden-page) {
   translate: 0 28px;
 }
 
-/* Plate: an old photograph uncovered from the top down, developing from a washed-out
-   print to its final tone while the image settles from a slight zoom.
-   The resting clip extends past every edge so it never trims the element's
-   own edges, box-shadow, or the 5px focus outline on the site links. */
 .aden-page.is-reveal-armed [data-reveal='plate'] {
   clip-path: inset(-40px);
   transition:
@@ -2746,7 +2733,6 @@ body:has(.aden-page) {
   scale: 1.18;
 }
 
-/* Survey line: ruled dividers draw across like a line set down on a map. */
 .aden-page.is-reveal-armed [data-reveal='line'] {
   position: relative;
   border-top-color: transparent;
@@ -2768,7 +2754,6 @@ body:has(.aden-page) {
   transform: scaleX(0);
 }
 
-/* Seal: the dispatch stamp settles into place with a slight turn. */
 .aden-page.is-reveal-armed [data-reveal='seal'] {
   transition:
     opacity 0.9s ease var(--aden-reveal-delay, 0s),

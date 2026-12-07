@@ -31,7 +31,6 @@
   white-space: nowrap;
 }
 
-/* Solid band that cuts out its strip of text and shifts it sideways. */
 .lab-glitch__text::before {
   background: #171717;
   color: #ff4d5e;
@@ -42,7 +41,6 @@
   translate: var(--glitch-a-shift, 0px) 0;
 }
 
-/* Translucent ghost slice offset the other way. */
 .lab-glitch__text::after {
   color: #34d5e8;
   mix-blend-mode: screen;
