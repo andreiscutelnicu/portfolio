@@ -146,7 +146,6 @@ function RedlineAnatomy() {
                   aria-expanded={isActive}
                   aria-controls={`redline-subsystem-${id}`}
                   onClick={() => select(index)}
-                  onPointerEnter={(event) => event.pointerType === 'mouse' && select(index)}
                 >
                   <span className="redline-subsystem__id">{id}</span>
                   <span className="redline-subsystem__name">{name}</span>

@@ -2311,6 +2311,13 @@ body:has(.redline-page) {
     grid-template-columns: 1fr;
   }
 
+  .redline-plate {
+    position: sticky;
+    z-index: 2;
+    top: 4.5rem;
+    box-shadow: 0 1.5rem 3rem rgb(9 10 12 / 12%);
+  }
+
   .redline-subsystem__panel > div {
     padding-left: 0;
   }

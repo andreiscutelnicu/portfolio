@@ -1208,17 +1208,20 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-site:hover .aden-site__image img,
-.aden-page .aden-site:focus-within .aden-site__image img {
+.aden-page .aden-site:focus-within .aden-site__image img,
+.aden-page .aden-site.is-scroll-active .aden-site__image img {
   filter: grayscale(0.35) sepia(0.35) brightness(0.78) contrast(1.1);
 }
 
 .aden-page .aden-site:hover .aden-site__mark,
-.aden-page .aden-site:focus-within .aden-site__mark {
+.aden-page .aden-site:focus-within .aden-site__mark,
+.aden-page .aden-site.is-scroll-active .aden-site__mark {
   transform: rotate(45deg);
 }
 
 .aden-page .aden-site:hover .aden-site__discover,
-.aden-page .aden-site:focus-within .aden-site__discover {
+.aden-page .aden-site:focus-within .aden-site__discover,
+.aden-page .aden-site.is-scroll-active .aden-site__discover {
   max-height: 2rem;
   margin-top: 1rem;
   opacity: 1;
@@ -1504,15 +1507,15 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-observatory__time-digit[data-speed='slow'] {
-  --aden-clock-roll-blur: 0.25px;
-}
-
-.aden-page .aden-observatory__time-digit[data-speed='medium'] {
   --aden-clock-roll-blur: 1px;
 }
 
+.aden-page .aden-observatory__time-digit[data-speed='medium'] {
+  --aden-clock-roll-blur: 3px;
+}
+
 .aden-page .aden-observatory__time-digit[data-speed='fast'] {
-  --aden-clock-roll-blur: 2px;
+  --aden-clock-roll-blur: 6px;
 }
 
 .aden-page .aden-observatory__time-digit-out,
@@ -1574,6 +1577,10 @@ body:has(.aden-page) {
     transform: translateY(0);
   }
 
+  45% {
+    filter: blur(calc(var(--aden-clock-roll-blur) * 1.35));
+  }
+
   to {
     filter: blur(var(--aden-clock-roll-blur));
     opacity: 0.45;
@@ -1586,6 +1593,10 @@ body:has(.aden-page) {
     filter: blur(var(--aden-clock-roll-blur));
     opacity: 0.45;
     transform: translateY(110%);
+  }
+
+  45% {
+    filter: blur(calc(var(--aden-clock-roll-blur) * 1.35));
   }
 
   to {
@@ -1602,6 +1613,10 @@ body:has(.aden-page) {
     transform: translateY(0);
   }
 
+  45% {
+    filter: blur(calc(var(--aden-clock-roll-blur) * 1.35));
+  }
+
   to {
     filter: blur(var(--aden-clock-roll-blur));
     opacity: 0.45;
@@ -1614,6 +1629,10 @@ body:has(.aden-page) {
     filter: blur(var(--aden-clock-roll-blur));
     opacity: 0.45;
     transform: translateY(-110%);
+  }
+
+  45% {
+    filter: blur(calc(var(--aden-clock-roll-blur) * 1.35));
   }
 
   to {
