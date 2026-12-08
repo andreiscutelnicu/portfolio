@@ -60,7 +60,7 @@ body:has(.lab-welcome-overlay) {
   position: absolute;
   z-index: 0;
   inset: 0;
-  background: url('/lab-images/grunge-metal-background.jpg') center / cover
+  background: url('/lab-images/grunge-metal-background-1600.webp') center / cover
     no-repeat;
   content: '';
   opacity: 0.3;

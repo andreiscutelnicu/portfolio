@@ -65,7 +65,7 @@ export const projects: Project[] = [
     description:
       "A playground for interaction and visual experiments. Check out what I'm working on.",
     tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
-    image: '/lab-images/model3.png',
+    image: '/lab-images/model3-960.webp',
     href: '/lab',
   },
   {

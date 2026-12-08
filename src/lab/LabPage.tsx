@@ -118,10 +118,13 @@ function LabPage() {
             ))}
             <img
               className="lab-hero__image"
-              src="/lab-images/running_man.png"
+              src="/lab-images/running-man-1400.webp"
+              srcSet="/lab-images/running-man-800.webp 800w, /lab-images/running-man-1400.webp 1400w, /lab-images/running-man-2000.webp 2000w"
+              sizes="min(100vw, 95vh)"
               alt=""
-              width="4016"
-              height="4224"
+              width="2000"
+              height="2104"
+              fetchPriority="high"
             />
             {heroRows.map((row) => {
               const className = `lab-hero__text lab-hero__text--outlined lab-hero__text--row-${row.id}`
