@@ -1,5 +1,7 @@
 // All copy lives here.
 
+import { JOB_TITLE, LINKEDIN_URL } from './routeMeta.ts'
+
 const cardImages = import.meta.glob<string>('./assets/projects/*.webp', {
   eager: true,
   import: 'default',
@@ -16,7 +18,7 @@ function cardImage(name: string) {
 
 export const profile = {
   name: 'Andrei Scutelnicu',
-  role: 'Senior Frontend Engineer',
+  role: JOB_TITLE,
   tagline:
     'I turn design files into fast, polished interfaces, right down to the last 10%.',
   about: [
@@ -34,7 +36,7 @@ export const profile = {
     // { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
     {
       label: 'LinkedIn',
-      href: 'https://www.linkedin.com/in/andrei-scutelnicu/',
+      href: LINKEDIN_URL,
     },
   ],
 }

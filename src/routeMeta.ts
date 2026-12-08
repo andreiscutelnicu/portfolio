@@ -1,6 +1,8 @@
 
 export const SITE_URL = 'https://andreiscutelnicu.vercel.app'
 export const SITE_NAME = 'Andrei Scutelnicu'
+export const JOB_TITLE = 'Senior Frontend Engineer'
+export const LINKEDIN_URL = 'https://www.linkedin.com/in/andrei-scutelnicu/'
 
 export interface RouteMeta {
   path: '/' | '/aden' | '/redline' | '/lab'
