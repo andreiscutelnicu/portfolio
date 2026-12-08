@@ -9,6 +9,7 @@ export interface Collection {
 export interface ProductImage {
   src: string
   srcSet: string
+  smallSrc: string
   width: number
   height: number
   alt: string

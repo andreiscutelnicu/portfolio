@@ -6,6 +6,7 @@ function image(file: string, width: number, height: number, alt: string): Produc
   return {
     src: `${base}.webp`,
     srcSet: `${base}-512.webp 512w, ${base}.webp ${width}w`,
+    smallSrc: `${base}-512.webp`,
     width,
     height,
     alt,
