@@ -31,14 +31,27 @@
   -webkit-font-smoothing: antialiased;
 }
 
-.portfolio-page[data-theme='light'] {
+:root[data-theme='light'] .portfolio-page {
   color-scheme: light;
 }
 
-.portfolio-page[data-theme='dark'] {
+:root[data-theme='dark'] .portfolio-page {
   color-scheme: dark;
   --grid-line: #ffffff;
   --grid-alpha: 0.04;
+}
+
+html:has(.portfolio-page) {
+  color-scheme: light dark;
+  background: light-dark(#f2f2ec, #0b0b0a);
+}
+
+html[data-theme='light']:has(.portfolio-page) {
+  color-scheme: light;
+}
+
+html[data-theme='dark']:has(.portfolio-page) {
+  color-scheme: dark;
 }
 
 *,

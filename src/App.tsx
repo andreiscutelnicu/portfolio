@@ -202,7 +202,7 @@ function GridWarp() {
     }
 
     const themeObserver = new MutationObserver(requestDraw)
-    themeObserver.observe(page, {
+    themeObserver.observe(document.documentElement, {
       attributes: true,
       attributeFilter: ['data-theme'],
     })

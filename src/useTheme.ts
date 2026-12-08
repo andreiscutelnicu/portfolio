@@ -26,8 +26,7 @@ export function useTheme() {
   const [theme, setTheme] = useState<Theme>(getInitialTheme)
 
   useEffect(() => {
-    const page = document.querySelector<HTMLElement>('.portfolio-page')
-    if (page) page.dataset.theme = theme
+    document.documentElement.dataset.theme = theme
   }, [theme])
 
   const toggle = () => {
