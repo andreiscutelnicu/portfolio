@@ -46,9 +46,8 @@ public/
 Not part of the app:
 
 - **`app/`** is a tracked Next.js-style "UI performance auditor" (`framer-motion`, `app/api`). It isn't installed, built or deployed. Leave it alone unless asked.
-- **Template leftovers.** `src/assets/hero.png`, `react.svg`, `vite.svg` and `public/icons.svg` are unreferenced. Don't delete them without asking.
+- **Unused images.** Template leftovers, superseded originals and raw source renders were moved to `../image_backup/` (same relative paths). Keep only referenced, processed images in the repo; move new raw sources there too.
 - **Stale docs.** `README.md` is outdated (it calls the content placeholders and doesn't mention the theme toggle). `DESIGN.md` is empty.
-- **Raw source renders.** `public/core.jpeg`, `public/redline/lucid-origin_*` and `gpt-image-*` stay untracked on purpose. Only processed versions are committed.
 
 ## Routing and pages
 
