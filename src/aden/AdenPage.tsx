@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react'
 import ReflectionEffect from '../ReflectionEffect.tsx'
 import AdenAtlas from './AdenAtlas.tsx'
 import AdenPathBanner from './AdenPathBanner.tsx'
@@ -339,8 +339,18 @@ function resetCard(event: PointerEvent<HTMLElement>) {
   card.style.setProperty('--aden-copy-y', '0px')
 }
 
-function AdenLoadingOverlay() {
-  const [isVisible, setIsVisible] = useState(true)
+const INTRO_SEEN_KEY = 'aden-intro-seen'
+
+function shouldPlayIntro() {
+  try {
+    if (sessionStorage.getItem(INTRO_SEEN_KEY)) return false
+  } catch {
+    /* empty */
+  }
+  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+
+function AdenLoadingOverlay({ onDone }: { onDone: () => void }) {
   const [isLeaving, setIsLeaving] = useState(false)
 
   useEffect(() => {
@@ -361,10 +371,14 @@ function AdenLoadingOverlay() {
 
       fadeTimeout = window.setTimeout(() => {
         setIsLeaving(true)
-        removeTimeout = window.setTimeout(
-          () => setIsVisible(false),
-          fadeDuration,
-        )
+        removeTimeout = window.setTimeout(() => {
+          try {
+            sessionStorage.setItem(INTRO_SEEN_KEY, '1')
+          } catch {
+            /* empty */
+          }
+          onDone()
+        }, fadeDuration)
       }, remainingDuration)
     }
 
@@ -379,9 +393,7 @@ function AdenLoadingOverlay() {
       if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout)
       if (removeTimeout !== undefined) window.clearTimeout(removeTimeout)
     }
-  }, [])
-
-  if (!isVisible) return null
+  }, [onDone])
 
   return (
     <div
@@ -653,6 +665,8 @@ function AdenPage() {
   const [listeningReadoutSite, setListeningReadoutSite] = useState(0)
   const [isListeningReadoutVisible, setIsListeningReadoutVisible] = useState(true)
   const [dialRotation, setDialRotation] = useState(0)
+  const [isIntroActive, setIsIntroActive] = useState(shouldPlayIntro)
+  const finishIntro = useCallback(() => setIsIntroActive(false), [])
   const prefersReducedMotion = usePrefersReducedMotion()
   const pageRef = useRef<HTMLDivElement>(null)
   const listeningReadoutTimer = useRef<number | null>(null)
@@ -828,8 +842,8 @@ function AdenPage() {
 
   return (
     <div className="aden-page" ref={pageRef}>
-      <AdenLoadingOverlay />
-      <main>
+      {isIntroActive && <AdenLoadingOverlay onDone={finishIntro} />}
+      <main inert={isIntroActive}>
         <section
           className="aden-hero"
           id="aden-top"
@@ -1319,7 +1333,7 @@ function AdenPage() {
         </section>
       </main>
 
-      <footer className="aden-footer">
+      <footer className="aden-footer" inert={isIntroActive}>
         <a className="aden-brand" href="#aden-top">
           <span className="aden-brand__sigil" aria-hidden="true">A</span>
           <span>
