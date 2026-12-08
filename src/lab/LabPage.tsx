@@ -104,7 +104,7 @@ function LabPage() {
       {/* <header className="lab-header" id="top">
         <a href="/">Portfolio</a>
       </header> */}
-      <main className="lab-main">
+      <main className="lab-main" inert={showWelcome}>
         <section className="lab-hero">
           <div className="lab-hero__sticky">
             {heroRows.map((row) => (
@@ -250,7 +250,7 @@ function LabPage() {
           <LabGlitchText />
         </section>
       </main>
-      <footer className="lab-footer">
+      <footer className="lab-footer" inert={showWelcome}>
         <div className="lab-footer__inner">
           <div className="lab-footer__brand">
             <a className="lab-footer__name" href="/">

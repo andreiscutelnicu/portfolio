@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react'
+import { useCallback, useEffect, useRef, useState, type PointerEvent, type RefObject } from 'react'
 import ReflectionEffect from '../ReflectionEffect.tsx'
 import AdenAtlas from './AdenAtlas.tsx'
 import AdenPathBanner from './AdenPathBanner.tsx'
@@ -339,8 +339,7 @@ function resetCard(event: PointerEvent<HTMLElement>) {
   card.style.setProperty('--aden-copy-y', '0px')
 }
 
-function AdenLoadingOverlay() {
-  const [isVisible, setIsVisible] = useState(true)
+function AdenLoadingOverlay({ onDone }: { onDone: () => void }) {
   const [isLeaving, setIsLeaving] = useState(false)
 
   useEffect(() => {
@@ -362,7 +361,7 @@ function AdenLoadingOverlay() {
       fadeTimeout = window.setTimeout(() => {
         setIsLeaving(true)
         removeTimeout = window.setTimeout(
-          () => setIsVisible(false),
+          onDone,
           fadeDuration,
         )
       }, remainingDuration)
@@ -379,9 +378,7 @@ function AdenLoadingOverlay() {
       if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout)
       if (removeTimeout !== undefined) window.clearTimeout(removeTimeout)
     }
-  }, [])
-
-  if (!isVisible) return null
+  }, [onDone])
 
   return (
     <div
@@ -653,6 +650,8 @@ function AdenPage() {
   const [listeningReadoutSite, setListeningReadoutSite] = useState(0)
   const [isListeningReadoutVisible, setIsListeningReadoutVisible] = useState(true)
   const [dialRotation, setDialRotation] = useState(0)
+  const [isLoaderVisible, setIsLoaderVisible] = useState(true)
+  const hideLoader = useCallback(() => setIsLoaderVisible(false), [])
   const prefersReducedMotion = usePrefersReducedMotion()
   const pageRef = useRef<HTMLDivElement>(null)
   const listeningReadoutTimer = useRef<number | null>(null)
@@ -828,8 +827,8 @@ function AdenPage() {
 
   return (
     <div className="aden-page" ref={pageRef}>
-      <AdenLoadingOverlay />
-      <main>
+      {isLoaderVisible && <AdenLoadingOverlay onDone={hideLoader} />}
+      <main inert={isLoaderVisible}>
         <section
           className="aden-hero"
           id="aden-top"
@@ -1319,7 +1318,7 @@ function AdenPage() {
         </section>
       </main>
 
-      <footer className="aden-footer">
+      <footer className="aden-footer" inert={isLoaderVisible}>
         <a className="aden-brand" href="#aden-top">
           <span className="aden-brand__sigil" aria-hidden="true">A</span>
           <span>
