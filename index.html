@@ -13,6 +13,14 @@
         }
       } catch (e) {}
 
+      if (location.pathname.replace(/\/+$/, '') === '/aden') {
+        var photo = document.createElement('link')
+        photo.rel = 'preload'
+        photo.as = 'image'
+        photo.href = '/aden/hero.webp'
+        document.head.appendChild(photo)
+      }
+
       if (location.pathname.replace(/\/+$/, '') === '/redline') {
         var hero = document.createElement('link')
         hero.rel = 'preload'
