@@ -15,6 +15,10 @@
     {
       "source": "/emporium",
       "destination": "/emporium/index.html"
+    },
+    {
+      "source": "/emporium/:path*",
+      "destination": "/emporium/index.html"
     }
   ],
   "headers": [

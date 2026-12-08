@@ -16,6 +16,8 @@
       var route = location.pathname.replace(/\/+$/, '')
       if (route === '/aden' || route === '/redline' || route === '/lab') {
         document.documentElement.dataset.boot = route.slice(1)
+      } else if (route === '/emporium' || route.indexOf('/emporium/') === 0) {
+        document.documentElement.dataset.boot = 'emporium'
       }
 
       if (route === '/redline') {

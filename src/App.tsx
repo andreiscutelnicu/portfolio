@@ -6,13 +6,14 @@ import GlitchHover from './GlitchHover.tsx'
 import RippleText from './RippleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
 import { useInView } from './useInView.ts'
+import { BASE_PATH as EMPORIUM_BASE } from './emporium/app/config.ts'
 import './App.css'
 
 const standalonePages = {
   '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')) },
   '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')) },
   '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')) },
-  '/emporium': { Page: lazy(() => import('./emporium/EmporiumPage.tsx')) },
+  [EMPORIUM_BASE]: { Page: lazy(() => import('./emporium/EmporiumApp.tsx')) },
 }
 
 const projectGroups = [
@@ -441,7 +442,8 @@ function PortfolioPage() {
 
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
-  const standalone = standalonePages[pathname as keyof typeof standalonePages]
+  const pageKey = pathname.startsWith(`${EMPORIUM_BASE}/`) ? EMPORIUM_BASE : pathname
+  const standalone = standalonePages[pageKey as keyof typeof standalonePages]
   if (!standalone) {
     return (
       <>

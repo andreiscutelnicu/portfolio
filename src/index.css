@@ -190,6 +190,11 @@ html[data-boot='redline'] {
   background: #090a0c;
 }
 
+html[data-boot='emporium'] {
+  color-scheme: light;
+  background: #ffffff;
+}
+
 html[data-boot='lab']:not(:has(.lab-page)),
 html[data-boot='lab']:has(.lab-welcome-overlay) {
   background: #000;
