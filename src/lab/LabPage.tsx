@@ -42,19 +42,9 @@ const sandboxWord = 'sandbox'
 const sandboxStart = welcomeText.indexOf(sandboxWord)
 const dotsStart = welcomeText.lastIndexOf('...')
 const maxReflectionCardTilt = 8
-const WELCOME_SEEN_KEY = 'lab-welcome-seen'
-
-function shouldShowWelcome() {
-  try {
-    if (sessionStorage.getItem(WELCOME_SEEN_KEY)) return false
-  } catch {
-    /* empty */
-  }
-  return !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-}
 
 function LabPage() {
-  const [showWelcome, setShowWelcome] = useState(shouldShowWelcome)
+  const [showWelcome, setShowWelcome] = useState(true)
 
   const handleReflectionPointerMove = (
     event: ReactPointerEvent<HTMLDivElement>,
@@ -114,7 +104,7 @@ function LabPage() {
       {/* <header className="lab-header" id="top">
         <a href="/">Portfolio</a>
       </header> */}
-      <main className="lab-main" inert={showWelcome}>
+      <main className="lab-main">
         <section className="lab-hero">
           <div className="lab-hero__sticky">
             {heroRows.map((row) => (
@@ -260,7 +250,7 @@ function LabPage() {
           <LabGlitchText />
         </section>
       </main>
-      <footer className="lab-footer" inert={showWelcome}>
+      <footer className="lab-footer">
         <div className="lab-footer__inner">
           <div className="lab-footer__brand">
             <a className="lab-footer__name" href="/">
@@ -302,11 +292,6 @@ function LabPage() {
           className="lab-welcome-overlay"
           onAnimationEnd={(event) => {
             if (event.animationName === 'lab-welcome-overlay-out') {
-              try {
-                sessionStorage.setItem(WELCOME_SEEN_KEY, '1')
-              } catch {
-                /* empty */
-              }
               setShowWelcome(false)
             }
           }}
