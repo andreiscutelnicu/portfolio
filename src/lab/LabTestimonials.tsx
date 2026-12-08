@@ -31,7 +31,7 @@ const testimonials = [
   {
     id: 'deepseek',
     name: 'DeepSeek',
-    icon: '/testimonial-icons/deepseek.ico',
+    icon: '/testimonial-icons/deepseek.png',
     location: 'Compute cluster in Hangzhou',
     rating: 3,
     quote:
