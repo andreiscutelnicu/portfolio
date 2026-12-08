@@ -13,7 +13,7 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
 ## Stack
 
 - React 19 + TypeScript (~6.0) + Vite 8, built as a client-rendered SPA.
-- Runtime dependencies: `react`, `react-dom` and `@vercel/analytics`. Nothing else; keep it that way unless there's a strong reason.
+- Runtime dependencies: `react`, `react-dom`, `@vercel/analytics` and `react-router` (EMPORIUM only, inside its lazy chunk). Nothing else; keep it that way unless there's a strong reason.
 - Plain CSS, one stylesheet per page. No CSS framework, CSS modules or animation library.
 - ESLint 10 (`@eslint/js`, `typescript-eslint`, `react-hooks` v7, `react-refresh`). TypeScript uses `noUnusedLocals`, `noUnusedParameters` and `erasableSyntaxOnly`.
 - No test framework.
@@ -23,7 +23,7 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
 ```
 index.html            Single entry. <!-- route-meta --> marker + inline pre-paint script
 vite.config.ts        React plugin + `route-meta` build plugin (per-route HTML)
-vercel.json           Rewrites /aden, /redline, /lab to their own built index.html
+vercel.json           Rewrites /aden, /redline, /lab, /emporium(/*) to their own built index.html
 src/
   main.tsx            Imports fonts.css and index.css, renders <App />
   App.tsx             Router (pathname switch), portfolio page, <Analytics />
@@ -36,10 +36,13 @@ src/
   aden/               Aden page (AdenPage, AdenAtlas, AdenPathBanner, useScrollReveal)
   redline/            REDLINE page, one component per section
   lab/                Lab page and its experiment components
+  emporium/           EMPORIUM storefront: app/ (config, paths, router), catalog/ (types, data, queries),
+                      cart/, components/, layout/, pages/, lib/, emporium.css
 public/
   og/                 1200×630 Open Graph images per route
   fonts/              Self-hosted woff2 (Anton, Calistoga, IBM Plex Mono, Inter, Viaoda Libre)
   redline/            Processed REDLINE assets (webp cut-outs, masks)
+  emporium/images/    Processed EMPORIUM product images (webp, full size + 512w)
   lab-images/, testimonial-icons/, Aden images (hashed names at root), CV PDF
 ```
 
@@ -51,7 +54,7 @@ Not part of the app:
 
 ## Routing and pages
 
-There is no router library. `App.tsx` reads `window.location.pathname`:
+`App.tsx` reads `window.location.pathname` (no router library at this level):
 
 | Route | Page | Notes |
 |---|---|---|
@@ -59,8 +62,9 @@ There is no router library. `App.tsx` reads `window.location.pathname`:
 | `/aden` | `aden/AdenPage.tsx` | Lazy chunk |
 | `/redline` | `redline/RedlinePage.tsx` | Lazy chunk |
 | `/lab` | `lab/LabPage.tsx` | Lazy chunk |
+| `/emporium/*` | `emporium/EmporiumApp.tsx` | Lazy chunk, prefix match, own client-side router |
 
-Navigation between pages is always a full page load. The standalone pages are `React.lazy` chunks behind a `Suspense` fallback that paints that page's background colour, which avoids a light flash.
+Navigation between pages is always a full page load, except inside EMPORIUM. The standalone pages are `React.lazy` chunks behind a `Suspense` fallback that paints that page's background colour, which avoids a light flash.
 
 **Adding a route** touches four places:
 
@@ -85,6 +89,7 @@ Navigation between pages is always a full page load. The standalone pages are `R
 | Aden | Viaoda Libre, system-ui |
 | REDLINE | Anton (display), Inter (body), IBM Plex Mono (technical labels) |
 | Lab | Calistoga, Verdana |
+| EMPORIUM | Cinzel (display, wordmark, product names), Inter |
 
 **Motion**
 
@@ -128,6 +133,15 @@ Navigation between pages is always a full page load. The standalone pages are `R
   - Early access
 - Sticky header with a section index and reading progress.
 - Images are AI renders processed into webp: backgrounds removed, orange shifted to signal red.
+
+**EMPORIUM (`/emporium`)**
+
+- Concept: a multi-page storefront for a fictional luxury house of fantasy artefacts. Bright, editorial, jewellery-house restraint. Meant to show app architecture, not just a landing page.
+- Routing: `react-router` data router with `basename: '/emporium'`. Routes are defined in `emporium/app/router.ts`; build links with `paths` from `app/paths.ts`, never hand-written strings. Routes: index, `collections/all`, `collections/:slug`, `products/:slug`, `cart`, `*`.
+- Data: typed catalogue in `catalog/` (products, collections, query helpers). Prices are in sovereigns (`formatPrice`). Cart state lives in `CartProvider` / `useCart`.
+- Palette: white `#FFFFFF`, silver `#F0F0F0`, champagne gold `#C5A04A` (ornament only, 2.47:1 on white), gilt ink `#86661E` (gold text), imperial purple `#482568` (actions and selected state only), royal violet `#76509A` (hover), charcoal `#29252D`, ash `#615C66`. Whether the main ground is white or silver is still being tested (`--emporium-ground`).
+- Signature device: the hallmark (monogram, lot number, date letter). Square edges, gold hairlines, no rounded cards.
+- Product images sit on silver plates with `mix-blend-mode: multiply`, because their backgrounds are `#FC`–`#FE`, not pure white.
 
 **Lab (`/lab`)** is a work-in-progress sandbox of UI experiments: sliders, a card slider, a masonry grid, a reflection study, articles, testimonials and a scroll glitch.
 
