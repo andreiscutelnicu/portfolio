@@ -408,6 +408,10 @@
   animation: ticker 45s linear infinite;
 }
 
+:where(.portfolio-page) .ticker:hover .ticker-track {
+  animation-play-state: paused;
+}
+
 :where(.portfolio-page) .ticker ul {
   display: flex;
   flex-shrink: 0;
