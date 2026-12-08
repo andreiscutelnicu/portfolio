@@ -209,7 +209,16 @@ function GridWarp() {
       attributeFilter: ['data-theme'],
     })
 
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+
     const handleMouseMove = (event: globalThis.MouseEvent) => {
+      if (reducedMotion.matches) {
+        if (pointer.active) {
+          pointer.active = false
+          requestDraw()
+        }
+        return
+      }
       pointer.x = event.clientX
       pointer.y = event.clientY
       pointer.active = true
@@ -242,19 +251,27 @@ function GridWarp() {
 
 function PortfolioPage() {
   useEffect(() => {
+    const page = document.querySelector<HTMLElement>('.portfolio-page')
+    if (!page) return
+
+    const cursor = { x: 0, y: 0 }
+    let frame = 0
+
     const handleMouseMove = (event: globalThis.MouseEvent) => {
-      const page = document.querySelector<HTMLElement>('.portfolio-page')
-      if (!page) return
-      page.style.setProperty('--cursor-x', `${event.clientX}px`)
-      page.style.setProperty('--cursor-y', `${event.clientY}px`)
-      const horizontal = event.clientX / Math.max(window.innerWidth, 1) - 0.5
-      const vertical = event.clientY / Math.max(window.innerHeight, 1) - 0.5
-      page.style.setProperty('--grid-tilt-x', `${vertical * -3}deg`)
-      page.style.setProperty('--grid-tilt-y', `${horizontal * 3}deg`)
-      page.style.setProperty('--grid-shear', `${horizontal * -4}deg`)
+      cursor.x = event.clientX
+      cursor.y = event.clientY
+      if (frame) return
+      frame = requestAnimationFrame(() => {
+        frame = 0
+        page.style.setProperty('--cursor-x', `${cursor.x}px`)
+        page.style.setProperty('--cursor-y', `${cursor.y}px`)
+      })
     }
     window.addEventListener('mousemove', handleMouseMove)
-    return () => window.removeEventListener('mousemove', handleMouseMove)
+    return () => {
+      if (frame) cancelAnimationFrame(frame)
+      window.removeEventListener('mousemove', handleMouseMove)
+    }
   }, [])
 
   return (
