@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Andrei Scutelnicu</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <script>
+      try {
+        var saved = localStorage.getItem('theme')
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.dataset.theme = saved
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --bg: light-dark(#f2f2ec, #0b0b0a);
+        --text: light-dark(#3b3b36, #b4b4ab);
+        --text-h: light-dark(#0a0a0a, #f5f5ef);
+        --line: light-dark(#0a0a0a, #e6e6dd);
+        --grid: light-dark(rgb(10 10 10 / 4%), rgb(255 255 255 / 4%));
+        --accent: #ffe600;
+        --ink: #0a0a0a;
+        --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+        --display: 'Helvetica Neue', 'Arial Nova', Arial, 'Segoe UI', system-ui, sans-serif;
+        --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+        --gutter: clamp(1.25rem, 5vw, 3rem);
+        color-scheme: light dark;
+      }
+
+      :root[data-theme='light'] {
+        color-scheme: light;
+      }
+
+      :root[data-theme='dark'] {
+        color-scheme: dark;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        min-height: 100vh;
+        margin: 0;
+        font: 1rem/1.65 var(--sans);
+        color: var(--text);
+        background:
+          linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 48px 48px,
+          var(--bg);
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a {
+        color: var(--text-h);
+      }
+
+      a:focus-visible {
+        outline: 2px solid var(--line);
+        outline-offset: 3px;
+      }
+
+      header {
+        padding: 0.9rem var(--gutter);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        font: 800 1rem/1 var(--display);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        text-decoration: none;
+      }
+
+      .brand::before {
+        content: '';
+        width: 1rem;
+        height: 1rem;
+        background: var(--ink);
+        border: 3px solid var(--accent);
+        clip-path: polygon(0 0, 70% 0, 100% 30%, 100% 100%, 0 100%);
+      }
+
+      main {
+        display: grid;
+        align-content: center;
+        justify-items: start;
+        gap: 1.75rem;
+        width: min(100% - 2 * var(--gutter), 70rem);
+        margin-inline: auto;
+        padding-block: 4rem;
+      }
+
+      .chip {
+        padding: 0.5rem 1rem 0.5rem 0.7rem;
+        font: 700 0.7rem/1 var(--mono);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: var(--accent);
+        clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+      }
+
+      h1 {
+        margin: 0;
+        font: 800 clamp(2.4rem, 7vw, 5rem) / 0.95 var(--display);
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: var(--text-h);
+      }
+
+      p {
+        max-width: 40ch;
+        margin: 0;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.95rem 1.6rem;
+        font: 700 0.8rem/1 var(--mono);
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        text-decoration: none;
+        color: var(--ink);
+        background-color: var(--accent);
+        background-image: linear-gradient(var(--text-h), var(--text-h));
+        background-repeat: no-repeat;
+        background-size: 0% 100%;
+        clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 14px 100%, 0 calc(100% - 14px));
+        transition:
+          background-size 0.3s cubic-bezier(0.2, 0.7, 0.2, 1),
+          color 0.3s ease;
+      }
+
+      .button:hover {
+        background-size: 100% 100%;
+        color: var(--bg);
+      }
+
+      .button:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: -6px;
+      }
+
+      .hazard {
+        height: 0.7rem;
+        background: repeating-linear-gradient(-45deg, var(--accent) 0 0.7rem, var(--ink) 0.7rem 1.4rem);
+        border-block: 1px solid var(--line);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .button {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Andrei Scutelnicu</a>
+    </header>
+    <main>
+      <span class="chip">Error 404</span>
+      <h1>Page not found</h1>
+      <p>This page doesn't exist or has moved.</p>
+      <a class="button" href="/">Back to portfolio <span aria-hidden="true">→</span></a>
+    </main>
+    <div class="hazard" aria-hidden="true"></div>
+  </body>
+</html>
