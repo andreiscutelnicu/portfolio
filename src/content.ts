@@ -70,13 +70,13 @@ export const projects: Project[] = [
     href: '/aden',
   },
   {
-    title: 'SANDBOX',
+    title: 'EMPORIUM',
     category: 'personal',
     description:
-      "A playground for interaction and visual experiments. Check out what I'm working on.",
-    tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
-    image: cardImage('sandbox'),
-    href: '/lab',
+      'A storefront for a fictional luxury house of fantasy artefacts, built as a multi-page React application with routing, a typed catalogue and a cart. Work in progress.',
+    tags: ['PERSONAL PROJECT', 'E-COMMERCE', 'REACT'],
+    image: cardImage('emporium'),
+    href: '/emporium',
   },
   {
     title: 'HALE COUNTRY CLUB & SPA',
@@ -122,6 +122,15 @@ export const projects: Project[] = [
     tags: ['FIGMA', 'UI MOTION', 'ANIMATION'],
     image: cardImage('cibo'),
     href: 'https://www.cibo.ro',
+  },
+  {
+    title: 'SANDBOX',
+    category: 'client',
+    description:
+      "A playground for interaction and visual experiments. Check out what I'm working on.",
+    tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
+    image: cardImage('sandbox'),
+    href: '/lab',
   },
 ]
 
