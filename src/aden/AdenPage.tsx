@@ -850,7 +850,7 @@ function AdenPage() {
           </div>
 
           <header className="aden-header">
-            <a className="aden-brand" href="#aden-top" aria-label="Aden, home">
+            <a className="aden-brand" href="#aden-top">
               <span className="aden-brand__sigil" aria-hidden="true">A</span>
               <span>
                 <strong>ADEN</strong>
@@ -1208,7 +1208,7 @@ function AdenPage() {
                     index === selectedListeningSite ? ' is-active' : ''
                   }`}
                   style={site.position}
-                  aria-label={`Read field note for ${site.label}`}
+                  aria-label={`${String(index + 1).padStart(2, '0')}: ${site.label} field note`}
                   aria-pressed={index === selectedListeningSite}
                   key={site.id}
                   onClick={() => selectListeningSite(index)}
@@ -1320,7 +1320,7 @@ function AdenPage() {
       </main>
 
       <footer className="aden-footer">
-        <a className="aden-brand" href="#aden-top" aria-label="Aden, back to top">
+        <a className="aden-brand" href="#aden-top">
           <span className="aden-brand__sigil" aria-hidden="true">A</span>
           <span>
             <strong>ADEN</strong>
