@@ -8,11 +8,16 @@ body:has(.aden-page) {
 
 .aden-page {
   --aden-ink: #292b28;
-  --aden-muted: #77786e;
+  --aden-muted: #585952;
   --aden-limestone: #d7d0bf;
   --aden-paper: #e6e0d1;
   --aden-ochre: #9c8058;
   --aden-olive: #747768;
+  --aden-ochre-text: #68553b;
+  --aden-olive-text: #57594e;
+  --aden-olive-display: #6c6f61;
+  --aden-body-text: #575952;
+  --aden-gold-text: #e8d8b4;
   --aden-slate: #77848a;
   --aden-night: #202523;
   --aden-hero-background:
@@ -622,14 +627,16 @@ body:has(.aden-page) {
   align-items: center;
   gap: 0.8rem;
   margin: 0;
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
   font: 700 0.64rem/1.3 system-ui, sans-serif;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
-.aden-page .aden-hero .aden-eyebrow {
-  color: #c6b38d;
+.aden-page .aden-hero .aden-eyebrow,
+.aden-page .aden-image-plate .aden-eyebrow,
+.aden-page .aden-dispatch .aden-eyebrow {
+  color: var(--aden-gold-text);
 }
 
 .aden-page .aden-eyebrow > span {
@@ -704,7 +711,7 @@ body:has(.aden-page) {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
-  color: rgb(230 224 209 / 60%);
+  color: rgb(230 224 209 / 75%);
   writing-mode: vertical-rl;
 }
 
@@ -732,7 +739,7 @@ body:has(.aden-page) {
   z-index: 6;
   right: clamp(1.5rem, 6vw, 6rem);
   bottom: 6rem;
-  color: rgb(230 224 209 / 55%);
+  color: rgb(230 224 209 / 65%);
   writing-mode: vertical-rl;
 }
 
@@ -887,7 +894,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-atlas__index span:first-child {
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
 }
 
 .aden-page .aden-atlas__body {
@@ -910,7 +917,7 @@ body:has(.aden-page) {
 .aden-page .aden-atlas h2 em,
 .aden-page .aden-section-heading h2 em,
 .aden-page .aden-dispatch h2 em {
-  color: var(--aden-olive);
+  color: var(--aden-olive-display);
 }
 
 .aden-page .aden-atlas__note {
@@ -922,7 +929,7 @@ body:has(.aden-page) {
 .aden-page .aden-section-heading > p,
 .aden-page .aden-dispatch__text {
   margin: 0;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.92rem/1.8 system-ui, sans-serif;
 }
 
@@ -1258,14 +1265,14 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-journal__header h2 em {
-  color: var(--aden-olive);
+  color: var(--aden-olive-display);
   font-weight: 400;
 }
 
 .aden-page .aden-journal__header > p {
   max-width: 290px;
   margin: 0 0 0.4rem;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.92rem/1.8 system-ui, sans-serif;
 }
 
@@ -1339,7 +1346,7 @@ body:has(.aden-page) {
 
 .aden-page .aden-journal__chapter,
 .aden-page .aden-journal__detail {
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
   font: 700 0.58rem/1.4 system-ui, sans-serif;
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1376,7 +1383,7 @@ body:has(.aden-page) {
 .aden-page .aden-journal__description {
   max-width: 440px;
   margin: 1.5rem 0 2rem;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.92rem/1.85 system-ui, sans-serif;
 }
 
@@ -1387,7 +1394,7 @@ body:has(.aden-page) {
   margin: 0;
   padding-top: 1.2rem;
   border-top: 1px solid rgb(60 62 56 / 24%);
-  color: #77786e;
+  color: var(--aden-muted);
   font-size: 0.54rem;
 }
 
@@ -1445,13 +1452,13 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-listening-field__header h2 em {
-  color: var(--aden-olive);
+  color: var(--aden-olive-display);
   font-style: italic;
 }
 
 .aden-page .aden-listening-field__header > p:last-child {
   margin: 0 0 0.4rem;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.92rem/1.8 system-ui, sans-serif;
 }
 
@@ -1495,7 +1502,7 @@ body:has(.aden-page) {
 
 .aden-page .aden-listening-field__map-label {
   position: absolute;
-  color: rgb(60 62 56 / 55%);
+  color: rgb(60 62 56 / 85%);
   font: 700 0.52rem/1.2 system-ui, sans-serif;
   letter-spacing: 0.16em;
   pointer-events: none;
@@ -1550,7 +1557,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-listening-field__marker:focus-visible {
-  outline: 2px solid var(--aden-ochre);
+  outline: 2px solid var(--aden-ochre-text);
   outline-offset: 5px;
 }
 
@@ -1573,7 +1580,7 @@ body:has(.aden-page) {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: rgb(60 62 56 / 60%);
+  color: rgb(60 62 56 / 85%);
   font: 700 0.52rem/1.3 system-ui, sans-serif;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1581,7 +1588,7 @@ body:has(.aden-page) {
 
 .aden-page .aden-listening-field__signal {
   margin: 3.5rem 0 1rem;
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
   font: italic 400 0.92rem/1.8 system-ui, sans-serif;
 }
 
@@ -1596,7 +1603,7 @@ body:has(.aden-page) {
 .aden-page .aden-listening-field__readout > p:not(.aden-listening-field__signal) {
   max-width: 440px;
   margin: 1.5rem 0 2rem;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.92rem/1.85 system-ui, sans-serif;
 }
 
@@ -1634,11 +1641,11 @@ body:has(.aden-page) {
   color: var(--aden-paper);
   background:
     radial-gradient(ellipse at 74% 44%, rgb(146 158 151 / 20%), transparent 34%),
-    linear-gradient(135deg, #56615d, #424b48 62%, #39413e);
+    linear-gradient(135deg, #505b57, #424b48 62%, #39413e);
 }
 
 .aden-page .aden-observatory .aden-eyebrow {
-  color: #d3bd8f;
+  color: var(--aden-gold-text);
 }
 
 .aden-page .aden-observatory__intro h2 {
@@ -1658,7 +1665,7 @@ body:has(.aden-page) {
 .aden-page .aden-observatory__description,
 .aden-page .aden-observatory__note {
   max-width: 430px;
-  color: rgb(230 224 209 / 72%);
+  color: rgb(230 224 209 / 90%);
   font: 400 0.9rem/1.8 system-ui, sans-serif;
 }
 
@@ -1775,7 +1782,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-observatory__time-label {
-  color: #d3bd8f;
+  color: var(--aden-gold-text);
   font: 700 0.54rem/1.3 system-ui, sans-serif;
   letter-spacing: 0.14em;
 }
@@ -1854,7 +1861,7 @@ body:has(.aden-page) {
 
 .aden-page .aden-observatory__constellation {
   margin: 1.2rem 0 0.35rem;
-  color: #d3bd8f;
+  color: var(--aden-gold-text);
   font: 700 0.56rem/1.4 system-ui, sans-serif;
   letter-spacing: 0.16em;
 }
@@ -1881,7 +1888,7 @@ body:has(.aden-page) {
   min-height: 40px;
   padding: 0.7rem 0.9rem;
   border: 1px solid rgb(230 224 209 / 34%);
-  color: rgb(230 224 209 / 72%);
+  color: rgb(230 224 209 / 90%);
   background: transparent;
   cursor: pointer;
   font: 700 0.55rem/1 system-ui, sans-serif;
@@ -1916,7 +1923,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-observatory__bearing span {
-  color: rgb(230 224 209 / 52%);
+  color: rgb(230 224 209 / 85%);
 }
 
 .aden-page .aden-observatory__instrument {
@@ -2193,21 +2200,21 @@ body:has(.aden-page) {
 .aden-page .aden-observatory__chart-label {
   bottom: 17%;
   left: 50%;
-  color: #d3bd8f;
+  color: var(--aden-gold-text);
   white-space: nowrap;
   transform: translateX(-50%);
 }
 
 .aden-page .aden-observatory__caption {
   margin: 0;
-  color: rgb(230 224 209 / 56%);
+  color: rgb(230 224 209 / 85%);
   font: 700 0.54rem/1.4 system-ui, sans-serif;
   letter-spacing: 0.16em;
 }
 
 .aden-page .aden-observatory__caption span {
   padding-inline: 0.4rem;
-  color: #d3bd8f;
+  color: var(--aden-gold-text);
 }
 
 .aden-page .aden-dispatch {
@@ -2320,12 +2327,12 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-epilogue__meta p:last-child {
-  color: rgb(41 43 40 / 62%);
+  color: rgb(41 43 40 / 80%);
 }
 
 .aden-page .aden-epilogue__meta p span {
   padding-inline: 0.35rem;
-  color: var(--aden-olive);
+  color: var(--aden-olive-text);
 }
 
 .aden-page .aden-epilogue__statement {
@@ -2344,18 +2351,18 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-epilogue__statement h2 em {
-  color: var(--aden-olive);
+  color: var(--aden-olive-display);
 }
 
 .aden-page .aden-epilogue__aside {
   margin-bottom: 0.9rem;
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
 }
 
 .aden-page .aden-epilogue__intro {
   max-width: 430px;
   margin: 0;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.94rem/1.85 system-ui, sans-serif;
 }
 
@@ -2379,7 +2386,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-epilogue__steps li > span {
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
   font-size: 0.5rem;
 }
 
@@ -2393,7 +2400,7 @@ body:has(.aden-page) {
 .aden-page .aden-epilogue__steps p {
   max-width: 290px;
   margin: 0;
-  color: #686a62;
+  color: var(--aden-body-text);
   font: 400 0.82rem/1.7 system-ui, sans-serif;
 }
 
@@ -2408,7 +2415,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-epilogue__footer p span {
-  color: var(--aden-olive);
+  color: var(--aden-olive-text);
 }
 
 .aden-page .aden-epilogue__footer a {
@@ -2439,7 +2446,7 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-epilogue__footer a span {
-  color: var(--aden-ochre);
+  color: var(--aden-ochre-text);
   font-size: 1rem;
 }
 
