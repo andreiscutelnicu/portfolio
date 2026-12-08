@@ -348,6 +348,11 @@
   color: var(--bg);
 }
 
+.portfolio-page .button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+
 :where(.portfolio-page) .button:hover::after {
   transform: translateX(4px);
 }
