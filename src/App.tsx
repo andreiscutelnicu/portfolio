@@ -9,9 +9,9 @@ import { useInView } from './useInView.ts'
 import './App.css'
 
 const standalonePages = {
-  '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')), background: '#fefaf0' },
-  '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')), background: 'transparent' },
-  '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')), background: '#090a0c' },
+  '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')) },
+  '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')) },
+  '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')) },
 }
 
 const projectGroups = [
@@ -433,10 +433,10 @@ function App() {
     )
   }
 
-  const { Page, background } = standalone
+  const { Page } = standalone
   return (
     <>
-      <Suspense fallback={<div style={{ minHeight: '100vh', background }} />}>
+      <Suspense fallback={null}>
         <Page />
       </Suspense>
       <Analytics />

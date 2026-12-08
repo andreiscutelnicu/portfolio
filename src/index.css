@@ -41,16 +41,16 @@
   --grid-alpha: 0.04;
 }
 
-html:has(.portfolio-page) {
+html:not([data-boot]) {
   color-scheme: light dark;
   background: light-dark(#f2f2ec, #0b0b0a);
 }
 
-html[data-theme='light']:has(.portfolio-page) {
+html[data-theme='light']:not([data-boot]) {
   color-scheme: light;
 }
 
-html[data-theme='dark']:has(.portfolio-page) {
+html[data-theme='dark']:not([data-boot]) {
   color-scheme: dark;
 }
 
@@ -184,4 +184,13 @@ html[data-boot='aden']:has(.aden-loader) {
   background:
     radial-gradient(ellipse at 68% 28%, rgb(131 145 146 / 40%), transparent 34%),
     linear-gradient(180deg, #384244 0%, #555b53 43%, #303431 100%) fixed;
+}
+
+html[data-boot='redline'] {
+  background: #090a0c;
+}
+
+html[data-boot='lab']:not(:has(.lab-page)),
+html[data-boot='lab']:has(.lab-welcome-overlay) {
+  background: #000;
 }

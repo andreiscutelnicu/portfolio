@@ -13,11 +13,12 @@
         }
       } catch (e) {}
 
-      if (location.pathname.replace(/\/+$/, '') === '/aden') {
-        document.documentElement.dataset.boot = 'aden'
+      var route = location.pathname.replace(/\/+$/, '')
+      if (route === '/aden' || route === '/redline' || route === '/lab') {
+        document.documentElement.dataset.boot = route.slice(1)
       }
 
-      if (location.pathname.replace(/\/+$/, '') === '/redline') {
+      if (route === '/redline') {
         var hero = document.createElement('link')
         hero.rel = 'preload'
         hero.as = 'image'
