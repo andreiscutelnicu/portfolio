@@ -55,11 +55,11 @@ function RedlineAccess() {
 
         {reference ? (
           <div className="redline-access__confirmation" role="status">
-            <p>REQUEST LOGGED</p>
+            <p>REFERENCE ISSUED</p>
             <p className="redline-access__reference">
               <DecodeText text={reference} duration={900} />
             </p>
-            <p>We will contact you if a unit becomes available. Keep this reference.</p>
+            <p>R-01 is a design study, so nothing was sent or stored.</p>
           </div>
         ) : (
           <form className="redline-access__form" onSubmit={requestAccess}>
@@ -78,7 +78,7 @@ function RedlineAccess() {
                 <span className="redline-button__arrow" aria-hidden="true">→</span>
               </button>
             </div>
-            <p className="redline-access__note">Requests are reviewed by hand. No marketing, ever.</p>
+            <p className="redline-access__note">Demo form. Your email is never sent or stored.</p>
           </form>
         )}
       </div>
