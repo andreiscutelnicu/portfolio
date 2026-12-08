@@ -178,3 +178,10 @@ body {
   white-space: nowrap;
   border: 0;
 }
+
+html[data-boot='aden']:not(:has(.aden-page)),
+html[data-boot='aden']:has(.aden-loader) {
+  background:
+    radial-gradient(ellipse at 68% 28%, rgb(131 145 146 / 40%), transparent 34%),
+    linear-gradient(180deg, #384244 0%, #555b53 43%, #303431 100%) fixed;
+}

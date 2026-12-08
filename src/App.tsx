@@ -10,7 +10,7 @@ import './App.css'
 
 const standalonePages = {
   '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')), background: '#fefaf0' },
-  '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')), background: '#d7d0bf' },
+  '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')), background: 'transparent' },
   '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')), background: '#090a0c' },
 }
 

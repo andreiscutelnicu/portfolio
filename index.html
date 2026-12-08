@@ -14,11 +14,7 @@
       } catch (e) {}
 
       if (location.pathname.replace(/\/+$/, '') === '/aden') {
-        var photo = document.createElement('link')
-        photo.rel = 'preload'
-        photo.as = 'image'
-        photo.href = '/aden/hero.webp'
-        document.head.appendChild(photo)
+        document.documentElement.dataset.boot = 'aden'
       }
 
       if (location.pathname.replace(/\/+$/, '') === '/redline') {
