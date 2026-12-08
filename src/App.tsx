@@ -34,10 +34,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
       <div className="project-media">
         <img
           className="project-image"
-          src={project.image}
+          src={project.image.src}
+          srcSet={project.image.srcSet}
+          sizes="(min-width: 1216px) 356px, (min-width: 1016px) 30vw, (min-width: 680px) 45vw, 90vw"
           alt={`Project preview for ${project.title}`}
-          width={1600}
-          height={1000}
+          width={1280}
+          height={800}
           loading="lazy"
           decoding="async"
         />

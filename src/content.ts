@@ -1,10 +1,18 @@
 // All copy lives here.
 
-import ciboImg from './assets/projects/cibo.jpg'
-import haleImg from './assets/projects/hale.jpg'
-import kingStreetTownhouseImg from './assets/projects/king-street-townhouse.jpg'
-import luminImg from './assets/projects/lumin.jpg'
-import meridianImg from './assets/projects/meridian.jpg'
+const cardImages = import.meta.glob<string>('./assets/projects/*.webp', {
+  eager: true,
+  import: 'default',
+})
+
+function cardImage(name: string) {
+  const at = (width: number) => {
+    const url = cardImages[`./assets/projects/${name}-${width}.webp`]
+    if (!url) throw new Error(`Missing card image: ${name}-${width}.webp`)
+    return url
+  }
+  return { src: at(1280), srcSet: `${at(640)} 640w, ${at(1280)} 1280w` }
+}
 
 export const profile = {
   name: 'Andrei Scutelnicu',
@@ -36,7 +44,7 @@ export interface Project {
   category: 'personal' | 'client'
   description: string
   tags: string[]
-  image: string
+  image: { src: string; srcSet: string }
   href?: string
 }
 
@@ -47,7 +55,7 @@ export const projects: Project[] = [
     description:
       'A launch page for a fictional autonomous sensing device, exploring dark industrial art direction, technical annotation and precise, mechanical motion.',
     tags: ['PERSONAL PROJECT', 'PRODUCT LAUNCH', 'INTERACTION'],
-    image: '/redline/r01-cover.jpg',
+    image: cardImage('redline'),
     href: '/redline',
   },
   {
@@ -56,7 +64,7 @@ export const projects: Project[] = [
     description:
       'A personal project exploring an eerie, megalithic world through atmospheric art direction, editorial storytelling, and custom interactive motion.',
     tags: ['PERSONAL PROJECT', 'ART DIRECTION', 'INTERACTION'],
-    image: '/NzsvaDQB6Pai3QjeHTScja.jpg',
+    image: cardImage('aden'),
     href: '/aden',
   },
   {
@@ -65,7 +73,7 @@ export const projects: Project[] = [
     description:
       "A playground for interaction and visual experiments. Check out what I'm working on.",
     tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
-    image: '/lab-images/model3-960.webp',
+    image: cardImage('sandbox'),
     href: '/lab',
   },
   {
@@ -74,7 +82,7 @@ export const projects: Project[] = [
     description:
       "Members' club and spa in the same group, also CMS-driven. A wider range of content types than the hotels, so the CSS architecture had to stay readable as new sections were added over time.",
     tags: ['CUSTOM CMS', 'CSS ARCHITECTURE'],
-    image: haleImg,
+    image: cardImage('hale'),
     href: 'https://www.halecountryclub.co.uk',
   },
   {
@@ -83,7 +91,7 @@ export const projects: Project[] = [
     description:
       'A second hotel within the same group, built on a custom CMS. Alongside the front-end, I built the editable sections the content team works in day to day.',
     tags: ['CUSTOM CMS', 'CSS', 'JAVASCRIPT'],
-    image: kingStreetTownhouseImg,
+    image: cardImage('king-street-townhouse'),
     href: 'https://www.kingstreettownhouse.co.uk',
   },
   {
@@ -92,7 +100,7 @@ export const projects: Project[] = [
     description:
       'Custom Shopify theme built from scratch for a US direct-to-consumer skincare brand, including the front-end for their brand relaunch. Liquid sections and components, responsive layouts and UI animation throughout the storefront.',
     tags: ['SHOPIFY', 'LIQUID', 'UI MOTION'],
-    image: luminImg,
+    image: cardImage('lumin'),
     href: 'https://www.luminskin.com',
   },
   {
@@ -101,7 +109,7 @@ export const projects: Project[] = [
     description:
       "A second Shopify theme, also built from scratch, for the grooming brand in the same company's portfolio. Its own visual identity and storefront structure, built to the same standard as Lumin and maintained alongside it.",
     tags: ['SHOPIFY', 'LIQUID', 'UI MOTION'],
-    image: meridianImg,
+    image: cardImage('meridian'),
     href: 'https://meridiangrooming.com',
   },
   {
@@ -110,7 +118,7 @@ export const projects: Project[] = [
     description:
       "Restaurant discovery platform. UI implementation from the Figma designs: layout, responsive behaviour across breakpoints, and all of the site's animations.",
     tags: ['FIGMA', 'UI MOTION', 'ANIMATION'],
-    image: ciboImg,
+    image: cardImage('cibo'),
     href: 'https://www.cibo.ro',
   },
 ]
