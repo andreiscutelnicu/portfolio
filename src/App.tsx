@@ -37,7 +37,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           src={project.image.src}
           srcSet={project.image.srcSet}
           sizes="(min-width: 1216px) 356px, (min-width: 1016px) 30vw, (min-width: 680px) 45vw, 90vw"
-          alt={`Project preview for ${project.title}`}
+          alt=""
           width={1280}
           height={800}
           loading="lazy"

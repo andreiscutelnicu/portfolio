@@ -10,7 +10,7 @@ function ThemeToggle() {
       type="button"
       className="theme-toggle"
       onClick={toggle}
-      aria-label={`Switch to ${next} theme`}
+      aria-label={`Mode / ${theme}, switch to ${next} theme`}
     >
       <span aria-hidden="true">
         <RippleText text={`Mode / ${theme}`} />
