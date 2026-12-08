@@ -1,33 +1,69 @@
 import { IMAGE_ROOT } from '../../app/config.ts'
 import type { CollectionSlug } from '../../catalog/types.ts'
 
-export const heroLot = 'celestial-reliquary'
+export const hall = {
+  src: `${IMAGE_ROOT}/house-interior.webp`,
+  srcSet: `${IMAGE_ROOT}/house-interior-768.webp 768w, ${IMAGE_ROOT}/house-interior.webp 1344w`,
+  width: 1344,
+  height: 679,
+}
 
-export const placements = [
-  { lot: '0347', name: 'Blood Oath', note: 'Placed with a keeper in the northern reach' },
-  { lot: '0112', name: 'Dragon’s Heirloom', note: 'Viewed privately in the east gallery' },
-  { lot: '0418', name: 'Verdant Elixir', note: 'Recorded and sealed' },
-  { lot: '0276', name: 'Codex of Eternity', note: 'Provenance under examination' },
-  { lot: '0231', name: 'Astral Compass', note: 'Returned from the observatory' },
-  { lot: '0509', name: 'Celestial Reliquary', note: 'Newly entered in the register' },
-] as const
+export const manifesto = {
+  dropCap: 'E',
+  text: 'MPORIUM is not a shop. It is a house that has kept a register for longer than anyone has kept count. Objects arrive by letter, by inheritance and, now and then, by themselves. We examine every one, record what it will tell us, and hold it in trust until the right keeper asks.',
+  gilded: ['house', 'register', 'trust', 'keeper'],
+}
 
-export const house = {
-  image: {
-    src: `${IMAGE_ROOT}/house-interior.webp`,
-    srcSet: `${IMAGE_ROOT}/house-interior-768.webp 768w, ${IMAGE_ROOT}/house-interior.webp 1344w`,
-    width: 1344,
-    height: 679,
-    alt: 'A gallery of arched alcoves and gilded shelves, with ornate gold and violet artefacts displayed on marble tables.',
+export interface Wing {
+  id: string
+  name: string
+  direction: string
+  collection: CollectionSlug
+  text: string
+  tint: string
+  focus: string
+}
+
+export const wings: readonly Wing[] = [
+  {
+    id: 'armoury',
+    name: 'The Armoury',
+    direction: 'West wing',
+    collection: 'arms',
+    text: 'Ceremonial blades rest here on silk, never on hooks. None has been drawn in anger since it entered the house.',
+    tint: '#8b1a2b',
+    focus: '18% 60%',
   },
-  ledger: [
-    { label: 'Lots recorded', value: '0509' },
-    { label: 'Keepers', value: 'By introduction' },
-    { label: 'Viewings', value: 'By appointment' },
-  ],
-} as const
+  {
+    id: 'chapel',
+    name: 'The Reliquary Chapel',
+    direction: 'North apse',
+    collection: 'relics',
+    text: 'A quiet room of violet glass where singular objects wait in trust. Visitors lower their voices without being asked.',
+    tint: '#5e2f8c',
+    focus: '50% 40%',
+  },
+  {
+    id: 'laboratory',
+    name: 'The Laboratory',
+    direction: 'North-west range',
+    collection: 'alchemy',
+    text: 'Under the skylight, draughts and vessels are tested, sealed and labelled in a hand that nobody has recognised.',
+    tint: '#1f6e48',
+    focus: '82% 55%',
+  },
+  {
+    id: 'library',
+    name: 'The Library',
+    direction: 'East wing',
+    collection: 'scholarship',
+    text: 'Codices, charts and instruments beneath a painted dome, showing a sky that no longer quite matches ours.',
+    tint: '#23407a',
+    focus: '65% 30%',
+  },
+]
 
-export const hallmarkSteps = [
+export const assaySteps = [
   {
     title: 'Examine',
     text: 'Each artefact spends a full season under the loupe. We test the metal, read the wear and listen for what the object refuses to say.',
@@ -37,32 +73,76 @@ export const hallmarkSteps = [
     text: 'What survives examination is entered in the register: a lot number, a description, and every owner we can still name.',
   },
   {
-    title: 'Stamp',
-    text: 'Finally the house strikes its hallmark. Monogram, lot and date letter, so that no keeper ever has to take our word for it.',
+    title: 'Strike',
+    text: 'Finally the house strikes its hallmark into gold. Monogram, lot and date letter, so no keeper ever has to take our word for it.',
   },
 ] as const
 
-export const hallmarkSample = {
-  productSlug: 'dragons-heirloom',
-  lot: '0112',
-  dateLetter: 'K',
-} as const
+export const hallmark = { lot: '0509', dateLetter: 'K' } as const
 
-export const collectionShowcase: Record<CollectionSlug, string> = {
-  arms: 'blood-oath',
-  relics: 'dragons-heirloom',
-  alchemy: 'verdant-elixir',
-  scholarship: 'codex-of-eternity',
+export interface Room {
+  id: string
+  name: string
+  wing: string
+  text: string
 }
 
-export const dossier = {
-  productSlug: 'astral-compass',
-  callouts: [
-    { id: 'I', label: 'Amethyst bearing', detail: 'Turns freely in any weather', x: 78, y: 12, side: 'right' },
-    { id: 'II', label: 'Lapis dial', detail: 'Hand-cut, unsigned', x: 34, y: 38, side: 'left' },
-    { id: 'III', label: 'Gilded brass rings', detail: 'Three, concentric, engraved', x: 86, y: 62, side: 'right' },
-    { id: 'IV', label: 'Filigree mount', detail: 'A later repair, by another hand', x: 20, y: 86, side: 'left' },
-  ],
-} as const
+export const rooms: readonly Room[] = [
+  {
+    id: 'vestibule',
+    name: 'The Vestibule',
+    wing: 'South entrance',
+    text: 'Where letters of introduction are read and coats are taken. Nothing has ever been sold in this room.',
+  },
+  {
+    id: 'hall',
+    name: 'The Grand Hall',
+    wing: 'Centre',
+    text: 'Twelve vitrines and one long table. Every artefact is shown here once, on the day it enters the register.',
+  },
+  {
+    id: 'armoury',
+    name: 'The Armoury',
+    wing: 'West wing',
+    text: 'Blades of office and ceremony, laid on silk in cases of cedar and glass.',
+  },
+  {
+    id: 'library',
+    name: 'The Library',
+    wing: 'East wing',
+    text: 'Codices, charts and instruments under the painted dome. The register itself is kept here.',
+  },
+  {
+    id: 'laboratory',
+    name: 'The Laboratory',
+    wing: 'North-west range',
+    text: 'Draughts and vessels are tested beneath the skylight, then sealed and labelled.',
+  },
+  {
+    id: 'chapel',
+    name: 'The Reliquary Chapel',
+    wing: 'North apse',
+    text: 'Violet glass, low light and singular objects held in trust between keepers.',
+  },
+  {
+    id: 'assay',
+    name: 'The Assay Room',
+    wing: 'North-east range',
+    text: 'Where every object is examined and, if it passes, struck with the hallmark of the house.',
+  },
+]
 
-export type DossierCallout = (typeof dossier.callouts)[number]
+export const letters = [
+  {
+    quote: 'It arrived with a note that said only: it prefers the east window. It does.',
+    from: 'A keeper in the eastern provinces',
+  },
+  {
+    quote: 'I asked to see one sword. I was shown it for an hour and asked nothing. I have never been sold to so gently.',
+    from: 'A keeper in the northern reach',
+  },
+  {
+    quote: 'The register knew more about my family’s compass than my family did.',
+    from: 'A keeper by the coast',
+  },
+] as const

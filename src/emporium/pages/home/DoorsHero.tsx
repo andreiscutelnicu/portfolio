@@ -1,0 +1,90 @@
+import { useRef } from 'react'
+import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
+import Monogram from '../../components/Monogram.tsx'
+import { revealDelay, useCinematic, useScrollProgress } from '../../lib/motion.ts'
+import DoorLeaf from './DoorLeaf.tsx'
+import { hall } from './homeContent.ts'
+
+function DoorsHero() {
+  const sectionRef = useRef<HTMLElement>(null)
+  const reducedMotion = usePrefersReducedMotion()
+  const cinematic = useCinematic()
+  useScrollProgress(sectionRef, cinematic, 'pinned')
+
+  const classes = ['home-doors', reducedMotion ? 'is-open' : 'is-armed', cinematic ? 'is-pinned' : '']
+
+  return (
+    <section className={classes.join(' ')} ref={sectionRef} aria-labelledby="home-doors-title">
+      <div className="home-doors__stage">
+        <div className="home-doors__plaque home-doors__plaque--left" style={revealDelay(1.6)}>
+          <p className="emporium-label">The house of EMPORIUM</p>
+          <p className="home-doors__plaque-text">
+            Keepers of the register since before the count began. Objects of consequence, examined, recorded and held
+            in trust.
+          </p>
+        </div>
+
+        <div className="home-doors__portal">
+          <h1 className="home-doors__lintel" id="home-doors-title">
+            <span>Extraordinary Objects</span>
+            <span className="home-doors__lintel-mark" aria-hidden="true" />
+            <span>Unwritten Histories</span>
+          </h1>
+
+          <div className="home-doors__arch">
+            <span className="home-doors__keystone" aria-hidden="true">
+              <Monogram className="home-doors__keystone-mark" />
+            </span>
+            <div className="home-doors__opening">
+              <img
+                className="home-doors__hall"
+                src={hall.src}
+                srcSet={hall.srcSet}
+                sizes="(min-width: 900px) 40vw, 80vw"
+                width={hall.width}
+                height={hall.height}
+                alt="Through the open doors, the grand hall: arched alcoves, gilded shelves and marble display tables."
+                fetchPriority="high"
+                decoding="async"
+              />
+              <span className="home-doors__glow" aria-hidden="true" />
+              <div className="home-doors__leaves">
+                <DoorLeaf side="left" />
+                <DoorLeaf side="right" />
+              </div>
+            </div>
+          </div>
+          <span className="home-doors__steps" aria-hidden="true" />
+          <span className="home-doors__spill" aria-hidden="true" />
+        </div>
+
+        <div className="home-doors__plaque home-doors__plaque--right" style={revealDelay(1.8)}>
+          <dl className="home-doors__hours">
+            <div>
+              <dt>Hours</dt>
+              <dd>By appointment</dd>
+            </div>
+            <div>
+              <dt>Admission</dt>
+              <dd>By letter of introduction</dd>
+            </div>
+          </dl>
+          <div className="emporium-actions">
+            <a className="emporium-button" href="#threshold">
+              Enter the house
+            </a>
+            <a className="emporium-button emporium-button--ghost" href="#private-viewings">
+              Request a viewing
+            </a>
+          </div>
+        </div>
+
+        <a className="home-doors__cue" href="#threshold" aria-hidden="true" tabIndex={-1}>
+          Scroll to enter
+        </a>
+      </div>
+    </section>
+  )
+}
+
+export default DoorsHero

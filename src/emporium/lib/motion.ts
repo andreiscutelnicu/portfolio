@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, useSyncExternalStore, type CSSProperties, type RefObject } from 'react'
+import { useCallback, useEffect, useSyncExternalStore, type CSSProperties, type RefObject } from 'react'
 import { usePrefersReducedMotion } from '../../usePrefersReducedMotion.ts'
 
 export function revealDelay(seconds: number): CSSProperties {
@@ -51,25 +51,32 @@ export function useReveal(rootRef: RefObject<HTMLElement | null>) {
   }, [rootRef, reducedMotion])
 }
 
-export function useStickySteps(
-  sectionRef: RefObject<HTMLElement | null>,
-  stepCount: number,
-  enabled: boolean,
-): number {
-  const [scrollStep, setScrollStep] = useState(0)
+type ProgressMode = 'pinned' | 'pass'
 
+export function useScrollProgress(
+  targetRef: RefObject<HTMLElement | null>,
+  enabled: boolean,
+  mode: ProgressMode,
+  onProgress?: (progress: number) => void,
+) {
   useEffect(() => {
-    const section = sectionRef.current
-    if (!section || !enabled) return
+    const target = targetRef.current
+    if (!target || !enabled) return
 
     let frame = 0
     const update = () => {
       frame = 0
-      const rect = section.getBoundingClientRect()
-      const travel = rect.height - window.innerHeight
-      const progress = travel > 0 ? Math.min(1, Math.max(0, -rect.top / travel)) : 1
-      section.style.setProperty('--progress', progress.toFixed(4))
-      setScrollStep(Math.min(stepCount - 1, Math.floor(progress * stepCount)))
+      const rect = target.getBoundingClientRect()
+      const viewport = window.innerHeight
+      const progress =
+        mode === 'pinned'
+          ? rect.height > viewport
+            ? -rect.top / (rect.height - viewport)
+            : 1
+          : (viewport * 0.85 - rect.top) / (rect.height + viewport * 0.35)
+      const clamped = Math.min(1, Math.max(0, progress))
+      target.style.setProperty('--progress', clamped.toFixed(4))
+      onProgress?.(clamped)
     }
     const request = () => {
       if (!frame) frame = requestAnimationFrame(update)
@@ -82,9 +89,13 @@ export function useStickySteps(
       if (frame) cancelAnimationFrame(frame)
       window.removeEventListener('scroll', request)
       window.removeEventListener('resize', request)
-      section.style.removeProperty('--progress')
+      target.style.removeProperty('--progress')
     }
-  }, [sectionRef, stepCount, enabled])
+  }, [targetRef, enabled, mode, onProgress])
+}
 
-  return enabled ? scrollStep : stepCount - 1
+export function useCinematic(): boolean {
+  const reducedMotion = usePrefersReducedMotion()
+  const roomy = useMediaQuery('(min-width: 56.25em) and (min-height: 40em)')
+  return roomy && !reducedMotion
 }

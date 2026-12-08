@@ -1,14 +1,14 @@
 import { useRef } from 'react'
 import { useDocumentTitle } from '../lib/hooks.ts'
 import { useReveal } from '../lib/motion.ts'
-import CollectionsVitrine from './home/CollectionsVitrine.tsx'
-import HallmarkSection from './home/HallmarkSection.tsx'
-import HomeHero from './home/HomeHero.tsx'
-import HouseSection from './home/HouseSection.tsx'
+import AssayRoom from './home/AssayRoom.tsx'
+import Correspondence from './home/Correspondence.tsx'
+import DoorsHero from './home/DoorsHero.tsx'
+import FloorPlan from './home/FloorPlan.tsx'
 import PrivateViewing from './home/PrivateViewing.tsx'
-import ProvenanceDossier from './home/ProvenanceDossier.tsx'
 import RegisterSignup from './home/RegisterSignup.tsx'
-import RegisterTicker from './home/RegisterTicker.tsx'
+import Threshold from './home/Threshold.tsx'
+import WingsGallery from './home/WingsGallery.tsx'
 import './home/home.css'
 
 function HomePage() {
@@ -18,12 +18,12 @@ function HomePage() {
 
   return (
     <div className="home" ref={rootRef}>
-      <HomeHero />
-      <RegisterTicker />
-      <HouseSection />
-      <HallmarkSection />
-      <CollectionsVitrine />
-      <ProvenanceDossier />
+      <DoorsHero />
+      <Threshold />
+      <WingsGallery />
+      <AssayRoom />
+      <FloorPlan />
+      <Correspondence />
       <PrivateViewing />
       <RegisterSignup />
     </div>
