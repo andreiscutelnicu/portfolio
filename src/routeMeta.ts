@@ -5,7 +5,7 @@ export const JOB_TITLE = 'Senior Frontend Engineer'
 export const LINKEDIN_URL = 'https://www.linkedin.com/in/andrei-scutelnicu/'
 
 export interface RouteMeta {
-  path: '/' | '/aden' | '/redline' | '/lab'
+  path: '/' | '/aden' | '/redline' | '/lab' | '/emporium'
   title: string
   description: string
   image: string
@@ -44,6 +44,13 @@ export const ROUTE_META = [
       'Work in progress. An ongoing set of UI and interaction pieces, designed and built from scratch.',
     image: '/og/lab.jpg',
     imageAlt: 'Lab: an ink-splattered running figure behind large scrolling lines of type.',
+  },
+  {
+    path: '/emporium',
+    title: 'Emporium',
+    description: 'Work in progress.',
+    image: '/og/home.jpg',
+    imageAlt: 'Portfolio home page: the headline "I turn design files into fast, polished interfaces, right down to the last 10%."',
   },
 ] as const satisfies readonly RouteMeta[]
 

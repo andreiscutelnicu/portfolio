@@ -11,6 +11,10 @@
     {
       "source": "/redline",
       "destination": "/redline/index.html"
+    },
+    {
+      "source": "/emporium",
+      "destination": "/emporium/index.html"
     }
   ],
   "headers": [

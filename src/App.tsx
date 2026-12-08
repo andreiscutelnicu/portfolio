@@ -12,6 +12,7 @@ const standalonePages = {
   '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')) },
   '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')) },
   '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')) },
+  '/emporium': { Page: lazy(() => import('./emporium/EmporiumPage.tsx')) },
 }
 
 const projectGroups = [
