@@ -280,6 +280,10 @@
   gap: 1.5rem;
 }
 
+.collection-interlude {
+  display: none;
+}
+
 /* House promise */
 
 .collection-promise {
@@ -502,6 +506,39 @@
 
   .collection-lots--pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .collection-interlude {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    gap: 1.25rem;
+    padding: 2.5rem 2rem;
+    border: 1px solid var(--emporium-hairline);
+    outline: 1px solid var(--emporium-hairline);
+    outline-offset: -0.6rem;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgb(197 160 74 / 10%), transparent 70%),
+      var(--emporium-silver);
+    text-align: center;
+  }
+
+  .collection-interlude--2 {
+    grid-column: span 2;
+  }
+
+  .collection-interlude__mark {
+    width: 2rem;
+    height: 2.5rem;
+    color: var(--emporium-gold);
+  }
+
+  .collection-interlude__quote {
+    max-width: 18rem;
+    font-family: var(--emporium-display);
+    font-size: 1.1875rem;
+    letter-spacing: 0.03em;
+    line-height: 1.45;
   }
 
   .collection-lots--pair > li {

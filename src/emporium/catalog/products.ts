@@ -118,4 +118,39 @@ export const products: readonly Product[] = [
     ],
     featured: true,
   },
+  {
+    slug: 'heralds-blade',
+    name: 'Herald’s Blade',
+    lot: '0388',
+    collection: 'arms',
+    price: 14800,
+    summary: 'A slender crimson sword, carried before processions and never drawn.',
+    description: [
+      'Lighter than it looks, and balanced to be held upright for hours. By the standards of the Armoury its guard is plain, which is why heralds preferred it.',
+      'Sold with its scabbard of red leather and a carrying sash.',
+    ],
+    materials: ['Crimson steel blade', 'Gilded cross-guard', 'Ruby pommel'],
+    provenance: 'Retired from a city’s ceremonial guard.',
+    images: [
+      image('heralds-blade', 1024, 1024, 'A slender sword with a crimson blade, a red grip and a simple gold cross-guard set with small rubies.'),
+    ],
+    featured: false,
+  },
+  {
+    slug: 'crowned-draught',
+    name: 'Crowned Draught',
+    lot: '0442',
+    collection: 'alchemy',
+    price: 5600,
+    summary: 'A globe of green glass beneath a jewelled gold crown.',
+    description: [
+      'The liquid is said to clear when it is held by the right keeper. It has not cleared yet.',
+    ],
+    materials: ['Emerald glass globe', 'Gold filigree collar', 'Jewelled crown stopper'],
+    provenance: 'Found sealed in the Laboratory’s own stores.',
+    images: [
+      image('crowned-draught', 1024, 1024, 'A round green glass bottle wrapped in gold filigree and closed with a tall gold crown stopper set with emeralds.'),
+    ],
+    featured: false,
+  },
 ]
