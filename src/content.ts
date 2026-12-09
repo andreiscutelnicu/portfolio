@@ -19,11 +19,12 @@ function cardImage(name: string) {
 export const profile = {
   name: 'Andrei Scutelnicu',
   role: JOB_TITLE,
-  tagline:
-    'I turn design files into fast, polished interfaces, right down to the last 10%.',
+  tagline: 'I build interfaces from a design file — or from nothing. Right down to the last 10%.',
   about: [
-    'I have spent 12+ years turning design files into fast, responsive, cross-browser production code. The last five were at IV Future, embedded with US and UK teams, building Shopify themes from scratch for Lumin and Meridian, including the front-end for both brand relaunches. Before that I spent eighteen months on THG’s sites in the UK, and six years on high-traffic listings platforms doing performance work and technical SEO.',
-    'My strength is the visual and interaction layer: UI motion, advanced CSS architecture, and making a design hold up across every browser and breakpoint. It is usually the last 10% of a build, and it is the part clients notice. Based in Galați, Romania. Open to senior frontend, UI and design engineering roles, remote across the EU and US, employment or contract.',
+    'Twelve years building the visual and interaction layer: UI motion, advanced CSS architecture, Core Web Vitals and accessibility.',
+    'The last five were at IV Future, working daily with distributed US and UK client teams — Shopify themes built from scratch for Lumin and Meridian including both brand relaunches, eighteen months on THG’s consumer and hospitality sites, and six years before that on high-traffic listings platforms doing performance work and technical SEO.',
+    'Most of that work started from a designer’s files. Where there wasn’t one, I made the calls myself. Redline, Aden and Emporium are projects where I did the art direction as well as the build.',
+    'Based in Galați, Romania. Open to senior frontend, UI and design engineering roles, remote across the EU and US, employment or contract.',
   ],
   stats: [
     { label: 'Experience', value: '12+ years' },
@@ -127,8 +128,8 @@ export const projects: Project[] = [
     title: 'SANDBOX',
     category: 'client',
     description:
-      "A playground for interaction and visual experiments. Check out what I'm working on.",
-    tags: ['EXPERIMENTS', 'INTERACTION', 'CSS'],
+      'My own interaction lab — small studies in motion, layout and CSS, built from scratch rather than with UI libraries. Added to whenever something’s worth trying.',
+    tags: ['PERSONAL', 'INTERACTION', 'CSS'],
     image: cardImage('sandbox'),
     href: '/lab',
   },

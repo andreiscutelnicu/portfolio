@@ -8,10 +8,42 @@ const WAVE_BUFFER = 5
 
 type Wave = { center: number; startedAt: number }
 
+function lockCharacterSlots(
+  host: HTMLElement,
+  characters: readonly string[],
+  rect: DOMRect,
+): HTMLSpanElement[] {
+  const node = host.firstChild
+  if (!(node instanceof Text)) return []
+
+  const range = document.createRange()
+  const lefts: number[] = []
+  let offset = 0
+  for (const character of characters) {
+    range.setStart(node, offset)
+    range.setEnd(node, offset + character.length)
+    lefts.push(range.getBoundingClientRect().left)
+    offset += character.length
+  }
+  lefts.push(rect.right)
+
+  host.textContent = ''
+  return characters.map((character, index) => {
+    const slot = document.createElement('span')
+    slot.style.display = 'inline-block'
+    slot.style.width = `${Math.max(0, lefts[index + 1] - lefts[index])}px`
+    slot.style.textAlign = 'center'
+    slot.textContent = character
+    host.append(slot)
+    return slot
+  })
+}
+
 export function useTextRipple(text: string) {
   const characters = useMemo(() => Array.from(text), [text])
   const element = useRef<HTMLElement | null>(null)
   const originalWidth = useRef<string | null>(null)
+  const slots = useRef<HTMLSpanElement[]>([])
   const waves = useRef<Wave[]>([])
   const frame = useRef<number | null>(null)
   const lastIndex = useRef(-1)
@@ -23,6 +55,7 @@ export function useTextRipple(text: string) {
       element.current.style.width = originalWidth.current
       originalWidth.current = null
     }
+    slots.current = []
   }, [text])
 
   const animate = useCallback(
@@ -43,36 +76,31 @@ export function useTextRipple(text: string) {
         return
       }
 
-      const output = characters
-        .map((character, index) => {
-          if (character === ' ') return character
+      characters.forEach((character, index) => {
+        if (character === ' ') return
 
-          let next = character
-          for (const wave of waves.current) {
-            const age = time - wave.startedAt
-            const distance = Math.abs(index - wave.center)
-            const maxDistance = Math.max(
-              wave.center,
-              characters.length - wave.center - 1,
-            )
-            const intensity =
-              (age / WAVE_DURATION_MS) * (maxDistance + WAVE_BUFFER) - distance
+        let next = character
+        for (const wave of waves.current) {
+          const age = time - wave.startedAt
+          const distance = Math.abs(index - wave.center)
+          const maxDistance = Math.max(
+            wave.center,
+            characters.length - wave.center - 1,
+          )
+          const intensity =
+            (age / WAVE_DURATION_MS) * (maxDistance + WAVE_BUFFER) - distance
 
-            if (intensity > 0 && intensity <= WAVE_WIDTH) {
-              next =
-                RIPPLE_CHARACTERS[
-                  (distance * 3 + Math.floor(age / GLYPH_FRAME_MS)) %
-                    RIPPLE_CHARACTERS.length
-                ]
-            }
+          if (intensity > 0 && intensity <= WAVE_WIDTH) {
+            next =
+              RIPPLE_CHARACTERS[
+                (distance * 3 + Math.floor(age / GLYPH_FRAME_MS)) %
+                  RIPPLE_CHARACTERS.length
+              ]
           }
-          return next
-        })
-        .join('')
-
-      if (element.current && element.current.textContent !== output) {
-        element.current.textContent = output
-      }
+        }
+        const slot = slots.current[index]
+        if (slot && slot.textContent !== next) slot.textContent = next
+      })
       frame.current = requestAnimationFrame((nextTime) =>
         animationRef.current(nextTime),
       )
@@ -107,6 +135,7 @@ export function useTextRipple(text: string) {
         element.current = event.currentTarget
         originalWidth.current = element.current.style.width
         element.current.style.width = `${rect.width}px`
+        slots.current = lockCharacterSlots(element.current, characters, rect)
       }
 
       waves.current.push({ center, startedAt: performance.now() })
@@ -117,7 +146,7 @@ export function useTextRipple(text: string) {
         )
       }
     },
-    [characters.length],
+    [characters],
   )
 
   const onPointerLeave = useCallback(() => {
