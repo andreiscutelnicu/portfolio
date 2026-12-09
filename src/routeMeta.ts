@@ -50,8 +50,8 @@ export const ROUTE_META = [
     title: 'EMPORIUM — Extraordinary Objects. Unwritten Histories.',
     description:
       'A fictional luxury house of rare artefacts. A multi-page storefront, designed and built from scratch. Work in progress.',
-    image: '/og/home.jpg',
-    imageAlt: 'Portfolio home page: the headline "I turn design files into fast, polished interfaces, right down to the last 10%."',
+    image: '/og/emporium.jpg',
+    imageAlt: 'EMPORIUM: the Grand Hall, lined with gilded vitrines, beside the wordmark and "Extraordinary Objects. Unwritten Histories."',
   },
 ] as const satisfies readonly RouteMeta[]
 
