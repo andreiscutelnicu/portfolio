@@ -62,8 +62,8 @@ export const assaySteps = [
 export const hallmark = { lot: '0509', dateLetter: 'K' } as const
 
 export const assayRoomImage: HomeImage = {
-  src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_exquisite_imperial_fantasy_alchemical_laboratory_sophist-0.jpg`,
-  srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_exquisite_imperial_fantasy_alchemical_laboratory_sophist-0.jpg 832w`,
+  src: `${IMAGE_ROOT}/rooms/laboratory.webp`,
+  srcSet: `${IMAGE_ROOT}/rooms/laboratory-512.webp 512w, ${IMAGE_ROOT}/rooms/laboratory.webp 832w`,
   width: 832,
   height: 1248,
 }
@@ -124,21 +124,21 @@ const roomImages: Record<string, HomeImage> = {
   vestibule: hall,
   hall,
   armoury: {
-    src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_armoury_exclusive_gallery-0.jpg`,
-    srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_armoury_exclusive_gallery-0.jpg 832w`,
+    src: `${IMAGE_ROOT}/rooms/armoury.webp`,
+    srcSet: `${IMAGE_ROOT}/rooms/armoury-512.webp 512w, ${IMAGE_ROOT}/rooms/armoury.webp 832w`,
     width: 832,
     height: 1248,
   },
   library: {
-    src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_library_magnificent_chamb-0.jpg`,
-    srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_library_magnificent_chamb-0.jpg 832w`,
+    src: `${IMAGE_ROOT}/rooms/library.webp`,
+    srcSet: `${IMAGE_ROOT}/rooms/library-512.webp 512w, ${IMAGE_ROOT}/rooms/library.webp 832w`,
     width: 832,
     height: 1248,
   },
   laboratory: assayRoomImage,
   chapel: {
-    src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_A_breathtaking_imperial_fantasy_reliquary_chapel_intimate_s-0.jpg`,
-    srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_A_breathtaking_imperial_fantasy_reliquary_chapel_intimate_s-0.jpg 832w`,
+    src: `${IMAGE_ROOT}/rooms/chapel.webp`,
+    srcSet: `${IMAGE_ROOT}/rooms/chapel-512.webp 512w, ${IMAGE_ROOT}/rooms/chapel.webp 832w`,
     width: 832,
     height: 1248,
   },
