@@ -4,6 +4,7 @@ import { paths } from '../app/paths.ts'
 import { collections } from '../catalog/collections.ts'
 import CartLink from '../components/CartLink.tsx'
 import Monogram from '../components/Monogram.tsx'
+import SearchButton from '../components/SearchButton.tsx'
 
 function SiteHeader() {
   return (
@@ -13,6 +14,7 @@ function SiteHeader() {
           <Monogram className="emporium-brand__mark" />
           <span className="emporium-brand__word">{STORE_NAME}</span>
         </Link>
+        <SearchButton />
         <CartLink />
         <nav className="emporium-nav" aria-label="Collections">
           <ul>
