@@ -1082,30 +1082,64 @@
   border: 1px solid var(--emporium-gold);
   outline: 1px solid var(--emporium-hairline);
   outline-offset: 0.12em;
-  background: linear-gradient(135deg, #6e5216 0%, #b08a37 40%, #d9bd72 55%, #8c6a1f 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
   font-size: 2.6em;
   font-weight: 500;
   line-height: 1.3;
 }
 
-.home-threshold__word.is-gilded {
-  color: var(--emporium-gold-ink);
+.home-threshold__cap-letter {
+  background: linear-gradient(135deg, #6e5216 0%, #b08a37 40%, #d9bd72 55%, #8c6a1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-threshold__word {
+  display: inline-block;
+  margin-block: -0.12em;
+  padding-block: 0.12em;
+  white-space: nowrap;
+}
+
+.home-threshold__letter {
+  display: inline-block;
+}
+
+.home-threshold__word.is-gilded .home-threshold__letter {
+  background: linear-gradient(160deg, #6e5216 0%, #a27d2c 35%, #d9bd72 55%, #86661e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.home-threshold.is-lighting {
+  --progress: 0;
 }
 
 .home-threshold.is-lighting .home-threshold__word {
-  color: var(--emporium-ash);
-  transition: color 0.6s var(--home-ease-out);
+  overflow: clip;
 }
 
-.home-threshold.is-lighting .home-threshold__word.is-lit {
-  color: var(--emporium-charcoal);
+.home-threshold.is-lighting .home-threshold__letter {
+  --t: clamp(0, (var(--progress) * var(--letters) * 1.4 - var(--i)) / 18, 1);
+
+  opacity: var(--t);
+  transform: translateY(calc((1 - var(--t)) * 0.85em)) rotate(calc((1 - var(--t)) * 6deg));
+  transform-origin: 0 100%;
 }
 
-.home-threshold.is-lighting .home-threshold__word.is-gilded.is-lit {
-  color: var(--emporium-gold-ink);
+.home-threshold.is-lighting .home-threshold__cap {
+  --t: clamp(0, var(--progress) * 9, 1);
+
+  clip-path: inset(calc((1 - var(--t)) * 100% - 0.2em) -0.2em -0.2em);
+}
+
+.home-threshold.is-lighting .home-threshold__cap-letter {
+  --t: clamp(0, var(--progress) * 7 - 0.3, 1);
+
+  display: inline-block;
+  opacity: var(--t);
+  transform: scale(calc(1.18 - var(--t) * 0.18));
 }
 
 /* The wings */
