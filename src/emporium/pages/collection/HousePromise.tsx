@@ -1,6 +1,6 @@
 import Monogram from '../../components/Monogram.tsx'
 import { revealDelay } from '../../lib/motion.ts'
-import { promises } from './collectionContent.ts'
+import { promises } from '../../app/houseContent.ts'
 
 function HousePromise() {
   return (

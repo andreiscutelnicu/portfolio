@@ -1,15 +1,31 @@
-import { useMemo, useState, type ReactNode } from 'react'
-import { CartContext, type CartLine, type CartState } from './cartContext.ts'
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { CART_STORAGE_KEY, CartContext, readStoredLines, type CartLine, type CartState } from './cartContext.ts'
 
 function CartProvider({ children }: { children: ReactNode }) {
-  const [lines] = useState<readonly CartLine[]>([])
+  const [lines, setLines] = useState<readonly CartLine[]>(readStoredLines)
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(lines))
+    } catch {
+      /* empty */
+    }
+  }, [lines])
+
+  const addLine = useCallback((productSlug: string) => {
+    setLines((current) =>
+      current.some((line) => line.productSlug === productSlug) ? current : [...current, { productSlug, quantity: 1 }],
+    )
+  }, [])
 
   const value = useMemo<CartState>(
     () => ({
       lines,
       itemCount: lines.reduce((total, line) => total + line.quantity, 0),
+      hasLine: (productSlug) => lines.some((line) => line.productSlug === productSlug),
+      addLine,
     }),
-    [lines],
+    [lines, addLine],
   )
 
   return <CartContext value={value}>{children}</CartContext>
