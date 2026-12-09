@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { useInView } from '../useInView.ts'
 import DecodeText from './DecodeText.tsx'
 import RedlineScope from './RedlineScope.tsx'
@@ -68,12 +68,21 @@ function pointerAngle(event: PointerEvent<Element>, svg: SVGSVGElement) {
 function RedlineIntelligence() {
   const { ref, inView } = useInView<HTMLElement>(0.2)
   const svgRef = useRef<SVGSVGElement>(null)
+  const gripRef = useRef<SVGCircleElement>(null)
   const dragRef = useRef<number | null>(null)
   const [rotation, setRotation] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
   const mode = modeAt(rotation)
   const { name, description, readouts } = MODES[mode]
   const bearing = Math.round(((-rotation % 360) + 360) % 360)
+
+  useEffect(() => {
+    const grip = gripRef.current
+    if (!grip) return
+    const blockScroll = (event: TouchEvent) => event.preventDefault()
+    grip.addEventListener('touchstart', blockScroll, { passive: false })
+    return () => grip.removeEventListener('touchstart', blockScroll)
+  }, [])
 
   function selectMode(index: number) {
     const target = -index * STEP
@@ -226,6 +235,7 @@ function RedlineIntelligence() {
               onKeyDown={handleKey}
             >
               <circle
+                ref={gripRef}
                 className="redline-console__grip"
                 cx="300"
                 cy="300"
