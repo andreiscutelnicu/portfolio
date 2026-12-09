@@ -23,14 +23,14 @@ function RefineBar({ sort }: { sort: SortKey }) {
       <nav className="collection-refine__rooms" aria-label="Browse by collection">
         <ul>
           <li>
-            <NavLink end to={{ pathname: paths.allProducts, search }}>
+            <NavLink end to={{ pathname: paths.allProducts, search }} viewTransition>
               All
               <Count value={getProductsInCollection().length} />
             </NavLink>
           </li>
           {collections.map((collection) => (
             <li key={collection.slug}>
-              <NavLink to={{ pathname: paths.collection(collection.slug), search }}>
+              <NavLink to={{ pathname: paths.collection(collection.slug), search }} viewTransition>
                 {collection.name}
                 <Count value={getProductsInCollection(collection.slug).length} />
               </NavLink>

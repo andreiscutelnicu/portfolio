@@ -11,6 +11,7 @@ export interface CartState {
   hasLine: (productSlug: string) => boolean
   addLine: (productSlug: string) => void
   removeLine: (productSlug: string) => void
+  clearBag: () => void
   bagOpen: boolean
   openBag: () => void
   closeBag: () => void

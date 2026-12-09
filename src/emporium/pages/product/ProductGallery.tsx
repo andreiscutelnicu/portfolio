@@ -34,7 +34,7 @@ function ProductGallery({ product }: { product: Product }) {
       <div
         className={`product-gallery__stage${loupe ? ' has-loupe' : ''}`}
         ref={stageRef}
-        style={{ '--loupe-zoom': ZOOM } as CSSProperties}
+        style={{ '--loupe-zoom': ZOOM, viewTransitionName: `lot-${product.slug}` } as CSSProperties}
         onPointerMove={loupe ? track : undefined}
         onPointerEnter={loupe ? (event) => {
           track(event)

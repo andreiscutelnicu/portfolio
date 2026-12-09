@@ -17,6 +17,58 @@
       "destination": "/emporium/index.html"
     },
     {
+      "source": "/emporium/collections/all",
+      "destination": "/emporium/collections/all/index.html"
+    },
+    {
+      "source": "/emporium/collections/arms",
+      "destination": "/emporium/collections/arms/index.html"
+    },
+    {
+      "source": "/emporium/collections/relics",
+      "destination": "/emporium/collections/relics/index.html"
+    },
+    {
+      "source": "/emporium/collections/alchemy",
+      "destination": "/emporium/collections/alchemy/index.html"
+    },
+    {
+      "source": "/emporium/collections/scholarship",
+      "destination": "/emporium/collections/scholarship/index.html"
+    },
+    {
+      "source": "/emporium/products/dragons-heirloom",
+      "destination": "/emporium/products/dragons-heirloom/index.html"
+    },
+    {
+      "source": "/emporium/products/blood-oath",
+      "destination": "/emporium/products/blood-oath/index.html"
+    },
+    {
+      "source": "/emporium/products/verdant-elixir",
+      "destination": "/emporium/products/verdant-elixir/index.html"
+    },
+    {
+      "source": "/emporium/products/astral-compass",
+      "destination": "/emporium/products/astral-compass/index.html"
+    },
+    {
+      "source": "/emporium/products/codex-of-eternity",
+      "destination": "/emporium/products/codex-of-eternity/index.html"
+    },
+    {
+      "source": "/emporium/products/celestial-reliquary",
+      "destination": "/emporium/products/celestial-reliquary/index.html"
+    },
+    {
+      "source": "/emporium/products/heralds-blade",
+      "destination": "/emporium/products/heralds-blade/index.html"
+    },
+    {
+      "source": "/emporium/products/crowned-draught",
+      "destination": "/emporium/products/crowned-draught/index.html"
+    },
+    {
       "source": "/emporium/:path*",
       "destination": "/emporium/index.html"
     }

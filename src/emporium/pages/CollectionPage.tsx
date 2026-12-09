@@ -29,9 +29,13 @@ function CollectionView({ collection }: { collection?: Collection }) {
         title={title}
         summary={collection?.summary ?? 'Every artefact currently held by the house, from every room.'}
         room={collection?.room ?? grandHall}
+        roomKey={collection?.slug ?? 'all'}
         products={products}
       />
-      <section className="collection-register" aria-label={`${title}: lots`}>
+      <section className="collection-register" aria-labelledby="collection-register-title">
+        <h2 className="visually-hidden" id="collection-register-title">
+          {collection ? `Lots in ${collection.room.name}` : 'Every lot in the register'}
+        </h2>
         <RefineBar sort={sort} />
         <LotGrid products={products} sort={sort} />
       </section>
