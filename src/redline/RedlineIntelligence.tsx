@@ -72,6 +72,7 @@ function RedlineIntelligence() {
   const dragRef = useRef<number | null>(null)
   const [rotation, setRotation] = useState(0)
   const [isDragging, setIsDragging] = useState(false)
+  const [preview, setPreview] = useState<number | null>(null)
   const mode = modeAt(rotation)
   const { name, description, readouts } = MODES[mode]
   const bearing = Math.round(((-rotation % 360) + 360) % 360)
@@ -164,20 +165,6 @@ function RedlineIntelligence() {
                 </div>
               ))}
             </dl>
-
-            <div className="redline-mode__switch" role="group" aria-label="Sensing mode">
-              {MODES.map(({ label }, index) => (
-                <button
-                  key={label}
-                  type="button"
-                  className={index === mode ? 'is-active' : undefined}
-                  aria-pressed={index === mode}
-                  onClick={() => selectMode(index)}
-                >
-                  <span>{String(index + 1).padStart(2, '0')}</span> {label}
-                </button>
-              ))}
-            </div>
           </div>
         </div>
 
@@ -214,7 +201,7 @@ function RedlineIntelligence() {
               {MODES.map(({ label }, index) => (
                 <text
                   key={label}
-                  className={index === mode ? 'is-active' : undefined}
+                  className={index === mode ? 'is-active' : index === preview ? 'is-preview' : undefined}
                   x="300"
                   y="72"
                   transform={`rotate(${index * STEP} 300 300)`}
@@ -253,6 +240,24 @@ function RedlineIntelligence() {
           <p className="redline-console__hint" aria-hidden="true">
             <span>BRG {String(bearing).padStart(3, '0')}°</span> DRAG THE BEZEL · ← → TO TURN
           </p>
+        </div>
+
+        <div className="redline-mode__switch" role="group" aria-label="Sensing mode">
+          {MODES.map(({ label }, index) => (
+            <button
+              key={label}
+              type="button"
+              className={index === mode ? 'is-active' : undefined}
+              aria-pressed={index === mode}
+              onClick={() => selectMode(index)}
+              onPointerEnter={() => setPreview(index)}
+              onPointerLeave={() => setPreview(null)}
+              onFocus={() => setPreview(index)}
+              onBlur={() => setPreview(null)}
+            >
+              <span>{String(index + 1).padStart(2, '0')}</span> {label}
+            </button>
+          ))}
         </div>
       </div>
     </section>

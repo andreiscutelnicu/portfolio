@@ -1069,9 +1069,16 @@ body:has(.redline-page) {
 
 .redline-intelligence__body {
   display: grid;
+  grid-template-areas:
+    'panel console'
+    'switch console';
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  align-items: center;
-  gap: clamp(2.5rem, 5vw, 6rem);
+  gap: 2.6rem clamp(2.5rem, 5vw, 6rem);
+}
+
+.redline-intelligence__panel {
+  grid-area: panel;
+  align-self: end;
 }
 
 /* Mode readout ------------------------------------------------------------- */
@@ -1136,31 +1143,42 @@ body:has(.redline-page) {
 }
 
 .redline-mode__switch {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem 1.4rem;
-  margin-top: 2.6rem;
+  display: grid;
+  grid-area: switch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-self: start;
+  border: 1px solid var(--redline-hairline);
 }
 
 .redline-mode__switch button {
   position: relative;
-  padding: 0.7rem 0 0;
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+  min-height: 3.6rem;
+  padding: 0.8rem 0.9rem;
   border: 0;
-  border-top: 1px solid var(--redline-hairline);
   color: var(--redline-muted);
   background: none;
-  font: 500 0.62rem/1 var(--redline-mono);
+  font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
+  text-align: left;
   cursor: pointer;
-  transition: color 0.3s ease;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.redline-mode__switch button + button {
+  border-left: 1px solid var(--redline-hairline);
 }
 
 .redline-mode__switch button::before {
   position: absolute;
   top: -1px;
-  right: 0;
-  left: 0;
-  height: 1px;
+  right: -1px;
+  left: -1px;
+  height: 2px;
   background: var(--redline-signal-hot);
   content: '';
   transform: scaleX(0);
@@ -1168,9 +1186,14 @@ body:has(.redline-page) {
   transition: transform 0.6s var(--redline-ease);
 }
 
-.redline-mode__switch button:hover,
+.redline-mode__switch button:hover {
+  color: var(--redline-white);
+  background: rgb(213 213 208 / 4%);
+}
+
 .redline-mode__switch button.is-active {
   color: var(--redline-white);
+  background: rgb(41 44 48 / 70%);
 }
 
 .redline-mode__switch button.is-active::before {
@@ -1182,14 +1205,17 @@ body:has(.redline-page) {
 }
 
 .redline-mode__switch button:focus-visible {
+  z-index: 1;
   outline: 1px solid var(--redline-signal-hot);
-  outline-offset: 4px;
+  outline-offset: -1px;
 }
 
 /* Console ------------------------------------------------------------------ */
 
 .redline-console {
   position: relative;
+  grid-area: console;
+  align-self: center;
   justify-self: center;
   width: min(100%, 640px);
 }
@@ -1248,6 +1274,10 @@ body:has(.redline-page) {
   letter-spacing: 0.22em;
   text-anchor: middle;
   transition: fill 0.4s ease;
+}
+
+.redline-console__bezel text.is-preview {
+  fill: var(--redline-signal-hot);
 }
 
 .redline-console__bezel text.is-active {
@@ -2248,9 +2278,38 @@ body:has(.redline-page) {
   .redline-access {
     grid-template-columns: 1fr;
   }
+
+  .redline-intelligence__body {
+    grid-template-areas:
+      'panel'
+      'console'
+      'switch';
+    row-gap: 1.6rem;
+  }
+
+  .redline-intelligence__panel {
+    margin-bottom: clamp(0.9rem, 5vw - 1.6rem, 4.4rem);
+  }
+
+  .redline-mode__switch {
+    justify-self: center;
+    width: min(100%, 640px);
+  }
 }
 
 @media (max-width: 760px) {
+  .redline-mode__switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .redline-mode__switch button:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .redline-mode__switch button:nth-child(n + 3) {
+    border-top: 1px solid var(--redline-hairline);
+  }
+
   .redline-header {
     grid-template-areas: 'brand slot';
     grid-template-columns: 1fr auto;
