@@ -1,21 +1,34 @@
-import { useRef } from 'react'
+import { useCallback, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import Monogram from '../../components/Monogram.tsx'
 import { revealDelay, useCinematic, useScrollProgress } from '../../lib/motion.ts'
 import DoorLeaf from './DoorLeaf.tsx'
 import { hall } from './homeContent.ts'
 
+const FOOTSTEPS = 6
+
 function DoorsHero() {
   const sectionRef = useRef<HTMLElement>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
   const reducedMotion = usePrefersReducedMotion()
   const cinematic = useCinematic()
-  useScrollProgress(sectionRef, cinematic, 'pinned')
+  const walk = useCallback((progress: number) => {
+    const stage = stageRef.current
+    if (!stage) return
+    const phase = progress * FOOTSTEPS * Math.PI
+    const stride = Math.min(1, progress * 8) * (1 - progress * 0.7)
+    stage.style.setProperty('--bob', `${(-Math.abs(Math.sin(phase)) * 7 * stride).toFixed(2)}px`)
+    stage.style.setProperty('--sway', `${(Math.sin(phase) * 3 * stride).toFixed(2)}px`)
+    stage.style.setProperty('--roll', `${(Math.sin(phase) * 0.4 * stride).toFixed(3)}deg`)
+  }, [])
+
+  useScrollProgress(sectionRef, cinematic, 'pinned', walk)
 
   const classes = ['home-doors', reducedMotion ? 'is-open' : 'is-armed', cinematic ? 'is-pinned' : '']
 
   return (
     <section className={classes.join(' ')} ref={sectionRef} aria-labelledby="home-doors-title">
-      <div className="home-doors__stage">
+      <div className="home-doors__stage" ref={stageRef}>
         <div className="home-doors__plaque home-doors__plaque--left" style={revealDelay(1.6)}>
           <p className="emporium-label">The house of EMPORIUM</p>
           <p className="home-doors__plaque-text">

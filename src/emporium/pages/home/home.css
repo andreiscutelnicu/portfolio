@@ -1376,6 +1376,8 @@
   }
 
   .home-doors.is-pinned .home-doors__stage {
+    translate: var(--sway, 0) var(--bob, 0);
+    rotate: var(--roll, 0deg);
     position: sticky;
     top: var(--home-header);
     height: calc(100svh - var(--home-header));
@@ -1387,6 +1389,19 @@
     opacity: clamp(0, calc((1 - var(--progress, 0)) * 3.5), 1);
     transform: scale(calc(1 + var(--progress, 0) * 2.4));
     will-change: transform, opacity;
+  }
+
+  .home-doors.is-pinned .home-doors__hall {
+    transform: scale(calc(1.8 - var(--progress, 0) * 0.8));
+    transform-origin: 50% 60%;
+  }
+
+  .home-doors.is-pinned .home-doors__plaque--left {
+    translate: calc(var(--progress, 0) * -16vw) 0;
+  }
+
+  .home-doors.is-pinned .home-doors__plaque--right {
+    translate: calc(var(--progress, 0) * 16vw) 0;
   }
 
   .home-doors.is-pinned :is(.home-doors__plaque, .home-doors__lintel, .home-doors__steps, .home-doors__cue) {
