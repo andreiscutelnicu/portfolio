@@ -2,10 +2,10 @@ import { IMAGE_ROOT } from '../../app/config.ts'
 import type { CollectionSlug } from '../../catalog/types.ts'
 
 export const hall = {
-  src: `${IMAGE_ROOT}/house-interior.webp`,
-  srcSet: `${IMAGE_ROOT}/house-interior-768.webp 768w, ${IMAGE_ROOT}/house-interior.webp 1344w`,
-  width: 1344,
-  height: 679,
+  src: `${IMAGE_ROOT}/grand-hall.webp`,
+  srcSet: `${IMAGE_ROOT}/grand-hall-832.webp 832w, ${IMAGE_ROOT}/grand-hall.webp 1664w`,
+  width: 1664,
+  height: 2496,
 }
 
 export const manifesto = {
