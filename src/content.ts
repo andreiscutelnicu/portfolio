@@ -53,6 +53,15 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    title: 'EMPORIUM',
+    category: 'personal',
+    description:
+      'A storefront for a fictional luxury house of fantasy artefacts, built as a multi-page React application with routing, a typed catalogue and a cart. Work in progress.',
+    tags: ['PERSONAL PROJECT', 'E-COMMERCE', 'REACT'],
+    image: cardImage('emporium'),
+    href: '/emporium',
+  },
+  {
     title: 'REDLINE R-01',
     category: 'personal',
     description:
@@ -69,15 +78,6 @@ export const projects: Project[] = [
     tags: ['PERSONAL PROJECT', 'ART DIRECTION', 'INTERACTION'],
     image: cardImage('aden'),
     href: '/aden',
-  },
-  {
-    title: 'EMPORIUM',
-    category: 'personal',
-    description:
-      'A storefront for a fictional luxury house of fantasy artefacts, built as a multi-page React application with routing, a typed catalogue and a cart. Work in progress.',
-    tags: ['PERSONAL PROJECT', 'E-COMMERCE', 'REACT'],
-    image: cardImage('emporium'),
-    href: '/emporium',
   },
   {
     title: 'HALE COUNTRY CLUB & SPA',
