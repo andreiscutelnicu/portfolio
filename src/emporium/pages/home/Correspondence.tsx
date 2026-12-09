@@ -1,8 +1,18 @@
+import { useState, type CSSProperties } from 'react'
 import Monogram from '../../components/Monogram.tsx'
 import { revealDelay } from '../../lib/motion.ts'
 import { letters } from './homeContent.ts'
 
 function Correspondence() {
+  const [openedLetters, setOpenedLetters] = useState<Set<string>>(new Set())
+
+  function openLetter(from: string) {
+    setOpenedLetters((current) => {
+      if (current.has(from)) return current
+      return new Set(current).add(from)
+    })
+  }
+
   return (
     <section className="home-letters emporium-container" aria-labelledby="home-letters-title">
       <header className="home-letters__head">
@@ -15,7 +25,16 @@ function Correspondence() {
       </header>
       <ul className="home-letters__list">
         {letters.map((letter, index) => (
-          <li className="home-letter" key={letter.from} data-reveal="open" style={revealDelay(index * 0.18)}>
+          <li
+            className={`home-letter${openedLetters.has(letter.from) ? ' is-open' : ''}`}
+            key={letter.from}
+            style={{ '--emporium-delay': `${index * 0.18}s` } as CSSProperties}
+            tabIndex={0}
+            onFocus={() => openLetter(letter.from)}
+            onPointerEnter={(event) => {
+              if (event.pointerType === 'mouse') openLetter(letter.from)
+            }}
+          >
             <span className="home-letter__flap" aria-hidden="true">
               <span className="home-letter__seal">
                 <Monogram className="home-letter__seal-mark" />

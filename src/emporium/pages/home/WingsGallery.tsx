@@ -3,7 +3,9 @@ import { Link } from 'react-router'
 import { paths } from '../../app/paths.ts'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import { useCinematic, useMediaQuery, useScrollProgress } from '../../lib/motion.ts'
-import { hall, wings } from './homeContent.ts'
+import { roomSlides } from './homeContent.ts'
+
+const roomNumerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'] as const
 
 function WingsGallery() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -39,32 +41,32 @@ function WingsGallery() {
       className={`home-wings${pinned ? ' is-pinned' : ''}`}
       ref={sectionRef}
       aria-labelledby="home-wings-title"
-      style={{ '--panels': wings.length + 1 } as CSSProperties}
+      style={{ '--panels': roomSlides.length + 1 } as CSSProperties}
     >
       <div className="home-wings__viewport">
         <div className="home-wings__track" ref={trackRef} onFocus={bringIntoView}>
           <header className="home-wings__intro" data-panel="">
-            <p className="emporium-label">The four wings</p>
+            <p className="emporium-label">The seven rooms</p>
             <h2 className="home-wings__title" id="home-wings-title">
               A house of rooms, each with its own weather.
             </h2>
             <p className="home-wings__lede">
-              Every object is kept in the wing that suits it. Walk west to east, as visitors have always done.
+              Each room keeps its own atmosphere. Walk the house from the south entrance to the north apse.
             </p>
             <span className="home-wings__hint" aria-hidden="true">
               Continue
             </span>
           </header>
 
-          {wings.map((wing, index) => {
-            const image = wing.image ?? hall
+          {roomSlides.map((room, index) => {
+            const image = room.image
             return (
               <article
                 className="home-wing"
                 data-panel=""
-                key={wing.id}
-                style={{ '--tint': wing.tint, '--focus': wing.focus } as CSSProperties}
-                aria-labelledby={`home-wing-${wing.id}`}
+                key={room.id}
+                style={{ '--tint': room.tint, '--focus': room.focus } as CSSProperties}
+                aria-labelledby={`home-wing-${room.id}`}
               >
                 <div className="home-wing__window">
                   <img
@@ -77,20 +79,22 @@ function WingsGallery() {
                     loading="lazy"
                     decoding="async"
                   />
-                  {!wing.image && <span className="home-wing__tint" aria-hidden="true" />}
+                  <span className="home-wing__tint" aria-hidden="true" />
                 </div>
                 <div className="home-wing__copy">
                   <p className="emporium-label">
-                    <span aria-hidden="true">{['I', 'II', 'III', 'IV'][index]} · </span>
-                    {wing.direction}
+                    <span aria-hidden="true">{roomNumerals[index]} · </span>
+                    {room.wing}
                   </p>
-                  <h3 className="home-wing__name" id={`home-wing-${wing.id}`}>
-                    {wing.name}
+                  <h3 className="home-wing__name" id={`home-wing-${room.id}`}>
+                    {room.name}
                   </h3>
-                  <p className="home-wing__text">{wing.text}</p>
-                  <Link className="home-wing__link" to={paths.collection(wing.collection)}>
-                    Walk through<span className="visually-hidden"> {wing.name}</span> <span aria-hidden="true">→</span>
-                  </Link>
+                  <p className="home-wing__text">{room.text}</p>
+                  {room.collection && (
+                    <Link className="home-wing__link" to={paths.collection(room.collection)}>
+                      Browse the collection<span className="visually-hidden"> for {room.name}</span> <span aria-hidden="true">→</span>
+                    </Link>
+                  )}
                 </div>
               </article>
             )

@@ -1059,7 +1059,9 @@ function AdenPage() {
             </p>
 
             <div className="aden-observatory__reading">
-              <ObservatoryClock time={watch.time} />
+              <div className="aden-observatory__timepiece" aria-hidden="true">
+                <ObservatoryClock time={watch.time} />
+              </div>
               <p className="sr-only" aria-live="polite" aria-atomic="true">
                 Local mean time {watch.time}. {watch.constellation}. {watch.title}
               </p>
