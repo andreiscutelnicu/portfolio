@@ -22,6 +22,20 @@ export const manifesto = {
   gilded: ['house', 'register', 'trust', 'keeper'],
 }
 
+const gildedWords = new Set(manifesto.gilded)
+
+export const manifestoWords = manifesto.text.split(' ').reduce<{ letters: string[]; start: number; gilded: boolean }[]>(
+  (words, text) => {
+    const previous = words.at(-1)
+    const start = previous ? previous.start + previous.letters.length : 0
+    const bare = text.replace(/[^a-z]/gi, '').toLowerCase()
+    return [...words, { letters: [...text], start, gilded: gildedWords.has(bare) }]
+  },
+  [],
+)
+
+export const manifestoLetterCount = manifestoWords.reduce((count, word) => count + word.letters.length, 0)
+
 export const vitrine = {
   label: 'The Grand Hall',
   title: 'Newly entered in the register.',
