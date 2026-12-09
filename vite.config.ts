@@ -3,11 +3,16 @@ import path from 'node:path'
 import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 import { STORE_NAME } from './src/emporium/app/config.ts'
-import { collections } from './src/emporium/catalog/collections.ts'
+import { collections, grandHall } from './src/emporium/catalog/collections.ts'
 import { products } from './src/emporium/catalog/products.ts'
 import { JOB_TITLE, LINKEDIN_URL, ROUTE_META, SITE_NAME, SITE_URL, type RouteMeta } from './src/routeMeta.ts'
 
-type PageMeta = Omit<RouteMeta, 'path'> & { path: string }
+type PageMeta = Omit<RouteMeta, 'path'> & {
+  path: string
+  preload?: { href: string; srcSet: string; sizes: string }
+}
+
+const collectionHeroSizes = '(min-width: 56.25em) 36vw, 100vw'
 
 const emporiumPages: readonly PageMeta[] = [
   {
@@ -16,6 +21,7 @@ const emporiumPages: readonly PageMeta[] = [
     description: 'Every artefact currently held by the house, from every room.',
     image: '/og/emporium.jpg',
     imageAlt: 'EMPORIUM: the Grand Hall, lined with gilded vitrines.',
+    preload: { href: grandHall.image.src, srcSet: grandHall.image.srcSet, sizes: collectionHeroSizes },
   },
   ...collections.map((collection) => ({
     path: `/emporium/collections/${collection.slug}`,
@@ -23,6 +29,7 @@ const emporiumPages: readonly PageMeta[] = [
     description: `${collection.summary} Kept in ${collection.room.name}, ${collection.room.wing.toLowerCase()}.`,
     image: `/og/emporium/${collection.slug}.jpg`,
     imageAlt: `${collection.room.name}, the room of the ${collection.name} collection at EMPORIUM.`,
+    preload: { href: collection.room.image.src, srcSet: collection.room.image.srcSet, sizes: collectionHeroSizes },
   })),
   ...products.map((product) => ({
     path: `/emporium/products/${product.slug}`,
@@ -30,6 +37,7 @@ const emporiumPages: readonly PageMeta[] = [
     description: `Lot ${product.lot}. ${product.summary} ${product.provenance}`,
     image: `/og/emporium/${product.slug}.jpg`,
     imageAlt: product.images[0].alt,
+    preload: { href: product.images[0].src, srcSet: product.images[0].srcSet, sizes: '(min-width: 56.25em) 50vw, 100vw' },
   })),
 ]
 
@@ -87,6 +95,11 @@ function metaTags(route: PageMeta) {
     `<meta name="twitter:title" content="${title}" />`,
     `<meta name="twitter:description" content="${description}" />`,
     `<meta name="twitter:image" content="${image}" />`,
+    ...(route.preload
+      ? [
+          `<link rel="preload" as="image" href="${route.preload.href}" imagesrcset="${route.preload.srcSet}" imagesizes="${route.preload.sizes}" fetchpriority="high" />`,
+        ]
+      : []),
     ...(route.path === '/' ? [`<script type="application/ld+json">${structuredData}</script>`] : []),
     META_END,
   ].join('\n    ')
