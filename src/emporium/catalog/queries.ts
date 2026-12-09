@@ -43,3 +43,10 @@ export function sortProducts(list: readonly Product[], sort: SortKey): readonly 
   if (sort === 'featured') sorted.sort((a, b) => Number(b.featured) - Number(a.featured))
   return sorted
 }
+
+export function getOnwardProducts(product: Product, limit = 3): readonly Product[] {
+  return products
+    .filter((candidate) => candidate.collection !== product.collection)
+    .sort((a, b) => Number(b.featured) - Number(a.featured))
+    .slice(0, limit)
+}
