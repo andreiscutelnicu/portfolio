@@ -1,13 +1,17 @@
 import { useCallback, useRef, type CSSProperties, type FocusEvent } from 'react'
 import { Link } from 'react-router'
 import { paths } from '../../app/paths.ts'
-import { useCinematic, useScrollProgress } from '../../lib/motion.ts'
+import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
+import { useCinematic, useMediaQuery, useScrollProgress } from '../../lib/motion.ts'
 import { hall, wings } from './homeContent.ts'
 
 function WingsGallery() {
   const sectionRef = useRef<HTMLElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
   const cinematic = useCinematic()
+  const reducedMotion = usePrefersReducedMotion()
+  const narrow = useMediaQuery('(max-width: 56.2499em)')
+  const pinned = cinematic || (narrow && !reducedMotion)
 
   const slide = useCallback((progress: number) => {
     const track = trackRef.current
@@ -16,12 +20,12 @@ function WingsGallery() {
     track.style.transform = `translate3d(${(-progress * travel).toFixed(1)}px, 0, 0)`
   }, [])
 
-  useScrollProgress(sectionRef, cinematic, 'pinned', slide)
+  useScrollProgress(sectionRef, pinned, 'pinned', slide)
 
   function bringIntoView(event: FocusEvent<HTMLElement>) {
     const section = sectionRef.current
     const track = trackRef.current
-    if (!cinematic || !section || !track) return
+    if (!pinned || !section || !track) return
     const panel = (event.target as HTMLElement).closest<HTMLElement>('[data-panel]')
     if (!panel) return
     const travel = track.scrollWidth - track.clientWidth
@@ -32,7 +36,7 @@ function WingsGallery() {
 
   return (
     <section
-      className={`home-wings${cinematic ? ' is-pinned' : ''}`}
+      className={`home-wings${pinned ? ' is-pinned' : ''}`}
       ref={sectionRef}
       aria-labelledby="home-wings-title"
       style={{ '--panels': wings.length + 1 } as CSSProperties}
@@ -64,7 +68,7 @@ function WingsGallery() {
                 <img
                   src={hall.src}
                   srcSet={hall.srcSet}
-                  sizes="(min-width: 900px) 30vw, 90vw"
+                  sizes="(min-width: 900px) 30vw, 75vw"
                   width={hall.width}
                   height={hall.height}
                   alt=""

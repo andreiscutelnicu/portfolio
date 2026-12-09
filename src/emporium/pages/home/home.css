@@ -1385,6 +1385,75 @@
   margin-top: 85svh;
 }
 
+/* Narrow: the wings slide sideways while the strip is pinned */
+
+@media (max-width: 56.2499em) {
+  .home-wings.is-pinned {
+    height: calc(var(--panels) * 70svh);
+  }
+
+  .home-wings.is-pinned .home-wings__viewport {
+    position: sticky;
+    top: var(--home-header);
+    display: flex;
+    align-items: center;
+    height: calc(100svh - var(--home-header));
+    overflow: hidden;
+  }
+
+  .home-wings.is-pinned .home-wings__track {
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 2.5rem;
+    padding-block: 0;
+    will-change: transform;
+  }
+
+  .home-wings.is-pinned :is(.home-wings__intro, .home-wing) {
+    flex: 0 0 min(84vw, 24rem);
+  }
+
+  .home-wings.is-pinned .home-wing {
+    gap: 1.5rem;
+  }
+
+  .home-wings.is-pinned .home-wing__window {
+    width: auto;
+    height: clamp(9rem, calc(100svh - var(--home-header) - 23rem), 26rem);
+    outline-offset: 0.4rem;
+  }
+
+  .home-wings.is-pinned .home-wing__copy {
+    gap: 0.75rem;
+  }
+
+  .home-wings.is-pinned .home-wing__name {
+    font-size: 1.75rem;
+  }
+
+  .home-wings.is-pinned .home-wing__text {
+    font-size: 0.95rem;
+  }
+
+  .home-wings.is-pinned .home-wings__hint {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    color: var(--emporium-ash);
+    font-size: 0.7rem;
+    letter-spacing: var(--emporium-track-label);
+    text-transform: uppercase;
+  }
+
+  .home-wings.is-pinned .home-wings__hint::after {
+    content: '';
+    width: 4rem;
+    height: 1px;
+    background: var(--emporium-gold);
+  }
+}
+
 /* Desktop */
 
 @media (min-width: 56.25em) {
