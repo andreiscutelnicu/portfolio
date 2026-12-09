@@ -20,11 +20,11 @@ function HomePage() {
   return (
     <div className="home" ref={rootRef}>
       <DoorsHero />
-      <Vitrine />
       <Threshold />
-      <WingsGallery />
-      <AssayRoom />
       <FloorPlan />
+      <WingsGallery />
+      <Vitrine />
+      <AssayRoom />
       <Correspondence />
       <PrivateViewing />
       <RegisterSignup />

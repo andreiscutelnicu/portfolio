@@ -30,56 +30,6 @@ export const vitrine = {
 
 export const vitrineLots: readonly Product[] = [...products].sort((a, b) => Number(b.featured) - Number(a.featured))
 
-export interface Wing {
-  id: string
-  name: string
-  direction: string
-  collection: CollectionSlug
-  text: string
-  tint: string
-  focus: string
-  image?: HomeImage
-}
-
-export const wings: readonly Wing[] = [
-  {
-    id: 'armoury',
-    name: 'The Armoury',
-    direction: 'West wing',
-    collection: 'arms',
-    text: 'Ceremonial blades rest here on silk, never on hooks. None has been drawn in anger since it entered the house.',
-    tint: '#8b1a2b',
-    focus: '18% 60%',
-  },
-  {
-    id: 'chapel',
-    name: 'The Reliquary Chapel',
-    direction: 'North apse',
-    collection: 'relics',
-    text: 'A quiet room of violet glass where singular objects wait in trust. Visitors lower their voices without being asked.',
-    tint: '#5e2f8c',
-    focus: '50% 40%',
-  },
-  {
-    id: 'laboratory',
-    name: 'The Laboratory',
-    direction: 'North-west range',
-    collection: 'alchemy',
-    text: 'Under the skylight, draughts and vessels are tested, sealed and labelled in a hand that nobody has recognised.',
-    tint: '#1f6e48',
-    focus: '82% 55%',
-  },
-  {
-    id: 'library',
-    name: 'The Library',
-    direction: 'East wing',
-    collection: 'scholarship',
-    text: 'Codices, charts and instruments beneath a painted dome, showing a sky that no longer quite matches ours.',
-    tint: '#23407a',
-    focus: '65% 30%',
-  },
-]
-
 export const assaySteps = [
   {
     title: 'Examine',
@@ -96,6 +46,13 @@ export const assaySteps = [
 ] as const
 
 export const hallmark = { lot: '0509', dateLetter: 'K' } as const
+
+export const assayRoomImage: HomeImage = {
+  src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_exquisite_imperial_fantasy_alchemical_laboratory_sophist-0.jpg`,
+  srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_exquisite_imperial_fantasy_alchemical_laboratory_sophist-0.jpg 832w`,
+  width: 832,
+  height: 1248,
+}
 
 export interface Room {
   id: string
@@ -148,6 +105,66 @@ export const rooms: readonly Room[] = [
     text: 'Where every object is examined and, if it passes, struck with the hallmark of the house.',
   },
 ]
+
+const roomImages: Record<string, HomeImage> = {
+  vestibule: hall,
+  hall,
+  armoury: {
+    src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_armoury_exclusive_gallery-0.jpg`,
+    srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_armoury_exclusive_gallery-0.jpg 832w`,
+    width: 832,
+    height: 1248,
+  },
+  library: {
+    src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_library_magnificent_chamb-0.jpg`,
+    srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_An_extraordinary_imperial_fantasy_library_magnificent_chamb-0.jpg 832w`,
+    width: 832,
+    height: 1248,
+  },
+  laboratory: assayRoomImage,
+  chapel: {
+    src: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_A_breathtaking_imperial_fantasy_reliquary_chapel_intimate_s-0.jpg`,
+    srcSet: `${IMAGE_ROOT}/lucid-origin_a_cinematic_photo_of_A_breathtaking_imperial_fantasy_reliquary_chapel_intimate_s-0.jpg 832w`,
+    width: 832,
+    height: 1248,
+  },
+  assay: assayRoomImage,
+}
+
+const roomTints: Record<string, string> = {
+  vestibule: '#8b1a2b',
+  hall: '#9a7426',
+  armoury: '#8b1a2b',
+  library: '#23407a',
+  laboratory: '#1f6e48',
+  chapel: '#5e2f8c',
+  assay: '#7b5730',
+}
+
+const roomFocus: Record<string, string> = {
+  vestibule: '50% 50%',
+  hall: '50% 50%',
+  armoury: '50% 45%',
+  library: '65% 30%',
+  laboratory: '82% 55%',
+  chapel: '50% 40%',
+  assay: '50% 45%',
+}
+
+const roomCollections: Partial<Record<string, CollectionSlug>> = {
+  armoury: 'arms',
+  library: 'scholarship',
+  laboratory: 'alchemy',
+  chapel: 'relics',
+}
+
+export const roomSlides = rooms.map((room) => ({
+  ...room,
+  collection: roomCollections[room.id],
+  image: roomImages[room.id] ?? hall,
+  tint: roomTints[room.id] ?? '#9a7426',
+  focus: roomFocus[room.id] ?? '50% 50%',
+}))
 
 export const letters = [
   {
