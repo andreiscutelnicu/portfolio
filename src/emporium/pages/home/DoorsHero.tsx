@@ -1,7 +1,7 @@
 import { useCallback, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import Monogram from '../../components/Monogram.tsx'
-import { revealDelay, useCinematic, useScrollProgress } from '../../lib/motion.ts'
+import { revealDelay, useCinematic, useMediaQuery, useScrollProgress } from '../../lib/motion.ts'
 import DoorLeaf from './DoorLeaf.tsx'
 import { hall } from './homeContent.ts'
 
@@ -10,8 +10,11 @@ const FOOTSTEPS = 6
 function DoorsHero() {
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const plaqueRef = useRef<HTMLDivElement>(null)
   const reducedMotion = usePrefersReducedMotion()
   const cinematic = useCinematic()
+  const narrow = useMediaQuery('(max-width: 56.2499em)')
+  const dolly = narrow && !reducedMotion
   const walk = useCallback((progress: number) => {
     const stage = stageRef.current
     if (!stage) return
@@ -23,13 +26,19 @@ function DoorsHero() {
   }, [])
 
   useScrollProgress(sectionRef, cinematic, 'pinned', walk)
+  useScrollProgress(sectionRef, dolly, 'lead', walk, plaqueRef)
 
-  const classes = ['home-doors', reducedMotion ? 'is-open' : 'is-armed', cinematic ? 'is-pinned' : '']
+  const classes = [
+    'home-doors',
+    reducedMotion ? 'is-open' : 'is-armed',
+    cinematic ? 'is-pinned' : '',
+    dolly ? 'is-dolly' : '',
+  ]
 
   return (
     <section className={classes.join(' ')} ref={sectionRef} aria-labelledby="home-doors-title">
       <div className="home-doors__stage" ref={stageRef}>
-        <div className="home-doors__plaque home-doors__plaque--left" style={revealDelay(1.6)}>
+        <div className="home-doors__plaque home-doors__plaque--left" style={revealDelay(1.6)} ref={plaqueRef}>
           <p className="emporium-label">The house of EMPORIUM</p>
           <p className="home-doors__plaque-text">
             Keepers of the register since before the count began. Objects of consequence, examined, recorded and held

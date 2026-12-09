@@ -51,17 +51,26 @@ export function useReveal(rootRef: RefObject<HTMLElement | null>) {
   }, [rootRef, reducedMotion])
 }
 
-type ProgressMode = 'pinned' | 'pass'
+type ProgressMode = 'pinned' | 'pass' | 'lead'
 
 export function useScrollProgress(
   targetRef: RefObject<HTMLElement | null>,
   enabled: boolean,
   mode: ProgressMode,
   onProgress?: (progress: number) => void,
+  endRef?: RefObject<HTMLElement | null>,
 ) {
   useEffect(() => {
     const target = targetRef.current
     if (!target || !enabled) return
+
+    const endOffset = () => {
+      let offset = 0
+      for (let node = endRef?.current ?? null; node && node !== target; node = node.offsetParent as HTMLElement | null) {
+        offset += node.offsetTop
+      }
+      return offset
+    }
 
     let frame = 0
     const update = () => {
@@ -69,11 +78,13 @@ export function useScrollProgress(
       const rect = target.getBoundingClientRect()
       const viewport = window.innerHeight
       const progress =
-        mode === 'pinned'
-          ? rect.height > viewport
-            ? -rect.top / (rect.height - viewport)
-            : 1
-          : (viewport * 0.85 - rect.top) / (rect.height + viewport * 0.35)
+        mode === 'lead'
+          ? window.scrollY / Math.max(1, rect.top + window.scrollY + endOffset() - viewport * 0.8)
+          : mode === 'pinned'
+            ? rect.height > viewport
+              ? -rect.top / (rect.height - viewport)
+              : 1
+            : (viewport * 0.85 - rect.top) / (rect.height + viewport * 0.35)
       const clamped = Math.min(1, Math.max(0, progress))
       target.style.setProperty('--progress', clamped.toFixed(4))
       onProgress?.(clamped)
@@ -91,7 +102,7 @@ export function useScrollProgress(
       window.removeEventListener('resize', request)
       target.style.removeProperty('--progress')
     }
-  }, [targetRef, enabled, mode, onProgress])
+  }, [targetRef, enabled, mode, onProgress, endRef])
 }
 
 export function useCinematic(): boolean {
