@@ -1,7 +1,14 @@
 import { IMAGE_ROOT } from '../../app/config.ts'
 import type { CollectionSlug } from '../../catalog/types.ts'
 
-export const hall = {
+export interface HomeImage {
+  src: string
+  srcSet: string
+  width: number
+  height: number
+}
+
+export const hall: HomeImage = {
   src: `${IMAGE_ROOT}/grand-hall.webp`,
   srcSet: `${IMAGE_ROOT}/grand-hall-832.webp 832w, ${IMAGE_ROOT}/grand-hall.webp 1664w`,
   width: 1664,
@@ -22,6 +29,7 @@ export interface Wing {
   text: string
   tint: string
   focus: string
+  image?: HomeImage
 }
 
 export const wings: readonly Wing[] = [

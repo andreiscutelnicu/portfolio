@@ -56,42 +56,45 @@ function WingsGallery() {
             </span>
           </header>
 
-          {wings.map((wing, index) => (
-            <article
-              className="home-wing"
-              data-panel=""
-              key={wing.id}
-              style={{ '--tint': wing.tint, '--focus': wing.focus } as CSSProperties}
-              aria-labelledby={`home-wing-${wing.id}`}
-            >
-              <div className="home-wing__window">
-                <img
-                  src={hall.src}
-                  srcSet={hall.srcSet}
-                  sizes="(min-width: 900px) 30vw, 75vw"
-                  width={hall.width}
-                  height={hall.height}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-                <span className="home-wing__tint" aria-hidden="true" />
-              </div>
-              <div className="home-wing__copy">
-                <p className="emporium-label">
-                  <span aria-hidden="true">{['I', 'II', 'III', 'IV'][index]} · </span>
-                  {wing.direction}
-                </p>
-                <h3 className="home-wing__name" id={`home-wing-${wing.id}`}>
-                  {wing.name}
-                </h3>
-                <p className="home-wing__text">{wing.text}</p>
-                <Link className="home-wing__link" to={paths.collection(wing.collection)}>
-                  Walk through<span className="visually-hidden"> {wing.name}</span> <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            </article>
-          ))}
+          {wings.map((wing, index) => {
+            const image = wing.image ?? hall
+            return (
+              <article
+                className="home-wing"
+                data-panel=""
+                key={wing.id}
+                style={{ '--tint': wing.tint, '--focus': wing.focus } as CSSProperties}
+                aria-labelledby={`home-wing-${wing.id}`}
+              >
+                <div className="home-wing__window">
+                  <img
+                    src={image.src}
+                    srcSet={image.srcSet}
+                    sizes="(min-width: 900px) 30vw, 75vw"
+                    width={image.width}
+                    height={image.height}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  {!wing.image && <span className="home-wing__tint" aria-hidden="true" />}
+                </div>
+                <div className="home-wing__copy">
+                  <p className="emporium-label">
+                    <span aria-hidden="true">{['I', 'II', 'III', 'IV'][index]} · </span>
+                    {wing.direction}
+                  </p>
+                  <h3 className="home-wing__name" id={`home-wing-${wing.id}`}>
+                    {wing.name}
+                  </h3>
+                  <p className="home-wing__text">{wing.text}</p>
+                  <Link className="home-wing__link" to={paths.collection(wing.collection)}>
+                    Walk through<span className="visually-hidden"> {wing.name}</span> <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
         </div>
       </div>
     </section>
