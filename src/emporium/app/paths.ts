@@ -6,4 +6,5 @@ export const paths = {
   collection: (slug: CollectionSlug) => `/collections/${slug}`,
   product: (slug: string) => `/products/${slug}`,
   cart: '/cart',
+  checkout: '/checkout',
 } as const
