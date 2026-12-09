@@ -1,5 +1,6 @@
 import { IMAGE_ROOT } from '../../app/config.ts'
-import type { CollectionSlug } from '../../catalog/types.ts'
+import { products } from '../../catalog/products.ts'
+import type { CollectionSlug, Product } from '../../catalog/types.ts'
 
 export interface HomeImage {
   src: string
@@ -20,6 +21,14 @@ export const manifesto = {
   text: 'MPORIUM is not a shop. It is a house that has kept a register for longer than anyone has kept count. Objects arrive by letter, by inheritance and, now and then, by themselves. We examine every one, record what it will tell us, and hold it in trust until the right keeper asks.',
   gilded: ['house', 'register', 'trust', 'keeper'],
 }
+
+export const vitrine = {
+  label: 'The Grand Hall',
+  title: 'Newly entered in the register.',
+  lede: 'Every artefact is shown in the hall once, on the day it is recorded. Choose a lot and it will be brought up into the vitrine.',
+}
+
+export const vitrineLots: readonly Product[] = [...products].sort((a, b) => Number(b.featured) - Number(a.featured))
 
 export interface Wing {
   id: string
