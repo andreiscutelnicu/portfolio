@@ -3,6 +3,7 @@ import { CART_STORAGE_KEY, CartContext, readStoredLines, type CartLine, type Car
 
 function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<readonly CartLine[]>(readStoredLines)
+  const [bagOpen, setBagOpen] = useState(false)
 
   useEffect(() => {
     try {
@@ -18,14 +19,25 @@ function CartProvider({ children }: { children: ReactNode }) {
     )
   }, [])
 
+  const removeLine = useCallback((productSlug: string) => {
+    setLines((current) => current.filter((line) => line.productSlug !== productSlug))
+  }, [])
+
+  const openBag = useCallback(() => setBagOpen(true), [])
+  const closeBag = useCallback(() => setBagOpen(false), [])
+
   const value = useMemo<CartState>(
     () => ({
       lines,
       itemCount: lines.reduce((total, line) => total + line.quantity, 0),
       hasLine: (productSlug) => lines.some((line) => line.productSlug === productSlug),
       addLine,
+      removeLine,
+      bagOpen,
+      openBag,
+      closeBag,
     }),
-    [lines, addLine],
+    [lines, addLine, removeLine, bagOpen, openBag, closeBag],
   )
 
   return <CartContext value={value}>{children}</CartContext>

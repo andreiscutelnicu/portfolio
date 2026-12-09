@@ -9,18 +9,25 @@ interface AcquireActionsProps {
 }
 
 function AcquireActions({ product, compact = false }: AcquireActionsProps) {
-  const { hasLine, addLine } = useCart()
+  const { hasLine, addLine, openBag } = useCart()
   const inBag = hasLine(product.slug)
 
   return (
     <div className={`product-actions${compact ? ' product-actions--compact' : ''}`}>
       {inBag ? (
-        <Link className="emporium-button product-actions__primary is-reserved" to={paths.cart}>
+        <button className="emporium-button product-actions__primary is-reserved" type="button" onClick={openBag}>
           <span className="product-actions__tick" aria-hidden="true" />
           {compact ? 'In your bag' : 'Reserved · View your bag'}
-        </Link>
+        </button>
       ) : (
-        <button className="emporium-button product-actions__primary" type="button" onClick={() => addLine(product.slug)}>
+        <button
+          className="emporium-button product-actions__primary"
+          type="button"
+          onClick={() => {
+            addLine(product.slug)
+            openBag()
+          }}
+        >
           Add to bag
         </button>
       )}

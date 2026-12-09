@@ -10,6 +10,10 @@ export interface CartState {
   itemCount: number
   hasLine: (productSlug: string) => boolean
   addLine: (productSlug: string) => void
+  removeLine: (productSlug: string) => void
+  bagOpen: boolean
+  openBag: () => void
+  closeBag: () => void
 }
 
 export const CART_STORAGE_KEY = 'emporium-bag'
