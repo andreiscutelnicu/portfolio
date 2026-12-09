@@ -1,6 +1,6 @@
 import { collections } from './collections.ts'
 import { products } from './products.ts'
-import type { Collection, Product } from './types.ts'
+import type { Collection, Product, SortKey } from './types.ts'
 
 export function getCollection(slug: string): Collection | undefined {
   return collections.find((collection) => collection.slug === slug)
@@ -22,4 +22,24 @@ export function getRelatedProducts(product: Product): readonly Product[] {
   return products.filter(
     (candidate) => candidate.collection === product.collection && candidate.slug !== product.slug,
   )
+}
+
+export const sortOptions: readonly { key: SortKey; label: string }[] = [
+  { key: 'featured', label: 'Featured' },
+  { key: 'lot', label: 'Register order' },
+  { key: 'price-asc', label: 'Price, low to high' },
+  { key: 'price-desc', label: 'Price, high to low' },
+]
+
+export function toSortKey(value: string | null): SortKey {
+  return sortOptions.find((option) => option.key === value)?.key ?? 'featured'
+}
+
+export function sortProducts(list: readonly Product[], sort: SortKey): readonly Product[] {
+  const sorted = [...list]
+  if (sort === 'price-asc') return sorted.sort((a, b) => a.price - b.price)
+  if (sort === 'price-desc') return sorted.sort((a, b) => b.price - a.price)
+  sorted.sort((a, b) => a.lot.localeCompare(b.lot))
+  if (sort === 'featured') sorted.sort((a, b) => Number(b.featured) - Number(a.featured))
+  return sorted
 }

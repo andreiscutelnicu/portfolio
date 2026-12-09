@@ -357,12 +357,67 @@ body:has(.emporium) {
 .emporium-card {
   position: relative;
   display: grid;
-  gap: 1rem;
+  align-content: start;
+  gap: 1.1rem;
+}
+
+.emporium-card__media {
+  position: relative;
+  overflow: clip;
+  background: var(--emporium-surface);
+}
+
+.emporium-card__media .emporium-plate {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgb(255 255 255 / 85%), transparent 72%),
+    var(--emporium-surface);
+}
+
+.emporium-card__media .emporium-plate img,
+.emporium-card__alternate {
+  transition:
+    scale 1.2s var(--emporium-ease),
+    opacity 0.8s var(--emporium-ease);
+}
+
+.emporium-card__alternate {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  scale: 1.06;
+}
+
+.emporium-card__frame {
+  position: absolute;
+  inset: 0.75rem;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top left / 1.25rem 1px,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top left / 1px 1.25rem,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top right / 1.25rem 1px,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top right / 1px 1.25rem,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom left / 1.25rem 1px,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom left / 1px 1.25rem,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom right / 1.25rem 1px,
+    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom right / 1px 1.25rem;
+  background-repeat: no-repeat;
+  opacity: 0;
+  scale: 1.04;
+  transition:
+    opacity 0.6s var(--emporium-ease),
+    scale 0.8s var(--emporium-ease);
 }
 
 .emporium-card__body {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
+}
+
+.emporium-card__collection {
+  color: var(--emporium-ash);
 }
 
 .emporium-card__name {
@@ -391,22 +446,122 @@ body:has(.emporium) {
   outline-offset: 6px;
 }
 
-.emporium-card .emporium-plate::after {
-  content: '';
-  position: absolute;
-  inset: 0.5rem;
-  border: 1px solid transparent;
-  transition: border-color 600ms var(--emporium-ease);
+.emporium-card__summary {
+  max-width: 30rem;
+  color: var(--emporium-ash);
+  font-size: 0.9375rem;
 }
 
-.emporium-card:hover .emporium-plate::after {
-  border-color: var(--emporium-hairline);
+.emporium-card__footer {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 0.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--emporium-rule);
 }
 
 .emporium-card__price {
-  color: var(--emporium-ash);
+  color: var(--emporium-charcoal);
   font-size: 0.9375rem;
   font-variant-numeric: tabular-nums;
+}
+
+.emporium-card__cta {
+  color: var(--emporium-purple);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: var(--emporium-track-label);
+  text-transform: uppercase;
+  white-space: nowrap;
+  opacity: 0;
+  translate: -0.5rem 0;
+  transition:
+    opacity 0.5s var(--emporium-ease),
+    translate 0.6s var(--emporium-ease);
+}
+
+.emporium-card__arrow {
+  display: inline-block;
+}
+
+.emporium-card__details {
+  display: grid;
+  gap: 1rem;
+  margin-block: 0.75rem 0.25rem;
+}
+
+.emporium-card__details div {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.emporium-card__details dt {
+  color: var(--emporium-gold-ink);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: var(--emporium-track-label);
+  text-transform: uppercase;
+}
+
+.emporium-card__details dd {
+  color: var(--emporium-charcoal);
+  font-size: 0.9375rem;
+}
+
+.emporium-card--showcase .emporium-card__cta {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.emporium-card--feature .emporium-card__name,
+.emporium-card--showcase .emporium-card__name {
+  font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+@media (hover: hover) {
+  .emporium-card:hover .emporium-plate img {
+    scale: 1.045;
+  }
+
+  .emporium-card:hover .emporium-card__alternate {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .emporium-card:hover .emporium-card__frame,
+  .emporium-card:has(.emporium-card__link:focus-visible) .emporium-card__frame {
+    opacity: 1;
+    scale: 1;
+  }
+
+  .emporium-card:hover .emporium-card__cta {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@media (hover: none) {
+  .emporium-card__cta {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.is-reveal-armed [data-reveal='lift'] {
+  opacity: 0;
+  translate: 0 1.5rem;
+  transition:
+    opacity 0.9s var(--emporium-ease) var(--emporium-delay, 0s),
+    translate 1.1s var(--emporium-ease) var(--emporium-delay, 0s);
+}
+
+.is-reveal-armed [data-reveal='lift'].is-revealed {
+  opacity: 1;
+  translate: 0 0;
 }
 
 /* Home */
