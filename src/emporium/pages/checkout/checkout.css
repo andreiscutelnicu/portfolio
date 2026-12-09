@@ -114,8 +114,8 @@
   color: var(--emporium-charcoal);
 }
 
-.checkout-steps__step.is-next {
-  opacity: 0.6;
+.checkout-steps__step.is-next .checkout-steps__label {
+  color: var(--emporium-ash);
 }
 
 /* Layout */

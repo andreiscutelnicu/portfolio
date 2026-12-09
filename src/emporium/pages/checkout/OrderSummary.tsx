@@ -6,7 +6,7 @@ function OrderSummary({ items }: { items: readonly Product[] }) {
   const subtotal = items.reduce((total, product) => total + product.price, 0)
 
   return (
-    <aside className="checkout-summary" aria-labelledby="checkout-summary-title">
+    <section className="checkout-summary" aria-labelledby="checkout-summary-title">
       <div className="checkout-summary__head">
         <Monogram className="checkout-summary__mark" />
         <h2 className="checkout-summary__title" id="checkout-summary-title">
@@ -41,7 +41,7 @@ function OrderSummary({ items }: { items: readonly Product[] }) {
           <dd>{formatPrice(subtotal)}</dd>
         </div>
       </dl>
-    </aside>
+    </section>
   )
 }
 

@@ -21,7 +21,7 @@ function RegisterEntry({ product, collection }: { product: Product; collection?:
         </div>
       </div>
 
-      <aside className="product-ledger" aria-label="Register entry" data-reveal="lift" style={{ '--emporium-delay': '0.12s' } as CSSProperties}>
+      <section className="product-ledger" aria-label={`Register entry ${product.lot}`} data-reveal="lift" style={{ '--emporium-delay': '0.12s' } as CSSProperties}>
         <Monogram className="product-ledger__seal" />
         <p className="product-ledger__heading">Entry {product.lot}</p>
         <dl className="product-ledger__rows">
@@ -57,7 +57,7 @@ function RegisterEntry({ product, collection }: { product: Product; collection?:
             <dd>{formatPrice(product.price)}</dd>
           </div>
         </dl>
-      </aside>
+      </section>
     </section>
   )
 }

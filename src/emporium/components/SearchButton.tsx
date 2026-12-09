@@ -28,6 +28,7 @@ function SearchButton() {
       <button
         className="emporium-search-button"
         type="button"
+        aria-label="Search the register"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
@@ -37,7 +38,9 @@ function SearchButton() {
           <circle cx="10.5" cy="10.5" r="6" fill="none" stroke="currentColor" strokeWidth="1.4" />
           <path d="M15 15l5 5" stroke="currentColor" strokeWidth="1.4" />
         </svg>
-        <span className="emporium-search-button__label">Search</span>
+        <span className="emporium-search-button__label" aria-hidden="true">
+          Search
+        </span>
         <kbd className="emporium-search-button__kbd" aria-hidden="true">
           {modifier} K
         </kbd>
