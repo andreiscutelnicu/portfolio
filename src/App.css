@@ -288,7 +288,6 @@
 :where(.portfolio-page) .hero h1 {
   position: relative;
   max-width: 640px;
-  max-height: 5.7em;
   overflow: hidden;
   text-wrap: balance;
 }
