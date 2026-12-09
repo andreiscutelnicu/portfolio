@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { paths } from '../app/paths.ts'
 import { getCollection } from '../catalog/queries.ts'
@@ -21,7 +22,7 @@ function ProductCard({
 
   return (
     <article className={`emporium-card emporium-card--${variant}`}>
-      <div className="emporium-card__media">
+      <div className="emporium-card__media" style={{ viewTransitionName: `lot-${product.slug}` } as CSSProperties}>
         <ProductImage image={image} sizes={sizes} />
         {alternate && (
           <img
@@ -44,7 +45,7 @@ function ProductCard({
           {collection && <span className="emporium-card__collection"> · {collection.name}</span>}
         </p>
         <h3 className="emporium-card__name">
-          <Link className="emporium-card__link" to={paths.product(product.slug)}>
+          <Link className="emporium-card__link" to={paths.product(product.slug)} viewTransition>
             {product.name}
           </Link>
         </h3>

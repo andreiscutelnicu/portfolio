@@ -21,7 +21,7 @@ function OnwardRooms({ current }: { current?: CollectionSlug }) {
           const count = getProductsInCollection(collection.slug).length
           return (
             <li key={collection.slug} data-reveal="lift" style={revealDelay(index * 0.08)}>
-              <Link className="collection-room" to={paths.collection(collection.slug)}>
+              <Link className="collection-room" to={paths.collection(collection.slug)} viewTransition>
                 <img
                   className="collection-room__image"
                   src={collection.room.image.src}
@@ -32,7 +32,7 @@ function OnwardRooms({ current }: { current?: CollectionSlug }) {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  style={{ objectPosition: collection.room.focus }}
+                  style={{ objectPosition: collection.room.focus, viewTransitionName: `room-${collection.slug}` }}
                 />
                 <span className="collection-room__frame" aria-hidden="true" />
                 <span className="collection-room__copy">

@@ -5,10 +5,11 @@ interface CollectionHeroProps {
   title: string
   summary: string
   room: Room
+  roomKey: string
   products: readonly Product[]
 }
 
-function CollectionHero({ title, summary, room, products }: CollectionHeroProps) {
+function CollectionHero({ title, summary, room, roomKey, products }: CollectionHeroProps) {
   const prices = products.map((product) => product.price)
   const count = `${products.length} ${products.length === 1 ? 'lot' : 'lots'}`
 
@@ -40,7 +41,7 @@ function CollectionHero({ title, summary, room, products }: CollectionHeroProps)
         </dl>
       </div>
       <figure className="collection-hero__plate">
-        <div className="collection-hero__window">
+        <div className="collection-hero__window" style={{ viewTransitionName: `room-${roomKey}` }}>
           <img
             src={room.image.src}
             srcSet={room.image.srcSet}

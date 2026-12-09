@@ -17,11 +17,15 @@ function SiteHeader() {
         <nav className="emporium-nav" aria-label="Collections">
           <ul>
             <li>
-              <NavLink to={paths.allProducts}>All artefacts</NavLink>
+              <NavLink to={paths.allProducts} viewTransition>
+                All artefacts
+              </NavLink>
             </li>
             {collections.map((collection) => (
               <li key={collection.slug}>
-                <NavLink to={paths.collection(collection.slug)}>{collection.name}</NavLink>
+                <NavLink to={paths.collection(collection.slug)} viewTransition>
+                  {collection.name}
+                </NavLink>
               </li>
             ))}
           </ul>

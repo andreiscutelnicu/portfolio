@@ -29,6 +29,7 @@ function CollectionView({ collection }: { collection?: Collection }) {
         title={title}
         summary={collection?.summary ?? 'Every artefact currently held by the house, from every room.'}
         room={collection?.room ?? grandHall}
+        roomKey={collection?.slug ?? 'all'}
         products={products}
       />
       <section className="collection-register" aria-label={`${title}: lots`}>

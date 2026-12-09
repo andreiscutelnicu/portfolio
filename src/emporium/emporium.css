@@ -113,6 +113,7 @@ body:has(.emporium) {
 /* Header */
 
 .emporium-header {
+  view-transition-name: emporium-header;
   position: sticky;
   top: 0;
   z-index: 20;
@@ -715,6 +716,24 @@ body:has(.emporium) {
 @media (max-width: 40em) {
   .emporium-nav ul {
     justify-content: flex-start;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.75s;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
 

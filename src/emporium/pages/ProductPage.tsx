@@ -40,11 +40,15 @@ function ProductView({ product }: { product: Product }) {
       <nav className="emporium-breadcrumb product__breadcrumb" aria-label="Breadcrumb">
         <ol>
           <li>
-            <Link to={paths.allProducts}>All artefacts</Link>
+            <Link to={paths.allProducts} viewTransition>
+              All artefacts
+            </Link>
           </li>
           {collection && (
             <li>
-              <Link to={paths.collection(collection.slug)}>{collection.name}</Link>
+              <Link to={paths.collection(collection.slug)} viewTransition>
+                {collection.name}
+              </Link>
             </li>
           )}
           <li aria-current="page">{product.name}</li>
