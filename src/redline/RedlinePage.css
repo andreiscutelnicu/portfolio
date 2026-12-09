@@ -1110,16 +1110,30 @@ body:has(.redline-page) {
 }
 
 .redline-teardown__step {
-  display: grid;
-  gap: 0.45rem;
-  padding-left: 1rem;
   border-left: 1px solid var(--redline-hairline);
-  font: 500 0.66rem/1 var(--redline-mono);
-  letter-spacing: 0.14em;
   opacity: 0.32;
   transition:
     opacity 0.5s ease,
     border-color 0.5s ease;
+}
+
+.redline-teardown__trigger {
+  display: grid;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0 0 0 1rem;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: 500 0.66rem/1 var(--redline-mono);
+  letter-spacing: 0.14em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.redline-teardown__trigger:focus-visible {
+  outline: 1px solid var(--redline-signal-hot);
+  outline-offset: 0.5rem;
 }
 
 .redline-teardown__step.is-active {
@@ -2676,7 +2690,7 @@ body:has(.redline-page) {
     gap: 0.6rem;
   }
 
-  .redline-teardown__step {
+  .redline-teardown__trigger {
     padding-left: 0.6rem;
     font-size: 0.58rem;
     letter-spacing: 0.08em;

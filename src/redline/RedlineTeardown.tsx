@@ -12,6 +12,7 @@ const STAGES = [
 const VIDEO_START = 0.06
 const VIDEO_SPAN = 0.8
 const EASE = 0.18
+const STAGE_THRESHOLD_TOLERANCE = 0.01
 
 function RedlineTeardown() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -62,7 +63,11 @@ function RedlineTeardown() {
       }
 
       const visible = top < window.innerHeight * 0.6 && top > -height
-      setStep(visible ? STAGES.filter(({ at }) => current >= at).length : 0)
+      setStep(
+        visible
+          ? STAGES.filter(({ at }) => current + STAGE_THRESHOLD_TOLERANCE >= at).length
+          : 0,
+      )
 
       if (current !== target) frameId = window.requestAnimationFrame(render)
     }
@@ -87,6 +92,20 @@ function RedlineTeardown() {
   }, [prefersReducedMotion])
 
   const activeStep = prefersReducedMotion ? STAGES.length : step
+
+  const selectStage = (at: number) => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const travel = section.offsetHeight - window.innerHeight
+    const progress = VIDEO_START + at * VIDEO_SPAN
+    const target = window.scrollY + section.getBoundingClientRect().top + progress * travel
+
+    window.scrollTo({
+      top: Math.max(0, target),
+      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+    })
+  }
 
   return (
     <section
@@ -133,7 +152,7 @@ function RedlineTeardown() {
         </header>
 
         <ol className="redline-teardown__stages">
-          {STAGES.map(({ id, label, detail }, index) => {
+          {STAGES.map(({ id, at, label, detail }, index) => {
             const isActive = index < activeStep
             return (
               <li
@@ -141,11 +160,18 @@ function RedlineTeardown() {
                 className={`redline-teardown__step${isActive ? ' is-active' : ''}`}
                 style={{ '--index': index } as CSSProperties}
               >
-                <span className="redline-teardown__id">{id}</span>
-                <span className="redline-teardown__label">
-                  {isActive && !prefersReducedMotion ? <DecodeText text={label} duration={500} /> : label}
-                </span>
-                <small>{detail}</small>
+                <button
+                  className="redline-teardown__trigger"
+                  type="button"
+                  onClick={() => selectStage(at)}
+                  aria-label={`Jump to ${label.toLowerCase()} frame`}
+                >
+                  <span className="redline-teardown__id">{id}</span>
+                  <span className="redline-teardown__label">
+                    {isActive && !prefersReducedMotion ? <DecodeText text={label} duration={500} /> : label}
+                  </span>
+                  <small>{detail}</small>
+                </button>
               </li>
             )
           })}
