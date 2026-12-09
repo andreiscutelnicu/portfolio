@@ -19,7 +19,7 @@ const standalonePages = {
 const projectGroups = [
   {
     id: 'personal-projects',
-    title: 'Personal projects',
+    title: 'Self-directed',
     projects: projects.filter((project) => project.category === 'personal'),
   },
   {
