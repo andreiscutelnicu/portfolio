@@ -1,5 +1,6 @@
 import { useCallback, useRef } from 'react'
-import { useCinematic, useScrollProgress } from '../../lib/motion.ts'
+import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
+import { useScrollProgress } from '../../lib/motion.ts'
 import { manifesto } from './homeContent.ts'
 
 const words = manifesto.text.split(' ')
@@ -12,7 +13,7 @@ function isGilded(word: string) {
 function Threshold() {
   const sectionRef = useRef<HTMLElement>(null)
   const textRef = useRef<HTMLParagraphElement>(null)
-  const cinematic = useCinematic()
+  const lighting = !usePrefersReducedMotion()
 
   const light = useCallback((progress: number) => {
     const spans = textRef.current?.querySelectorAll<HTMLElement>('[data-word]')
@@ -21,11 +22,11 @@ function Threshold() {
     spans.forEach((span, index) => span.classList.toggle('is-lit', index < lit))
   }, [])
 
-  useScrollProgress(sectionRef, cinematic, 'pass', light)
+  useScrollProgress(sectionRef, lighting, 'pass', light)
 
   return (
     <section
-      className={`home-threshold emporium-container${cinematic ? ' is-lighting' : ''}`}
+      className={`home-threshold emporium-container${lighting ? ' is-lighting' : ''}`}
       id="threshold"
       ref={sectionRef}
       aria-labelledby="home-threshold-title"
