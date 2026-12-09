@@ -1,26 +1,42 @@
-import { useParams } from 'react-router'
-import { getCollection, getProductsInCollection } from '../catalog/queries.ts'
+import { useRef } from 'react'
+import { useParams, useSearchParams } from 'react-router'
+import { grandHall } from '../catalog/collections.ts'
+import { getCollection, getProductsInCollection, sortProducts, toSortKey } from '../catalog/queries.ts'
 import type { Collection } from '../catalog/types.ts'
-import PageIntro from '../components/PageIntro.tsx'
-import Placeholder from '../components/Placeholder.tsx'
-import ProductGrid from '../components/ProductGrid.tsx'
 import { useDocumentTitle } from '../lib/hooks.ts'
+import { useReveal } from '../lib/motion.ts'
+import CollectionHero from './collection/CollectionHero.tsx'
+import HousePromise from './collection/HousePromise.tsx'
+import LotGrid from './collection/LotGrid.tsx'
+import OnwardRooms from './collection/OnwardRooms.tsx'
+import RefineBar from './collection/RefineBar.tsx'
 import NotFoundPage from './NotFoundPage.tsx'
+import './collection/collection.css'
 
 function CollectionView({ collection }: { collection?: Collection }) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const [searchParams] = useSearchParams()
   const title = collection?.name ?? 'All artefacts'
   useDocumentTitle(title)
+  useReveal(rootRef)
 
-  const products = getProductsInCollection(collection?.slug)
-  const count = `${products.length} ${products.length === 1 ? 'lot' : 'lots'}`
+  const sort = toSortKey(searchParams.get('sort'))
+  const products = sortProducts(getProductsInCollection(collection?.slug), sort)
 
   return (
-    <div className="emporium-container emporium-stack">
-      <PageIntro eyebrow={collection ? `Collection · ${count}` : `The full register · ${count}`} title={title}>
-        <p>{collection?.summary ?? 'Every artefact currently held by the house.'}</p>
-      </PageIntro>
-      <Placeholder title="Filter and sort" note="Collection, price and search controls, kept in the URL." />
-      <ProductGrid products={products} />
+    <div className="collection emporium-container" ref={rootRef}>
+      <CollectionHero
+        title={title}
+        summary={collection?.summary ?? 'Every artefact currently held by the house, from every room.'}
+        room={collection?.room ?? grandHall}
+        products={products}
+      />
+      <section className="collection-register" aria-label={`${title}: lots`}>
+        <RefineBar sort={sort} />
+        <LotGrid products={products} sort={sort} />
+      </section>
+      <HousePromise />
+      <OnwardRooms current={collection?.slug} />
     </div>
   )
 }
