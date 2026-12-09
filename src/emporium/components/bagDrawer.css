@@ -323,7 +323,13 @@
   letter-spacing: 0.18em;
 }
 
-.bag__continue {
+.bag__links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.emporium .bag__continue {
   justify-self: center;
   padding: 0.35rem 0;
   border: 0;
@@ -335,11 +341,12 @@
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
   text-transform: uppercase;
+  text-decoration: none;
   cursor: pointer;
   transition: border-color var(--emporium-fast) var(--emporium-ease);
 }
 
-.bag__continue:hover {
+.emporium .bag__continue:hover {
   border-color: var(--emporium-purple);
 }
 

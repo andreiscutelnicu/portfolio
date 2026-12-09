@@ -370,27 +370,6 @@ body:has(.emporium) {
   border-color: var(--emporium-purple);
 }
 
-.emporium-placeholder {
-  display: grid;
-  gap: 0.5rem;
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px dashed var(--emporium-gold);
-  background: var(--emporium-surface);
-}
-
-.emporium-placeholder__title {
-  font-family: var(--emporium-display);
-  font-size: 1.25rem;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-}
-
-.emporium-placeholder__note {
-  max-width: 40rem;
-  color: var(--emporium-ash);
-  font-size: 0.9375rem;
-}
-
 /* Product plates and cards */
 
 .emporium-plate {

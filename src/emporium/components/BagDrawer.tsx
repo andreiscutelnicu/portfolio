@@ -106,9 +106,14 @@ function BagDrawer() {
               <Link className="emporium-button bag__checkout" to={paths.checkout}>
                 Proceed to checkout
               </Link>
-              <button className="bag__continue" type="button" onClick={closeBag}>
-                Continue browsing
-              </button>
+              <div className="bag__links">
+                <button className="bag__continue" type="button" onClick={closeBag}>
+                  Continue browsing
+                </button>
+                <Link className="bag__continue" to={paths.cart}>
+                  View full bag
+                </Link>
+              </div>
             </footer>
           </>
         ) : (
