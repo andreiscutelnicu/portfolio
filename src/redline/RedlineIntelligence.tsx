@@ -138,7 +138,7 @@ function RedlineIntelligence() {
         <div className="redline-intelligence__panel">
           <header className="redline-intelligence__header">
             <p className="redline-eyebrow">
-              <span>03</span> INTELLIGENCE
+              <span>04</span> INTELLIGENCE
             </p>
             <h2 className="redline-intelligence__title" id="redline-intelligence-title">
               <span className="redline-reveal-line"><span>It sees what</span></span>

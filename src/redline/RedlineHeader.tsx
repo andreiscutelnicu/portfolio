@@ -4,6 +4,7 @@ import DecodeText from './DecodeText.tsx'
 const SECTIONS = [
   { id: 'overview', label: 'OVERVIEW' },
   { id: 'anatomy', label: 'ANATOMY' },
+  { id: 'teardown', label: 'TEARDOWN' },
   { id: 'intelligence', label: 'INTELLIGENCE' },
   { id: 'statement', label: 'STATEMENT' },
   { id: 'deployments', label: 'FIELD' },

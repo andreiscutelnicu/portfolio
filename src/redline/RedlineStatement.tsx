@@ -40,7 +40,7 @@ function RedlineStatement() {
       ref={sectionRef}
     >
       <div className="redline-statement__stage">
-        <p className="redline-statement__label" aria-hidden="true">04 — STATEMENT</p>
+        <p className="redline-statement__label" aria-hidden="true">05 — STATEMENT</p>
 
         <h2 className="redline-statement__title" id="redline-statement-title">
           <span className="redline-statement__line" data-direction="right">The world doesn&rsquo;t</span>

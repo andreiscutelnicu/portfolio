@@ -6,6 +6,7 @@ import RedlineHeader from './RedlineHeader.tsx'
 import RedlineHero from './RedlineHero.tsx'
 import RedlineIntelligence from './RedlineIntelligence.tsx'
 import RedlineStatement from './RedlineStatement.tsx'
+import RedlineTeardown from './RedlineTeardown.tsx'
 import './RedlinePage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -21,6 +22,7 @@ function RedlinePage() {
       <main>
         <RedlineHero />
         <RedlineAnatomy />
+        <RedlineTeardown />
         <RedlineIntelligence />
         <RedlineStatement />
         <RedlineDeployments />

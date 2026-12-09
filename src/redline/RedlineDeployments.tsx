@@ -146,7 +146,7 @@ function RedlineDeployments() {
     >
       <header className="redline-deployments__header">
         <p className="redline-eyebrow">
-          <span>05</span> FIELD DEPLOYMENTS
+          <span>06</span> FIELD DEPLOYMENTS
         </p>
         <h2 className="redline-deployments__title" id="redline-deployments-title">
           Already in the field.
