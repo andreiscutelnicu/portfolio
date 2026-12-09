@@ -23,6 +23,8 @@ function CartProvider({ children }: { children: ReactNode }) {
     setLines((current) => current.filter((line) => line.productSlug !== productSlug))
   }, [])
 
+  const clearBag = useCallback(() => setLines([]), [])
+
   const openBag = useCallback(() => setBagOpen(true), [])
   const closeBag = useCallback(() => setBagOpen(false), [])
 
@@ -33,11 +35,12 @@ function CartProvider({ children }: { children: ReactNode }) {
       hasLine: (productSlug) => lines.some((line) => line.productSlug === productSlug),
       addLine,
       removeLine,
+      clearBag,
       bagOpen,
       openBag,
       closeBag,
     }),
-    [lines, addLine, removeLine, bagOpen, openBag, closeBag],
+    [lines, addLine, removeLine, clearBag, bagOpen, openBag, closeBag],
   )
 
   return <CartContext value={value}>{children}</CartContext>

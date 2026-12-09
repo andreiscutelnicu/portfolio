@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from 'react-router'
 import StoreLayout from '../layout/StoreLayout.tsx'
 import CartPage from '../pages/CartPage.tsx'
 import CheckoutPage from '../pages/CheckoutPage.tsx'
+import ConfirmationPage from '../pages/ConfirmationPage.tsx'
 import CollectionPage from '../pages/CollectionPage.tsx'
 import HomePage from '../pages/HomePage.tsx'
 import NotFoundPage from '../pages/NotFoundPage.tsx'
@@ -22,6 +23,7 @@ const routes: RouteObject[] = [
           { path: 'products/:slug', Component: ProductPage },
           { path: 'cart', Component: CartPage },
           { path: 'checkout', Component: CheckoutPage },
+          { path: 'checkout/confirmed', Component: ConfirmationPage },
           { path: '*', Component: NotFoundPage },
         ],
       },
