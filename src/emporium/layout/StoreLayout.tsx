@@ -1,5 +1,6 @@
 import { useRef } from 'react'
 import { Outlet, ScrollRestoration } from 'react-router'
+import BagDrawer from '../components/BagDrawer.tsx'
 import { useFocusOnNavigate } from '../lib/hooks.ts'
 import SiteFooter from './SiteFooter.tsx'
 import SiteHeader from './SiteHeader.tsx'
@@ -18,6 +19,7 @@ function StoreLayout() {
         <Outlet />
       </main>
       <SiteFooter />
+      <BagDrawer />
       <ScrollRestoration />
     </div>
   )
