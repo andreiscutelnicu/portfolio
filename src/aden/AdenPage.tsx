@@ -1060,12 +1060,6 @@ function AdenPage() {
 
             <div className="aden-observatory__reading">
               <div className="aden-observatory__timepiece" aria-hidden="true">
-                <span className="aden-observatory__timepiece-gear aden-observatory__timepiece-gear--left" />
-                <span className="aden-observatory__timepiece-gear aden-observatory__timepiece-gear--right" />
-                <span className="aden-observatory__timepiece-rivet aden-observatory__timepiece-rivet--top-left" />
-                <span className="aden-observatory__timepiece-rivet aden-observatory__timepiece-rivet--top-right" />
-                <span className="aden-observatory__timepiece-rivet aden-observatory__timepiece-rivet--bottom-left" />
-                <span className="aden-observatory__timepiece-rivet aden-observatory__timepiece-rivet--bottom-right" />
                 <ObservatoryClock time={watch.time} />
               </div>
               <p className="sr-only" aria-live="polite" aria-atomic="true">

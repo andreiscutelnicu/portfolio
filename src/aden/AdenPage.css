@@ -1680,99 +1680,62 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-observatory__timepiece {
-  --aden-timepiece-brass: #b28a4b;
-  --aden-timepiece-brass-light: #dfc17d;
-  --aden-timepiece-brass-dark: #654624;
-  --aden-timepiece-ink: #d7a955;
+  --aden-timepiece-frame: var(--aden-slate);
+  --aden-timepiece-frame-light: #b6b9aa;
+  --aden-timepiece-frame-dark: var(--aden-night);
+  --aden-timepiece-ink: var(--aden-gold-text);
+  --aden-timepiece-aura: rgb(119 132 138 / 34%);
   position: relative;
   display: grid;
   width: min(100%, 330px);
   height: 126px;
   place-items: center;
-  border: 2px solid var(--aden-timepiece-brass-dark);
-  border-radius: 0.35rem;
+  border: 1px solid rgb(232 216 180 / 58%);
+  border-radius: 2.2rem 0.45rem 2.2rem 0.45rem;
   color: var(--aden-timepiece-ink);
   background:
-    linear-gradient(90deg, transparent 9px, rgb(223 193 125 / 42%) 9px 10px, transparent 10px calc(100% - 10px), rgb(223 193 125 / 42%) calc(100% - 10px) calc(100% - 9px), transparent calc(100% - 9px)),
-    linear-gradient(145deg, #d6b66e, #8d642f 47%, #54391f 100%);
+    radial-gradient(ellipse at 50% 0%, var(--aden-timepiece-aura), transparent 58%),
+    linear-gradient(145deg, rgb(182 185 170 / 22%), rgb(119 132 138 / 42%) 45%, var(--aden-timepiece-frame-dark) 100%);
   box-shadow:
-    inset 0 0 0 3px rgb(246 215 145 / 28%),
-    inset 0 0 0 6px rgb(54 34 18 / 38%),
-    inset 0 0 22px rgb(28 19 12 / 50%),
-    0 12px 24px rgb(18 24 22 / 28%);
+    inset 0 0 0 1px rgb(232 216 180 / 24%),
+    inset 0 0 24px rgb(32 37 35 / 65%),
+    0 0 0 5px rgb(119 132 138 / 10%),
+    0 12px 30px rgb(18 24 22 / 32%),
+    0 0 28px rgb(119 132 138 / 18%);
   isolation: isolate;
 }
 
 .aden-page .aden-observatory__timepiece::before {
   position: absolute;
-  inset: 12px 27px;
-  border: 1px solid rgb(246 215 145 / 52%);
-  border-radius: 0.18rem;
+  inset: 13px 25px;
+  border: 1px solid rgb(232 216 180 / 45%);
+  border-radius: 1.35rem 0.22rem 1.35rem 0.22rem;
   background:
-    linear-gradient(90deg, transparent 49%, rgb(236 180 77 / 8%) 50%, transparent 51%),
-    repeating-linear-gradient(0deg, rgb(236 180 77 / 5%) 0 1px, transparent 1px 5px),
-    radial-gradient(ellipse at 50% 20%, rgb(209 159 72 / 22%), transparent 62%),
-    #17201c;
+    radial-gradient(circle at 18% 28%, rgb(232 216 180 / 90%) 0 1px, transparent 2px),
+    radial-gradient(circle at 82% 68%, rgb(232 216 180 / 62%) 0 1px, transparent 2px),
+    radial-gradient(circle at 64% 22%, rgb(232 216 180 / 52%) 0 1px, transparent 2px),
+    linear-gradient(90deg, transparent 49%, rgb(156 128 88 / 8%) 50%, transparent 51%),
+    radial-gradient(ellipse at 50% 20%, rgb(119 132 138 / 28%), transparent 62%),
+    var(--aden-night);
   box-shadow:
-    inset 0 0 0 3px rgb(15 19 16 / 70%),
+    inset 0 0 0 2px rgb(32 37 35 / 70%),
     inset 0 0 18px rgb(0 0 0 / 80%),
-    0 0 0 1px rgb(43 24 12 / 65%);
+    0 0 0 1px rgb(32 37 35 / 65%);
   content: '';
   z-index: -1;
 }
 
 .aden-page .aden-observatory__timepiece::after {
   position: absolute;
-  right: 12px;
-  bottom: 4px;
-  left: 12px;
-  height: 3px;
+  right: 20px;
+  bottom: 9px;
+  left: 20px;
+  height: 1px;
   border-radius: 50%;
-  background: var(--aden-timepiece-brass-light);
-  box-shadow: 0 0 0 1px var(--aden-timepiece-brass-dark), 0 0 8px rgb(237 184 78 / 45%);
+  background: var(--aden-gold-text);
+  box-shadow: 0 0 0 1px rgb(32 37 35 / 55%), 0 0 10px rgb(232 216 180 / 65%);
   content: '';
 }
-
-.aden-page .aden-observatory__timepiece-gear {
-  position: absolute;
-  z-index: 0;
-  width: 43px;
-  aspect-ratio: 1;
-  border: 7px dotted var(--aden-timepiece-brass-light);
-  border-radius: 50%;
-  background: radial-gradient(circle, #2a241b 0 18%, var(--aden-timepiece-brass-dark) 19% 29%, transparent 30%);
-  box-shadow: inset 0 0 0 2px var(--aden-timepiece-brass-dark), 0 0 0 1px rgb(45 26 13 / 80%);
-  opacity: 0.8;
-  transform: rotate(12deg);
-}
-
-.aden-page .aden-observatory__timepiece-gear--left {
-  bottom: -12px;
-  left: -12px;
-}
-
-.aden-page .aden-observatory__timepiece-gear--right {
-  top: -12px;
-  right: -12px;
-  width: 34px;
-  transform: rotate(-18deg);
-}
-
-.aden-page .aden-observatory__timepiece-rivet {
-  position: absolute;
-  z-index: 2;
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--aden-timepiece-brass-dark);
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f1d997, #9b6b32 58%, #432a18);
-  box-shadow: 0 1px 2px rgb(20 12 7 / 70%);
-}
-
-.aden-page .aden-observatory__timepiece-rivet--top-left { top: 8px; left: 9px; }
-.aden-page .aden-observatory__timepiece-rivet--top-right { top: 8px; right: 9px; }
-.aden-page .aden-observatory__timepiece-rivet--bottom-left { bottom: 8px; left: 9px; }
-.aden-page .aden-observatory__timepiece-rivet--bottom-right { right: 9px; bottom: 8px; }
 
 .aden-page .sr-only {
   position: absolute;
@@ -1806,12 +1769,12 @@ body:has(.aden-page) {
   isolation: isolate;
   display: inline-flex;
   flex: 0 0 auto;
-  align-items: baseline;
+  align-items: center;
   height: 70px;
   padding: 0 0.36em;
-  border: 1px solid rgb(224 170 76 / 58%);
+  border: 1px solid rgb(156 128 88 / 58%);
   background: transparent;
-  box-shadow: 0 0 14px rgb(223 164 62 / 12%);
+  box-shadow: 0 0 14px rgb(156 128 88 / 12%);
   font-variant-numeric: tabular-nums;
   line-height: 1;
   white-space: nowrap;
@@ -1825,8 +1788,8 @@ body:has(.aden-page) {
   left: -1px;
   height: 2px;
   content: '';
-  background: var(--aden-timepiece-brass-light);
-  box-shadow: 0 0 0 1px rgb(39 24 13 / 70%), 0 0 7px rgb(234 180 74 / 60%);
+  background: var(--aden-gold-text);
+  box-shadow: 0 0 0 1px rgb(32 37 35 / 70%), 0 0 7px rgb(156 128 88 / 60%);
   pointer-events: none;
 }
 
@@ -1847,7 +1810,7 @@ body:has(.aden-page) {
   overflow: hidden;
   text-align: center;
   line-height: 70px;
-  text-shadow: 0 0 6px rgb(237 180 72 / 80%), 0 0 16px rgb(237 180 72 / 34%);
+  text-shadow: 0 0 6px rgb(232 216 180 / 80%), 0 0 16px rgb(156 128 88 / 34%);
 }
 
 .aden-page .aden-observatory__time-digit[data-speed='slow'] {
@@ -1906,8 +1869,8 @@ body:has(.aden-page) {
   width: 0.35em;
   justify-content: center;
   line-height: 70px;
-  color: var(--aden-timepiece-brass-light);
-  text-shadow: 0 0 8px rgb(237 180 72 / 75%);
+  color: var(--aden-gold-text);
+  text-shadow: 0 0 8px rgb(156 128 88 / 75%);
 }
 
 .aden-page .aden-observatory__time-label {
