@@ -367,11 +367,24 @@
 
 :where(.portfolio-page) .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-  gap: 0 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 4rem;
   width: 100%;
   margin: 0.75rem 0 0;
   border-top: 1px solid var(--line);
+}
+
+@media (min-width: 560px) {
+  :where(.portfolio-page) .stats {
+    grid-template-columns: repeat(2, max-content);
+  }
+}
+
+@media (min-width: 1000px) {
+  :where(.portfolio-page) .stats {
+    grid-template-columns: repeat(4, max-content);
+    justify-content: space-between;
+  }
 }
 
 :where(.portfolio-page) .stats > div {
