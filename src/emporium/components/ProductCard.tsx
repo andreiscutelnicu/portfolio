@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react'
-import { Link, useViewTransitionState } from 'react-router'
+import { useRef, type CSSProperties } from 'react'
+import { Link, useMatch, useViewTransitionState } from 'react-router'
 import { paths } from '../app/paths.ts'
 import { getCollection } from '../catalog/queries.ts'
 import type { Product } from '../catalog/types.ts'
@@ -19,11 +19,18 @@ function ProductCard({
 }: ProductCardProps) {
   const [image, alternate] = product.images
   const collection = getCollection(product.collection)
+  const media = useRef<HTMLDivElement>(null)
   const isTransitioning = useViewTransitionState(paths.product(product.slug))
+  const onProductPage = useMatch(paths.product(':slug')) !== null
+  const name = `lot-${product.slug}`
 
   return (
     <article className={`emporium-card emporium-card--${variant}`}>
-      <div className="emporium-card__media" style={{ viewTransitionName: isTransitioning ? `lot-${product.slug}` : undefined } as CSSProperties}>
+      <div
+        className="emporium-card__media"
+        ref={media}
+        style={{ viewTransitionName: isTransitioning && !onProductPage ? name : undefined } as CSSProperties}
+      >
         <ProductImage image={image} sizes={sizes} />
         {alternate && (
           <img
@@ -46,7 +53,12 @@ function ProductCard({
           {collection && <span className="emporium-card__collection"> · {collection.name}</span>}
         </p>
         <h3 className="emporium-card__name">
-          <Link className="emporium-card__link" to={paths.product(product.slug)} viewTransition>
+          <Link
+            className="emporium-card__link"
+            to={paths.product(product.slug)}
+            viewTransition
+            onClick={() => media.current?.style.setProperty('view-transition-name', name)}
+          >
             {product.name}
           </Link>
         </h3>
