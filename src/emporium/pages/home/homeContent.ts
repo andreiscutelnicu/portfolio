@@ -197,13 +197,19 @@ export const letters = [
   {
     quote: 'It arrived with a note that said only: it prefers the east window. It does.',
     from: 'A keeper in the eastern provinces',
+    dateLetter: 'H',
+    tilt: -2.4,
   },
   {
     quote: 'I asked to see one sword. I was shown it for an hour and asked nothing. I have never been sold to so gently.',
     from: 'A keeper in the northern reach',
+    dateLetter: 'J',
+    tilt: 1.6,
   },
   {
     quote: 'The register knew more about my family’s compass than my family did.',
     from: 'A keeper by the coast',
+    dateLetter: 'K',
+    tilt: -1.1,
   },
 ] as const
