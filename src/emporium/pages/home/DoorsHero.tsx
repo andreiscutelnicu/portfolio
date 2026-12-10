@@ -17,6 +17,7 @@ function holdScrollUntilOpen(section: HTMLElement) {
   let timer = 0
 
   const release = () => {
+    section.dataset.ready = ''
     window.clearTimeout(timer)
     root.style.removeProperty('overflow')
     root.style.removeProperty('scrollbar-gutter')
@@ -58,10 +59,15 @@ function DoorsHero() {
 
   useEffect(() => {
     const section = sectionRef.current
-    if (!section || reducedMotion) return
+    if (!section) return
+    if (reducedMotion) {
+      section.dataset.ready = ''
+      return
+    }
     let release: (() => void) | undefined
     const frame = requestAnimationFrame(() => {
       if (window.scrollY < 4 && !window.location.hash) release = holdScrollUntilOpen(section)
+      else section.dataset.ready = ''
     })
     return () => {
       cancelAnimationFrame(frame)

@@ -3138,7 +3138,19 @@
     height: 2rem;
     background: var(--emporium-gold);
     transform-origin: top;
-    animation: home-cue 2.4s var(--home-ease-out) 2.5s infinite;
+  }
+
+  .home-doors.is-pinned:not([data-ready]) .home-doors__cue {
+    visibility: hidden;
+    opacity: 0;
+  }
+
+  .home-doors.is-pinned[data-ready] .home-doors__cue {
+    animation: home-fade 0.8s var(--home-ease-out) both;
+  }
+
+  .home-doors.is-pinned[data-ready] .home-doors__cue::after {
+    animation: home-cue 2.4s var(--home-ease-out) 0.6s infinite;
   }
 
   @keyframes home-cue {
