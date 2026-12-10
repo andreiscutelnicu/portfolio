@@ -42,7 +42,18 @@ export const vitrine = {
   lede: 'Every artefact is shown in the hall once, on the day it is recorded. Choose a lot and it will be brought up into the vitrine.',
 }
 
-export const vitrineLots: readonly Product[] = [...products].sort((a, b) => Number(b.featured) - Number(a.featured))
+const vitrineSlugs = [
+  'blood-oath',
+  'celestial-reliquary',
+  'phoenix-tincture',
+  'scriptures-of-dawn',
+  'dragons-heirloom',
+  'pale-sovereign',
+  'dreamers-philtre',
+  'sable-grimoire',
+]
+
+export const vitrineLots: readonly Product[] = vitrineSlugs.flatMap((slug) => products.filter((product) => product.slug === slug))
 
 export const assaySteps = [
   {
