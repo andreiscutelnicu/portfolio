@@ -23,16 +23,21 @@ function holdScrollUntilOpen(section: HTMLElement) {
     root.style.removeProperty('scrollbar-gutter')
     window.removeEventListener('wheel', block)
     window.removeEventListener('touchmove', block)
+    window.removeEventListener('scroll', onScroll)
     leaf?.removeEventListener('animationend', onEnd)
   }
   const onEnd = (event: Event) => {
     if ((event as AnimationEvent).animationName === 'home-door-left') release()
+  }
+  const onScroll = () => {
+    if (window.scrollY >= 4) release()
   }
 
   root.style.setProperty('scrollbar-gutter', 'stable')
   root.style.setProperty('overflow', 'hidden')
   window.addEventListener('wheel', block, { passive: false })
   window.addEventListener('touchmove', block, { passive: false })
+  window.addEventListener('scroll', onScroll, { passive: true })
   leaf?.addEventListener('animationend', onEnd)
   timer = window.setTimeout(release, OPENING_MS)
   return release
