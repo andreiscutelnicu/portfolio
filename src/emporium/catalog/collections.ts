@@ -46,7 +46,7 @@ export const collections: readonly Collection[] = [
   {
     slug: 'scholarship',
     name: 'Scholarship',
-    summary: 'Instruments and codices from the learned houses.',
+    summary: 'Codices and grimoires from the learned houses.',
     room: { name: 'The Library', wing: 'East wing', numeral: 'IV', image: roomImage('library'), focus: '60% 30%' },
   },
 ]

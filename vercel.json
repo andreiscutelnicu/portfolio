@@ -69,6 +69,62 @@
       "destination": "/emporium/products/crowned-draught/index.html"
     },
     {
+      "source": "/emporium/products/pale-sovereign",
+      "destination": "/emporium/products/pale-sovereign/index.html"
+    },
+    {
+      "source": "/emporium/products/starfall-draught",
+      "destination": "/emporium/products/starfall-draught/index.html"
+    },
+    {
+      "source": "/emporium/products/dreamers-philtre",
+      "destination": "/emporium/products/dreamers-philtre/index.html"
+    },
+    {
+      "source": "/emporium/products/tidewater-elixir",
+      "destination": "/emporium/products/tidewater-elixir/index.html"
+    },
+    {
+      "source": "/emporium/products/phoenix-tincture",
+      "destination": "/emporium/products/phoenix-tincture/index.html"
+    },
+    {
+      "source": "/emporium/products/aurum-elixir",
+      "destination": "/emporium/products/aurum-elixir/index.html"
+    },
+    {
+      "source": "/emporium/products/sable-grimoire",
+      "destination": "/emporium/products/sable-grimoire/index.html"
+    },
+    {
+      "source": "/emporium/products/greenwood-codex",
+      "destination": "/emporium/products/greenwood-codex/index.html"
+    },
+    {
+      "source": "/emporium/products/leviathan-codex",
+      "destination": "/emporium/products/leviathan-codex/index.html"
+    },
+    {
+      "source": "/emporium/products/scriptures-of-dawn",
+      "destination": "/emporium/products/scriptures-of-dawn/index.html"
+    },
+    {
+      "source": "/emporium/products/chalice-of-accord",
+      "destination": "/emporium/products/chalice-of-accord/index.html"
+    },
+    {
+      "source": "/emporium/products/vesper-hourglass",
+      "destination": "/emporium/products/vesper-hourglass/index.html"
+    },
+    {
+      "source": "/emporium/products/songbird-casket",
+      "destination": "/emporium/products/songbird-casket/index.html"
+    },
+    {
+      "source": "/emporium/products/amethyst-oracle",
+      "destination": "/emporium/products/amethyst-oracle/index.html"
+    },
+    {
       "source": "/emporium/:path*",
       "destination": "/emporium/index.html"
     }
