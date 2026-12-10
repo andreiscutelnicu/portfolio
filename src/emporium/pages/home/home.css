@@ -1135,6 +1135,10 @@
   display: block;
 }
 
+.home-doors__flare {
+  display: none;
+}
+
 .home-arrival {
   --home-ivory: #f5f1e8;
   position: relative;
@@ -2607,18 +2611,30 @@
 
   .home-doors.is-pinned {
     --zoom: clamp(0, var(--progress, 0) / 0.55, 1);
-    --arrive: clamp(0, (var(--progress, 0) - 0.42) / 0.16, 1);
-    --dim: clamp(0, (var(--progress, 0) - 0.5) / 0.14, 1);
-    --write: clamp(0, (var(--progress, 0) - 0.57) / 0.18, 1);
-    --settle: clamp(0, (var(--progress, 0) - 0.66) / 0.1, 1);
-    --settle-late: clamp(0, (var(--progress, 0) - 0.72) / 0.1, 1);
-    height: 340svh;
+    --flare: clamp(0, (var(--progress, 0) - 0.38) / 0.16, 1);
+    --arrive: clamp(0, (var(--progress, 0) - 0.57) / 0.12, 1);
+    --dim: clamp(0, (var(--progress, 0) - 0.66) / 0.11, 1);
+    --write: clamp(0, (var(--progress, 0) - 0.7) / 0.14, 1);
+    --settle: clamp(0, (var(--progress, 0) - 0.78) / 0.08, 1);
+    --settle-late: clamp(0, (var(--progress, 0) - 0.82) / 0.08, 1);
+    height: 380svh;
+  }
+
+  .home-doors.is-pinned .home-doors__flare {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: block;
+    background: radial-gradient(circle at 50% 58%, #fff 0, #fff 34%, rgb(255 255 255 / 0%) 70%);
+    opacity: var(--flare);
+    scale: calc(0.5 + var(--flare) * 2.5);
+    pointer-events: none;
   }
 
   .home-doors.is-pinned .home-doors__anchor {
     position: absolute;
     grid-column: auto;
-    top: calc((100% - 100svh) * 0.88 + 8rem);
+    top: calc((100% - 100svh) * 0.93 + 8rem);
   }
 
   .home-doors.is-pinned .home-arrival {
@@ -2636,7 +2652,7 @@
   }
 
   .home-doors.is-pinned .home-arrival__image {
-    scale: calc(1.16 - var(--arrive) * 0.16);
+    scale: calc(1.1 - var(--arrive) * 0.06 - var(--dim) * 0.04);
   }
 
   .home-doors.is-pinned .home-arrival::before {

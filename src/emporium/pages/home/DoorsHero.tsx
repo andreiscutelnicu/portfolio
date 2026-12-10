@@ -120,6 +120,7 @@ function DoorsHero() {
           Scroll to enter
         </a>
 
+        <span className="home-doors__flare" aria-hidden="true" />
         <span className="home-doors__anchor" id="threshold" />
         <Arrival pinned={cinematic} />
       </div>
