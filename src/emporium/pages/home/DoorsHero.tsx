@@ -2,10 +2,12 @@ import { useCallback, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import Monogram from '../../components/Monogram.tsx'
 import { revealDelay, useCinematic, useMediaQuery, useScrollProgress } from '../../lib/motion.ts'
+import Arrival from './Arrival.tsx'
 import DoorLeaf from './DoorLeaf.tsx'
 import { hall } from './homeContent.ts'
 
 const FOOTSTEPS = 6
+const ZOOM_END = 0.55
 
 function DoorsHero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -24,8 +26,9 @@ function DoorsHero() {
     stage.style.setProperty('--sway', `${(Math.sin(phase) * 3 * stride).toFixed(2)}px`)
     stage.style.setProperty('--roll', `${(Math.sin(phase) * 0.4 * stride).toFixed(3)}deg`)
   }, [])
+  const walkIn = useCallback((progress: number) => walk(Math.min(1, progress / ZOOM_END)), [walk])
 
-  useScrollProgress(sectionRef, cinematic, 'pinned', walk)
+  useScrollProgress(sectionRef, cinematic, 'pinned', walkIn)
   useScrollProgress(sectionRef, dolly, 'lead', walk, plaqueRef)
 
   const classes = [
@@ -116,6 +119,9 @@ function DoorsHero() {
         <a className="home-doors__cue" href="#threshold" aria-hidden="true" tabIndex={-1}>
           Scroll to enter
         </a>
+
+        <span className="home-doors__anchor" id="threshold" />
+        <Arrival pinned={cinematic} />
       </div>
     </section>
   )

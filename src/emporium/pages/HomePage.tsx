@@ -7,7 +7,6 @@ import DoorsHero from './home/DoorsHero.tsx'
 import FloorPlan from './home/FloorPlan.tsx'
 import PrivateViewing from './home/PrivateViewing.tsx'
 import RegisterSignup from './home/RegisterSignup.tsx'
-import Threshold from './home/Threshold.tsx'
 import Vitrine from './home/Vitrine.tsx'
 import WingsGallery from './home/WingsGallery.tsx'
 import './home/home.css'
@@ -20,7 +19,6 @@ function HomePage() {
   return (
     <div className="home" ref={rootRef}>
       <DoorsHero />
-      <Threshold />
       <FloorPlan />
       <WingsGallery />
       <Vitrine />

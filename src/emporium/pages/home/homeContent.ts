@@ -16,15 +16,17 @@ export const hall: HomeImage = {
   height: 2496,
 }
 
-export const manifesto = {
-  dropCap: 'E',
-  text: 'MPORIUM is not a shop. It is a house that has kept a register for longer than anyone has kept count. Objects arrive by letter, by inheritance and, now and then, by themselves. We examine every one, record what it will tell us, and hold it in trust until the right keeper asks.',
-  gilded: ['house', 'register', 'trust', 'keeper'],
+export const threshold = {
+  label: 'The threshold',
+  title: 'Not a shop. A house.',
+  gilded: ['house'],
+  text: 'EMPORIUM has kept a register for longer than anyone has kept count. Objects arrive by letter, by inheritance and, now and then, by themselves. We examine every one, record what it will tell us, and hold it in trust until the right keeper asks.',
+  cta: 'Browse the register',
 }
 
-const gildedWords = new Set(manifesto.gilded)
+const gildedWords = new Set(threshold.gilded)
 
-export const manifestoWords = manifesto.text.split(' ').reduce<{ letters: string[]; start: number; gilded: boolean }[]>(
+export const thresholdWords = threshold.title.split(' ').reduce<{ letters: string[]; start: number; gilded: boolean }[]>(
   (words, text) => {
     const previous = words.at(-1)
     const start = previous ? previous.start + previous.letters.length : 0
@@ -34,7 +36,7 @@ export const manifestoWords = manifesto.text.split(' ').reduce<{ letters: string
   [],
 )
 
-export const manifestoLetterCount = manifestoWords.reduce((count, word) => count + word.letters.length, 0)
+export const thresholdLetterCount = thresholdWords.reduce((count, word) => count + word.letters.length, 0)
 
 export const vitrine = {
   label: 'The Grand Hall',
