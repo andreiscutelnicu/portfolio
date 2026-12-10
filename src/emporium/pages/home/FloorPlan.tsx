@@ -4,6 +4,26 @@ import { paths } from '../../app/paths.ts'
 import { revealDelay } from '../../lib/motion.ts'
 import { chapelRays, domeCoffers, planColumns, planRooms, roomCount } from './floorPlan.ts'
 
+type PlanRoom = (typeof planRooms)[number]
+
+function RoomCopy({ room, sizer = false }: { room: PlanRoom; sizer?: boolean }) {
+  return (
+    <div className={`home-plan__card-body${sizer ? ' home-plan__card-body--sizer' : ''}`}>
+      <p className="emporium-label">
+        Room {room.numeral} of {roomCount} · {room.wing}
+      </p>
+      <h3 className="home-plan__room-name">{room.name}</h3>
+      <p className="home-plan__room-text">{room.text}</p>
+      {room.collection && sizer ? <span className="home-plan__card-link">Enter the {room.shortName}</span> : null}
+      {room.collection && !sizer ? (
+        <Link className="home-plan__card-link" to={paths.collection(room.collection)}>
+          Enter the {room.shortName}
+        </Link>
+      ) : null}
+    </div>
+  )
+}
+
 function FloorPlan() {
   const id = useId()
   const [selected, setSelectedId] = useState('hall')
@@ -187,17 +207,11 @@ function FloorPlan() {
                   />
                 ))}
               </div>
-              <div className="home-plan__card-body" key={room.id}>
-                <p className="emporium-label">
-                  Room {room.numeral} of {roomCount} · {room.wing}
-                </p>
-                <h3 className="home-plan__room-name">{room.name}</h3>
-                <p className="home-plan__room-text">{room.text}</p>
-                {room.collection ? (
-                  <Link className="home-plan__card-link" to={paths.collection(room.collection)}>
-                    Enter the {room.shortName}
-                  </Link>
-                ) : null}
+              <div className="home-plan__card-copy">
+                {planRooms.map((entry) => (
+                  <RoomCopy key={entry.id} room={entry} sizer />
+                ))}
+                <RoomCopy key={room.id} room={room} />
               </div>
             </article>
           </div>
