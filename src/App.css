@@ -431,6 +431,16 @@
   background: var(--surface);
   border: 1px solid var(--line);
   text-decoration: none;
+  transition:
+    transform 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+:where(.portfolio-page) a.project:hover {
+  transform: translate(-4px, -4px);
+  box-shadow:
+    6px 6px 0 var(--accent),
+    6px 6px 0 1px var(--line);
 }
 
 :where(.portfolio-page) .project::before {
@@ -498,6 +508,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :where(.portfolio-page) a.project:hover,
   :where(.portfolio-page) a.project:hover .project-image {
     transform: none;
   }
