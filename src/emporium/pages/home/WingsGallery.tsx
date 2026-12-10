@@ -113,7 +113,14 @@ function WingsGallery() {
                 <span className="home-wing__numeral" aria-hidden="true">
                   {roomNumerals[index]}
                 </span>
-                <div className="home-wing__window">
+                <div
+                  className="home-wing__window"
+                  style={
+                    room.collection
+                      ? ({ viewTransitionName: `room-${room.collection}`, viewTransitionClass: 'room' } as CSSProperties)
+                      : undefined
+                  }
+                >
                   <img
                     src={image.src}
                     srcSet={image.srcSet}
@@ -136,7 +143,7 @@ function WingsGallery() {
                   </h3>
                   <p className="home-wing__text">{room.text}</p>
                   {room.collection && (
-                    <Link className="home-wing__link" to={paths.collection(room.collection)}>
+                    <Link className="home-wing__link" to={paths.collection(room.collection)} viewTransition>
                       Browse the collection<span className="visually-hidden"> for {room.name}</span> <span aria-hidden="true">→</span>
                     </Link>
                   )}

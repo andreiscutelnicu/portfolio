@@ -756,6 +756,16 @@ body:has(.emporium) {
   animation-duration: 0.45s;
 }
 
+::view-transition-group(.room) {
+  animation-duration: 0.9s;
+}
+
+::view-transition-old(.room),
+::view-transition-new(.room) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
