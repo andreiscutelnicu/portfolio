@@ -106,7 +106,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 
 - Look: industrial HUD, off-white or near-black with signal yellow `#FFE600`, a faint grid background, chamfered corners and mono labels.
 - Theming: light/dark via `light-dark()` tokens and a saved toggle (`useTheme`). `--accent-text` is the text-safe signal colour (ochre on light).
-- Motion: expo-out easing (`--ease-out`), a masked word-rise hero, `useScrollReveal` reveals (`data-reveal`: rise, card, head, wordmark), hairline hover draws, mono-label decrypt (`GlitchCharacters`) and ripple, an eased grid warp and a header reading-progress line.
+- Motion: expo-out easing (`--ease-out`), a masked hero sweep, first-view title decrypt (`GlitchCharacters` over a hidden layout copy), `useScrollReveal` reveals (`data-reveal`: rise, card, head, wordmark), hairline hover draws, mono-label decrypt and ripple, an eased grid warp and a header reading-progress line.
 
 **Aden (`/aden`)**
 
