@@ -162,6 +162,20 @@
   display: inline-block;
 }
 
+:where(.portfolio-page) .decrypt {
+  position: relative;
+  display: block;
+}
+
+:where(.portfolio-page) .decrypt__layout {
+  visibility: hidden;
+}
+
+:where(.portfolio-page) .decrypt__glyphs {
+  position: absolute;
+  inset: 0;
+}
+
 :where(.portfolio-page) .section-index {
   padding: 0.4rem 0.55rem;
   font: var(--label);
@@ -737,12 +751,6 @@
   }
 }
 
-@keyframes word-rise {
-  from {
-    translate: 0 0.4em;
-  }
-}
-
 @keyframes reveal-rise {
   from {
     opacity: 0;
@@ -812,11 +820,6 @@
     animation: hero-mask 1.8s var(--ease-out) 0.1s both;
   }
 
-  :where(.portfolio-page) .hero-title .word {
-    animation: word-rise 1.4s var(--ease-out) calc(0.1s + var(--i) * 45ms)
-      both;
-  }
-
   :where(.portfolio-page) .hero > :nth-child(3) {
     animation-delay: 0.75s;
   }
@@ -828,7 +831,7 @@
 
 .portfolio-page.is-reveal-armed [data-reveal='rise']:not(.is-revealed),
 .portfolio-page.is-reveal-armed [data-reveal='card']:not(.is-revealed),
-.portfolio-page.is-reveal-armed [data-reveal='head']:not(.is-revealed) .word {
+.portfolio-page.is-reveal-armed [data-reveal='head']:not(.is-revealed) h2 {
   opacity: 0;
 }
 
@@ -868,9 +871,8 @@
   animation: reveal-wipe 0.8s var(--ease-in-out) both;
 }
 
-.portfolio-page [data-reveal='head'].is-revealed .word {
-  animation: reveal-word 1.1s var(--ease-out) calc(0.15s + var(--i) * 70ms)
-    both;
+.portfolio-page [data-reveal='head'].is-revealed h2 {
+  animation: reveal-word 1.1s var(--ease-out) 0.15s both;
 }
 
 .portfolio-page [data-reveal='head'].is-revealed::after {

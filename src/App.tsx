@@ -49,7 +49,18 @@ function Words({ text }: { text: string }) {
   ))
 }
 
-function ProjectCard({ project }: { project: Project }) {
+function DecryptText({ text, delay }: { text: string; delay?: number }) {
+  return (
+    <span className="decrypt">
+      <span className="decrypt__layout" aria-hidden="true">
+        {text}
+      </span>
+      <GlitchCharacters className="decrypt__glyphs" text={text} delay={delay} />
+    </span>
+  )
+}
+
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const external = !project.href?.startsWith('/')
   const content = (
     <>
@@ -67,7 +78,9 @@ function ProjectCard({ project }: { project: Project }) {
         />
       </div>
       <div className="project-body">
-        <h4>{project.title}</h4>
+        <h4>
+          <DecryptText text={project.title} delay={(index % 3) * 300} />
+        </h4>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
           {project.tags.map((tag) => (
@@ -114,7 +127,7 @@ function SectionHeading({
         {index}
       </span>
       <h2 id={id}>
-        <Words text={children} />
+        <DecryptText text={children} />
       </h2>
     </div>
   )
@@ -380,7 +393,7 @@ function PortfolioPage() {
             </span>
           </div>
           <h1 className="hero-title">
-            <Words text={profile.tagline} />
+            <DecryptText text={profile.tagline} />
           </h1>
           <div className="hero-actions">
             <a className="button" href="#contact">
@@ -427,7 +440,7 @@ function PortfolioPage() {
                       data-reveal="card"
                       style={revealAt(index % 3)}
                     >
-                      <ProjectCard project={project} />
+                      <ProjectCard project={project} index={index} />
                     </li>
                   ))}
                 </ul>
