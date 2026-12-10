@@ -117,10 +117,6 @@
     color 0.3s ease;
 }
 
-:where(.portfolio-page) .theme-toggle b {
-  font-weight: 800;
-}
-
 :where(.portfolio-page) .links a:hover,
 :where(.portfolio-page) .theme-toggle:hover {
   background-size: 100% 100%;
@@ -647,11 +643,11 @@
   color: var(--on-accent);
 }
 
-:where(.portfolio-page) .links {
+.portfolio-page .links {
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  margin-top: 2rem !important;
+  margin-top: 2rem;
 }
 
 :where(.portfolio-page) .links a {
@@ -868,16 +864,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :where(.portfolio-page) .ticker,
-  :where(.portfolio-page) .status-dot {
-    animation: none;
-    opacity: 1;
-    transform: none;
-    clip-path: none;
-    filter: none;
-  }
-
   :where(.portfolio-page) .ticker {
     display: none;
+  }
+
+  :where(.portfolio-page) .status-dot {
+    animation: none;
   }
 }

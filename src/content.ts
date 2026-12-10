@@ -49,7 +49,7 @@ export interface Project {
   description: string
   tags: string[]
   image: { src: string; srcSet: string }
-  href?: string
+  href: string
 }
 
 export const projects: Project[] = [

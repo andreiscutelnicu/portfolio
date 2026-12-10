@@ -4,7 +4,6 @@ import {
   useEffect,
   useRef,
   type CSSProperties,
-  type ReactNode,
 } from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { profile, projects, skills, type Project } from './content.ts'
@@ -16,10 +15,10 @@ import { BASE_PATH as EMPORIUM_BASE } from './emporium/app/config.ts'
 import './App.css'
 
 const standalonePages = {
-  '/lab': { Page: lazy(() => import('./lab/LabPage.tsx')) },
-  '/aden': { Page: lazy(() => import('./aden/AdenPage.tsx')) },
-  '/redline': { Page: lazy(() => import('./redline/RedlinePage.tsx')) },
-  [EMPORIUM_BASE]: { Page: lazy(() => import('./emporium/EmporiumApp.tsx')) },
+  '/lab': lazy(() => import('./lab/LabPage.tsx')),
+  '/aden': lazy(() => import('./aden/AdenPage.tsx')),
+  '/redline': lazy(() => import('./redline/RedlinePage.tsx')),
+  [EMPORIUM_BASE]: lazy(() => import('./emporium/EmporiumApp.tsx')),
 }
 
 const projectGroups = [
@@ -49,9 +48,13 @@ function DecryptText({ text, delay }: { text: string; delay?: number }) {
 }
 
 function ProjectCard({ project, index }: { project: Project; index: number }) {
-  const external = !project.href?.startsWith('/')
-  const content = (
-    <>
+  const external = !project.href.startsWith('/')
+  return (
+    <a
+      className="project"
+      href={project.href}
+      target={external ? '_blank' : undefined}
+    >
       <div className="project-media">
         <img
           className="project-image"
@@ -77,26 +80,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </li>
           ))}
         </ul>
-        {project.href && (
-          <span className="project-cta" aria-hidden="true">
-            <span>{external ? 'Visit site' : 'Open project'}</span>
-            <span className="project-cta__arrow">{external ? '↗' : '→'}</span>
-          </span>
-        )}
+        <span className="project-cta" aria-hidden="true">
+          <span>{external ? 'Visit site' : 'Open project'}</span>
+          <span className="project-cta__arrow">{external ? '↗' : '→'}</span>
+        </span>
       </div>
-    </>
-  )
-
-  return project.href ? (
-    <a
-      className="project"
-      href={project.href}
-      target={external ? '_blank' : undefined}
-    >
-      {content}
     </a>
-  ) : (
-    <div className="project">{content}</div>
   )
 }
 
@@ -118,22 +107,6 @@ function SectionHeading({
         <DecryptText text={children} />
       </h2>
     </div>
-  )
-}
-
-function Section({
-  id,
-  labelledBy,
-  children,
-}: {
-  id: string
-  labelledBy: string
-  children: ReactNode
-}) {
-  return (
-    <section id={id} aria-labelledby={labelledBy}>
-      {children}
-    </section>
   )
 }
 
@@ -189,7 +162,6 @@ function GridWarp() {
       const alpha = Number.parseFloat(
         styles.getPropertyValue('--grid-alpha').trim(),
       )
-      context.globalAlpha = 1
       context.clearRect(0, 0, width, height)
       context.strokeStyle = color
       context.globalAlpha = Number.isFinite(alpha) ? alpha : 0.04
@@ -407,7 +379,7 @@ function PortfolioPage() {
 
         <Ticker items={skills} />
 
-        <Section id="work" labelledBy="work-title">
+        <section id="work" aria-labelledby="work-title">
           <SectionHeading index="01" id="work-title">
             Selected work
           </SectionHeading>
@@ -435,9 +407,9 @@ function PortfolioPage() {
               </section>
             ))}
           </div>
-        </Section>
+        </section>
 
-        <Section id="about" labelledBy="about-title">
+        <section id="about" aria-labelledby="about-title">
           <SectionHeading index="02" id="about-title">
             About
           </SectionHeading>
@@ -462,9 +434,9 @@ function PortfolioPage() {
               ))}
             </ul>
           </div>
-        </Section>
+        </section>
 
-        <Section id="contact" labelledBy="contact-title">
+        <section id="contact" aria-labelledby="contact-title">
           <SectionHeading index="03" id="contact-title">
             Contact
           </SectionHeading>
@@ -499,7 +471,7 @@ function PortfolioPage() {
               </a>
             </li>
           </ul>
-        </Section>
+        </section>
       </main>
 
       <footer className="site-footer">
@@ -520,8 +492,8 @@ function PortfolioPage() {
 function App() {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/'
   const pageKey = pathname.startsWith(`${EMPORIUM_BASE}/`) ? EMPORIUM_BASE : pathname
-  const standalone = standalonePages[pageKey as keyof typeof standalonePages]
-  if (!standalone) {
+  const Page = standalonePages[pageKey as keyof typeof standalonePages]
+  if (!Page) {
     return (
       <>
         <PortfolioPage />
@@ -530,7 +502,6 @@ function App() {
     )
   }
 
-  const { Page } = standalone
   return (
     <>
       <Suspense fallback={null}>
