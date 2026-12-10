@@ -2,20 +2,26 @@
 .portfolio-page {
   --bg: light-dark(#f2f2ec, #0b0b0a);
   --surface: light-dark(#ffffff, #151513);
+  --surface-sunk: light-dark(#e7e6dc, #1c1c19);
   --text: light-dark(#3b3b36, #b4b4ab);
   --text-h: light-dark(#0a0a0a, #f5f5ef);
+  --text-muted: light-dark(#66655c, #8a897f);
   --line: light-dark(#0a0a0a, #e6e6dd);
+  --line-soft: light-dark(#c9c8bd, #34342f);
   --grid: light-dark(rgb(10 10 10 / 4%), rgb(255 255 255 / 4%));
   --grid-line: #0a0a0a;
   --grid-alpha: 0.04;
   --accent: #ffe600;
+  --accent-text: light-dark(#6b5c00, #ffe600);
   --on-accent: #0a0a0a;
   --ink: #0a0a0a;
 
-  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --display: 'Helvetica Neue', 'Arial Nova', Arial, 'Segoe UI', system-ui,
-    sans-serif;
-  --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --label: 500 0.75rem/1 var(--mono);
+  --label-sm: 500 0.6875rem/1 var(--mono);
+  --label-track: 0.12em;
 
   --measure: 70rem;
   --gutter: clamp(1.25rem, 5vw, 3rem);
@@ -120,20 +126,22 @@ body {
   margin: 0;
   font-family: var(--display);
   font-weight: 800;
+  font-stretch: 125%;
   line-height: 1;
   text-transform: uppercase;
   color: var(--text-h);
 }
 
 .portfolio-page h1 {
-  font-size: clamp(2.4rem, 7vw, 5rem);
-  letter-spacing: -0.03em;
+  font-size: clamp(2.1rem, 5.6vw, 4rem);
+  font-stretch: 112%;
+  letter-spacing: -0.025em;
   line-height: 0.95;
 }
 
 .portfolio-page h2 {
-  font-size: clamp(1.6rem, 3.6vw, 2.5rem);
-  letter-spacing: -0.02em;
+  font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+  letter-spacing: -0.01em;
 }
 
 .portfolio-page h3 {

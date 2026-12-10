@@ -26,7 +26,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  font: 800 1rem/1 var(--display);
+  font: 800 expanded 1rem/1 var(--display);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   text-decoration: none;
@@ -57,21 +57,21 @@
 :where(.portfolio-page) .site-header nav a {
   counter-increment: nav;
   padding: 0.4rem 0.15rem;
-  font: 600 0.75rem/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-decoration: none;
 }
 
 :where(.portfolio-page) .site-header nav a::before {
   content: counter(nav, decimal-leading-zero) '/ ';
-  opacity: 0.5;
+  color: var(--accent-text);
 }
 
 :where(.portfolio-page) .theme-toggle {
   padding: 0.55rem 0.75rem;
-  font: 600 0.7rem/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--text-h);
   background: var(--surface);
@@ -235,8 +235,8 @@
 
 :where(.portfolio-page) .section-index {
   padding: 0.4rem 0.55rem;
-  font: 700 0.75rem/1 var(--mono);
-  letter-spacing: 0.1em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -259,8 +259,8 @@
 
 :where(.portfolio-page) .chip {
   padding: 0.5rem 1rem 0.5rem 0.7rem;
-  font: 700 0.7rem/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   background: var(--accent);
   color: var(--on-accent);
@@ -271,8 +271,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font: 600 0.7rem/1 var(--mono);
-  letter-spacing: 0.12em;
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--text-h);
 }
@@ -287,7 +287,7 @@
 
 :where(.portfolio-page) .hero h1 {
   position: relative;
-  max-width: 640px;
+  max-width: 15em;
   overflow: hidden;
   text-wrap: balance;
 }
@@ -315,8 +315,8 @@
   align-items: center;
   gap: 0.6rem;
   padding: 0.95rem 1.6rem;
-  font: 700 0.8rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-decoration: none;
   color: var(--on-accent);
@@ -357,8 +357,8 @@
 }
 
 :where(.portfolio-page) .link-arrow {
-  font: 700 0.8rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-decoration: none;
   border-bottom: 2px solid;
@@ -393,14 +393,15 @@
 
 :where(.portfolio-page) .stats dt {
   margin-bottom: 0.5rem;
-  font: 600 0.68rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
 
 :where(.portfolio-page) .stats dd {
   margin: 0;
-  font: 800 1.05rem/1.2 var(--display);
+  font: 700 semi-expanded 1.1rem/1.2 var(--display);
   text-transform: uppercase;
   color: var(--text-h);
 }
@@ -435,8 +436,8 @@
   display: flex;
   align-items: center;
   gap: 2rem;
-  font: 700 0.8rem/1 var(--mono);
-  letter-spacing: 0.16em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   white-space: nowrap;
 }
@@ -460,9 +461,14 @@
 .portfolio-page .project-group__title {
   margin-bottom: 1.25rem;
   color: var(--text-h);
-  font: 700 0.8rem/1 var(--mono);
-  letter-spacing: 0.16em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
+}
+
+.portfolio-page .project-group__title::before {
+  content: '// ';
+  color: var(--accent-text);
 }
 
 :where(.portfolio-page) .projects {
@@ -499,8 +505,8 @@
   left: 0;
   z-index: 1;
   padding: 0.4rem 0.6rem;
-  font: 700 0.7rem/1 var(--mono);
-  letter-spacing: 0.1em;
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   background: var(--accent);
   color: var(--on-accent);
 }
@@ -610,11 +616,16 @@
 :where(.portfolio-page) .tags li,
 :where(.portfolio-page) .skills li {
   padding: 0.35rem 0.5rem;
-  font: 600 0.68rem/1 var(--mono);
-  letter-spacing: 0.1em;
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   color: var(--text-h);
   border: 1px solid var(--line);
+}
+
+:where(.portfolio-page) .tags li {
+  background: var(--surface-sunk);
+  border-color: transparent;
 }
 
 /* About */
@@ -650,7 +661,7 @@
 
 :where(.portfolio-page) .skills li::before {
   content: '// ';
-  opacity: 0.5;
+  color: var(--accent-text);
 }
 
 @media (max-width: 720px) {
@@ -663,17 +674,20 @@
 
 :where(.portfolio-page) .contact-lead {
   margin-bottom: 0.75rem;
-  font: 600 0.8rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  color: var(--accent-text);
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
 
 :where(.portfolio-page) .contact-email {
   display: inline-block;
-  font: 800 clamp(1.4rem, 5.2vw, 3.25rem) / 1.05 var(--display);
+  font: 800 semi-expanded clamp(1.4rem, 5.2vw, 3.25rem) / 1.05 var(--display);
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-  text-decoration-thickness: 0.06em;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 0.14em;
+  text-decoration-skip-ink: none;
 }
 
 :where(.portfolio-page) .links {
@@ -686,8 +700,8 @@
 :where(.portfolio-page) .links a {
   display: inline-block;
   padding: 0.7rem 1rem;
-  font: 700 0.75rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  font: var(--label);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
   text-decoration: none;
   border: 1px solid var(--line);
@@ -720,8 +734,9 @@
   justify-content: space-between;
   gap: 1rem;
   padding-block: 1.5rem;
-  font: 600 0.7rem/1 var(--mono);
-  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  font: var(--label-sm);
+  letter-spacing: var(--label-track);
   text-transform: uppercase;
 }
 

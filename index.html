@@ -20,6 +20,16 @@
         document.documentElement.dataset.boot = 'emporium'
       }
 
+      if (route === '') {
+        var archivo = document.createElement('link')
+        archivo.rel = 'preload'
+        archivo.as = 'font'
+        archivo.type = 'font/woff2'
+        archivo.href = '/fonts/archivo-latin.woff2'
+        archivo.crossOrigin = 'anonymous'
+        document.head.appendChild(archivo)
+      }
+
       if (route === '/redline') {
         var hero = document.createElement('link')
         hero.rel = 'preload'
