@@ -1,5 +1,4 @@
 import {
-  Fragment,
   lazy,
   Suspense,
   useEffect,
@@ -37,17 +36,6 @@ const projectGroups = [
 ]
 
 const revealAt = (index: number) => ({ '--reveal-i': index }) as CSSProperties
-
-function Words({ text }: { text: string }) {
-  return text.split(' ').map((word, index) => (
-    <Fragment key={index}>
-      {index > 0 && ' '}
-      <span className="word" style={{ '--i': index } as CSSProperties}>
-        {word}
-      </span>
-    </Fragment>
-  ))
-}
 
 function DecryptText({ text, delay }: { text: string; delay?: number }) {
   return (
@@ -516,9 +504,6 @@ function PortfolioPage() {
 
       <footer className="site-footer">
         <div className="hazard" aria-hidden="true" />
-        <div className="footer-wordmark" aria-hidden="true" data-reveal="wordmark">
-          <Words text={profile.name} />
-        </div>
         <div className="footer-inner">
           <p>
             <RippleText
