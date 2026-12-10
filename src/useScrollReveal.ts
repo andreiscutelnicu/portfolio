@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties, type RefObject } from 'react'
-import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
+import { usePrefersReducedMotion } from './usePrefersReducedMotion.ts'
 
 export function revealDelay(seconds: number) {
   return { '--aden-reveal-delay': `${seconds}s` } as CSSProperties

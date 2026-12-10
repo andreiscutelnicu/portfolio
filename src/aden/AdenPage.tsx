@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState, type PointerEvent, type RefOb
 import ReflectionEffect from '../ReflectionEffect.tsx'
 import AdenAtlas from './AdenAtlas.tsx'
 import AdenPathBanner from './AdenPathBanner.tsx'
-import { revealDelay, useScrollReveal } from './useScrollReveal.ts'
+import { revealDelay, useScrollReveal } from '../useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
 import { metaFor } from '../routeMeta.ts'
