@@ -782,7 +782,25 @@ body:has(.emporium) {
   color: var(--emporium-violet);
 }
 
+.emporium-footer__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--emporium-hairline);
+}
+
+.emporium-footer__credit ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+}
+
 .emporium-footer__credit a {
+  display: inline-block;
+  padding-block: 0.5rem;
   color: var(--emporium-charcoal);
   text-underline-offset: 0.2em;
 }

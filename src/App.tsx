@@ -491,7 +491,7 @@ function PortfolioPage() {
             ))}
             <li>
               <a
-                href="/Andrei_Scutelnicu_CV.pdf"
+                href={profile.cv}
                 download
                 aria-label="Download CV"
               >

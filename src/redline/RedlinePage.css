@@ -166,6 +166,27 @@ body:has(.redline-page) {
   transition: font-size 0.6s var(--redline-ease);
 }
 
+.redline-header__home {
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  justify-self: start;
+}
+
+.redline-header .redline-header__back {
+  padding: 0.4rem 0 0.4rem 1.1rem;
+  border-left: 1px solid var(--redline-hairline);
+  color: var(--redline-muted);
+  white-space: nowrap;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .redline-header .redline-header__back:hover {
+    color: var(--redline-white);
+  }
+}
+
 .redline-header.is-scrolled .redline-wordmark {
   font-size: 1.15rem;
 }
@@ -2216,6 +2237,44 @@ body:has(.redline-page) {
   color: var(--redline-white);
 }
 
+.redline-footer__credit {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 2rem;
+  flex-basis: 100%;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--redline-hairline);
+  text-transform: uppercase;
+}
+
+.redline-footer__name {
+  color: var(--redline-white);
+}
+
+.redline-footer__credit ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.redline-footer__credit a {
+  display: inline-block;
+  padding-block: 0.5rem;
+  color: var(--redline-white);
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .redline-footer__credit a:hover {
+    color: var(--redline-signal-text);
+  }
+}
+
 /* Motion ------------------------------------------------------------------ */
 
 @keyframes redline-fade {
@@ -2487,8 +2546,27 @@ body:has(.redline-page) {
     grid-template-columns: 1fr auto;
   }
 
-  .redline-header .redline-wordmark {
+  .redline-header__home {
     grid-area: brand;
+    gap: 0.4rem;
+  }
+
+  .redline-header .redline-header__back {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+    padding: 0 0 0 0.4rem;
+    font-size: 0.8rem;
+  }
+
+  .redline-header__back-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .redline-header__center,

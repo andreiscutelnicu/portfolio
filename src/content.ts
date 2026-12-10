@@ -33,6 +33,7 @@ export const profile = {
     { label: 'Availability', value: 'Remote · EU / US' },
   ],
   email: 'andreiscutelnicu88@gmail.com',
+  cv: '/Andrei_Scutelnicu_CV.pdf',
   links: [
     // { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
     {

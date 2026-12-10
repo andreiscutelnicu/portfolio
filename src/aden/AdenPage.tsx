@@ -6,6 +6,7 @@ import { revealDelay, useScrollReveal } from '../useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
 import { metaFor } from '../routeMeta.ts'
+import { profile } from '../content.ts'
 
 const sites = [
   {
@@ -142,8 +143,8 @@ const listeningSites = [
 
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
-const LOADER_MINIMUM_DURATION = 3000
-const LOADER_FADE_DURATION = 650
+const LOADER_HOLD_DURATION = 900
+const LOADER_FADE_DURATION = 400
 
 function cubicBezierCoordinate(position: number, firstControl: number, secondControl: number) {
   const inverse = 1 - position
@@ -343,39 +344,20 @@ function AdenLoadingOverlay({ onDone }: { onDone: () => void }) {
   const [isLeaving, setIsLeaving] = useState(false)
 
   useEffect(() => {
-    const startedAt = window.performance.now()
-    let fadeTimeout: number | undefined
     let removeTimeout: number | undefined
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    const holdDuration = prefersReducedMotion ? 0 : LOADER_HOLD_DURATION
+    const fadeDuration = prefersReducedMotion ? 0 : LOADER_FADE_DURATION
 
-    const finishLoading = () => {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches
-      const minimumDuration = prefersReducedMotion ? 0 : LOADER_MINIMUM_DURATION
-      const fadeDuration = prefersReducedMotion ? 0 : LOADER_FADE_DURATION
-      const remainingDuration = Math.max(
-        0,
-        minimumDuration - (window.performance.now() - startedAt),
-      )
-
-      fadeTimeout = window.setTimeout(() => {
-        setIsLeaving(true)
-        removeTimeout = window.setTimeout(
-          onDone,
-          fadeDuration,
-        )
-      }, remainingDuration)
-    }
-
-    if (document.readyState === 'complete') {
-      finishLoading()
-    } else {
-      window.addEventListener('load', finishLoading, { once: true })
-    }
+    const fadeTimeout = window.setTimeout(() => {
+      setIsLeaving(true)
+      removeTimeout = window.setTimeout(onDone, fadeDuration)
+    }, holdDuration)
 
     return () => {
-      window.removeEventListener('load', finishLoading)
-      if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout)
+      window.clearTimeout(fadeTimeout)
       if (removeTimeout !== undefined) window.clearTimeout(removeTimeout)
     }
   }, [onDone])
@@ -849,13 +831,19 @@ function AdenPage() {
           </div>
 
           <header className="aden-header">
-            <a className="aden-brand" href="#aden-top">
-              <span className="aden-brand__sigil" aria-hidden="true">A</span>
-              <span>
-                <strong>ADEN</strong>
-                <small>ATLAS OF THE LOST</small>
-              </span>
-            </a>
+            <div className="aden-header__home">
+              <a className="aden-brand" href="#aden-top">
+                <span className="aden-brand__sigil" aria-hidden="true">A</span>
+                <span>
+                  <strong>ADEN</strong>
+                  <small>ATLAS OF THE LOST</small>
+                </span>
+              </a>
+              <a className="aden-header__back" href="/">
+                <span aria-hidden="true">←</span>{' '}
+                <span className="aden-header__back-label">Portfolio</span>
+              </a>
+            </div>
             <nav className="aden-nav" aria-label="Main navigation">
               <a href="#atlas">The atlas</a>
               <a href="#relics">Relics</a>
@@ -1329,7 +1317,17 @@ function AdenPage() {
           </span>
         </a>
         <p>AN ATLAS OF PLACES THAT TIME LEFT BEHIND</p>
-        <a href="/">Leave the atlas <span aria-hidden="true">↗</span></a>
+        <div className="aden-footer__credit">
+          <p>A concept by {profile.name}</p>
+          <ul>
+            <li>
+              <a href="/"><span aria-hidden="true">←</span> Portfolio</a>
+            </li>
+            <li>
+              <a href={profile.cv} download>Download CV</a>
+            </li>
+          </ul>
+        </div>
       </footer>
     </div>
   )
