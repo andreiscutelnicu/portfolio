@@ -8,7 +8,6 @@
   --text-muted: light-dark(#66655c, #8a897f);
   --line: light-dark(#0a0a0a, #e6e6dd);
   --line-soft: light-dark(#c9c8bd, #34342f);
-  --grid: light-dark(rgb(10 10 10 / 4%), rgb(255 255 255 / 4%));
   --grid-line: #0a0a0a;
   --grid-alpha: 0.04;
   --accent: #ffe600;
@@ -46,7 +45,6 @@
 :root[data-theme='dark'] .portfolio-page {
   color-scheme: dark;
   --grid-line: #ffffff;
-  --grid-alpha: 0.04;
 }
 
 html:not([data-boot]) {
@@ -146,11 +144,7 @@ body {
   letter-spacing: -0.01em;
 }
 
-.portfolio-page h3 {
-  font-size: 1.15rem;
-  line-height: 1.15;
-}
-
+.portfolio-page h3,
 .portfolio-page h4 {
   font-size: 1.15rem;
   line-height: 1.15;
