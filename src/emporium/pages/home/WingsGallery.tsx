@@ -81,6 +81,7 @@ function WingsGallery() {
   return (
     <section
       className={`home-wings${pinned ? ' is-pinned' : ''}`}
+      data-tone="dark"
       ref={sectionRef}
       aria-labelledby="home-wings-title"
       style={{ '--panels': roomSlides.length + 1 } as CSSProperties}
