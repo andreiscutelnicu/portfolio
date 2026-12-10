@@ -2338,6 +2338,22 @@
   }
 }
 
+.home-plan__card-copy {
+  display: grid;
+}
+
+.home-plan__card-copy > * {
+  grid-area: 1 / 1;
+}
+
+.home-plan__card-body--sizer {
+  visibility: hidden;
+}
+
+.home-plan__card-body--sizer > * {
+  animation: none;
+}
+
 .home-plan__card-body {
   display: grid;
   justify-items: start;
