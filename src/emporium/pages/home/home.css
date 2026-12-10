@@ -1874,9 +1874,26 @@
 }
 
 .home-plan__drawing {
-  padding: clamp(0.75rem, 2vw, 1.5rem);
-  border: 1px solid var(--emporium-hairline);
-  background: #fbfbfa;
+  position: relative;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--emporium-gold);
+  outline: 1px solid var(--emporium-hairline);
+  outline-offset: -0.45rem;
+  background: #fbfaf7;
+}
+
+.home-plan__sheet-mark {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--emporium-gold-ink);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--emporium-track-label);
+  text-transform: uppercase;
 }
 
 .home-plan__svg {
@@ -1886,48 +1903,83 @@
 }
 
 .home-plan__grid path {
-  stroke: rgb(197 160 74 / 14%);
+  stroke: rgb(197 160 74 / 12%);
   stroke-width: 0.6;
 }
 
 .home-plan__outer {
   fill: var(--emporium-white);
   stroke: var(--emporium-charcoal);
-  stroke-width: 5;
+  stroke-width: 9;
   stroke-linejoin: miter;
+}
+
+.home-plan__floor-mark {
+  fill: none;
+  stroke: rgb(154 116 38 / 30%);
+  stroke-width: 0.7;
+}
+
+.home-plan__floor-line {
+  fill: none;
+  stroke: rgb(154 116 38 / 34%);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+
+.home-plan__view {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--home-ease-out);
+}
+
+.home-plan__view[data-shown] {
+  opacity: 1;
+  animation: home-fade 0.7s var(--home-ease-out);
+}
+
+.home-plan__view image {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.home-plan__view[data-shown] image {
+  animation: home-plan-focus 1.4s var(--home-ease-out);
+}
+
+@keyframes home-plan-focus {
+  from {
+    scale: 1.08;
+  }
+}
+
+.home-plan__view-veil {
+  fill: rgb(22 18 26 / 42%);
 }
 
 .home-plan__room {
   fill: rgb(255 255 255 / 0%);
   stroke: var(--emporium-charcoal);
-  stroke-width: 1.4;
+  stroke-width: 2.4;
   cursor: pointer;
   transition:
     fill var(--emporium-fast) var(--emporium-ease),
     stroke var(--emporium-fast) var(--emporium-ease);
 }
 
-.home-plan__room:hover {
+.home-plan__room:hover:not([data-selected]) {
   fill: rgb(197 160 74 / 12%);
 }
 
 .home-plan__room[data-selected] {
-  fill: rgb(72 37 104 / 9%);
-  stroke: var(--emporium-purple);
-  stroke-width: 2.5;
+  stroke: var(--emporium-gold);
+  stroke-width: 3;
 }
 
 .home-plan__door {
   fill: none;
   stroke: var(--emporium-white);
-  stroke-width: 7;
-  pointer-events: none;
-}
-
-.home-plan__dome {
-  fill: none;
-  stroke: var(--emporium-gold-ink);
-  stroke-dasharray: 4 5;
+  stroke-width: 11;
   pointer-events: none;
 }
 
@@ -1944,18 +1996,32 @@
 }
 
 .home-plan__label {
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.home-plan__label-numeral {
+  fill: var(--emporium-gold-ink);
+  font-family: var(--emporium-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.home-plan__label-name {
   fill: var(--emporium-charcoal);
   font-family: var(--emporium-display);
   font-size: 15px;
   font-weight: 500;
   letter-spacing: 1.5px;
-  text-anchor: middle;
-  pointer-events: none;
-  transition: fill var(--emporium-fast) var(--emporium-ease);
 }
 
-.home-plan__label[data-selected] {
-  fill: var(--emporium-purple);
+.home-plan__label[data-selected] .home-plan__label-numeral {
+  fill: var(--home-gold-light);
+}
+
+.home-plan__label[data-selected] .home-plan__label-name {
+  fill: var(--emporium-white);
 }
 
 .home-plan__compass circle {
@@ -2003,7 +2069,15 @@
 }
 
 .home-plan__rooms {
+  display: grid;
+  column-gap: 1.5rem;
   border-top: 1px solid var(--emporium-hairline);
+}
+
+@media (min-width: 30em) {
+  .home-plan__rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .home-plan__rooms li {
@@ -2012,20 +2086,30 @@
 
 .home-plan__room-button {
   position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
   width: 100%;
   min-height: 2.75rem;
-  padding: 0.6rem 0;
+  padding: 0.55rem 1.1rem 0.55rem 0;
   border: 0;
   color: var(--emporium-charcoal);
   background: none;
   font-family: var(--emporium-display);
-  font-size: 1.05rem;
-  letter-spacing: 0.05em;
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
   text-align: left;
   cursor: pointer;
-  transition:
-    color var(--emporium-fast) var(--emporium-ease),
-    padding-left 0s;
+  transition: color var(--emporium-fast) var(--emporium-ease);
+}
+
+.home-plan__room-numeral {
+  min-width: 1.75rem;
+  color: var(--emporium-gold-ink);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
 }
 
 .home-plan__room-button::before {
@@ -2033,9 +2117,9 @@
   position: absolute;
   top: 50%;
   right: 0.25rem;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-top: -0.25rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.225rem;
   background: var(--emporium-purple);
   rotate: 45deg;
   scale: 0;
@@ -2054,19 +2138,76 @@
   scale: 1;
 }
 
-.home-plan__detail {
+.home-plan__card {
   display: grid;
-  gap: 0.5rem;
-  min-height: 10rem;
-  padding: 1.5rem;
   border: 1px solid var(--emporium-hairline);
+  background: var(--emporium-white);
+}
+
+.home-plan__card-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   background: var(--emporium-silver);
+}
+
+.home-plan__card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgb(235 216 155 / 55%);
+  pointer-events: none;
+}
+
+.home-plan__card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s linear 0.75s;
+}
+
+.home-plan__card-image img[data-shown] {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+  animation:
+    home-fade 0.7s var(--home-ease-out),
+    home-plan-focus 1.4s var(--home-ease-out);
+}
+
+.home-plan__card-body > * {
+  animation: home-plan-text 0.5s var(--home-ease-out) both;
+}
+
+.home-plan__card-body > :nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.home-plan__card-body > :nth-child(n + 3) {
+  animation-delay: 0.08s;
+}
+
+@keyframes home-plan-text {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+.home-plan__card-body {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  padding: 1.4rem 1.5rem 1.6rem;
 }
 
 .home-plan__room-name {
   margin: 0;
   font-family: var(--emporium-display);
-  font-size: 1.4rem;
+  font-size: 1.5rem;
   font-weight: 400;
   letter-spacing: 0.04em;
 }
@@ -2074,6 +2215,23 @@
 .home-plan__room-text {
   color: var(--emporium-ash);
   font-size: 0.9375rem;
+}
+
+.home .home-plan__card-link {
+  margin-top: 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--emporium-gold);
+  color: var(--emporium-purple);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color var(--emporium-fast) var(--emporium-ease);
+}
+
+.home .home-plan__card-link:hover {
+  border-color: var(--emporium-purple);
 }
 
 /* Correspondence */
