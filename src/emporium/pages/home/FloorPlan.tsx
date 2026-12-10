@@ -43,7 +43,7 @@ function FloorPlan() {
               <span>Ground floor</span>
               <span>Sheet I</span>
             </p>
-            <svg viewBox="0 0 800 620" className="home-plan__svg" aria-hidden="true" focusable="false">
+            <svg viewBox="0 -40 800 660" className="home-plan__svg" aria-hidden="true" focusable="false">
               <defs>
                 {planRooms.map((entry) => (
                   <clipPath key={entry.id} id={clip(entry.id)}>
@@ -66,10 +66,10 @@ function FloorPlan() {
 
               <g className="home-plan__grid">
                 {Array.from({ length: 17 }, (_, index) => (
-                  <path key={`v${index}`} d={`M${index * 50} 0V620`} />
+                  <path key={`v${index}`} d={`M${index * 50} -50V620`} />
                 ))}
-                {Array.from({ length: 13 }, (_, index) => (
-                  <path key={`h${index}`} d={`M0 ${index * 50}H800`} />
+                {Array.from({ length: 14 }, (_, index) => (
+                  <path key={`h${index}`} d={`M0 ${index * 50 - 50}H800`} />
                 ))}
               </g>
 
