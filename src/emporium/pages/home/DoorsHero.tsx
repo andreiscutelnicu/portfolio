@@ -58,31 +58,33 @@ function DoorsHero() {
               <Monogram className="home-doors__keystone-mark" />
             </span>
             <div className="home-doors__opening">
-              <img
-                className="home-doors__hall"
-                src={hall.src}
-                srcSet={hall.srcSet}
-                sizes="(min-width: 900px) 40vw, 80vw"
-                width={hall.width}
-                height={hall.height}
-                alt="Through the open doors, the grand hall: a marble floor, gilded columns and pedestals leading to a domed alcove."
-                fetchPriority="high"
-                decoding="async"
-              />
-              <img
-                className="home-doors__hall home-doors__hall--blur"
-                src={hall.src}
-                srcSet={hall.srcSet}
-                sizes="(min-width: 900px) 40vw, 80vw"
-                width={hall.width}
-                height={hall.height}
-                alt=""
-                aria-hidden="true"
-                decoding="async"
-              />
-              <div className="home-doors__leaves">
-                <DoorLeaf side="left" />
-                <DoorLeaf side="right" />
+              <div className="home-doors__recess">
+                <img
+                  className="home-doors__hall"
+                  src={hall.src}
+                  srcSet={hall.srcSet}
+                  sizes="(min-width: 900px) 40vw, 80vw"
+                  width={hall.width}
+                  height={hall.height}
+                  alt="Through the open doors, the grand hall: a marble floor, gilded columns and pedestals leading to a domed alcove."
+                  fetchPriority="high"
+                  decoding="async"
+                />
+                <img
+                  className="home-doors__hall home-doors__hall--blur"
+                  src={hall.src}
+                  srcSet={hall.srcSet}
+                  sizes="(min-width: 900px) 40vw, 80vw"
+                  width={hall.width}
+                  height={hall.height}
+                  alt=""
+                  aria-hidden="true"
+                  decoding="async"
+                />
+                <div className="home-doors__leaves">
+                  <DoorLeaf side="left" />
+                  <DoorLeaf side="right" />
+                </div>
               </div>
             </div>
           </div>
