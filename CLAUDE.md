@@ -31,16 +31,16 @@ src/
   content.ts          All portfolio copy: profile, projects, skills
   routeMeta.ts        Per-route title/description/OG image (single source of truth)
   fonts.css           Self-hosted @font-face rules (files in public/fonts)
-  use*.ts             Shared hooks: useInView, usePrefersReducedMotion, useTheme, useTextRipple
-  Glitch*, RippleText, ReflectionEffect, ThemeToggle   Shared components
-  aden/               Aden page (AdenPage, AdenAtlas, AdenPathBanner, useScrollReveal)
+  use*.ts             Shared hooks: useInView, useScrollReveal, usePrefersReducedMotion, useTheme, useTextRipple
+  GlitchCharacters, RippleText, ReflectionEffect, ThemeToggle   Shared components
+  aden/               Aden page (AdenPage, AdenAtlas, AdenPathBanner)
   redline/            REDLINE page, one component per section
   lab/                Lab page and its experiment components
   emporium/           EMPORIUM storefront: app/ (config, paths, router), catalog/ (types, data, queries),
                       cart/, components/, layout/, pages/, lib/, emporium.css
 public/
   og/                 1200×630 Open Graph images per route
-  fonts/              Self-hosted woff2 (Anton, Calistoga, IBM Plex Mono, Inter, Viaoda Libre)
+  fonts/              Self-hosted woff2 (Anton, Archivo, Calistoga, Cinzel, IBM Plex Mono, Inter, Viaoda Libre)
   redline/            Processed REDLINE assets (webp cut-outs, masks)
   emporium/images/    Processed EMPORIUM product images (webp, full size + 512w)
   lab-images/, testimonial-icons/, Aden images (hashed names at root), CV PDF
@@ -85,7 +85,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 
 | Page | Fonts |
 |---|---|
-| Portfolio | system and Helvetica stacks |
+| Portfolio | Archivo (variable, expanded for display), IBM Plex Mono (labels) |
 | Aden | Viaoda Libre, system-ui |
 | REDLINE | Anton (display), Inter (body), IBM Plex Mono (technical labels) |
 | Lab | Calistoga, Verdana |
@@ -95,7 +95,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 
 - Prefer CSS. Where JS drives per-frame motion, use `requestAnimationFrame` and write CSS variables or inline styles directly instead of React state.
 - Animate only `transform`, `translate`, `scale`, `opacity`, `clip-path` and `mask`. Never `top`, `left` or `width`: those animations registered as layout shift (CLS) here.
-- Use IntersectionObserver for scroll reveals (`useInView`, Aden's `useScrollReveal`). `animation-timeline: view()` proved unreliable in this project.
+- Use IntersectionObserver for scroll reveals (`useInView`, `useScrollReveal`). `animation-timeline: view()` proved unreliable in this project.
 - IntersectionObserver honours an element's own `clip-path`, so a fully clipped element never registers as visible. Observe its parent instead.
 - Every effect respects reduced motion, through `usePrefersReducedMotion` in JS and a `prefers-reduced-motion` block in each stylesheet. Hidden "before reveal" states only apply once JS arms them (e.g. `.is-reveal-armed`), so content is visible without JS and with reduced motion.
 - Chrome records LCP on an element's **first paint**. A hero that starts clipped or fully hidden is never counted. REDLINE's power-on shutter uses an animated mask for this reason.
@@ -105,7 +105,8 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 **Portfolio (`/`)**
 
 - Look: industrial HUD, off-white or near-black with signal yellow `#FFE600`, a faint grid background, chamfered corners and mono labels.
-- Theming: light/dark via `light-dark()` tokens and a saved toggle (`useTheme`). Effects include decrypting titles (`GlitchCharacters`), a hover glitch (`GlitchHover`) and a cursor glow.
+- Theming: light/dark via `light-dark()` tokens and a saved toggle (`useTheme`). `--accent-text` is the text-safe signal colour (ochre on light).
+- Motion: expo-out easing (`--ease-out`), a masked word-rise hero, `useScrollReveal` reveals (`data-reveal`: rise, card, head, wordmark), hairline hover draws, mono-label decrypt (`GlitchCharacters`) and ripple, an eased grid warp and a header reading-progress line.
 
 **Aden (`/aden`)**
 
