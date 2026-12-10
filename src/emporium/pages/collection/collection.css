@@ -27,6 +27,7 @@
 }
 
 .collection-hero__copy {
+  container-type: inline-size;
   display: grid;
   justify-items: start;
   gap: 1.5rem;
@@ -46,7 +47,7 @@
 }
 
 .collection-hero__title {
-  font-size: clamp(2.75rem, 7.5vw, 6rem);
+  font-size: min(clamp(2.75rem, 7.5vw, 6rem), 14cqi);
   letter-spacing: 0.04em;
   line-height: 1;
 }
