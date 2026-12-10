@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Link } from 'react-router'
+import { Link, useViewTransitionState } from 'react-router'
 import { paths } from '../app/paths.ts'
 import { getCollection } from '../catalog/queries.ts'
 import type { Product } from '../catalog/types.ts'
@@ -19,10 +19,11 @@ function ProductCard({
 }: ProductCardProps) {
   const [image, alternate] = product.images
   const collection = getCollection(product.collection)
+  const isTransitioning = useViewTransitionState(paths.product(product.slug))
 
   return (
     <article className={`emporium-card emporium-card--${variant}`}>
-      <div className="emporium-card__media" style={{ viewTransitionName: `lot-${product.slug}` } as CSSProperties}>
+      <div className="emporium-card__media" style={{ viewTransitionName: isTransitioning ? `lot-${product.slug}` : undefined } as CSSProperties}>
         <ProductImage image={image} sizes={sizes} />
         {alternate && (
           <img
