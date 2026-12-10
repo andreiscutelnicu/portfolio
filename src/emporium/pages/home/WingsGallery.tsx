@@ -15,11 +15,37 @@ function WingsGallery() {
   const narrow = useMediaQuery('(max-width: 56.2499em)')
   const pinned = cinematic || (narrow && !reducedMotion)
 
+  const activeRef = useRef(-1)
+
   const slide = useCallback((progress: number) => {
     const track = trackRef.current
-    if (!track) return
+    const section = sectionRef.current
+    if (!track || !section) return
     const travel = track.scrollWidth - track.clientWidth
-    track.style.transform = `translate3d(${(-progress * travel).toFixed(1)}px, 0, 0)`
+    const offset = progress * travel
+    const width = track.clientWidth
+    track.style.transform = `translate3d(${(-offset).toFixed(1)}px, 0, 0)`
+
+    let active = 0
+    let nearest = Infinity
+    track.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel, index) => {
+      const centre = panel.offsetLeft + panel.offsetWidth / 2 - offset
+      const distance = Math.max(-1.5, Math.min(1.5, (centre - width / 2) / width))
+      panel.style.setProperty('--d', distance.toFixed(3))
+      if (Math.abs(distance) < nearest) {
+        nearest = Math.abs(distance)
+        active = index
+      }
+    })
+
+    if (active !== activeRef.current) {
+      activeRef.current = active
+      section.dataset.active = String(active)
+      section.style.setProperty('--glow', active > 0 ? roomSlides[active - 1].tint : 'var(--home-wings-glow)')
+      section.querySelectorAll('.home-wings__rail-marks li').forEach((mark, index) => {
+        mark.toggleAttribute('data-current', index === active - 1)
+      })
+    }
   }, [])
 
   useScrollProgress(sectionRef, pinned, 'pinned', slide)
@@ -68,6 +94,9 @@ function WingsGallery() {
                 style={{ '--tint': room.tint, '--focus': room.focus } as CSSProperties}
                 aria-labelledby={`home-wing-${room.id}`}
               >
+                <span className="home-wing__numeral" aria-hidden="true">
+                  {roomNumerals[index]}
+                </span>
                 <div className="home-wing__window">
                   <img
                     src={image.src}
@@ -99,6 +128,17 @@ function WingsGallery() {
               </article>
             )
           })}
+        </div>
+
+        <div className="home-wings__rail" aria-hidden="true">
+          <ol className="home-wings__rail-marks">
+            {roomSlides.map((room, index) => (
+              <li key={room.id} data-index={index + 1}>
+                {roomNumerals[index]}
+              </li>
+            ))}
+          </ol>
+          <span className="home-wings__rail-line" />
         </div>
       </div>
     </section>
