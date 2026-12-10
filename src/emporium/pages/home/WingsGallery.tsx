@@ -42,13 +42,29 @@ function WingsGallery() {
       activeRef.current = active
       section.dataset.active = String(active)
       section.style.setProperty('--glow', active > 0 ? roomSlides[active - 1].tint : 'var(--home-wings-glow)')
-      section.querySelectorAll('.home-wings__rail-marks li').forEach((mark, index) => {
-        mark.toggleAttribute('data-current', index === active - 1)
+      section.querySelectorAll('.home-wings__rail-mark').forEach((mark, index) => {
+        if (index === active - 1) mark.setAttribute('aria-current', 'true')
+        else mark.removeAttribute('aria-current')
       })
     }
   }, [])
 
   useScrollProgress(sectionRef, pinned, 'pinned', slide)
+
+  function goToRoom(index: number) {
+    const section = sectionRef.current
+    const track = trackRef.current
+    const panel = track?.querySelectorAll<HTMLElement>('[data-panel]')[index + 1]
+    if (!section || !track || !panel) return
+    const travel = track.scrollWidth - track.clientWidth
+    const centred = panel.offsetLeft + panel.offsetWidth / 2 - track.clientWidth / 2
+    const progress = travel > 0 ? Math.min(1, Math.max(0, centred / travel)) : 0
+    const top = section.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({
+      top: top + progress * (section.offsetHeight - window.innerHeight),
+      behavior: reducedMotion ? 'instant' : 'smooth',
+    })
+  }
 
   function bringIntoView(event: FocusEvent<HTMLElement>) {
     const section = sectionRef.current
@@ -130,16 +146,23 @@ function WingsGallery() {
           })}
         </div>
 
-        <div className="home-wings__rail" aria-hidden="true">
+        <nav className="home-wings__rail" aria-label="Rooms">
           <ol className="home-wings__rail-marks">
             {roomSlides.map((room, index) => (
-              <li key={room.id} data-index={index + 1}>
-                {roomNumerals[index]}
+              <li key={room.id}>
+                <button
+                  type="button"
+                  className="home-wings__rail-mark"
+                  aria-label={room.name}
+                  onClick={() => goToRoom(index)}
+                >
+                  {roomNumerals[index]}
+                </button>
               </li>
             ))}
           </ol>
-          <span className="home-wings__rail-line" />
-        </div>
+          <span className="home-wings__rail-line" aria-hidden="true" />
+        </nav>
       </div>
     </section>
   )
