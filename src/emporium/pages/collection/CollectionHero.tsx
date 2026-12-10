@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import type { Product, Room } from '../../catalog/types.ts'
 import { formatPrice } from '../../lib/format.ts'
 
@@ -41,7 +42,10 @@ function CollectionHero({ title, summary, room, roomKey, products }: CollectionH
         </dl>
       </div>
       <figure className="collection-hero__plate">
-        <div className="collection-hero__window" style={{ viewTransitionName: `room-${roomKey}` }}>
+        <div
+          className="collection-hero__window"
+          style={{ viewTransitionName: `room-${roomKey}`, viewTransitionClass: 'room' } as CSSProperties}
+        >
           <img
             src={room.image.src}
             srcSet={room.image.srcSet}

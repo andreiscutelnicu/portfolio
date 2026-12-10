@@ -16,6 +16,7 @@ function Arrival({ pinned }: { pinned: boolean }) {
   return (
     <div
       className={`home-arrival${lighting ? ' is-lighting' : ''}`}
+      data-tone={pinned ? undefined : 'dark'}
       ref={rootRef}
       style={{ '--letters': thresholdLetterCount } as CSSProperties}
     >

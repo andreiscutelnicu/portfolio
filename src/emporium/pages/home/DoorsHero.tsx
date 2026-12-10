@@ -1,4 +1,4 @@
-import { useCallback, useRef } from 'react'
+import { useCallback, useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import Monogram from '../../components/Monogram.tsx'
 import { revealDelay, useCinematic, useMediaQuery, useScrollProgress } from '../../lib/motion.ts'
@@ -8,6 +8,35 @@ import { hall } from './homeContent.ts'
 
 const FOOTSTEPS = 6
 const ZOOM_END = 0.55
+const OPENING_MS = 4600
+
+function holdScrollUntilOpen(section: HTMLElement) {
+  const root = document.documentElement
+  const block = (event: Event) => event.preventDefault()
+  const leaf = section.querySelector('.home-leaf--left')
+  let timer = 0
+
+  const release = () => {
+    section.dataset.ready = ''
+    window.clearTimeout(timer)
+    root.style.removeProperty('overflow')
+    root.style.removeProperty('scrollbar-gutter')
+    window.removeEventListener('wheel', block)
+    window.removeEventListener('touchmove', block)
+    leaf?.removeEventListener('animationend', onEnd)
+  }
+  const onEnd = (event: Event) => {
+    if ((event as AnimationEvent).animationName === 'home-door-left') release()
+  }
+
+  root.style.setProperty('scrollbar-gutter', 'stable')
+  root.style.setProperty('overflow', 'hidden')
+  window.addEventListener('wheel', block, { passive: false })
+  window.addEventListener('touchmove', block, { passive: false })
+  leaf?.addEventListener('animationend', onEnd)
+  timer = window.setTimeout(release, OPENING_MS)
+  return release
+}
 
 function DoorsHero() {
   const sectionRef = useRef<HTMLElement>(null)
@@ -27,6 +56,24 @@ function DoorsHero() {
     stage.style.setProperty('--roll', `${(Math.sin(phase) * 0.4 * stride).toFixed(3)}deg`)
   }, [])
   const walkIn = useCallback((progress: number) => walk(Math.min(1, progress / ZOOM_END)), [walk])
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+    if (reducedMotion) {
+      section.dataset.ready = ''
+      return
+    }
+    let release: (() => void) | undefined
+    const frame = requestAnimationFrame(() => {
+      if (window.scrollY < 4 && !window.location.hash) release = holdScrollUntilOpen(section)
+      else section.dataset.ready = ''
+    })
+    return () => {
+      cancelAnimationFrame(frame)
+      release?.()
+    }
+  }, [reducedMotion])
 
   useScrollProgress(sectionRef, cinematic, 'pinned', walkIn)
   useScrollProgress(sectionRef, dolly, 'lead', walk, plaqueRef)

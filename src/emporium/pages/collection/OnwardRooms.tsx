@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router'
 import { paths } from '../../app/paths.ts'
 import { collections } from '../../catalog/collections.ts'
@@ -32,7 +33,13 @@ function OnwardRooms({ current }: { current?: CollectionSlug }) {
                   alt=""
                   loading="lazy"
                   decoding="async"
-                  style={{ objectPosition: collection.room.focus, viewTransitionName: `room-${collection.slug}` }}
+                  style={
+                    {
+                      objectPosition: collection.room.focus,
+                      viewTransitionName: `room-${collection.slug}`,
+                      viewTransitionClass: 'room',
+                    } as CSSProperties
+                  }
                 />
                 <span className="collection-room__frame" aria-hidden="true" />
                 <span className="collection-room__copy">

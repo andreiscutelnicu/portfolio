@@ -1,4 +1,5 @@
-import { Link, NavLink } from 'react-router'
+import { useEffect, useRef } from 'react'
+import { Link, NavLink, useLocation } from 'react-router'
 import { STORE_NAME } from '../app/config.ts'
 import { paths } from '../app/paths.ts'
 import { collections } from '../catalog/collections.ts'
@@ -6,9 +7,41 @@ import CartLink from '../components/CartLink.tsx'
 import Monogram from '../components/Monogram.tsx'
 import SearchButton from '../components/SearchButton.tsx'
 
+function useHeaderTone() {
+  const headerRef = useRef<HTMLElement>(null)
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    const header = headerRef.current
+    if (!header) return
+    let frame = 0
+    const update = () => {
+      frame = 0
+      const probe = document.elementFromPoint(window.innerWidth / 2, header.offsetHeight + 2)
+      const tone = probe?.closest<HTMLElement>('[data-tone]')?.dataset.tone ?? 'light'
+      if (header.dataset.tone !== tone) header.dataset.tone = tone
+    }
+    const request = () => {
+      if (!frame) frame = requestAnimationFrame(update)
+    }
+    request()
+    window.addEventListener('scroll', request, { passive: true })
+    window.addEventListener('resize', request)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', request)
+      window.removeEventListener('resize', request)
+    }
+  }, [pathname])
+
+  return headerRef
+}
+
 function SiteHeader() {
+  const headerRef = useHeaderTone()
+
   return (
-    <header className="emporium-header">
+    <header className="emporium-header" ref={headerRef}>
       <div className="emporium-header__bar">
         <Link className="emporium-brand" to={paths.home}>
           <Monogram className="emporium-brand__mark" />
