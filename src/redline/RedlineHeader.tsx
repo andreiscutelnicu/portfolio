@@ -59,10 +59,16 @@ function RedlineHeader() {
 
   return (
     <header className={`redline-header${isScrolled ? ' is-scrolled' : ''}`} ref={headerRef}>
-      <a className="redline-wordmark" href="#overview" aria-label="REDLINE, back to top">
-        <span className="redline-wordmark__mark" aria-hidden="true" />
-        REDLINE
-      </a>
+      <div className="redline-header__home">
+        <a className="redline-wordmark" href="#overview" aria-label="REDLINE, back to top">
+          <span className="redline-wordmark__mark" aria-hidden="true" />
+          REDLINE
+        </a>
+        <a className="redline-header__back" href="/">
+          <span aria-hidden="true">←</span>{' '}
+          <span className="redline-header__back-label">PORTFOLIO</span>
+        </a>
+      </div>
 
       <div className="redline-header__center">
         <p className="redline-header__meta" aria-hidden={isScrolled}>

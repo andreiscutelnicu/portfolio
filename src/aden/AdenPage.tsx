@@ -6,6 +6,7 @@ import { revealDelay, useScrollReveal } from '../useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
 import { metaFor } from '../routeMeta.ts'
+import { profile } from '../content.ts'
 
 const sites = [
   {
@@ -849,13 +850,19 @@ function AdenPage() {
           </div>
 
           <header className="aden-header">
-            <a className="aden-brand" href="#aden-top">
-              <span className="aden-brand__sigil" aria-hidden="true">A</span>
-              <span>
-                <strong>ADEN</strong>
-                <small>ATLAS OF THE LOST</small>
-              </span>
-            </a>
+            <div className="aden-header__home">
+              <a className="aden-brand" href="#aden-top">
+                <span className="aden-brand__sigil" aria-hidden="true">A</span>
+                <span>
+                  <strong>ADEN</strong>
+                  <small>ATLAS OF THE LOST</small>
+                </span>
+              </a>
+              <a className="aden-header__back" href="/">
+                <span aria-hidden="true">←</span>{' '}
+                <span className="aden-header__back-label">Portfolio</span>
+              </a>
+            </div>
             <nav className="aden-nav" aria-label="Main navigation">
               <a href="#atlas">The atlas</a>
               <a href="#relics">Relics</a>
@@ -1329,7 +1336,17 @@ function AdenPage() {
           </span>
         </a>
         <p>AN ATLAS OF PLACES THAT TIME LEFT BEHIND</p>
-        <a href="/">Leave the atlas <span aria-hidden="true">↗</span></a>
+        <div className="aden-footer__credit">
+          <p>A concept by {profile.name}</p>
+          <ul>
+            <li>
+              <a href="/"><span aria-hidden="true">←</span> Portfolio</a>
+            </li>
+            <li>
+              <a href={profile.cv} download>Download CV</a>
+            </li>
+          </ul>
+        </div>
       </footer>
     </div>
   )

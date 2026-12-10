@@ -3,6 +3,7 @@ import { STORE_NAME } from '../app/config.ts'
 import { paths } from '../app/paths.ts'
 import { collections } from '../catalog/collections.ts'
 import Monogram from '../components/Monogram.tsx'
+import { profile } from '../../content.ts'
 
 function SiteFooter() {
   return (
@@ -28,9 +29,17 @@ function SiteFooter() {
             </li>
           </ul>
         </nav>
-        <p className="emporium-footer__credit">
-          A fictional house and a design study by <a href="/">Andrei Scutelnicu</a>.
-        </p>
+        <div className="emporium-footer__credit">
+          <p>A fictional house and a design study by {profile.name}.</p>
+          <ul>
+            <li>
+              <a href="/"><span aria-hidden="true">←</span> Portfolio</a>
+            </li>
+            <li>
+              <a href={profile.cv} download>Download CV</a>
+            </li>
+          </ul>
+        </div>
       </div>
     </footer>
   )
