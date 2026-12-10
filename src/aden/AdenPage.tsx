@@ -143,8 +143,8 @@ const listeningSites = [
 
 const OBSERVATION_ANIMATION_DURATION = 4000
 const CLOCK_ANIMATION_STEPS = 28
-const LOADER_MINIMUM_DURATION = 3000
-const LOADER_FADE_DURATION = 650
+const LOADER_HOLD_DURATION = 900
+const LOADER_FADE_DURATION = 400
 
 function cubicBezierCoordinate(position: number, firstControl: number, secondControl: number) {
   const inverse = 1 - position
@@ -344,39 +344,20 @@ function AdenLoadingOverlay({ onDone }: { onDone: () => void }) {
   const [isLeaving, setIsLeaving] = useState(false)
 
   useEffect(() => {
-    const startedAt = window.performance.now()
-    let fadeTimeout: number | undefined
     let removeTimeout: number | undefined
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    const holdDuration = prefersReducedMotion ? 0 : LOADER_HOLD_DURATION
+    const fadeDuration = prefersReducedMotion ? 0 : LOADER_FADE_DURATION
 
-    const finishLoading = () => {
-      const prefersReducedMotion = window.matchMedia(
-        '(prefers-reduced-motion: reduce)',
-      ).matches
-      const minimumDuration = prefersReducedMotion ? 0 : LOADER_MINIMUM_DURATION
-      const fadeDuration = prefersReducedMotion ? 0 : LOADER_FADE_DURATION
-      const remainingDuration = Math.max(
-        0,
-        minimumDuration - (window.performance.now() - startedAt),
-      )
-
-      fadeTimeout = window.setTimeout(() => {
-        setIsLeaving(true)
-        removeTimeout = window.setTimeout(
-          onDone,
-          fadeDuration,
-        )
-      }, remainingDuration)
-    }
-
-    if (document.readyState === 'complete') {
-      finishLoading()
-    } else {
-      window.addEventListener('load', finishLoading, { once: true })
-    }
+    const fadeTimeout = window.setTimeout(() => {
+      setIsLeaving(true)
+      removeTimeout = window.setTimeout(onDone, fadeDuration)
+    }, holdDuration)
 
     return () => {
-      window.removeEventListener('load', finishLoading)
-      if (fadeTimeout !== undefined) window.clearTimeout(fadeTimeout)
+      window.clearTimeout(fadeTimeout)
       if (removeTimeout !== undefined) window.clearTimeout(removeTimeout)
     }
   }, [onDone])
