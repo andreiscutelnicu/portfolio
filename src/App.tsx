@@ -1,11 +1,18 @@
-import { lazy, Suspense, useEffect, useRef, type ReactNode } from 'react'
+import {
+  Fragment,
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import { Analytics } from '@vercel/analytics/react'
 import { profile, projects, skills, type Project } from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
-import GlitchHover from './GlitchHover.tsx'
 import RippleText from './RippleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
-import { useInView } from './useInView.ts'
+import { useScrollReveal } from './useScrollReveal.ts'
 import { BASE_PATH as EMPORIUM_BASE } from './emporium/app/config.ts'
 import './App.css'
 
@@ -29,10 +36,23 @@ const projectGroups = [
   },
 ]
 
-function ProjectCard({ project, index }: { project: Project; index: number }) {
+const revealAt = (index: number) => ({ '--reveal-i': index }) as CSSProperties
+
+function Words({ text }: { text: string }) {
+  return text.split(' ').map((word, index) => (
+    <Fragment key={index}>
+      {index > 0 && ' '}
+      <span className="word" style={{ '--i': index } as CSSProperties}>
+        {word}
+      </span>
+    </Fragment>
+  ))
+}
+
+function ProjectCard({ project }: { project: Project }) {
+  const external = !project.href?.startsWith('/')
   const content = (
     <>
-      <span className="project-shimmer" aria-hidden="true" />
       <div className="project-media">
         <img
           className="project-image"
@@ -47,9 +67,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
         />
       </div>
       <div className="project-body">
-        <h4>
-          <GlitchCharacters text={project.title} delay={(index % 3) * 300} />
-        </h4>
+        <h4>{project.title}</h4>
         <p>{project.description}</p>
         <ul className="tags" aria-label="Technologies">
           {project.tags.map((tag) => (
@@ -58,6 +76,12 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
             </li>
           ))}
         </ul>
+        {project.href && (
+          <span className="project-cta" aria-hidden="true">
+            <span>{external ? 'Visit site' : 'Open project'}</span>
+            <span className="project-cta__arrow">{external ? '↗' : '→'}</span>
+          </span>
+        )}
       </div>
     </>
   )
@@ -66,7 +90,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
     <a
       className="project"
       href={project.href}
-      target={project.href.startsWith('/') ? undefined : '_blank'}
+      target={external ? '_blank' : undefined}
     >
       {content}
     </a>
@@ -85,18 +109,18 @@ function SectionHeading({
   children: string
 }) {
   return (
-    <div className="section-head">
+    <div className="section-head" data-reveal="head">
       <span className="section-index" aria-hidden="true">
         {index}
       </span>
       <h2 id={id}>
-        <GlitchCharacters text={children} />
+        <Words text={children} />
       </h2>
     </div>
   )
 }
 
-function ScrollSection({
+function Section({
   id,
   labelledBy,
   children,
@@ -105,15 +129,8 @@ function ScrollSection({
   labelledBy: string
   children: ReactNode
 }) {
-  const { ref, inView } = useInView<HTMLElement>(0)
-
   return (
-    <section
-      ref={ref}
-      id={id}
-      aria-labelledby={labelledBy}
-      className={`scroll-section${inView ? ' is-visible' : ''}`}
-    >
+    <section id={id} aria-labelledby={labelledBy}>
       {children}
     </section>
   )
@@ -144,17 +161,18 @@ function GridWarp() {
     const page = canvas?.closest<HTMLElement>('.portfolio-page')
     if (!canvas || !context || !page) return
 
-    const pointer = { x: 0, y: 0, active: false }
+    const pointer = { x: 0, y: 0, targetX: 0, targetY: 0, strength: 0, target: 0 }
     const spacing = 48
     const radius = 230
     let frame = 0
 
     const warp = (x: number, y: number) => {
-      if (!pointer.active) return { x, y }
+      if (pointer.strength < 0.001) return { x, y }
       const offsetX = x - pointer.x
       const offsetY = y - pointer.y
       const distance = Math.hypot(offsetX, offsetY)
-      const influence = Math.exp(-(distance * distance) / (2 * radius ** 2))
+      const influence =
+        pointer.strength * Math.exp(-(distance * distance) / (2 * radius ** 2))
       const factor = 1 - influence * 0.28
       return {
         x: pointer.x + offsetX * factor,
@@ -197,12 +215,28 @@ function GridWarp() {
       }
     }
 
+    const step = () => {
+      frame = 0
+      pointer.x += (pointer.targetX - pointer.x) * 0.12
+      pointer.y += (pointer.targetY - pointer.y) * 0.12
+      pointer.strength += (pointer.target - pointer.strength) * 0.08
+      draw()
+      const settled =
+        Math.abs(pointer.targetX - pointer.x) < 0.3 &&
+        Math.abs(pointer.targetY - pointer.y) < 0.3 &&
+        Math.abs(pointer.target - pointer.strength) < 0.002
+      if (settled) {
+        pointer.x = pointer.targetX
+        pointer.y = pointer.targetY
+        pointer.strength = pointer.target
+      } else {
+        frame = requestAnimationFrame(step)
+      }
+    }
+
     const requestDraw = () => {
       if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
-        draw()
-      })
+      frame = requestAnimationFrame(step)
     }
 
     const themeObserver = new MutationObserver(requestDraw)
@@ -215,15 +249,24 @@ function GridWarp() {
 
     const handleMouseMove = (event: globalThis.MouseEvent) => {
       if (reducedMotion.matches) {
-        if (pointer.active) {
-          pointer.active = false
+        if (pointer.strength > 0) {
+          pointer.strength = pointer.target = 0
           requestDraw()
         }
         return
       }
-      pointer.x = event.clientX
-      pointer.y = event.clientY
-      pointer.active = true
+      pointer.targetX = event.clientX
+      pointer.targetY = event.clientY
+      if (pointer.strength < 0.001) {
+        pointer.x = pointer.targetX
+        pointer.y = pointer.targetY
+      }
+      pointer.target = 1
+      requestDraw()
+    }
+
+    const handleMouseLeave = () => {
+      pointer.target = 0
       requestDraw()
     }
 
@@ -239,11 +282,13 @@ function GridWarp() {
 
     handleResize()
     window.addEventListener('mousemove', handleMouseMove)
+    document.documentElement.addEventListener('mouseleave', handleMouseLeave)
     window.addEventListener('resize', handleResize)
     return () => {
       if (frame) cancelAnimationFrame(frame)
       themeObserver.disconnect()
       window.removeEventListener('mousemove', handleMouseMove)
+      document.documentElement.removeEventListener('mouseleave', handleMouseLeave)
       window.removeEventListener('resize', handleResize)
     }
   }, [])
@@ -252,47 +297,71 @@ function GridWarp() {
 }
 
 function PortfolioPage() {
+  const pageRef = useRef<HTMLDivElement>(null)
+  const headerRef = useRef<HTMLElement>(null)
+  useScrollReveal(pageRef)
+
   useEffect(() => {
-    const page = document.querySelector<HTMLElement>('.portfolio-page')
-    if (!page) return
+    const page = pageRef.current
+    const header = headerRef.current
+    if (!page || !header) return
 
     const cursor = { x: 0, y: 0 }
-    let frame = 0
+    let cursorFrame = 0
+    let scrollFrame = 0
 
     const handleMouseMove = (event: globalThis.MouseEvent) => {
       cursor.x = event.clientX
       cursor.y = event.clientY
-      if (frame) return
-      frame = requestAnimationFrame(() => {
-        frame = 0
+      if (cursorFrame) return
+      cursorFrame = requestAnimationFrame(() => {
+        cursorFrame = 0
         page.style.setProperty('--cursor-x', `${cursor.x}px`)
         page.style.setProperty('--cursor-y', `${cursor.y}px`)
       })
     }
+
+    const updateProgress = () => {
+      scrollFrame = 0
+      const range = document.documentElement.scrollHeight - window.innerHeight
+      const progress = range > 0 ? Math.min(window.scrollY / range, 1) : 0
+      header.style.setProperty('--scroll-progress', progress.toFixed(4))
+    }
+
+    const handleScroll = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateProgress)
+    }
+
+    updateProgress()
     window.addEventListener('mousemove', handleMouseMove)
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    window.addEventListener('resize', handleScroll)
     return () => {
-      if (frame) cancelAnimationFrame(frame)
+      if (cursorFrame) cancelAnimationFrame(cursorFrame)
+      if (scrollFrame) cancelAnimationFrame(scrollFrame)
       window.removeEventListener('mousemove', handleMouseMove)
+      window.removeEventListener('scroll', handleScroll)
+      window.removeEventListener('resize', handleScroll)
     }
   }, [])
 
   return (
-    <div className="portfolio-page">
+    <div className="portfolio-page" ref={pageRef}>
       <GridWarp />
-      <header className="site-header">
+      <header className="site-header" ref={headerRef}>
         <a className="brand" href="#top">
           <RippleText text={profile.name} />
         </a>
         <div className="header-actions">
           <nav aria-label="Primary">
             <a href="#work" aria-label="Work">
-              <GlitchHover text="Work" />
+              <RippleText text="Work" />
             </a>
             <a href="#about" aria-label="About">
-              <GlitchHover text="About" />
+              <RippleText text="About" />
             </a>
             <a href="#contact" aria-label="Contact">
-              <GlitchHover text="Contact" />
+              <RippleText text="Contact" />
             </a>
           </nav>
           <ThemeToggle />
@@ -310,21 +379,15 @@ function PortfolioPage() {
               <RippleText text="Open to work" />
             </span>
           </div>
-          <h1>
-            <span className="hero-title-layout" aria-hidden="true">
-              {profile.tagline}
-            </span>
-            <GlitchCharacters
-              className="hero-title-glitch"
-              text={profile.tagline}
-            />
+          <h1 className="hero-title">
+            <Words text={profile.tagline} />
           </h1>
           <div className="hero-actions">
             <a className="button" href="#contact">
               <RippleText text="Say hello" />
             </a>
             <a className="link-arrow" href="#work" aria-label="View work">
-              <GlitchHover text="View work" /> <span aria-hidden="true">↓</span>
+              <RippleText text="View work" /> <span aria-hidden="true">↓</span>
             </a>
           </div>
           <dl className="stats">
@@ -343,7 +406,7 @@ function PortfolioPage() {
 
         <Ticker items={skills} />
 
-        <ScrollSection id="work" labelledBy="work-title">
+        <Section id="work" labelledBy="work-title">
           <SectionHeading index="01" id="work-title">
             Selected work
           </SectionHeading>
@@ -355,31 +418,42 @@ function PortfolioPage() {
                 key={id}
               >
                 <h3 className="project-group__title" id={`${id}-title`}>
-                  {title}
+                  <GlitchCharacters text={title} />
                 </h3>
                 <ul className="projects">
                   {groupProjects.map((project, index) => (
-                    <li key={project.title}>
-                      <ProjectCard project={project} index={index} />
+                    <li
+                      key={project.title}
+                      data-reveal="card"
+                      style={revealAt(index % 3)}
+                    >
+                      <ProjectCard project={project} />
                     </li>
                   ))}
                 </ul>
               </section>
             ))}
           </div>
-        </ScrollSection>
+        </Section>
 
-        <ScrollSection id="about" labelledBy="about-title">
+        <Section id="about" labelledBy="about-title">
           <SectionHeading index="02" id="about-title">
             About
           </SectionHeading>
           <div className="about">
             <div>
-              {profile.about.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
+              {profile.about.map((paragraph, index) => (
+                <p key={paragraph} data-reveal="rise" style={revealAt(index)}>
+                  {paragraph}
+                </p>
               ))}
             </div>
-            <ul className="skills" aria-label="Skills">
+            <ul
+              className="skills"
+              aria-label="Skills"
+              data-reveal="rise"
+              style={revealAt(1)}
+            >
               {skills.map((skill) => (
                 <li key={skill}>
                   <RippleText text={skill} />
@@ -387,19 +461,21 @@ function PortfolioPage() {
               ))}
             </ul>
           </div>
-        </ScrollSection>
+        </Section>
 
-        <ScrollSection id="contact" labelledBy="contact-title">
+        <Section id="contact" labelledBy="contact-title">
           <SectionHeading index="03" id="contact-title">
             Contact
           </SectionHeading>
-          <p className="contact-lead">
+          <p className="contact-lead" data-reveal="rise">
             <RippleText text="Have something in mind?" />
           </p>
-          <a className="contact-email" href={`mailto:${profile.email}`}>
-            {profile.email}
-          </a>
-          <ul className="links">
+          <p data-reveal="rise" style={revealAt(1)}>
+            <a className="contact-email" href={`mailto:${profile.email}`}>
+              {profile.email}
+            </a>
+          </p>
+          <ul className="links" data-reveal="rise" style={revealAt(2)}>
             {profile.links.map((link) => (
               <li key={link.href}>
                 <a
@@ -408,7 +484,7 @@ function PortfolioPage() {
                   target="_blank"
                   aria-label={link.label}
                 >
-                  <GlitchHover text={link.label} />
+                  <RippleText text={link.label} />
                 </a>
               </li>
             ))}
@@ -418,15 +494,18 @@ function PortfolioPage() {
                 download
                 aria-label="Download CV"
               >
-                <GlitchHover text="Download CV" />
+                <RippleText text="Download CV" />
               </a>
             </li>
           </ul>
-        </ScrollSection>
+        </Section>
       </main>
 
       <footer className="site-footer">
         <div className="hazard" aria-hidden="true" />
+        <div className="footer-wordmark" aria-hidden="true" data-reveal="wordmark">
+          <Words text={profile.name} />
+        </div>
         <div className="footer-inner">
           <p>
             <RippleText
