@@ -12,6 +12,7 @@ import LabMasonryGrid from './LabMasonryGrid.tsx'
 import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
 import LabGlitchText from './LabGlitchText.tsx'
+import LabIsland from './LabIsland.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -100,10 +101,8 @@ function LabPage() {
   }, [])
 
   return (
-    <div className="lab-page">
-      {/* <header className="lab-header" id="top">
-        <a href="/">Portfolio</a>
-      </header> */}
+    <div className="lab-page" id="top">
+      {!showWelcome && <LabIsland />}
       <main className="lab-main" inert={showWelcome}>
         <section className="lab-hero">
           <div className="lab-hero__sticky">
@@ -145,7 +144,7 @@ function LabPage() {
             })}
           </div>
         </section>
-        <section className="lab-slider-section lab-slider-section--images">
+        <section className="lab-slider-section lab-slider-section--images" id="lab-slider">
           <div className="lab-section__intro">
             <h2>Slider</h2>
             <p>
@@ -155,7 +154,7 @@ function LabPage() {
           </div>
           <LabSlider />
         </section>
-        <section className="lab-slider-section lab-slider-section--cards">
+        <section className="lab-slider-section lab-slider-section--cards" id="lab-cards">
           <div className="lab-section__intro">
             <h2>Card studies</h2>
             <p>
@@ -165,7 +164,7 @@ function LabPage() {
           </div>
           <LabCardSlider />
         </section>
-        <section className="lab-section-three">
+        <section className="lab-section-three" id="lab-masonry">
           <div className="lab-section__intro">
             <h2>Masonry grid</h2>
             <p>
@@ -177,6 +176,7 @@ function LabPage() {
         </section>
         <section
           className="lab-reflection-section"
+          id="lab-reflection"
           aria-labelledby="lab-reflection-heading"
         >
           <div className="lab-reflection-section__inner">
@@ -215,6 +215,7 @@ function LabPage() {
         </section>
         <section
           className="lab-articles-section"
+          id="lab-articles"
           aria-labelledby="lab-articles-heading"
         >
           <div className="lab-section__intro">
@@ -228,6 +229,7 @@ function LabPage() {
         </section>
         <section
           className="lab-testimonials-section"
+          id="lab-testimonials"
           aria-labelledby="lab-testimonials-heading"
         >
           <div className="lab-section__intro">
@@ -238,6 +240,7 @@ function LabPage() {
         </section>
         <section
           className="lab-glitch-section"
+          id="lab-glitch"
           aria-labelledby="lab-glitch-heading"
         >
           <div className="lab-section__intro">

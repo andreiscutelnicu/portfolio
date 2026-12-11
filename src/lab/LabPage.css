@@ -34,14 +34,8 @@ body:has(.lab-welcome-overlay) {
   view-timeline-axis: block;
 }
 
-.lab-header {
-  padding: 1rem 1.5rem;
-}
-
-.lab-header a {
-  color: inherit;
-  font-weight: 700;
-  text-decoration: none;
+.lab-main > section[id] {
+  scroll-margin-top: 4.5rem;
 }
 
 .lab-hero__sticky {
