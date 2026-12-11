@@ -48,6 +48,17 @@
         display.crossOrigin = 'anonymous'
         document.head.appendChild(display)
       }
+
+      if (route === '/emporium') {
+        var hall = document.createElement('link')
+        hall.rel = 'preload'
+        hall.as = 'image'
+        hall.href = '/emporium/images/grand-hall.webp'
+        hall.setAttribute('imagesrcset', '/emporium/images/grand-hall-832.webp 832w, /emporium/images/grand-hall.webp 1664w')
+        hall.setAttribute('imagesizes', '(min-width: 900px) 40vw, 80vw')
+        hall.setAttribute('fetchpriority', 'high')
+        document.head.appendChild(hall)
+      }
     </script>
   </head>
   <body>

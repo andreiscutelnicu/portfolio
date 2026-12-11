@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router'
 import { paths } from '../../app/paths.ts'
 import { revealDelay } from '../../lib/motion.ts'
@@ -24,8 +24,12 @@ function RoomCopy({ room, sizer = false }: { room: PlanRoom; sizer?: boolean }) 
   )
 }
 
+const smallestSource = (srcSet: string) => srcSet.split(',')[0].trim().split(' ')[0]
+
 function FloorPlan() {
   const id = useId()
+  const drawingRef = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
   const [selected, setSelectedId] = useState('hall')
   const [shown, setShown] = useState('hall')
   const [visited, setVisited] = useState<string[]>(['hall'])
@@ -39,6 +43,21 @@ function FloorPlan() {
     setVisited((current) => (current.includes(roomId) ? current : [...current, roomId]))
     if (loaded.includes(roomId)) setShown(roomId)
   }
+
+  useEffect(() => {
+    const drawing = drawingRef.current
+    if (!drawing) return
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return
+        setNear(true)
+        observer.disconnect()
+      },
+      { rootMargin: '100% 0px' },
+    )
+    observer.observe(drawing)
+    return () => observer.disconnect()
+  }, [])
 
   const markLoaded = (roomId: string) => {
     setLoaded((current) => (current.includes(roomId) ? current : [...current, roomId]))
@@ -57,7 +76,7 @@ function FloorPlan() {
           </h2>
         </header>
 
-        <div className="home-plan__sheet">
+        <div className="home-plan__sheet" ref={drawingRef}>
           <div className="home-plan__drawing" data-reveal="clip">
             <p className="home-plan__sheet-mark" aria-hidden="true">
               <span>Ground floor</span>
@@ -103,7 +122,7 @@ function FloorPlan() {
               <path className="home-plan__floor-line" d={chapelRays} clipPath={`url(#${clip('chapel')})`} />
               <path className="home-plan__floor-line" d={domeCoffers} />
 
-              {views.map((entry) => {
+              {near && views.map((entry) => {
                 const [x, y, width, height] = entry.box
                 return (
                   <g
@@ -113,7 +132,7 @@ function FloorPlan() {
                     clipPath={`url(#${clip(entry.id)})`}
                   >
                     <image
-                      href={entry.image.src}
+                      href={smallestSource(entry.image.srcSet)}
                       x={x}
                       y={y}
                       width={width}
