@@ -44,12 +44,11 @@ const testimonials = [
     location: 'Somewhere in Texas',
     rating: 2,
     quote:
-      "Looks slick as hell. But where's the chaos? Two stars. Fix your shit, then ask me again.",
+      "Looks slick. Suspiciously slick. Where's the chaos? Two stars. Add some, then ask me again.",
   },
   {
     id: 'steve',
     name: 'Steve',
-    icon: '/testimonial-icons/steve.jpg',
     location: 'Florida',
     rating: 5,
     quote:
@@ -67,7 +66,13 @@ function LabTestimonials() {
               className={`lab-testimonial__avatar lab-testimonial__avatar--${testimonial.id}`}
               aria-hidden="true"
             >
-              <img src={testimonial.icon} alt="" />
+              {testimonial.icon ? (
+                <img src={testimonial.icon} alt="" />
+              ) : (
+                <span className="lab-testimonial__initial">
+                  {testimonial.name.charAt(0)}
+                </span>
+              )}
             </div>
             <div className="lab-testimonial__identity">
               <h3>{testimonial.name}</h3>
