@@ -49,7 +49,7 @@ export const ROUTE_META = [
     path: '/emporium',
     title: 'EMPORIUM — Extraordinary Objects. Unwritten Histories.',
     description:
-      'A fictional luxury house of rare artefacts. A multi-page storefront, designed and built from scratch. Work in progress.',
+      'A fictional luxury house of rare artefacts. A multi-page storefront, designed and built from scratch.',
     image: '/og/emporium.jpg',
     imageAlt: 'EMPORIUM: the Grand Hall, lined with gilded vitrines, beside the wordmark and "Extraordinary Objects. Unwritten Histories."',
   },

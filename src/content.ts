@@ -83,7 +83,7 @@ export const projects: Project[] = [
   {
     title: 'EMPORIUM',
     description:
-      'A storefront for a fictional luxury house of fantasy artefacts, built as a multi-page React application with routing, a typed catalogue and a cart. Work in progress.',
+      'A storefront for a fictional luxury house of fantasy artefacts, built as a multi-page React application with routing, a typed catalogue, a cart and a checkout.',
     tags: ['PERSONAL PROJECT', 'E-COMMERCE', 'REACT'],
     image: cardImage('emporium'),
     href: '/emporium',
