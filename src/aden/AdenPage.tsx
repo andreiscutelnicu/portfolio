@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import ReflectionEffect from '../ReflectionEffect.tsx'
 import AdenAtlas from './AdenAtlas.tsx'
 import AdenPathBanner from './AdenPathBanner.tsx'
+import AdenColophon from './AdenColophon.tsx'
 import { revealDelay, useScrollReveal } from '../useScrollReveal.ts'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import './AdenPage.css'
@@ -1419,6 +1420,8 @@ function AdenPage() {
             </a>
           </div>
         </section>
+
+        <AdenColophon />
       </main>
 
       <footer className="aden-footer" inert={isLoaderVisible}>
