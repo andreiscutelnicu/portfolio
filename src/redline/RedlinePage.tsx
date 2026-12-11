@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import RedlineAccess from './RedlineAccess.tsx'
+import RedlineBuild from './RedlineBuild.tsx'
 import RedlineAnatomy from './RedlineAnatomy.tsx'
 import RedlineDeployments from './RedlineDeployments.tsx'
 import RedlineHeader from './RedlineHeader.tsx'
@@ -28,6 +29,7 @@ function RedlinePage() {
         <RedlineStatement />
         <RedlineDeployments />
         <RedlineAccess />
+        <RedlineBuild />
       </main>
 
       <footer className="redline-footer">
