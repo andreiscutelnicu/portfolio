@@ -81,7 +81,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           ))}
         </ul>
         <span className="project-cta" aria-hidden="true">
-          <span>{external ? 'Visit site' : 'Open project'}</span>
+          <RippleText text={external ? 'Visit site' : 'Open project'} />
           <span className="project-cta__arrow">{external ? '↗' : '→'}</span>
         </span>
       </div>
@@ -157,7 +157,12 @@ function ClientGroupCard({
   onToggle: () => void
 }) {
   return (
-    <div className={`project project--group${open ? ' is-open' : ''}`}>
+    <div
+      className={`project project--group${open ? ' is-open' : ''}`}
+      onClick={(event) => {
+        if (!(event.target as HTMLElement).closest('.project-toggle')) onToggle()
+      }}
+    >
       <div className="project-media">
         <img
           className="project-image"
@@ -194,7 +199,7 @@ function ClientGroupCard({
           ))}
         </ul>
         <span className="project-cta" aria-hidden="true">
-          <span>{open ? 'Close' : `View ${siteCount(group)}`}</span>
+          <RippleText text={open ? 'Close' : `View ${siteCount(group)}`} />
           <span className="project-cta__arrow">↓</span>
         </span>
       </div>
@@ -242,7 +247,16 @@ function ClientPanel({
         data-count={group.sites.length}
       >
         {group.sites.map((site, index) => (
-          <li className="client-site" key={site.href} style={revealAt(index)}>
+          <li
+            className="client-site"
+            key={site.href}
+            style={revealAt(index)}
+            onClick={(event) => {
+              const target = event.target as HTMLElement
+              if (target.closest('a')) return
+              target.closest('.client-site')?.querySelector<HTMLAnchorElement>('.client-site__link')?.click()
+            }}
+          >
             <div className="client-site__media">
               <img
                 src={site.image.src}
@@ -258,7 +272,9 @@ function ClientPanel({
               <span className="client-site__index" aria-hidden="true">
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <h5>{site.title}</h5>
+              <h5>
+                <DecryptText text={site.title} />
+              </h5>
               <p>{site.description}</p>
               <ul className="tags" aria-label="Technologies">
                 {site.tags.map((tag) => (
@@ -646,7 +662,9 @@ function PortfolioPage() {
                   <span className="hero-work__index" aria-hidden="true">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <span className="hero-work__name">{project.title}</span>
+                  <span className="hero-work__name">
+                    <RippleText text={project.title} />
+                  </span>
                   <span className="hero-work__arrow" aria-hidden="true">→</span>
                 </a>
               </li>
