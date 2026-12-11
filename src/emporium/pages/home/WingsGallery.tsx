@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, type CSSProperties, type FocusEvent } from 'react'
+import { useCallback, useRef, type CSSProperties, type FocusEvent } from 'react'
 import { Link } from 'react-router'
 import { paths } from '../../app/paths.ts'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
@@ -22,7 +22,6 @@ function WingsGallery() {
   const pinned = cinematic || (narrow && !reducedMotion)
 
   const activeRef = useRef(-1)
-  const snapsRef = useRef<HTMLDivElement>(null)
 
   const slide = useCallback((progress: number) => {
     const track = trackRef.current
@@ -58,40 +57,6 @@ function WingsGallery() {
 
   useScrollProgress(sectionRef, pinned, 'pinned', slide)
 
-  useEffect(() => {
-    const section = sectionRef.current
-    const track = trackRef.current
-    const snaps = snapsRef.current
-    if (!pinned || !section || !track || !snaps) return
-
-    const root = document.documentElement
-    root.classList.add('emporium-wings-snap')
-
-    const place = () => {
-      const range = section.offsetHeight - window.innerHeight
-      const padding = Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
-      const panels = track.querySelectorAll<HTMLElement>('[data-panel]')
-      let previous = -1
-      Array.from(snaps.children as HTMLCollectionOf<HTMLElement>).forEach((mark, index) => {
-        const panel = panels[index]
-        const top = panel ? Math.round(panelProgress(track, panel) * range) : -1
-        mark.hidden = !panel || top === previous
-        mark.style.top = `${top + padding}px`
-        previous = top
-      })
-    }
-
-    place()
-    const observer = new ResizeObserver(place)
-    observer.observe(track)
-    window.addEventListener('resize', place)
-    return () => {
-      observer.disconnect()
-      window.removeEventListener('resize', place)
-      root.classList.remove('emporium-wings-snap')
-    }
-  }, [pinned])
-
   function scrollToPanel(panel: HTMLElement, behavior: ScrollBehavior) {
     const section = sectionRef.current
     const track = trackRef.current
@@ -123,13 +88,6 @@ function WingsGallery() {
       aria-labelledby="home-wings-title"
       style={{ '--panels': roomSlides.length + 1 } as CSSProperties}
     >
-      {pinned && (
-        <div className="home-wings__snaps" ref={snapsRef} aria-hidden="true">
-          {Array.from({ length: roomSlides.length + 1 }, (_, index) => (
-            <span key={index} />
-          ))}
-        </div>
-      )}
       <div className="home-wings__viewport">
         <div className="home-wings__track" ref={trackRef} onFocus={bringIntoView}>
           <header className="home-wings__intro" data-panel="">
