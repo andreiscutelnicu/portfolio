@@ -464,7 +464,7 @@ body:has(.lab-welcome-overlay) {
   overflow: hidden;
   background: #000;
   color: #fff;
-  animation: lab-welcome-overlay-out 500ms ease 5s forwards;
+  animation: lab-welcome-overlay-out 400ms ease 1.9s forwards;
 }
 
 .lab-page .lab-welcome-overlay__text {
@@ -481,7 +481,7 @@ body:has(.lab-welcome-overlay) {
 .lab-welcome-overlay__letter {
   display: inline-block;
   opacity: 0;
-  animation: lab-welcome-letter-in 1.5s cubic-bezier(0, 0, 0, 1) both;
+  animation: lab-welcome-letter-in 0.9s cubic-bezier(0, 0, 0, 1) both;
 }
 
 .lab-welcome-overlay__letter--accent {

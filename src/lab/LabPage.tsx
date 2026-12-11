@@ -311,13 +311,13 @@ function LabPage() {
                 <span
                   className={`lab-welcome-overlay__letter${isSandbox ? ' lab-welcome-overlay__letter--accent' : ''}`}
                   key={index}
-                  style={{ animationDelay: `${index * 30}ms` }}
+                  style={{ animationDelay: `${index * 15}ms` }}
                 >
                   {isBounceDot ? (
                     <span
                       className="lab-welcome-overlay__dot"
                       style={{
-                        animationDelay: `${index * 30 + 1500 + dotIndex * 180}ms`,
+                        animationDelay: `${index * 15 + 800 + dotIndex * 180}ms`,
                       }}
                     >
                       {letter}
