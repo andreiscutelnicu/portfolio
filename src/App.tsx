@@ -500,7 +500,27 @@ function GridWarp() {
 function PortfolioPage() {
   const pageRef = useRef<HTMLDivElement>(null)
   const headerRef = useRef<HTMLElement>(null)
+  const menuToggleRef = useRef<HTMLButtonElement>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
   useScrollReveal(pageRef)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setMenuOpen(false)
+      menuToggleRef.current?.focus()
+    }
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false)
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    document.addEventListener('pointerdown', handlePointerDown)
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown)
+      document.removeEventListener('pointerdown', handlePointerDown)
+    }
+  }, [menuOpen])
 
   useEffect(() => {
     const page = pageRef.current
@@ -553,7 +573,23 @@ function PortfolioPage() {
         <a className="brand" href="#top">
           <RippleText text={profile.name} />
         </a>
-        <div className="header-actions">
+        <button
+          type="button"
+          className="menu-toggle"
+          ref={menuToggleRef}
+          aria-expanded={menuOpen}
+          aria-controls="site-menu"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <RippleText text={menuOpen ? 'Close' : 'Menu'} />
+        </button>
+        <div
+          className={`header-actions${menuOpen ? ' is-open' : ''}`}
+          id="site-menu"
+          onClick={(event) => {
+            if ((event.target as HTMLElement).closest('a')) setMenuOpen(false)
+          }}
+        >
           <nav aria-label="Primary">
             <a href="#work" aria-label="Work">
               <RippleText text="Work" />
@@ -591,18 +627,30 @@ function PortfolioPage() {
               <RippleText text="View work" /> <span aria-hidden="true">↓</span>
             </a>
           </div>
-          <dl className="stats">
-            {profile.stats.map((stat) => (
-              <div key={stat.label}>
-                <dt>
-                  <RippleText text={stat.label} />
-                </dt>
-                <dd>
-                  <RippleText text={stat.value} />
-                </dd>
-              </div>
+          <ul className="hero-work" aria-label="Selected projects">
+            {projects.map((project, index) => (
+              <li key={project.title}>
+                <a className="hero-work__tile" href={project.href}>
+                  <span className="hero-work__media">
+                    <img
+                      src={project.image.src}
+                      srcSet={project.image.srcSet}
+                      sizes="(min-width: 1216px) 362px, (min-width: 560px) 30vw, 72vw"
+                      alt=""
+                      width={1280}
+                      height={800}
+                      decoding="async"
+                    />
+                  </span>
+                  <span className="hero-work__index" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="hero-work__name">{project.title}</span>
+                  <span className="hero-work__arrow" aria-hidden="true">→</span>
+                </a>
+              </li>
             ))}
-          </dl>
+          </ul>
         </section>
 
         <Ticker items={skills} />
@@ -656,18 +704,27 @@ function PortfolioPage() {
                 </p>
               ))}
             </div>
-            <ul
-              className="skills"
-              aria-label="Skills"
-              data-reveal="rise"
-              style={revealAt(1)}
-            >
-              {skills.map((skill) => (
-                <li key={skill}>
-                  <RippleText text={skill} />
-                </li>
-              ))}
-            </ul>
+            <div className="about-side" data-reveal="rise" style={revealAt(1)}>
+              <ul className="skills" aria-label="Skills">
+                {skills.map((skill) => (
+                  <li key={skill}>
+                    <RippleText text={skill} />
+                  </li>
+                ))}
+              </ul>
+              <dl className="stats">
+                {profile.stats.map((stat) => (
+                  <div key={stat.label}>
+                    <dt>
+                      <RippleText text={stat.label} />
+                    </dt>
+                    <dd>
+                      <RippleText text={stat.value} />
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </section>
 
