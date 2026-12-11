@@ -1438,7 +1438,7 @@
   outline-offset: 0.55rem;
   box-shadow: 0 2.5rem 5rem -1.5rem rgb(0 0 0 / 60%);
   transform-origin: 50% 100%;
-  scale: calc(1 - min(var(--far), 1) * 0.34);
+  scale: calc(1 - var(--out, 0) * 0.34);
   opacity: calc(1 - var(--far) * 0.45);
 }
 

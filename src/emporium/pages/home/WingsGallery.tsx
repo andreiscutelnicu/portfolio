@@ -38,6 +38,12 @@ function WingsGallery() {
       const centre = panel.offsetLeft + panel.offsetWidth / 2 - offset
       const distance = Math.max(-1.5, Math.min(1.5, (centre - width / 2) / width))
       panel.style.setProperty('--d', distance.toFixed(3))
+      const frame = panel.querySelector<HTMLElement>('.home-wing__window')
+      if (frame) {
+        const left = panel.offsetLeft + frame.offsetLeft - offset
+        const overflow = Math.max(0, -left, left + frame.offsetWidth - width)
+        frame.style.setProperty('--out', Math.min(1, overflow / frame.offsetWidth).toFixed(3))
+      }
       if (Math.abs(distance) < nearest) {
         nearest = Math.abs(distance)
         active = index
