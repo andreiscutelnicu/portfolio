@@ -8,26 +8,34 @@ import './AdenPage.css'
 import { metaFor } from '../routeMeta.ts'
 import { profile } from '../content.ts'
 
+const adenImage = (name: string) => ({
+  src: `/aden/${name}.webp`,
+  srcSet: `/aden/${name}-800.webp 800w, /aden/${name}.webp 1344w`,
+})
+
 const sites = [
   {
     number: '01',
     name: 'The Threshold',
-    kind: 'Western gate · 4,820 m',
-    image: '/79205be8ba49743317eb3792b3d13151.jpg',
+    kind: 'Western gate · 1,180 m',
+    image: adenImage('threshold'),
+    sizes: '(max-width: 760px) 92vw, 55vw',
     className: 'aden-site--feature',
   },
   {
     number: '02',
-    name: 'The Quiet Between',
-    kind: 'Pilgrim road · 2 days east',
-    image: '/5086209e02495d21b7faf503df95b99b.jpg',
+    name: 'The Salt Quarter',
+    kind: 'Harbour citadel · 2 days east',
+    image: adenImage('salt-citadel'),
+    sizes: '(max-width: 760px) 92vw, 38vw',
     className: '',
   },
   {
     number: '03',
     name: 'The Last Watch',
-    kind: 'The high ruin · 6,104 m',
-    image: '/images.jpeg',
+    kind: 'The high keep · 3,960 m',
+    image: adenImage('last-watch'),
+    sizes: '(max-width: 760px) 92vw, 38vw',
     className: '',
   },
 ]
@@ -38,9 +46,9 @@ const chronicles = [
     chapter: 'THE WESTERN REACH',
     title: 'The stones that point nowhere.',
     description:
-      'Every pillar faces a different horizon. The old guides called it a compass for a country that no longer exists.',
+      'Every stone faces a different horizon. The old guides called the circle a compass for a country that no longer exists.',
     detail: 'FIELD NOTE 03 · 6 MIN READ',
-    image: '/inca-mayan-design-sculpted-stones_23-2151628411.avif',
+    image: adenImage('stone-circle'),
     caption: 'PLATE 03 / THE WESTERN REACH',
   },
   {
@@ -48,9 +56,9 @@ const chronicles = [
     chapter: 'THE HIGH QUARTER',
     title: 'A light left burning.',
     description:
-      'At dusk, the upper windows hold a color no sky has. No one remembers who lit the lamps. No one volunteers to put them out.',
+      'The road climbs through the cloud to a city no one claims. At dusk, its upper windows hold a color no sky has, and no one volunteers to put the lamps out.',
     detail: 'FIELD NOTE 11 · 4 MIN READ',
-    image: '/694c36745f660.jpeg',
+    image: adenImage('spire-citadel'),
     caption: 'PLATE 11 / THE HIGH QUARTER',
   },
   {
@@ -58,9 +66,9 @@ const chronicles = [
     chapter: 'THE PILGRIM ROAD',
     title: 'The pilgrim’s last letter.',
     description:
-      'Its paper survived the rain, the snow and the long walk out. The final line names a place the mapmakers have never agreed upon.',
+      'Written in the shadow of the aqueduct, it survived the rain and the long walk out. The final line names a place the mapmakers have never agreed upon.',
     detail: 'FIELD NOTE 18 · 8 MIN READ',
-    image: '/f136d24b153cdbb68ccd78983ec4d5f3.jpg',
+    image: adenImage('pilgrim-aqueduct'),
     caption: 'PLATE 18 / THE PILGRIM ROAD',
   },
 ]
@@ -900,12 +908,13 @@ function AdenPage() {
           aria-labelledby="aden-image-plate-title"
         >
           <div className="aden-image-plate__copy" data-reveal="mist">
-            <p className="aden-eyebrow">FIELD STUDY / THE FLOODPLAIN</p>
+            <p className="aden-eyebrow">FIELD STUDY / THE RIVER GATE</p>
             <h2 id="aden-image-plate-title">
-              A bridge built to <em>outlast the river.</em>
+              Two kings still <em>keeping the river.</em>
             </h2>
             <p>
-              Water threads the old road and vanishes beneath the stonework.
+              No one remembers their names. Boats still lower their sails to
+              pass between them.
             </p>
           </div>
           <figure
@@ -916,15 +925,20 @@ function AdenPage() {
             onPointerLeave={resetImagePlate}
           >
             <figcaption className="aden-image-plate__caption">
-              <span>THE OLD CAUSEWAY</span>
-              <span>AFTER THE LAST RAIN</span>
+              <span>THE RIVER GATE</span>
+              <span>BEFORE THE FOG LIFTS</span>
             </figcaption>
             <ReflectionEffect className="aden-image-plate__reflection">
               <div className="aden-image-plate__frame">
                 <img
-                  src="/f136d24b153cdbb68ccd78983ec4d5f3.jpg"
-                  alt="An ancient stone causeway crossing a green, mist-filled ravine."
+                  src="/aden/river-kings.webp"
+                  srcSet="/aden/river-kings-800.webp 800w, /aden/river-kings.webp 1344w"
+                  sizes="(max-width: 760px) 92vw, 55vw"
+                  alt="Two colossal crowned stone kings seated either side of a misty river gorge, a single boat passing between them."
+                  width={1344}
+                  height={768}
                   loading="lazy"
+                  decoding="async"
                 />
               </div>
             </ReflectionEffect>
@@ -957,7 +971,16 @@ function AdenPage() {
                 onPointerLeave={resetCard}
               >
                 <div className="aden-site__image">
-                  <img src={site.image} alt="" loading="lazy" />
+                  <img
+                    src={site.image.src}
+                    srcSet={site.image.srcSet}
+                    sizes={site.sizes}
+                    alt=""
+                    width={1344}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="aden-site__veil" aria-hidden="true" />
                   <span className="aden-site__number">{site.number} / 03</span>
                   <span className="aden-site__mark" aria-hidden="true">✳</span>
@@ -1020,7 +1043,16 @@ function AdenPage() {
                   data-reveal="plate"
                   style={revealDelay(0.15)}
                 >
-                  <img src={entry.image} alt="" loading="lazy" decoding="async" />
+                  <img
+                    src={entry.image.src}
+                    srcSet={entry.image.srcSet}
+                    sizes="(max-width: 760px) 92vw, 50vw"
+                    alt=""
+                    width={1344}
+                    height={768}
+                    loading="lazy"
+                    decoding="async"
+                  />
                   <span className="aden-journal__frame" aria-hidden="true" />
                   <figcaption>{entry.caption}</figcaption>
                 </figure>

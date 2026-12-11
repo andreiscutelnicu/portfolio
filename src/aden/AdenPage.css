@@ -890,6 +890,7 @@ body:has(.aden-page) {
 .aden-page .aden-image-plate__frame img {
   display: block;
   width: 100%;
+  height: auto;
   aspect-ratio: 1.65;
   object-fit: cover;
   object-position: center 42%;
