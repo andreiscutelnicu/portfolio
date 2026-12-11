@@ -22,7 +22,7 @@ export const profile = {
   tagline: 'I build interfaces from a design file — or from nothing. Right down to the last 10%.',
   about: [
     'Twelve years building the visual and interaction layer: UI motion, advanced CSS architecture, Core Web Vitals and accessibility.',
-    'The last five were at IV Future, working daily with distributed US and UK client teams: Shopify Plus themes built from scratch for Pangaea’s Lumin and Meridian, including both brand relaunches, and eighteen months on THG’s consumer and hospitality sites. Before that, six years at IneditVision on high-traffic listings platforms, doing performance work and technical SEO.',
+    'The last five were at IV Future, working daily with distributed US and UK client teams: Shopify Plus themes built from scratch for Pangaea’s Lumin and Meridian, including both brand relaunches, and eighteen months on THG’s consumer and hospitality sites. Before that, six years at IneditVision, where I built all the HTML and CSS for two high-traffic listings platforms and handled their performance work and technical SEO.',
     'Most of that work started from a designer’s files. Where there wasn’t one, I made the calls myself. Redline, Aden and Emporium are projects where I did the art direction as well as the build.',
     'Based in Galați, Romania. Open to senior frontend, UI and design engineering roles, remote across the EU and US, employment or contract.',
   ],
