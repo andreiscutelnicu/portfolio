@@ -619,6 +619,7 @@ function PortfolioPage() {
           <h1 className="hero-title">
             <DecryptText text={profile.tagline} />
           </h1>
+          <p className="hero-lede">{profile.lede}</p>
           <div className="hero-actions">
             <a className="button" href="#contact">
               <RippleText text="Say hello" />

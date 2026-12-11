@@ -17,9 +17,9 @@ export const ROUTE_META = [
     path: '/',
     title: 'Andrei Scutelnicu — Senior Frontend Engineer',
     description:
-      'Frontend engineer, 12+ years. UI motion, advanced CSS architecture, Core Web Vitals and accessibility.',
-    image: '/og/home.jpg?v=2',
-    imageAlt: 'Portfolio home page: the headline "I build interfaces from a design file — or from nothing. Right down to the last 10%."',
+      'Senior frontend engineer, 12+ years. Fast, accessible interfaces with considered motion, from Shopify Plus storefronts to React apps and art-directed design studies.',
+    image: '/og/home.jpg?v=3',
+    imageAlt: 'Portfolio home page: the headline "I build interfaces that look designed, move with intent and load fast."',
   },
   {
     path: '/aden',

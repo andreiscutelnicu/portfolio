@@ -19,11 +19,12 @@ function cardImage(name: string) {
 export const profile = {
   name: 'Andrei Scutelnicu',
   role: JOB_TITLE,
-  tagline: 'I build interfaces from a design file — or from nothing. Right down to the last 10%.',
+  tagline: 'I build interfaces that look designed, move with intent and load fast.',
+  lede: 'Twelve years turning designs into production front ends, from Shopify Plus storefronts for US brands to React apps, with accessibility and Core Web Vitals treated as part of the craft. When there’s no design file, I art-direct it myself.',
   about: [
-    'Twelve years building the visual and interaction layer: UI motion, advanced CSS architecture, Core Web Vitals and accessibility.',
+    'Twelve years on the layer people actually touch: UI motion, CSS architecture that holds up as a site grows, Core Web Vitals and accessibility.',
     'The last five were at IV Future, working daily with distributed US and UK client teams: Shopify Plus themes built from scratch for Pangaea’s Lumin and Meridian, including both brand relaunches, and eighteen months on THG’s consumer and hospitality sites. Before that, six years at IneditVision, where I built all the HTML and CSS for two high-traffic listings platforms and handled their performance work and technical SEO.',
-    'Most of that work started from a designer’s files. Where there wasn’t one, I made the calls myself. Redline, Aden and Emporium are projects where I did the art direction as well as the build.',
+    'Most of that work started from a designer’s files, and I pushed back when a flow wouldn’t hold up. Where there was no file, I made the calls myself: REDLINE, Aden and EMPORIUM are art-directed as well as built, and Aden and REDLINE end with build notes and Lighthouse scores you can re-run yourself.',
     'Based in Galați, Romania. Open to senior frontend, UI and design engineering roles, remote across the EU and US, employment or contract.',
   ],
   stats: [

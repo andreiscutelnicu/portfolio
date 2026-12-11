@@ -181,7 +181,7 @@
   display: grid;
   gap: 1.75rem;
   justify-items: start;
-  padding-block: clamp(3.5rem, 10vw, 8rem) clamp(2.5rem, 6vw, 4.5rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(2.5rem, 6vw, 4.5rem);
 }
 
 :where(.portfolio-page) .hero-tags {
@@ -222,6 +222,14 @@
 :where(.portfolio-page) .hero-title {
   max-width: 15em;
   text-wrap: balance;
+}
+
+:where(.portfolio-page) .hero-lede {
+  max-width: 48ch;
+  margin-top: -0.5rem;
+  color: var(--text);
+  font-size: clamp(1rem, 1.35vw, 1.15rem);
+  line-height: 1.55;
 }
 
 :where(.portfolio-page) .hero-actions {
@@ -1131,7 +1139,7 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 2 / 1;
+  aspect-ratio: 11 / 5;
   object-fit: cover;
   object-position: top;
   transition:
@@ -1500,6 +1508,10 @@
 
   :where(.portfolio-page) .hero > :nth-child(4) {
     animation-delay: 0.9s;
+  }
+
+  :where(.portfolio-page) .hero > :nth-child(5) {
+    animation-delay: 1.05s;
   }
 }
 
