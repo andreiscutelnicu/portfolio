@@ -1355,6 +1355,24 @@
   transition: --glow 1.2s var(--home-ease-out);
 }
 
+html.emporium-wings-snap {
+  scroll-snap-type: y proximity;
+}
+
+.home-wings__snaps {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.home-wings__snaps > span {
+  position: absolute;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  scroll-snap-align: start;
+}
+
 .home-wings__viewport {
   position: relative;
   isolation: isolate;
