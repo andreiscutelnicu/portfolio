@@ -190,5 +190,7 @@ export const skills = [
   'TypeScript',
   'Shopify & Liquid',
   'Cross-browser',
-  'Performance & technical SEO',
+  'Accessibility (WCAG)',
+  'Core Web Vitals',
+  'Technical SEO',
 ]
