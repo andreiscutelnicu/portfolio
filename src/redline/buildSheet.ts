@@ -27,13 +27,13 @@ export const BUILD_NOTES = [
 
 export const BUILD_READINGS = {
   scores: [
-    { label: 'Performance', value: 100 },
+    { label: 'Performance', value: 99 },
     { label: 'Accessibility', value: 100 },
     { label: 'Best practices', value: 100 },
     { label: 'SEO', value: 100 },
   ],
   vitals: [
-    { label: 'LCP', value: '1.9 S' },
+    { label: 'LCP', value: '2.0 S' },
     { label: 'CLS', value: '0' },
     { label: 'TBT', value: '0 MS' },
   ],
