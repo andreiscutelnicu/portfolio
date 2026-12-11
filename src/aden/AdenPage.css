@@ -1705,203 +1705,186 @@ body:has(.aden-page) {
 }
 
 .aden-page .aden-observatory__timepiece {
-  --aden-timepiece-frame: var(--aden-slate);
-  --aden-timepiece-frame-light: #b6b9aa;
-  --aden-timepiece-frame-dark: var(--aden-night);
-  --aden-timepiece-ink: var(--aden-gold-text);
-  --aden-timepiece-aura: rgb(119 132 138 / 34%);
-  position: relative;
-  display: grid;
   width: min(100%, 330px);
-  height: 126px;
-  place-items: center;
-  border: 1px solid rgb(232 216 180 / 58%);
-  border-radius: 2.2rem 0.45rem 2.2rem 0.45rem;
-  color: var(--aden-timepiece-ink);
-  background:
-    radial-gradient(ellipse at 50% 0%, var(--aden-timepiece-aura), transparent 58%),
-    linear-gradient(145deg, rgb(182 185 170 / 22%), rgb(119 132 138 / 42%) 45%, var(--aden-timepiece-frame-dark) 100%);
-  box-shadow:
-    inset 0 0 0 1px rgb(232 216 180 / 24%),
-    inset 0 0 24px rgb(32 37 35 / 65%),
-    0 0 0 5px rgb(119 132 138 / 10%),
-    0 12px 30px rgb(18 24 22 / 32%),
-    0 0 28px rgb(119 132 138 / 18%);
-  isolation: isolate;
 }
 
-.aden-page .aden-observatory__timepiece::before {
-  position: absolute;
-  inset: 13px 25px;
-  border: 1px solid rgb(232 216 180 / 45%);
-  border-radius: 1.35rem 0.22rem 1.35rem 0.22rem;
-  background:
-    radial-gradient(circle at 18% 28%, rgb(232 216 180 / 90%) 0 1px, transparent 2px),
-    radial-gradient(circle at 82% 68%, rgb(232 216 180 / 62%) 0 1px, transparent 2px),
-    radial-gradient(circle at 64% 22%, rgb(232 216 180 / 52%) 0 1px, transparent 2px),
-    linear-gradient(90deg, transparent 49%, rgb(156 128 88 / 8%) 50%, transparent 51%),
-    radial-gradient(ellipse at 50% 20%, rgb(119 132 138 / 28%), transparent 62%),
-    var(--aden-night);
-  box-shadow:
-    inset 0 0 0 2px rgb(32 37 35 / 70%),
-    inset 0 0 18px rgb(0 0 0 / 80%),
-    0 0 0 1px rgb(32 37 35 / 65%);
-  content: '';
-  z-index: -1;
+.aden-page .aden-horizon {
+  display: grid;
+  justify-items: center;
 }
 
-.aden-page .aden-observatory__timepiece::after {
-  position: absolute;
-  right: 20px;
-  bottom: 9px;
-  left: 20px;
-  height: 1px;
-  border-radius: 50%;
-  background: var(--aden-gold-text);
-  box-shadow: 0 0 0 1px rgb(32 37 35 / 55%), 0 0 10px rgb(232 216 180 / 65%);
-  content: '';
+.aden-page .aden-horizon__chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.aden-page .sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
+.aden-page .aden-horizon__arc,
+.aden-page .aden-horizon__ground,
+.aden-page .aden-horizon__tick,
+.aden-page .aden-horizon__sight {
+  fill: none;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
 }
 
-.aden-page .aden-observatory__time {
+.aden-page .aden-horizon__arc {
+  stroke: rgb(230 224 209 / 42%);
+  stroke-width: 1;
+}
+
+.aden-page .aden-horizon__arc--inner {
+  stroke: rgb(230 224 209 / 22%);
+  stroke-dasharray: 1 4;
+}
+
+.aden-page .aden-horizon__ground {
+  stroke: rgb(232 216 180 / 55%);
+  stroke-width: 1;
+}
+
+.aden-page .aden-horizon__tick {
+  stroke: rgb(230 224 209 / 38%);
+  stroke-width: 1;
+}
+
+.aden-page .aden-horizon__tick--major {
+  stroke: var(--aden-gold-text);
+}
+
+.aden-page .aden-horizon__fixed-star {
+  fill: rgb(230 224 209 / 50%);
+}
+
+.aden-page .aden-horizon__numeral {
+  fill: rgb(232 216 180 / 72%);
+  font: 600 7.5px/1 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-anchor: middle;
+}
+
+.aden-page .aden-horizon__traveller {
+  transform: rotate(var(--aden-horizon-turn, 0deg));
+  transform-box: view-box;
+  transform-origin: 150px 132px;
+  transition: transform 4s cubic-bezier(0.42, 0, 0.58, 1);
+}
+
+.aden-page .aden-horizon__sight {
+  stroke: rgb(232 216 180 / 34%);
+  stroke-width: 1;
+  stroke-dasharray: 2 3;
+}
+
+.aden-page .aden-horizon__halo {
+  fill: rgb(232 216 180 / 14%);
+}
+
+.aden-page .aden-horizon__star {
+  fill: var(--aden-gold-text);
+  filter: drop-shadow(0 0 4px rgb(232 216 180 / 70%));
+}
+
+.aden-page .aden-horizon__pivot {
+  fill: var(--aden-night);
+  stroke: var(--aden-gold-text);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.aden-page .aden-horizon__time {
+  display: grid;
+  justify-items: center;
+  gap: 0.55rem;
+  margin: 0.9rem 0 0;
+}
+
+.aden-page .aden-horizon__window {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.45rem;
-  margin: 0;
-  color: var(--aden-timepiece-ink);
-  font: 700 clamp(2.5rem, 4vw, 4rem)/1 ui-monospace, SFMono-Regular, Menlo, monospace;
-  line-height: 1;
-  letter-spacing: -0.035em;
-  font-variant-numeric: tabular-nums;
-}
-
-.aden-page .aden-observatory__time-value {
-  position: relative;
-  isolation: isolate;
   display: inline-flex;
-  flex: 0 0 auto;
-  align-items: center;
-  height: 70px;
-  padding: 0 0.36em;
-  border: 1px solid rgb(156 128 88 / 58%);
-  background: transparent;
-  box-shadow: 0 0 14px rgb(156 128 88 / 12%);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-  white-space: nowrap;
+  padding: 0.55rem 1.15rem;
+  border: 1px solid rgb(232 216 180 / 48%);
+  background:
+    linear-gradient(180deg, rgb(20 24 22 / 70%), rgb(32 37 35 / 35%) 50%, rgb(20 24 22 / 70%)),
+    var(--aden-night);
+  box-shadow: inset 0 0 18px rgb(0 0 0 / 45%);
 }
 
-.aden-page .aden-observatory__time-value::before,
-.aden-page .aden-observatory__time-value::after {
+.aden-page .aden-horizon__window::before {
   position: absolute;
-  z-index: 2;
-  right: -1px;
-  left: -1px;
-  height: 2px;
+  inset: 4px;
+  border: 1px solid rgb(232 216 180 / 20%);
   content: '';
-  background: var(--aden-gold-text);
-  box-shadow: 0 0 0 1px rgb(32 37 35 / 70%), 0 0 7px rgb(156 128 88 / 60%);
   pointer-events: none;
 }
 
-.aden-page .aden-observatory__time-value::before {
-  top: -1px;
+.aden-page .aden-horizon__counter {
+  --aden-digit-height: 1.25em;
+  display: inline-flex;
+  align-items: center;
+  color: var(--aden-gold-text);
+  font: 400 clamp(2.6rem, 3.6vw, 3.4rem)/1 'Viaoda Libre', Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  mask-image: linear-gradient(180deg, transparent, #000 24%, #000 76%, transparent);
 }
 
-.aden-page .aden-observatory__time-value::after {
-  bottom: -1px;
-}
-
-.aden-page .aden-observatory__time-digit {
+.aden-page .aden-horizon__digit {
   position: relative;
   display: inline-block;
-  flex: 0 0 0.6em;
   width: 0.6em;
-  height: 70px;
+  height: var(--aden-digit-height);
   overflow: hidden;
+  line-height: var(--aden-digit-height);
   text-align: center;
-  line-height: 70px;
-  text-shadow: 0 0 6px rgb(232 216 180 / 80%), 0 0 16px rgb(156 128 88 / 34%);
+  text-shadow: 0 0 10px rgb(232 216 180 / 35%);
 }
 
-.aden-page .aden-observatory__time-digit[data-speed='slow'] {
+.aden-page .aden-horizon__digit[data-speed='slow'] {
   --aden-clock-roll-blur: 1px;
 }
 
-.aden-page .aden-observatory__time-digit[data-speed='medium'] {
+.aden-page .aden-horizon__digit[data-speed='medium'] {
   --aden-clock-roll-blur: 3px;
 }
 
-.aden-page .aden-observatory__time-digit[data-speed='fast'] {
+.aden-page .aden-horizon__digit[data-speed='fast'] {
   --aden-clock-roll-blur: 6px;
 }
 
-.aden-page .aden-observatory__time-digit-out,
-.aden-page .aden-observatory__time-digit-in {
+.aden-page .aden-horizon__digit-out,
+.aden-page .aden-horizon__digit-in {
   position: absolute;
   inset: 0;
-  display: block;
-  line-height: inherit;
-  text-align: center;
   animation-timing-function: linear;
   animation-fill-mode: both;
 }
 
-.aden-page .aden-observatory__time-digit[data-settling='true']
-  .aden-observatory__time-digit-out,
-.aden-page .aden-observatory__time-digit[data-settling='true']
-  .aden-observatory__time-digit-in {
+.aden-page .aden-horizon__digit[data-settling='true'] .aden-horizon__digit-out,
+.aden-page .aden-horizon__digit[data-settling='true'] .aden-horizon__digit-in {
   animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.aden-page .aden-observatory__time-digit[data-direction='up']
-  .aden-observatory__time-digit-out {
+.aden-page .aden-horizon__digit[data-direction='up'] .aden-horizon__digit-out {
   animation-name: aden-clock-digit-out-up;
 }
 
-.aden-page .aden-observatory__time-digit[data-direction='up']
-  .aden-observatory__time-digit-in {
+.aden-page .aden-horizon__digit[data-direction='up'] .aden-horizon__digit-in {
   animation-name: aden-clock-digit-in-up;
 }
 
-.aden-page .aden-observatory__time-digit[data-direction='down']
-  .aden-observatory__time-digit-out {
+.aden-page .aden-horizon__digit[data-direction='down'] .aden-horizon__digit-out {
   animation-name: aden-clock-digit-out-down;
 }
 
-.aden-page .aden-observatory__time-digit[data-direction='down']
-  .aden-observatory__time-digit-in {
+.aden-page .aden-horizon__digit[data-direction='down'] .aden-horizon__digit-in {
   animation-name: aden-clock-digit-in-down;
 }
 
-.aden-page .aden-observatory__time-separator {
-  display: inline-flex;
-  flex: 0 0 0.35em;
-  width: 0.35em;
-  justify-content: center;
-  line-height: 70px;
-  color: var(--aden-gold-text);
-  text-shadow: 0 0 8px rgb(156 128 88 / 75%);
-}
-
-.aden-page .aden-observatory__time-label {
-  color: rgb(242 204 126 / 82%);
-  font: 700 0.48rem/1.3 system-ui, sans-serif;
-  letter-spacing: 0.14em;
+.aden-page .aden-horizon__separator {
+  width: 0.32em;
+  color: var(--aden-ochre);
+  text-align: center;
 }
 
 @keyframes aden-clock-digit-out-up {
@@ -1975,6 +1958,36 @@ body:has(.aden-page) {
     transform: translateY(0);
   }
 }
+
+.aden-page .aden-horizon__time-label {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  color: rgb(232 216 180 / 78%);
+  font: 700 0.52rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.18em;
+}
+
+.aden-page .aden-horizon__time-label::before,
+.aden-page .aden-horizon__time-label::after {
+  width: 1.75rem;
+  height: 1px;
+  background: rgb(232 216 180 / 45%);
+  content: '';
+}
+
+.aden-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 
 .aden-page .aden-observatory__constellation {
   margin: 1.2rem 0 0.35rem;
@@ -2945,10 +2958,6 @@ body:has(.aden-page) {
     font-size: clamp(3rem, 12vw, 4.4rem);
   }
 
-  .aden-page .aden-observatory__time {
-    font-size: 3.5rem;
-  }
-
   .aden-page .aden-observatory__controls {
     gap: 0.35rem;
   }
@@ -3027,8 +3036,8 @@ body:has(.aden-page) {
     animation: none !important;
   }
 
-  .aden-page .aden-observatory__time-digit-out,
-  .aden-page .aden-observatory__time-digit-in {
+  .aden-page .aden-horizon__digit-out,
+  .aden-page .aden-horizon__digit-in {
     animation: none !important;
     filter: none;
     opacity: 1;
