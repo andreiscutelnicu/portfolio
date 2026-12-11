@@ -73,7 +73,25 @@ function sitemap() {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
 }
 
-function metaTags(route: PageMeta) {
+const PAGE_MODULES: Record<string, string> = {
+  '/aden': 'src/aden/AdenPage.tsx',
+  '/redline': 'src/redline/RedlinePage.tsx',
+  '/lab': 'src/lab/LabPage.tsx',
+  '/emporium': 'src/emporium/EmporiumApp.tsx',
+}
+
+const pageModuleFor = (routePath: string) =>
+  PAGE_MODULES[routePath] ?? (routePath.startsWith('/emporium/') ? PAGE_MODULES['/emporium'] : undefined)
+
+function chunkPreloads(files: { js: string[]; css: string[] } | undefined) {
+  if (!files) return []
+  return [
+    ...files.js.map((file) => `<link rel="modulepreload" crossorigin href="/${file}" />`),
+    ...files.css.map((file) => `<link rel="preload" as="style" crossorigin href="/${file}" />`),
+  ]
+}
+
+function metaTags(route: PageMeta, chunks?: { js: string[]; css: string[] }) {
   const url = `${SITE_URL}${route.path}`
   const image = `${SITE_URL}${route.image}`
   const [title, description, imageAlt] = [route.title, route.description, route.imageAlt].map(escapeHtml)
@@ -101,6 +119,7 @@ function metaTags(route: PageMeta) {
         ]
       : []),
     ...(route.path === '/' ? [`<script type="application/ld+json">${structuredData}</script>`] : []),
+    ...chunkPreloads(chunks),
     META_END,
   ].join('\n    ')
 }
@@ -108,12 +127,28 @@ function metaTags(route: PageMeta) {
 function routeMeta(): Plugin {
   let outDir = 'dist'
   let isBuild = false
+  const pageChunks = new Map<string, { js: string[]; css: string[] }>()
 
   return {
     name: 'route-meta',
     configResolved(config) {
       outDir = path.resolve(config.root, config.build.outDir)
       isBuild = config.command === 'build'
+    },
+    generateBundle(_options, bundle) {
+      const chunks = Object.values(bundle).filter((output) => output.type === 'chunk')
+      for (const moduleId of Object.values(PAGE_MODULES)) {
+        const entry = chunks.find((chunk) => chunk.facadeModuleId?.endsWith(moduleId))
+        if (!entry) continue
+        const files = { js: [entry.fileName], css: [...(entry.viteMetadata?.importedCss ?? [])] }
+        for (const imported of entry.imports) {
+          const chunk = chunks.find((candidate) => candidate.fileName === imported)
+          if (!chunk || chunk.isEntry) continue
+          files.js.push(chunk.fileName)
+          files.css.push(...(chunk.viteMetadata?.importedCss ?? []))
+        }
+        pageChunks.set(moduleId, files)
+      }
     },
     transformIndexHtml(html) {
       return html.replace(META_START, metaTags(ROUTE_META[0]))
@@ -135,7 +170,9 @@ function routeMeta(): Plugin {
       for (const route of [...ROUTE_META.slice(1), ...emporiumPages]) {
         const directory = path.join(outDir, route.path.slice(1))
         await fs.mkdir(directory, { recursive: true })
-        await fs.writeFile(path.join(directory, 'index.html'), html.replace(block, metaTags(route)))
+        const moduleId = pageModuleFor(route.path)
+        const chunks = moduleId ? pageChunks.get(moduleId) : undefined
+        await fs.writeFile(path.join(directory, 'index.html'), html.replace(block, metaTags(route, chunks)))
       }
     },
   }
