@@ -1307,6 +1307,15 @@
   }
 }
 
+:where(.portfolio-page) :is(.project--group, .client-site) {
+  cursor: pointer;
+}
+
+:where(.portfolio-page) :is(.project--group, .client-site) .ripple-able {
+  position: relative;
+  z-index: 3;
+}
+
 /* Contact */
 
 :where(.portfolio-page) .contact-lead {
