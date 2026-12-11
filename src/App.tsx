@@ -1,12 +1,22 @@
 import {
+  Fragment,
   lazy,
   Suspense,
   useEffect,
   useRef,
+  useState,
   type CSSProperties,
 } from 'react'
 import { Analytics } from '@vercel/analytics/react'
-import { profile, projects, skills, type Project } from './content.ts'
+import {
+  clientGroups,
+  lab,
+  profile,
+  projects,
+  skills,
+  type ClientGroup,
+  type Project,
+} from './content.ts'
 import GlitchCharacters from './GlitchCharacters.tsx'
 import RippleText from './RippleText.tsx'
 import ThemeToggle from './ThemeToggle.tsx'
@@ -21,18 +31,8 @@ const standalonePages = {
   [EMPORIUM_BASE]: lazy(() => import('./emporium/EmporiumApp.tsx')),
 }
 
-const projectGroups = [
-  {
-    id: 'personal-projects',
-    title: 'Self-directed',
-    projects: projects.filter((project) => project.category === 'personal'),
-  },
-  {
-    id: 'client-work',
-    title: 'Client work',
-    projects: projects.filter((project) => project.category === 'client'),
-  },
-]
+const cardSizes =
+  '(min-width: 1216px) 356px, (min-width: 1016px) 30vw, (min-width: 680px) 45vw, 90vw'
 
 const revealAt = (index: number) => ({ '--reveal-i': index }) as CSSProperties
 
@@ -60,7 +60,7 @@ function ProjectCard({ project, index }: { project: Project; index: number }) {
           className="project-image"
           src={project.image.src}
           srcSet={project.image.srcSet}
-          sizes="(min-width: 1216px) 356px, (min-width: 1016px) 30vw, (min-width: 680px) 45vw, 90vw"
+          sizes={cardSizes}
           alt=""
           width={1280}
           height={800}
@@ -107,6 +107,234 @@ function SectionHeading({
         <DecryptText text={children} />
       </h2>
     </div>
+  )
+}
+
+function LabStrip() {
+  return (
+    <a className="lab-strip" href={lab.href} data-reveal="rise">
+      <span className="lab-strip__index" aria-hidden="true">
+        04
+      </span>
+      <span className="lab-strip__body">
+        <span className="lab-strip__title">
+          <DecryptText text={lab.title} />
+        </span>
+        <span className="lab-strip__text">{lab.description}</span>
+      </span>
+      <span className="lab-strip__ticker" aria-hidden="true">
+        <span className="lab-strip__track">
+          {[0, 1].map((copy) => (
+            <span className="lab-strip__list" key={copy}>
+              {lab.experiments.map((name) => (
+                <span key={name}>{name}</span>
+              ))}
+            </span>
+          ))}
+        </span>
+      </span>
+      <span className="lab-strip__cta">
+        <RippleText text="Enter the lab" />
+        <span className="lab-strip__arrow" aria-hidden="true">→</span>
+      </span>
+    </a>
+  )
+}
+
+function siteCount(group: ClientGroup) {
+  return group.sites.length === 1 ? 'project' : `${group.sites.length} sites`
+}
+
+function ClientGroupCard({
+  group,
+  index,
+  open,
+  onToggle,
+}: {
+  group: ClientGroup
+  index: number
+  open: boolean
+  onToggle: () => void
+}) {
+  return (
+    <div className={`project project--group${open ? ' is-open' : ''}`}>
+      <div className="project-media">
+        <img
+          className="project-image"
+          src={group.image.src}
+          srcSet={group.image.srcSet}
+          sizes={cardSizes}
+          alt=""
+          width={1280}
+          height={800}
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <div className="project-body">
+        <h4>
+          <button
+            type="button"
+            className="project-toggle"
+            id={`client-toggle-${group.id}`}
+            aria-expanded={open}
+            aria-controls={`client-${group.id}`}
+            onClick={onToggle}
+          >
+            <DecryptText text={group.title} delay={(index % 3) * 300} />
+            <span className="sr-only">, view {siteCount(group)}</span>
+          </button>
+        </h4>
+        <p>{group.description}</p>
+        <ul className="tags" aria-label="Technologies">
+          {group.tags.map((tag) => (
+            <li key={tag}>
+              <RippleText text={tag} />
+            </li>
+          ))}
+        </ul>
+        <span className="project-cta" aria-hidden="true">
+          <span>{open ? 'Close' : `View ${siteCount(group)}`}</span>
+          <span className="project-cta__arrow">↓</span>
+        </span>
+      </div>
+    </div>
+  )
+}
+
+function ClientPanel({
+  group,
+  onClose,
+}: {
+  group: ClientGroup
+  onClose: () => void
+}) {
+  const panelRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches
+    panelRef.current?.scrollIntoView({
+      block: 'nearest',
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    })
+  }, [group.id])
+
+  return (
+    <section
+      className="client-panel"
+      id={`client-${group.id}`}
+      aria-labelledby={`client-panel-title-${group.id}`}
+      ref={panelRef}
+    >
+      <header className="client-panel__head">
+        <h4 className="client-panel__title" id={`client-panel-title-${group.id}`}>
+          <DecryptText text={[group.title, ...group.meta].join(' · ')} />
+        </h4>
+        <button type="button" className="client-panel__close" onClick={onClose}>
+          <RippleText text="Close" />
+          <span aria-hidden="true">×</span>
+        </button>
+      </header>
+      <ul
+        className="client-panel__sites"
+        data-count={group.sites.length}
+      >
+        {group.sites.map((site, index) => (
+          <li className="client-site" key={site.href} style={revealAt(index)}>
+            <div className="client-site__media">
+              <img
+                src={site.image.src}
+                srcSet={site.image.srcSet}
+                sizes="(min-width: 1216px) 560px, (min-width: 760px) 46vw, 90vw"
+                alt={`${site.title} home page`}
+                width={1280}
+                height={800}
+                decoding="async"
+              />
+            </div>
+            <div className="client-site__body">
+              <span className="client-site__index" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h5>{site.title}</h5>
+              <p>{site.description}</p>
+              <ul className="tags" aria-label="Technologies">
+                {site.tags.map((tag) => (
+                  <li key={tag}>
+                    <RippleText text={tag} />
+                  </li>
+                ))}
+              </ul>
+              <a
+                className="client-site__link"
+                href={site.href}
+                target="_blank"
+                rel="noreferrer"
+              >
+                <RippleText text="Visit site" />
+                <span className="sr-only">: {site.title}</span>
+                <span className="client-site__arrow" aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
+
+function ClientWork() {
+  const [openId, setOpenId] = useState(() => {
+    const hash = window.location.hash.slice(1)
+    return clientGroups.some((group) => group.id === hash) ? hash : null
+  })
+
+  const setOpen = (id: string | null) => {
+    setOpenId(id)
+    const { pathname, search } = window.location
+    window.history.replaceState(null, '', id ? `#${id}` : `${pathname}${search}`)
+  }
+
+  const close = (id: string) => {
+    setOpen(null)
+    document.getElementById(`client-toggle-${id}`)?.focus()
+  }
+
+  useEffect(() => {
+    if (!openId) return
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return
+      setOpenId(null)
+      const { pathname, search } = window.location
+      window.history.replaceState(null, '', `${pathname}${search}`)
+      document.getElementById(`client-toggle-${openId}`)?.focus()
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [openId])
+
+  return (
+    <ul className="projects projects--groups">
+      {clientGroups.map((group, index) => (
+        <Fragment key={group.id}>
+          <li data-reveal="card" style={revealAt(index % 3)}>
+            <ClientGroupCard
+              group={group}
+              index={index}
+              open={openId === group.id}
+              onToggle={() => setOpen(openId === group.id ? null : group.id)}
+            />
+          </li>
+          {openId === group.id && (
+            <li className="client-panel-slot">
+              <ClientPanel group={group} onClose={() => close(group.id)} />
+            </li>
+          )}
+        </Fragment>
+      ))}
+    </ul>
   )
 }
 
@@ -384,28 +612,35 @@ function PortfolioPage() {
             Selected work
           </SectionHeading>
           <div className="project-groups">
-            {projectGroups.map(({ id, title, projects: groupProjects }) => (
-              <section
-                className="project-group"
-                aria-labelledby={`${id}-title`}
-                key={id}
-              >
-                <h3 className="project-group__title" id={`${id}-title`}>
-                  <GlitchCharacters text={title} />
-                </h3>
-                <ul className="projects">
-                  {groupProjects.map((project, index) => (
-                    <li
-                      key={project.title}
-                      data-reveal="card"
-                      style={revealAt(index % 3)}
-                    >
-                      <ProjectCard project={project} index={index} />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
+            <section
+              className="project-group"
+              aria-labelledby="personal-projects-title"
+            >
+              <h3 className="project-group__title" id="personal-projects-title">
+                <GlitchCharacters text="Self-directed" />
+              </h3>
+              <ul className="projects">
+                {projects.map((project, index) => (
+                  <li
+                    key={project.title}
+                    data-reveal="card"
+                    style={revealAt(index % 3)}
+                  >
+                    <ProjectCard project={project} index={index} />
+                  </li>
+                ))}
+              </ul>
+              <LabStrip />
+            </section>
+            <section
+              className="project-group"
+              aria-labelledby="client-work-title"
+            >
+              <h3 className="project-group__title" id="client-work-title">
+                <GlitchCharacters text="Client work" />
+              </h3>
+              <ClientWork />
+            </section>
           </div>
         </section>
 
