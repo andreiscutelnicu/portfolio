@@ -28,7 +28,6 @@ function SearchButton() {
       <button
         className="emporium-search-button"
         type="button"
-        aria-label="Search the register"
         aria-haspopup="dialog"
         aria-expanded={open}
         aria-keyshortcuts="Meta+K Control+K"
@@ -41,6 +40,7 @@ function SearchButton() {
         <span className="emporium-search-button__label" aria-hidden="true">
           Search
         </span>
+        <span className="visually-hidden">Search the register</span>
         <kbd className="emporium-search-button__kbd" aria-hidden="true">
           {modifier} K
         </kbd>
