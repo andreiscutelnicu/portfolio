@@ -1,0 +1,42 @@
+export const ROOMS = [
+  {
+    id: 'dawn',
+    numeral: 'I',
+    name: 'Dawn',
+    kind: 'Radial + linear',
+    tint: '#f08a4b',
+    text: 'A sun disc sinking into a horizon gradient. Two backgrounds, no image request.',
+  },
+  {
+    id: 'field',
+    numeral: 'II',
+    name: 'Field',
+    kind: 'Repeating gradient',
+    tint: '#8a9a4a',
+    text: 'Furrows from one repeating-linear-gradient, foreshortened with a perspective transform.',
+  },
+  {
+    id: 'grid',
+    numeral: 'III',
+    name: 'Grid',
+    kind: 'Perspective plane',
+    tint: '#4a78c2',
+    text: 'A floor grid tipped back in 3D. It slides against the track to fake depth.',
+  },
+  {
+    id: 'orbit',
+    numeral: 'IV',
+    name: 'Orbit',
+    kind: 'Repeating radial',
+    tint: '#8a5ab8',
+    text: 'Concentric rings from a repeating-radial-gradient, with a single planet riding the outer ring.',
+  },
+  {
+    id: 'tide',
+    numeral: 'V',
+    name: 'Tide',
+    kind: 'Layered ellipses',
+    tint: '#2f9a94',
+    text: 'Stacked elliptical gradients read as swell. Each layer drifts at a different rate.',
+  },
+] as const

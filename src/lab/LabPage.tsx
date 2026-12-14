@@ -17,6 +17,7 @@ import LabCase from './LabCase.tsx'
 import LabDial from './LabDial.tsx'
 import LabPoster from './LabPoster.tsx'
 import LabTrace from './LabTrace.tsx'
+import LabRooms from './LabRooms.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -306,6 +307,16 @@ function LabPage() {
             </p>
           </div>
           <LabTrace />
+        </section>
+        <section className="lab-rooms-section" id="lab-rooms" aria-labelledby="lab-rooms-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Pinned · horizontal · CSS-only art</p>
+            <h2 id="lab-rooms-heading">Horizontal track</h2>
+            <p>
+              Scroll down to travel sideways through five gradient studies. The rail below jumps to any panel.
+            </p>
+          </div>
+          <LabRooms />
         </section>
       </main>
       <footer className="lab-footer" inert={showWelcome}>

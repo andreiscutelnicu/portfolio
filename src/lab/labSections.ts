@@ -10,4 +10,5 @@ export const labSections = [
   { id: 'lab-dial', label: 'Rotary selector' },
   { id: 'lab-poster', label: 'Scroll poster' },
   { id: 'lab-trace', label: 'Network trace' },
+  { id: 'lab-rooms', label: 'Horizontal track' },
 ] as const
