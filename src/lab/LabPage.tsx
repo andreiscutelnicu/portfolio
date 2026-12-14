@@ -15,6 +15,7 @@ import LabGlitchText from './LabGlitchText.tsx'
 import LabIsland from './LabIsland.tsx'
 import LabCase from './LabCase.tsx'
 import LabDial from './LabDial.tsx'
+import LabPoster from './LabPoster.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -279,6 +280,16 @@ function LabPage() {
             </p>
           </div>
           <LabDial />
+        </section>
+        <section className="lab-poster-section" id="lab-poster" aria-labelledby="lab-poster-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Sticky stage · one progress variable</p>
+            <h2 id="lab-poster-heading">Scroll poster</h2>
+            <p>
+              A pinned poster whose lines slide apart and whose globe turns as you scroll through it.
+            </p>
+          </div>
+          <LabPoster />
         </section>
       </main>
       <footer className="lab-footer" inert={showWelcome}>
