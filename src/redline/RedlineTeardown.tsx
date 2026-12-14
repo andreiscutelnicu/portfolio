@@ -164,11 +164,19 @@ function RedlineTeardown() {
                   className="redline-teardown__trigger"
                   type="button"
                   onClick={() => selectStage(at)}
-                  aria-label={`Jump to ${label.toLowerCase()} frame`}
                 >
                   <span className="redline-teardown__id">{id}</span>
                   <span className="redline-teardown__label">
-                    {isActive && !prefersReducedMotion ? <DecodeText text={label} duration={500} /> : label}
+                    {isActive && !prefersReducedMotion ? (
+                      <>
+                        <span aria-hidden="true">
+                          <DecodeText text={label} duration={500} />
+                        </span>
+                        <span className="redline-sr-only">{label}</span>
+                      </>
+                    ) : (
+                      label
+                    )}
                   </span>
                   <small>{detail}</small>
                 </button>

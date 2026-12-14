@@ -16,7 +16,11 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
 - Runtime dependencies: `react`, `react-dom`, `@vercel/analytics` and `react-router` (EMPORIUM only, inside its lazy chunk). Nothing else; keep it that way unless there's a strong reason.
 - Plain CSS, one stylesheet per page. No CSS framework, CSS modules or animation library.
 - ESLint 10 (`@eslint/js`, `typescript-eslint`, `react-hooks` v7, `react-refresh`). TypeScript uses `noUnusedLocals`, `noUnusedParameters` and `erasableSyntaxOnly`.
-- No test framework. CI (`.github/workflows/ci.yml`) runs lint and build on every PR and push to `main`.
+- Tests (dev dependencies only):
+  - **Vitest** unit tests sit next to the code as `*.test.ts` (EMPORIUM cart, catalogue, search, price format). Keep logic worth testing in pure `.ts` functions (e.g. `cart/cartLines.ts`) so it can be tested without React.
+  - **Playwright + axe** browser tests in `e2e/`, run against the production build on desktop and a phone. Every page must load without JS errors and with zero axe violations (WCAG 2.2 AA tags); the EMPORIUM bag flow and the portfolio's client panels are tested end to end. Tests run with reduced motion and wait for intros to settle.
+  - Known issue: the Lab's axe test is marked `fixme` for colour contrast until its colours are decided.
+- CI (`.github/workflows/ci.yml`) runs lint, unit tests, build and browser tests on every PR and push to `main`.
 
 ## Structure
 
@@ -154,6 +158,8 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 | `npm run build` | `tsc -b && vite build`, which also writes `dist/<route>/index.html` via `route-meta` |
 | `npm run preview` | Serve `dist/` |
 | `npm run lint` | ESLint |
+| `npm test` | Vitest unit tests (`npm run test:watch` to rerun on save) |
+| `npm run test:e2e` | Playwright + axe browser tests (builds first; `npx playwright test --ui` to watch them run) |
 
 `vite preview` doesn't apply `vercel.json`, so locally `/aden` returns the root HTML. Check `/aden/` or `/aden/index.html` instead.
 
@@ -168,7 +174,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 These are the standards to keep. They were measured on the production build of `/redline` (2026-12-07).
 
 - **Lighthouse, mobile:** Performance 99, Accessibility 100, Best Practices 100, SEO 100. LCP 2.2 s, CLS 0. Don't regress these.
-- **axe:** zero violations.
+- **axe:** zero violations, enforced by `e2e/pages.spec.ts` on every page except the Lab (known contrast issue).
 - **Interaction:**
   - all custom controls work with keyboard and screen readers (e.g. the bezel is a `role="slider"`)
   - hidden slides use `inert`
