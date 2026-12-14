@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import react from '@vitejs/plugin-react'
@@ -72,6 +73,11 @@ function sitemap() {
   const urls = [...ROUTE_META, ...emporiumPages].map(({ path }) => `  <url><loc>${SITE_URL}${path}</loc></url>`)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`
 }
+
+const inlineScriptHashes = (html: string) =>
+  [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+    ([, body]) => `'sha256-${createHash('sha256').update(body).digest('base64')}'`,
+  )
 
 const PAGE_MODULES: Record<string, string> = {
   '/aden': 'src/aden/AdenPage.tsx',
@@ -160,6 +166,19 @@ function routeMeta(): Plugin {
       const block = new RegExp(`${META_START}[\\s\\S]*?${META_END}`)
       const vercel = JSON.parse(await fs.readFile(path.resolve(outDir, '..', 'vercel.json'), 'utf8')) as {
         rewrites: { source: string; destination: string }[]
+        headers: { headers: { key: string; value: string }[] }[]
+      }
+      const policies = vercel.headers
+        .flatMap((rule) => rule.headers)
+        .filter((header) => header.key.startsWith('Content-Security-Policy'))
+        .map((header) => header.value)
+        .join(' ')
+      const notFound = await fs.readFile(path.join(outDir, '404.html'), 'utf8')
+      const unlisted = [...inlineScriptHashes(html), ...inlineScriptHashes(notFound)].filter(
+        (hash) => !policies.includes(hash),
+      )
+      if (unlisted.length > 0) {
+        throw new Error(`vercel.json Content-Security-Policy needs these inline script hashes: ${unlisted.join(' ')}`)
       }
       const missing = emporiumPages.filter(
         (page) => !vercel.rewrites.some((rule) => rule.source === page.path && rule.destination === `${page.path}/index.html`),
