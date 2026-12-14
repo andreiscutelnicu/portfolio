@@ -427,14 +427,11 @@
 
 @media (max-width: 56.2499em) {
   .home-doors__stage {
-    grid-template-areas:
-      'portal'
-      'right';
+    grid-template-areas: 'portal';
+    align-content: center;
   }
 
-  .home-doors__plaque--left,
-  .home-doors:not(.is-dolly) .home-doors__plaque--right,
-  .home-doors .home-doors__plaque--right > * {
+  .home-doors__plaque {
     display: none;
   }
 }
@@ -2936,57 +2933,6 @@
 }
 
 
-/* Narrow: the portal pins while the plaques wait below */
-
-.home-doors.is-dolly .home-doors__stage {
-  translate: var(--sway, 0) var(--bob, 0);
-  rotate: var(--roll, 0deg);
-}
-
-.home-doors.is-dolly .home-doors__portal {
-  position: sticky;
-  top: var(--home-header);
-  align-content: center;
-  min-height: calc(100svh - var(--home-header) - 2.5rem);
-  transform: scale(calc(1 + var(--progress, 0) * 1.4));
-  pointer-events: none;
-  will-change: transform;
-}
-
-.home-doors.is-dolly .home-doors__hall {
-  transform: scale(calc(1.8 - var(--progress, 0) * 0.8));
-  transform-origin: 50% 60%;
-}
-
-.home-doors.is-dolly .home-doors__hall--blur {
-  opacity: clamp(0, calc(1 - var(--progress, 0) * 1.8), 1);
-}
-
-.home-doors.is-dolly :is(.home-doors__lintel, .home-doors__steps) {
-  opacity: calc(1 - var(--progress, 0) * 3.5);
-}
-
-.home-doors.is-dolly .home-doors__plaque {
-  position: relative;
-  z-index: 1;
-  justify-self: stretch;
-  max-width: none;
-  margin: 0 calc(var(--emporium-gutter) * -1) -2.5rem;
-  padding: 0 var(--emporium-gutter) 2.5rem;
-  background: var(--emporium-white);
-}
-
-.home-doors.is-dolly .home-doors__plaque > * {
-  max-width: 22rem;
-}
-
-.home-doors.is-dolly .home-doors__plaque--right {
-  margin-top: calc(85svh - 7rem);
-  margin-bottom: -3.5rem;
-  padding: 0;
-  background: none;
-}
-
 /* Narrow: the wings slide sideways while the strip is pinned */
 
 @media (max-width: 56.2499em) {
@@ -3058,6 +3004,185 @@
 
 /* Desktop */
 
+/* Doors: pinned zoom into the threshold */
+
+.home-doors.is-pinned {
+  --zoom: clamp(0, var(--progress, 0) / 0.55, 1);
+  --flare: clamp(0, (var(--progress, 0) - 0.38) / 0.16, 1);
+  --arrive: clamp(0, (var(--progress, 0) - 0.57) / 0.12, 1);
+  --dim: clamp(0, (var(--progress, 0) - 0.66) / 0.11, 1);
+  --write: clamp(0, (var(--progress, 0) - 0.7) / 0.14, 1);
+  --settle: clamp(0, (var(--progress, 0) - 0.78) / 0.08, 1);
+  --settle-late: clamp(0, (var(--progress, 0) - 0.82) / 0.08, 1);
+  height: 380svh;
+}
+
+.home-doors.is-pinned .home-doors__flare {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: block;
+  background: radial-gradient(circle at 50% 58%, #fff 0, #fff 34%, rgb(255 255 255 / 0%) 70%);
+  opacity: var(--flare);
+  scale: calc(0.5 + var(--flare) * 2.5);
+  pointer-events: none;
+}
+
+.home-doors.is-pinned .home-doors__anchor {
+  position: absolute;
+  grid-column: auto;
+  top: calc((100% - 100svh) * 0.93 + 8rem);
+}
+
+.home-doors.is-pinned .home-arrival {
+  position: absolute;
+  inset: 0;
+  grid-column: auto;
+  z-index: 4;
+  min-height: 0;
+  margin: 0;
+  opacity: var(--arrive);
+}
+
+.home-doors.is-pinned .home-arrival:focus-within {
+  opacity: 1;
+}
+
+.home-doors.is-pinned .home-arrival__image {
+  scale: calc(1.1 - var(--arrive) * 0.06 - var(--dim) * 0.04);
+}
+
+.home-doors.is-pinned .home-arrival::before {
+  opacity: var(--dim);
+}
+
+.home-doors.is-pinned .home-arrival__frame {
+  opacity: var(--dim);
+  scale: calc(1.04 - var(--dim) * 0.04);
+}
+
+.home-doors.is-pinned .home-arrival__head {
+  opacity: var(--dim);
+}
+
+.home-doors.is-pinned .home-arrival__text {
+  opacity: var(--settle);
+  translate: 0 calc((1 - var(--settle)) * 1.25rem);
+}
+
+.home-doors.is-pinned .home-arrival__actions {
+  opacity: var(--settle-late);
+  translate: 0 calc((1 - var(--settle-late)) * 1.25rem);
+}
+
+.home-doors.is-pinned .home-doors__stage {
+  translate: var(--sway, 0) var(--bob, 0);
+  rotate: var(--roll, 0deg);
+  position: sticky;
+  top: var(--home-header);
+  height: calc(100svh - var(--home-header));
+  padding-block: 1.5rem 2.5rem;
+  overflow: hidden;
+}
+
+.home-doors.is-pinned .home-doors__portal {
+  opacity: calc(1 - var(--settle));
+  transform: scale(calc(1 + var(--zoom) * 2.4));
+  will-change: transform, opacity;
+}
+
+.home-doors.is-pinned .home-doors__hall {
+  transform: scale(calc(1.8 - var(--zoom) * 0.8));
+  transform-origin: 50% 60%;
+}
+
+.home-doors.is-pinned .home-doors__hall--blur {
+  opacity: clamp(0, calc(1 - var(--zoom) * 1.8), 1);
+}
+
+.home-doors.is-pinned .home-doors__plaque--left {
+  translate: calc(var(--zoom) * -16vw) 0;
+}
+
+.home-doors.is-pinned .home-doors__plaque--right {
+  translate: calc(var(--zoom) * 16vw) 0;
+}
+
+.home-doors.is-pinned :is(.home-doors__plaque, .home-doors__lintel, .home-doors__steps, .home-doors__cue) {
+  opacity: calc(1 - var(--zoom) * 3.5);
+}
+
+.home-doors.is-pinned .home-doors__cue {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  color: var(--emporium-ash);
+  font-size: 0.68rem;
+  letter-spacing: var(--emporium-track-label);
+  text-decoration: none;
+  text-transform: uppercase;
+  translate: -50% 0;
+}
+
+.home-doors.is-pinned .home-doors__cue::after {
+  content: '';
+  width: 1px;
+  height: 2rem;
+  background: var(--emporium-gold);
+  transform-origin: top;
+}
+
+.home-doors.is-pinned:not([data-ready]) .home-doors__cue {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.home-doors.is-pinned[data-ready] .home-doors__cue {
+  animation: home-fade 0.8s var(--home-ease-out) both;
+}
+
+.home-doors.is-pinned[data-ready] .home-doors__cue::after {
+  animation: home-cue 2.4s var(--home-ease-out) 0.6s infinite;
+}
+
+@keyframes home-cue {
+  0% {
+    scale: 1 0;
+  }
+
+  50% {
+    scale: 1 1;
+    transform-origin: top;
+  }
+
+  100% {
+    scale: 1 0;
+    transform-origin: bottom;
+  }
+}
+
+
+@media (max-height: 47.99em) {
+  .home-doors.is-pinned .home-arrival .home-arrival__content {
+    gap: 1rem;
+    padding: 3rem max(var(--emporium-gutter), 1.75rem) 2.5rem;
+  }
+
+  .home-doors.is-pinned .home-arrival__text {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+  }
+}
+
+@media (max-height: 40em) and (max-width: 56.2499em) {
+  .home-doors.is-pinned .home-arrival__title {
+    font-size: 2rem;
+  }
+}
+
 @media (min-width: 56.25em) {
   .home-doors__stage {
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -3077,164 +3202,6 @@
 
   .home-doors__plaque--right {
     justify-self: end;
-  }
-
-  .home-doors.is-pinned {
-    --zoom: clamp(0, var(--progress, 0) / 0.55, 1);
-    --flare: clamp(0, (var(--progress, 0) - 0.38) / 0.16, 1);
-    --arrive: clamp(0, (var(--progress, 0) - 0.57) / 0.12, 1);
-    --dim: clamp(0, (var(--progress, 0) - 0.66) / 0.11, 1);
-    --write: clamp(0, (var(--progress, 0) - 0.7) / 0.14, 1);
-    --settle: clamp(0, (var(--progress, 0) - 0.78) / 0.08, 1);
-    --settle-late: clamp(0, (var(--progress, 0) - 0.82) / 0.08, 1);
-    height: 380svh;
-  }
-
-  .home-doors.is-pinned .home-doors__flare {
-    position: absolute;
-    inset: 0;
-    z-index: 3;
-    display: block;
-    background: radial-gradient(circle at 50% 58%, #fff 0, #fff 34%, rgb(255 255 255 / 0%) 70%);
-    opacity: var(--flare);
-    scale: calc(0.5 + var(--flare) * 2.5);
-    pointer-events: none;
-  }
-
-  .home-doors.is-pinned .home-doors__anchor {
-    position: absolute;
-    grid-column: auto;
-    top: calc((100% - 100svh) * 0.93 + 8rem);
-  }
-
-  .home-doors.is-pinned .home-arrival {
-    position: absolute;
-    inset: 0;
-    grid-column: auto;
-    z-index: 4;
-    min-height: 0;
-    margin: 0;
-    opacity: var(--arrive);
-  }
-
-  .home-doors.is-pinned .home-arrival:focus-within {
-    opacity: 1;
-  }
-
-  .home-doors.is-pinned .home-arrival__image {
-    scale: calc(1.1 - var(--arrive) * 0.06 - var(--dim) * 0.04);
-  }
-
-  .home-doors.is-pinned .home-arrival::before {
-    opacity: var(--dim);
-  }
-
-  .home-doors.is-pinned .home-arrival__frame {
-    opacity: var(--dim);
-    scale: calc(1.04 - var(--dim) * 0.04);
-  }
-
-  .home-doors.is-pinned .home-arrival__head {
-    opacity: var(--dim);
-  }
-
-  .home-doors.is-pinned .home-arrival__text {
-    opacity: var(--settle);
-    translate: 0 calc((1 - var(--settle)) * 1.25rem);
-  }
-
-  .home-doors.is-pinned .home-arrival__actions {
-    opacity: var(--settle-late);
-    translate: 0 calc((1 - var(--settle-late)) * 1.25rem);
-  }
-
-  .home-doors.is-pinned .home-doors__stage {
-    translate: var(--sway, 0) var(--bob, 0);
-    rotate: var(--roll, 0deg);
-    position: sticky;
-    top: var(--home-header);
-    height: calc(100svh - var(--home-header));
-    padding-block: 1.5rem 2.5rem;
-    overflow: hidden;
-  }
-
-  .home-doors.is-pinned .home-doors__portal {
-    opacity: calc(1 - var(--settle));
-    transform: scale(calc(1 + var(--zoom) * 2.4));
-    will-change: transform, opacity;
-  }
-
-  .home-doors.is-pinned .home-doors__hall {
-    transform: scale(calc(1.8 - var(--zoom) * 0.8));
-    transform-origin: 50% 60%;
-  }
-
-  .home-doors.is-pinned .home-doors__hall--blur {
-    opacity: clamp(0, calc(1 - var(--zoom) * 1.8), 1);
-  }
-
-  .home-doors.is-pinned .home-doors__plaque--left {
-    translate: calc(var(--zoom) * -16vw) 0;
-  }
-
-  .home-doors.is-pinned .home-doors__plaque--right {
-    translate: calc(var(--zoom) * 16vw) 0;
-  }
-
-  .home-doors.is-pinned :is(.home-doors__plaque, .home-doors__lintel, .home-doors__steps, .home-doors__cue) {
-    opacity: calc(1 - var(--zoom) * 3.5);
-  }
-
-  .home-doors.is-pinned .home-doors__cue {
-    position: absolute;
-    bottom: 1.25rem;
-    left: 50%;
-    display: grid;
-    justify-items: center;
-    gap: 0.6rem;
-    color: var(--emporium-ash);
-    font-size: 0.68rem;
-    letter-spacing: var(--emporium-track-label);
-    text-decoration: none;
-    text-transform: uppercase;
-    translate: -50% 0;
-  }
-
-  .home-doors.is-pinned .home-doors__cue::after {
-    content: '';
-    width: 1px;
-    height: 2rem;
-    background: var(--emporium-gold);
-    transform-origin: top;
-  }
-
-  .home-doors.is-pinned:not([data-ready]) .home-doors__cue {
-    visibility: hidden;
-    opacity: 0;
-  }
-
-  .home-doors.is-pinned[data-ready] .home-doors__cue {
-    animation: home-fade 0.8s var(--home-ease-out) both;
-  }
-
-  .home-doors.is-pinned[data-ready] .home-doors__cue::after {
-    animation: home-cue 2.4s var(--home-ease-out) 0.6s infinite;
-  }
-
-  @keyframes home-cue {
-    0% {
-      scale: 1 0;
-    }
-
-    50% {
-      scale: 1 1;
-      transform-origin: top;
-    }
-
-    100% {
-      scale: 1 0;
-      transform-origin: bottom;
-    }
   }
 
   .home-wings.is-pinned {

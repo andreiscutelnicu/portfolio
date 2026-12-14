@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import Monogram from '../../components/Monogram.tsx'
-import { revealDelay, useCinematic, useMediaQuery, useScrollProgress } from '../../lib/motion.ts'
+import { revealDelay, useCinematic, useScrollProgress } from '../../lib/motion.ts'
 import Arrival from './Arrival.tsx'
 import DoorLeaf from './DoorLeaf.tsx'
 import { hall } from './homeContent.ts'
@@ -46,11 +46,8 @@ function holdScrollUntilOpen(section: HTMLElement) {
 function DoorsHero() {
   const sectionRef = useRef<HTMLElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
-  const plaqueRef = useRef<HTMLDivElement>(null)
   const reducedMotion = usePrefersReducedMotion()
   const cinematic = useCinematic()
-  const narrow = useMediaQuery('(max-width: 56.2499em)')
-  const dolly = narrow && !reducedMotion
   const walk = useCallback((progress: number) => {
     const stage = stageRef.current
     if (!stage) return
@@ -81,13 +78,11 @@ function DoorsHero() {
   }, [reducedMotion])
 
   useScrollProgress(sectionRef, cinematic, 'pinned', walkIn)
-  useScrollProgress(sectionRef, dolly, 'lead', walk, plaqueRef)
 
   const classes = [
     'home-doors',
     reducedMotion ? 'is-open' : 'is-armed',
     cinematic ? 'is-pinned' : '',
-    dolly ? 'is-dolly' : '',
   ]
 
   return (
@@ -147,7 +142,7 @@ function DoorsHero() {
           <span className="home-doors__spill" aria-hidden="true" />
         </div>
 
-        <div className="home-doors__plaque home-doors__plaque--right" style={revealDelay(1.8)} ref={plaqueRef}>
+        <div className="home-doors__plaque home-doors__plaque--right" style={revealDelay(1.8)}>
           <dl className="home-doors__hours">
             <div>
               <dt>Hours</dt>
