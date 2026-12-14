@@ -519,6 +519,23 @@ body:has(.emporium) {
   gap: 0.4rem;
 }
 
+.emporium-card--standard {
+  height: 100%;
+  grid-template-rows: auto 1fr;
+}
+
+.emporium-card--standard .emporium-card__body {
+  grid-template-rows: auto auto 1fr;
+}
+
+.emporium-card--standard .emporium-card__name {
+  min-height: 2lh;
+}
+
+.emporium-card--standard .emporium-card__footer {
+  align-self: end;
+}
+
 .emporium-card__collection {
   color: var(--emporium-ash);
 }
