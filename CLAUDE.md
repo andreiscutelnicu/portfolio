@@ -16,7 +16,7 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
 - Runtime dependencies: `react`, `react-dom`, `@vercel/analytics` and `react-router` (EMPORIUM only, inside its lazy chunk). Nothing else; keep it that way unless there's a strong reason.
 - Plain CSS, one stylesheet per page. No CSS framework, CSS modules or animation library.
 - ESLint 10 (`@eslint/js`, `typescript-eslint`, `react-hooks` v7, `react-refresh`). TypeScript uses `noUnusedLocals`, `noUnusedParameters` and `erasableSyntaxOnly`.
-- No test framework.
+- No test framework. CI (`.github/workflows/ci.yml`) runs lint and build on every PR and push to `main`.
 
 ## Structure
 
@@ -48,9 +48,8 @@ public/
 
 Not part of the app:
 
-- **`app/`** is a tracked Next.js-style "UI performance auditor" (`framer-motion`, `app/api`). It isn't installed, built or deployed. Leave it alone unless asked.
 - **Unused images.** Template leftovers, superseded originals and raw source renders were moved to `../image_backup/` (same relative paths). Keep only referenced, processed images in the repo; move new raw sources there too.
-- **Stale docs.** `README.md` is outdated (it calls the content placeholders and doesn't mention the theme toggle). `DESIGN.md` is empty.
+- **`README.md`** is the public face of the repo (it's public on GitHub). Keep its project list, scores and engineering notes in sync with the site, and never put unverified numbers in it.
 
 ## Routing and pages
 
@@ -209,7 +208,8 @@ These are the standards to keep. They were measured on the production build of `
 - **Assets:** before using new images, check them for watermarks, fake text and baked-in checkerboards. Process them to webp at sensible sizes.
 - **Git:**
   - Work on feature branches. Never commit to or push `main` unless Andrei explicitly asks.
-  - Before an approved merge, back up `main` as both a branch and a tag (`backup/main-YYYY-MM-DD`).
+  - Before an approved merge, back up `main` as a local tag (`backup/main-YYYY-MM-DD`). Don't push backup branches or tags: the repo is public and they clutter it.
+  - Delete a feature branch on GitHub once it's merged.
   - Keep commits focused, one concern each, and stage files by name.
 
 ## Working Guidelines

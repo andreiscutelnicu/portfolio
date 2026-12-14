@@ -36,7 +36,7 @@ export const profile = {
   email: 'andreiscutelnicu88@gmail.com',
   cv: '/Andrei_Scutelnicu_CV.pdf',
   links: [
-    // { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
+    { label: 'GitHub', href: 'https://github.com/andreiscutelnicu' },
     {
       label: 'LinkedIn',
       href: LINKEDIN_URL,
