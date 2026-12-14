@@ -120,16 +120,7 @@ function LabPage() {
                 {row.text}
               </div>
             ))}
-            <img
-              className="lab-hero__image"
-              src="/lab-images/running-man-1400.webp"
-              srcSet="/lab-images/running-man-800.webp 800w, /lab-images/running-man-1400.webp 1400w, /lab-images/running-man-2000.webp 2000w"
-              sizes="min(100vw, 95vh)"
-              alt=""
-              width="2000"
-              height="2104"
-              fetchPriority="high"
-            />
+            <span className="lab-hero__orb" aria-hidden="true" />
             {heroRows.map((row) => {
               const className = `lab-hero__text lab-hero__text--outlined lab-hero__text--row-${row.id}`
 
