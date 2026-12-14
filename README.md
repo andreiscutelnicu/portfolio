@@ -78,10 +78,24 @@ src/
 public/            Fonts, Open Graph images and processed WebP assets
 ```
 
-## Development process
+## How it was built
 
-I built this with Claude Code as a pair. The standards it works to are written down in [`CLAUDE.md`](CLAUDE.md): the performance budget, accessibility rules and motion constraints. I made the art direction and design decisions, and I reviewed every change.
+I ran this project the way a tech lead runs a small team. The team was AI coding agents: Claude Code, and GitHub Copilot early on.
 
-## Rights
+- **I set the standards.** The architecture rules, performance budget, accessibility requirements and motion constraints are written down in [`CLAUDE.md`](CLAUDE.md), and the agents work to them.
+- **I art-directed every project.** Concepts, palettes, type, layout and motion were my decisions, and no visible design change ships without my sign-off.
+- **I review every change.** Work happens on feature branches and reaches `main` only through pull requests that I review and merge. When a change didn't hold up, I sent it back or reverted it.
+- **I verify the results.** I test on desktop, phones and Safari as well as Chrome. The scores above were measured on the live site, and CI runs the unit, browser and accessibility tests on every pull request.
 
-The code is public so people can review it. All rights reserved for the designs, imagery and written content.
+Working this way let me take four art-directed projects from concept to production on my own, without lowering the bar.
+
+## Credits and rights
+
+- **Code.** It's public so it can be reviewed. It isn't licensed for reuse.
+- **Concepts, art direction and writing.** Mine.
+- **Project imagery.** I created the Aden, REDLINE and EMPORIUM images with AI image tools and processed them for these pages.
+- **Client work.** The screenshots show sites I worked on. The sites, names and logos belong to their owners.
+- **Lab.** The AI-assistant logos in the testimonials study belong to their companies. The slider study's placeholder photos are being replaced with generated images.
+- **Fonts.** Anton, Archivo, Calistoga, Cinzel, IBM Plex Mono, Inter and Viaoda Libre are used under the SIL Open Font License 1.1. Their licences are in [`public/fonts/`](public/fonts).
+
+If you own something shown here and want it credited or removed, email [andreiscutelnicu88@gmail.com](mailto:andreiscutelnicu88@gmail.com).
