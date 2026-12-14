@@ -13,6 +13,7 @@ import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
 import LabGlitchText from './LabGlitchText.tsx'
 import LabIsland from './LabIsland.tsx'
+import LabCase from './LabCase.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -251,6 +252,17 @@ function LabPage() {
             </p>
           </div>
           <LabGlitchText />
+        </section>
+        <section className="lab-case-section" id="lab-case" aria-labelledby="lab-case-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Tabs · pointer tilt · swipe</p>
+            <h2 id="lab-case-heading">Display case</h2>
+            <p>
+              A tablist drives a lit vitrine. Pick a specimen with the index, the arrows, a swipe or the keyboard;
+              move the mouse over the glass to tilt it.
+            </p>
+          </div>
+          <LabCase />
         </section>
       </main>
       <footer className="lab-footer" inert={showWelcome}>

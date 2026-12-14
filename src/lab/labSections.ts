@@ -6,4 +6,5 @@ export const labSections = [
   { id: 'lab-articles', label: 'Articles' },
   { id: 'lab-testimonials', label: 'Testimonials' },
   { id: 'lab-glitch', label: 'Scroll glitch' },
+  { id: 'lab-case', label: 'Display case' },
 ] as const
