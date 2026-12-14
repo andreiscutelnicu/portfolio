@@ -14,6 +14,7 @@ import LabTestimonials from './LabTestimonials.tsx'
 import LabGlitchText from './LabGlitchText.tsx'
 import LabIsland from './LabIsland.tsx'
 import LabCase from './LabCase.tsx'
+import LabDial from './LabDial.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -263,6 +264,21 @@ function LabPage() {
             </p>
           </div>
           <LabCase />
+        </section>
+        <section
+          className="lab-dial-section lab-study--dark"
+          id="lab-dial"
+          aria-labelledby="lab-dial-heading"
+        >
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">SVG · pointer capture · role=slider</p>
+            <h2 id="lab-dial-heading">Rotary selector</h2>
+            <p>
+              Drag the bezel, use the arrow keys or the buttons. It snaps to the nearest mode and redraws the scope
+              from data.
+            </p>
+          </div>
+          <LabDial />
         </section>
       </main>
       <footer className="lab-footer" inert={showWelcome}>
