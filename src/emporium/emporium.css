@@ -821,8 +821,41 @@ body:has(.emporium) {
 }
 
 @media (max-width: 40em) {
+  .emporium-nav {
+    margin-inline: calc(var(--emporium-gutter) * -1);
+  }
+
   .emporium-nav ul {
     justify-content: flex-start;
+    padding-inline: var(--emporium-gutter);
+    scroll-padding-inline: var(--emporium-gutter);
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+    mask-image: linear-gradient(90deg, #000 calc(100% - 3rem), transparent);
+  }
+
+  .emporium-nav ul.is-scrolled-end {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .emporium-actions > * {
+    flex: 1 1 auto;
+  }
+
+  .emporium-card--standard .emporium-card__cta {
+    display: none;
+  }
+}
+
+@media (max-width: 22.5em) {
+  .emporium-brand {
+    gap: 0.5rem;
+  }
+
+  .emporium-brand__word {
+    --emporium-track-wordmark: 0.26em;
+
+    font-size: 1.0625rem;
   }
 }
 

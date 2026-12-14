@@ -459,8 +459,13 @@
     flex-basis: 100%;
   }
 
-  .collection-lots .emporium-card--standard .emporium-card__cta {
-    display: none;
+  .collection-room__copy {
+    padding-inline: 0.85rem;
+  }
+
+  .collection-room__name {
+    font-size: min(1.25rem, 4.6vw);
+    letter-spacing: 0.03em;
   }
 }
 
