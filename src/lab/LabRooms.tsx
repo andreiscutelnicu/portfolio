@@ -4,6 +4,8 @@ import { scrollToPinnedProgress, usePinnedProgress } from './labMotion.ts'
 import { ROOMS } from './labRooms.ts'
 import './LabRooms.css'
 
+const pad = (value: number) => String(value).padStart(2, '0')
+
 function panelProgress(track: HTMLElement, panel: HTMLElement) {
   const travel = track.scrollWidth - track.clientWidth
   const inset = Number.parseFloat(getComputedStyle(track).paddingLeft) || 0
@@ -46,7 +48,7 @@ function LabRooms() {
 
     if (active !== activeRef.current) {
       activeRef.current = active
-      rooms.style.setProperty('--glow', active > 0 ? ROOMS[active - 1].tint : 'transparent')
+      rooms.style.setProperty('--glow', active > 0 ? ROOMS[active - 1].to : 'transparent')
       rooms.querySelectorAll('.lab-rooms__mark').forEach((mark, index) => {
         if (index === active - 1) mark.setAttribute('aria-current', 'true')
         else mark.removeAttribute('aria-current')
@@ -84,7 +86,7 @@ function LabRooms() {
       <div className="lab-rooms__viewport">
         <div className="lab-rooms__track" ref={trackRef} onFocus={bringIntoView}>
           <div className="lab-rooms__intro" data-panel="">
-            <p className="lab-study__eyebrow">Five panels · one progress value</p>
+            <p className="lab-rooms__label">Five panels · one progress value</p>
             <p className="lab-rooms__lede">
               Vertical scroll drives a horizontal track. Each panel measures its distance from the centre and scales,
               fades and drifts from that single number.
@@ -94,25 +96,20 @@ function LabRooms() {
             </span>
           </div>
 
-          {ROOMS.map((room) => (
+          {ROOMS.map((room, index) => (
             <article
               className="lab-room"
               data-panel=""
               key={room.id}
-              style={{ '--tint': room.tint } as CSSProperties}
+              style={{ '--from': room.from, '--to': room.to } as CSSProperties}
               aria-labelledby={`lab-room-${room.id}`}
             >
-              <span className="lab-room__numeral" aria-hidden="true">
-                {room.numeral}
-              </span>
               <div className="lab-room__window" aria-hidden="true">
-                <span className={`lab-room__art lab-room__art--${room.id}`} />
+                <span className="lab-room__art" />
+                <span className="lab-room__index">{pad(index + 1)}</span>
               </div>
               <div className="lab-room__copy">
-                <p className="lab-room__kind">
-                  <span aria-hidden="true">{room.numeral} · </span>
-                  {room.kind}
-                </p>
+                <p className="lab-room__kind">Panel {pad(index + 1)}</p>
                 <h3 className="lab-room__name" id={`lab-room-${room.id}`}>
                   {room.name}
                 </h3>
@@ -127,7 +124,7 @@ function LabRooms() {
             {ROOMS.map((room, index) => (
               <li key={room.id}>
                 <button type="button" className="lab-rooms__mark" onClick={() => goToRoom(index)}>
-                  <span aria-hidden="true">{room.numeral}</span>
+                  <span aria-hidden="true">{pad(index + 1)}</span>
                   <span className="lab-sr-only">{room.name}</span>
                 </button>
               </li>

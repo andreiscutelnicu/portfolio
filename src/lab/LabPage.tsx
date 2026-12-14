@@ -13,9 +13,8 @@ import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
 import LabGlitchText from './LabGlitchText.tsx'
 import LabIsland from './LabIsland.tsx'
-import LabCase from './LabCase.tsx'
-import LabDial from './LabDial.tsx'
-import LabPoster from './LabPoster.tsx'
+import LabTiltCard from './LabTiltCard.tsx'
+import LabKnob from './LabKnob.tsx'
 import LabTrace from './LabTrace.tsx'
 import LabRooms from './LabRooms.tsx'
 import './LabPage.css'
@@ -248,63 +247,49 @@ function LabPage() {
           </div>
           <LabGlitchText />
         </section>
-        <section className="lab-case-section" id="lab-case" aria-labelledby="lab-case-heading">
+        <section className="lab-tilt-section" id="lab-tilt" aria-labelledby="lab-tilt-heading">
           <div className="lab-section__intro">
             <p className="lab-study__eyebrow">Tabs · pointer tilt · swipe</p>
-            <h2 id="lab-case-heading">Display case</h2>
+            <h2 id="lab-tilt-heading">Tilt card</h2>
             <p>
-              A tablist drives a lit vitrine. Pick a specimen with the index, the arrows, a swipe or the keyboard;
-              move the mouse over the glass to tilt it.
+              A segmented tab bar switches the card. Hover to tilt it under a moving highlight, swipe it on touch, or
+              use the arrows and keyboard.
             </p>
           </div>
-          <LabCase />
+          <LabTiltCard />
+        </section>
+        <section className="lab-knob-section" id="lab-knob" aria-labelledby="lab-knob-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Pointer capture · snapping · role=slider</p>
+            <h2 id="lab-knob-heading">Rotary knob</h2>
+            <p>
+              Turn the knob to pick a colour. It follows the pointer freely while dragging, then snaps to the nearest
+              stop.
+            </p>
+          </div>
+          <LabKnob />
         </section>
         <section
-          className="lab-dial-section lab-study--dark"
-          id="lab-dial"
-          aria-labelledby="lab-dial-heading"
-        >
-          <div className="lab-section__intro">
-            <p className="lab-study__eyebrow">SVG · pointer capture · role=slider</p>
-            <h2 id="lab-dial-heading">Rotary selector</h2>
-            <p>
-              Drag the bezel, use the arrow keys or the buttons. It snaps to the nearest mode and redraws the scope
-              from data.
-            </p>
-          </div>
-          <LabDial />
-        </section>
-        <section className="lab-poster-section" id="lab-poster" aria-labelledby="lab-poster-heading">
-          <div className="lab-section__intro">
-            <p className="lab-study__eyebrow">Sticky stage · one progress variable</p>
-            <h2 id="lab-poster-heading">Scroll poster</h2>
-            <p>
-              A pinned poster whose lines slide apart and whose globe turns as you scroll through it.
-            </p>
-          </div>
-          <LabPoster />
-        </section>
-        <section
-          className="lab-trace-section lab-study--dark"
+          className="lab-trace-section"
           id="lab-trace"
           aria-labelledby="lab-trace-heading"
         >
           <div className="lab-section__intro">
             <p className="lab-study__eyebrow">rAF loop · SVG dash offsets</p>
-            <h2 id="lab-trace-heading">Network trace</h2>
+            <h2 id="lab-trace-heading">Live line</h2>
             <p>
-              An endless route drawn segment by segment as it passes a fixed read head. Nodes light, flare and settle,
-              and the loop pauses when it scrolls out of view.
+              An endless line drawn segment by segment as it passes a fixed read head, with a marker riding the value.
+              The loop pauses when it scrolls out of view.
             </p>
           </div>
           <LabTrace />
         </section>
         <section className="lab-rooms-section" id="lab-rooms" aria-labelledby="lab-rooms-heading">
           <div className="lab-section__intro">
-            <p className="lab-study__eyebrow">Pinned · horizontal · CSS-only art</p>
+            <p className="lab-study__eyebrow">Sticky viewport · scroll-driven translate</p>
             <h2 id="lab-rooms-heading">Horizontal track</h2>
             <p>
-              Scroll down to travel sideways through five gradient studies. The rail below jumps to any panel.
+              Scroll down to travel sideways through five panels. The rail below jumps to any of them.
             </p>
           </div>
           <LabRooms />

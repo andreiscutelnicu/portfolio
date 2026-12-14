@@ -1,0 +1,318 @@
+@property --from {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #ccc;
+}
+
+@property --to {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #999;
+}
+
+.lab-page .lab-tilt-section {
+  padding: clamp(5rem, 9vw, 8rem) 1.5rem;
+  border-top: 1px solid rgb(23 23 23 / 10%);
+}
+
+.lab-page .lab-tilt-section > * {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.lab-tilt {
+  --tilt-rule: rgb(23 23 23 / 12%);
+  display: grid;
+  gap: 2.5rem;
+}
+
+.lab-tilt__tabs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  justify-self: start;
+  width: min(100%, 34rem);
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: #ece6d8;
+}
+
+.lab-tilt__indicator {
+  position: absolute;
+  top: 0.25rem;
+  bottom: 0.25rem;
+  left: 0.25rem;
+  width: calc((100% - 0.5rem) / var(--count));
+  border-radius: 999px;
+  background: var(--lab-paper);
+  box-shadow: 0 1px 3px rgb(23 23 23 / 18%);
+  translate: calc(var(--active) * 100%) 0;
+  transition: translate 0.6s var(--lab-ease-out);
+}
+
+.lab-tilt__tab {
+  position: relative;
+  min-height: 2.5rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-radius: 999px;
+  color: #555;
+  background: none;
+  font: 0.8rem/1 verdana, sans-serif;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.lab-tilt__tab:hover,
+.lab-tilt__tab[aria-selected='true'] {
+  color: var(--lab-ink);
+}
+
+.lab-tilt__tab:focus-visible {
+  outline: 2px solid var(--lab-ink);
+  outline-offset: 2px;
+}
+
+.lab-tilt__panel {
+  display: grid;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+.lab-tilt__stage {
+  display: grid;
+  justify-items: center;
+  gap: 1.75rem;
+}
+
+.lab-tilt__card {
+  --tilt-x: 0;
+  --tilt-y: 0;
+  --glare: 0;
+  position: relative;
+  width: min(78vw, 20rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(150deg, var(--from), var(--to));
+  box-shadow: 0 1.5rem 3rem -1.25rem color-mix(in srgb, var(--to) 60%, transparent);
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  transform: perspective(1200px) rotateY(calc(var(--tilt-x) * 6deg)) rotateX(calc(var(--tilt-y) * -6deg));
+  transition:
+    transform 0.8s var(--lab-ease-out),
+    --from 0.8s ease,
+    --to 0.8s ease;
+}
+
+.lab-tilt__shape {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 46%;
+  aspect-ratio: 1;
+  background: rgb(255 255 255 / 92%);
+  opacity: 0;
+  translate: calc(-50% + var(--tilt-x) * -0.6rem) calc(-50% - 30% + var(--tilt-y) * -0.6rem);
+  scale: 0.85;
+  transition:
+    opacity 0.4s ease,
+    translate 0.5s cubic-bezier(0.6, 0, 0.8, 0.3),
+    scale 0.5s ease;
+}
+
+.lab-tilt__shape.is-shown {
+  opacity: 1;
+  translate: calc(-50% + var(--tilt-x) * -0.6rem) calc(-50% + var(--tilt-y) * -0.6rem);
+  scale: 1;
+  transition:
+    opacity 0.5s ease 0.25s,
+    translate 0.9s var(--lab-ease-out) 0.25s,
+    scale 0.9s var(--lab-ease-out) 0.25s;
+}
+
+.lab-tilt__shape--circle {
+  border-radius: 50%;
+}
+
+.lab-tilt__shape--square {
+  border-radius: 0.75rem;
+}
+
+.lab-tilt__shape--triangle {
+  clip-path: polygon(50% 6%, 96% 90%, 4% 90%);
+}
+
+.lab-tilt__shape--ring {
+  border-radius: 50%;
+  background: none;
+  box-shadow: inset 0 0 0 1.4rem rgb(255 255 255 / 92%);
+}
+
+.lab-tilt__shape--diamond {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+
+.lab-tilt__number {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.25rem;
+  color: rgb(255 255 255 / 92%);
+  font: 700 0.9rem/1 verdana, sans-serif;
+  letter-spacing: 0.08em;
+}
+
+.lab-tilt__glare {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at calc(50% + var(--tilt-x) * 50%) calc(50% + var(--tilt-y) * 50%),
+    rgb(255 255 255 / 45%),
+    transparent 55%
+  );
+  opacity: var(--glare);
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+}
+
+.lab-reel {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-reel__digit {
+  display: inline-block;
+  height: 1.15em;
+  overflow: hidden;
+  line-height: 1.15;
+}
+
+.lab-reel__strip {
+  display: grid;
+  translate: 0 calc(var(--digit) * -1.15em);
+  transition: translate 0.9s var(--lab-ease-out) calc(var(--n) * 70ms);
+}
+
+.lab-tilt__controls {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.lab-tilt__step {
+  display: grid;
+  width: 2.75rem;
+  height: 2.75rem;
+  place-items: center;
+  border: 1px solid var(--tilt-rule);
+  border-radius: 50%;
+  color: var(--lab-ink);
+  background: var(--lab-paper);
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.25s ease;
+}
+
+.lab-tilt__step:hover {
+  border-color: var(--lab-ink);
+}
+
+.lab-tilt__step:focus-visible {
+  outline: 2px solid var(--lab-ink);
+  outline-offset: 3px;
+}
+
+.lab-page .lab-tilt__count {
+  margin: 0;
+  color: var(--lab-muted);
+  font: 0.8rem/1 verdana, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-tilt__entry {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  max-width: 28rem;
+}
+
+.lab-page .lab-tilt__meta {
+  margin: 0;
+  color: var(--lab-muted);
+  font: 0.75rem/1 verdana, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-page .lab-tilt__name {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+}
+
+.lab-page .lab-tilt__summary {
+  margin: 0;
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.lab-tilt__specs {
+  display: grid;
+  margin: 0.5rem 0 0;
+}
+
+.lab-tilt__specs div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--tilt-rule);
+  font-size: 0.85rem;
+}
+
+.lab-tilt__specs dt {
+  color: var(--lab-muted);
+}
+
+.lab-tilt__specs dd {
+  margin: 0;
+}
+
+.lab-tilt__line {
+  animation: lab-tilt-line 0.7s var(--lab-ease-out) calc(var(--i) * 60ms) backwards;
+}
+
+@keyframes lab-tilt-line {
+  from {
+    opacity: 0;
+    translate: 0 0.75rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .lab-tilt__panel {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+  }
+}
+
+@media (max-width: 30rem) {
+  .lab-tilt__tab {
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-tilt__indicator,
+  .lab-tilt__card,
+  .lab-tilt__shape,
+  .lab-tilt__shape.is-shown,
+  .lab-reel__strip {
+    transition: none;
+  }
+
+  .lab-tilt__line {
+    animation: none;
+  }
+}

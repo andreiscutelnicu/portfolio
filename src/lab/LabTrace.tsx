@@ -2,41 +2,46 @@ import { useEffect, useRef } from 'react'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import {
   TRACE_LOOP_SECONDS,
-  TRACE_NODES,
-  TRACE_RUNS,
+  TRACE_POINTS,
   TRACE_SEGMENTS,
   TRACE_TILE_COUNT,
   TRACE_TILE_HEIGHT,
   TRACE_TILE_WIDTH,
   smoothstep,
+  traceValueAt,
 } from './labTrace.ts'
 import './LabTrace.css'
 
-const TRAVELLER_POSITION = 0.72
+const HEAD_POSITION = 0.72
+const formatValue = (y: number) => ((TRACE_TILE_HEIGHT - y) / TRACE_TILE_HEIGHT).toFixed(2)
 
 function LabTrace() {
-  const bannerRef = useRef<HTMLDivElement>(null)
+  const bandRef = useRef<HTMLDivElement>(null)
   const trackRef = useRef<HTMLDivElement>(null)
+  const markerRef = useRef<HTMLSpanElement>(null)
+  const valueRef = useRef<HTMLElement>(null)
   const prefersReducedMotion = usePrefersReducedMotion()
 
   useEffect(() => {
-    const banner = bannerRef.current
+    const band = bandRef.current
     const track = trackRef.current
-    if (!banner || !track || prefersReducedMotion) return
+    if (!band || !track || prefersReducedMotion) return
 
     const tiles = Array.from(track.children, (tile) => ({
-      paths: tile.querySelectorAll<SVGPathElement>('.lab-trace__route path'),
-      halos: tile.querySelectorAll<SVGCircleElement>('.lab-trace__halo'),
-      cores: tile.querySelectorAll<SVGCircleElement>('.lab-trace__core'),
+      paths: tile.querySelectorAll<SVGPathElement>('.lab-trace__line path'),
+      pulses: tile.querySelectorAll<SVGCircleElement>('.lab-trace__pulse'),
+      points: tile.querySelectorAll<SVGCircleElement>('.lab-trace__point'),
     }))
 
-    let bannerWidth = banner.clientWidth
-    let tileWidth = (track.firstElementChild as SVGSVGElement | null)?.getBoundingClientRect().width || TRACE_TILE_WIDTH
-    const resizeObserver = new ResizeObserver(() => {
-      bannerWidth = banner.clientWidth
-      tileWidth = (track.firstElementChild as SVGSVGElement | null)?.getBoundingClientRect().width || TRACE_TILE_WIDTH
+    const measure = () => ({
+      width: band.clientWidth,
+      scale: (track.firstElementChild?.getBoundingClientRect().width || TRACE_TILE_WIDTH) / TRACE_TILE_WIDTH,
     })
-    resizeObserver.observe(banner)
+    let size = measure()
+    const resizeObserver = new ResizeObserver(() => {
+      size = measure()
+    })
+    resizeObserver.observe(band)
 
     let elapsed = 0
     let last = 0
@@ -45,32 +50,32 @@ function LabTrace() {
     const animate = (now: number) => {
       elapsed += last ? Math.min(64, now - last) : 0
       last = now
-      const scale = tileWidth / TRACE_TILE_WIDTH
-      const tileOffset = ((elapsed / 1000 / TRACE_LOOP_SECONDS) * TRACE_TILE_WIDTH) % TRACE_TILE_WIDTH
-      const travellerX = tileOffset + (bannerWidth * TRAVELLER_POSITION) / scale
-      const seconds = elapsed / 1000
+      const { width, scale } = size
+      const offset = ((elapsed / 1000 / TRACE_LOOP_SECONDS) * TRACE_TILE_WIDTH) % TRACE_TILE_WIDTH
+      const headX = offset + (width * HEAD_POSITION) / scale
+      const headY = traceValueAt(headX)
 
-      track.style.transform = `translate3d(${(-tileOffset * scale).toFixed(2)}px, 0, 0)`
+      track.style.transform = `translate3d(${(-offset * scale).toFixed(2)}px, 0, 0)`
+      if (markerRef.current) markerRef.current.style.transform = `translate3d(0, ${(headY * scale).toFixed(2)}px, 0)`
+      if (valueRef.current) valueRef.current.textContent = formatValue(headY)
 
-      tiles.forEach(({ paths, halos, cores }, tileIndex) => {
-        const headX = travellerX - tileIndex * TRACE_TILE_WIDTH
+      tiles.forEach(({ paths, pulses, points }, tileIndex) => {
+        const localHead = headX - tileIndex * TRACE_TILE_WIDTH
 
         TRACE_SEGMENTS.forEach(({ start: [startX], end: [endX] }, index) => {
-          const progress = Math.min(1, Math.max(0, (headX - startX) / (endX - startX)))
-          const settle = smoothstep((headX - endX) / 160)
+          const progress = Math.min(1, Math.max(0, (localHead - startX) / (endX - startX)))
+          const settle = smoothstep((localHead - endX) / 240)
           paths[index].style.strokeDashoffset = `${100 - progress * 100}`
-          paths[index].style.opacity = progress > 0 ? `${0.95 - settle * 0.67}` : '0'
+          paths[index].style.opacity = progress > 0 ? `${1 - settle * 0.65}` : '0'
         })
 
-        TRACE_NODES.forEach(([x, y], index) => {
-          const sinceArrival = headX - x
-          const lit = smoothstep((sinceArrival + 30) / 60)
-          const shine =
-            sinceArrival < 20 ? smoothstep((sinceArrival + 30) / 50) : 1 - smoothstep((sinceArrival - 20) / 140)
-          const twinkle = lit * Math.sin(seconds * 0.9 + x * 0.037 + y * 0.61)
-          cores[index].style.opacity = `${0.3 + lit * 0.6 + twinkle * 0.06}`
-          halos[index].style.opacity = `${lit * 0.35 + shine * 0.45 + twinkle * 0.05}`
-          halos[index].style.transform = `scale(${0.8 + shine * 0.35})`
+        TRACE_POINTS.forEach(([x], index) => {
+          const since = localHead - x
+          const lit = smoothstep((since + 10) / 30)
+          const pulse = since < 0 ? 0 : 1 - smoothstep(since / 160)
+          points[index].style.opacity = `${lit * (0.35 + pulse * 0.65)}`
+          pulses[index].style.opacity = `${pulse * 0.5}`
+          pulses[index].style.transform = `scale(${0.4 + (1 - pulse) * 1.6})`
         })
       })
 
@@ -86,7 +91,7 @@ function LabTrace() {
         frameId = 0
       }
     })
-    visibility.observe(banner)
+    visibility.observe(band)
 
     return () => {
       window.cancelAnimationFrame(frameId)
@@ -96,8 +101,14 @@ function LabTrace() {
   }, [prefersReducedMotion])
 
   return (
-    <div className="lab-trace">
-      <div className="lab-trace__band" aria-hidden="true" ref={bannerRef}>
+    <div className={`lab-trace${prefersReducedMotion ? ' is-static' : ''}`}>
+      <div className="lab-trace__header">
+        <p className="lab-trace__title">Signal</p>
+        <p className="lab-trace__value" aria-hidden="true">
+          <b ref={valueRef}>{formatValue(TRACE_POINTS[0][1])}</b>
+        </p>
+      </div>
+      <div className="lab-trace__band" aria-hidden="true" ref={bandRef}>
         <div className="lab-trace__track" ref={trackRef}>
           {Array.from({ length: TRACE_TILE_COUNT }, (_, tile) => (
             <svg
@@ -106,49 +117,24 @@ function LabTrace() {
               viewBox={`0 0 ${TRACE_TILE_WIDTH} ${TRACE_TILE_HEIGHT}`}
               focusable="false"
             >
-              <defs>
-                <radialGradient id={`lab-trace-halo-${tile}`}>
-                  <stop offset="0%" stopColor="#fff3dc" stopOpacity="0.8" />
-                  <stop offset="35%" stopColor="#ff8a24" stopOpacity="0.3" />
-                  <stop offset="100%" stopColor="#ff8a24" stopOpacity="0" />
-                </radialGradient>
-              </defs>
-              <g className="lab-trace__route">
+              <g className="lab-trace__line">
                 {TRACE_SEGMENTS.map(({ start, end }) => (
                   <path key={`${start}-${end}`} pathLength="100" d={`M${start.join(' ')} ${end.join(' ')}`} />
                 ))}
               </g>
-              <g className="lab-trace__nodes">
-                {TRACE_NODES.map(([x, y]) => (
-                  <g key={`${x}-${y}`} className="lab-trace__node" transform={`translate(${x} ${y})`}>
-                    <circle className="lab-trace__halo" r="6" fill={`url(#lab-trace-halo-${tile})`} />
-                    <circle className="lab-trace__core" r="1.5" />
-                  </g>
-                ))}
-              </g>
+              {TRACE_POINTS.map(([x, y], index) => (
+                <g key={index} transform={`translate(${x} ${y})`}>
+                  <circle className="lab-trace__pulse" r="8" />
+                  <circle className="lab-trace__point" r="2.5" />
+                </g>
+              ))}
             </svg>
           ))}
         </div>
-        <span className="lab-trace__head" />
+        <span className="lab-trace__head">
+          <span className="lab-trace__marker" ref={markerRef} />
+        </span>
       </div>
-      <dl className="lab-trace__legend">
-        <div>
-          <dt>Runs</dt>
-          <dd>{String(TRACE_RUNS).padStart(2, '0')}</dd>
-        </div>
-        <div>
-          <dt>Segments</dt>
-          <dd>{TRACE_SEGMENTS.length}</dd>
-        </div>
-        <div>
-          <dt>Nodes</dt>
-          <dd>{TRACE_NODES.length}</dd>
-        </div>
-        <div>
-          <dt>Loop</dt>
-          <dd>{TRACE_LOOP_SECONDS} s</dd>
-        </div>
-      </dl>
     </div>
   )
 }
