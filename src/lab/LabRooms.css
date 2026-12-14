@@ -1,0 +1,312 @@
+@property --glow {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: transparent;
+}
+
+.lab-page .lab-rooms-section {
+  padding: clamp(5rem, 9vw, 8rem) 0 0;
+  border-top: 1px solid rgb(23 23 23 / 10%);
+}
+
+.lab-page .lab-rooms-section > .lab-section__intro {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.lab-rooms {
+  --rooms-rule: rgb(23 23 23 / 14%);
+  position: relative;
+  transition: --glow 1.2s var(--lab-ease-out);
+}
+
+.lab-rooms__viewport {
+  position: relative;
+  isolation: isolate;
+}
+
+.lab-rooms__viewport::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse 50% 60% at 58% 52%, color-mix(in srgb, var(--glow) 18%, transparent), transparent 72%);
+  content: '';
+  pointer-events: none;
+}
+
+.lab-rooms__track {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+  padding: 2rem 1.5rem 6rem;
+}
+
+.lab-rooms__intro {
+  display: grid;
+  align-content: center;
+  gap: 1.25rem;
+  max-width: 26rem;
+  opacity: calc(1 - max(var(--d, 0), calc(var(--d, 0) * -1)) * 0.9);
+}
+
+.lab-page .lab-rooms__lede {
+  margin: 0;
+  color: #444;
+  font-size: 1.15rem;
+  line-height: 1.55;
+}
+
+.lab-rooms__hint {
+  display: none;
+}
+
+.lab-room {
+  --far: max(var(--d, 0), calc(var(--d, 0) * -1));
+  position: relative;
+  display: grid;
+  gap: 2rem;
+}
+
+.lab-room__window {
+  position: relative;
+  width: min(100%, 22rem);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(150deg, var(--from), var(--to));
+  box-shadow: 0 2rem 4rem -1.5rem color-mix(in srgb, var(--to) 55%, transparent);
+  opacity: calc(1 - var(--far) * 0.45);
+  scale: calc(1 - var(--out, 0) * 0.34);
+  transform-origin: 50% 100%;
+}
+
+.lab-room__art {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 55%), transparent 70%);
+  translate: calc(-50% + var(--d, 0) * -60%) 0;
+}
+
+.lab-room__index {
+  position: absolute;
+  bottom: 1.25rem;
+  left: 1.5rem;
+  color: rgb(255 255 255 / 92%);
+  font: 700 clamp(2.5rem, 6vw, 4rem)/1 verdana, sans-serif;
+  letter-spacing: -0.02em;
+  translate: calc(var(--d, 0) * -2rem) 0;
+}
+
+.lab-room__copy {
+  display: grid;
+  justify-items: start;
+  gap: 1rem;
+  opacity: calc(1 - var(--far) * 1.4);
+  translate: calc(var(--d, 0) * 6rem) 0;
+}
+
+.lab-page .lab-room__kind,
+.lab-page .lab-rooms__label {
+  margin: 0;
+  color: var(--lab-muted);
+  font: 0.75rem/1.4 verdana, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-page .lab-room__name {
+  font-size: clamp(2.2rem, 4.4vw, 3.6rem);
+  line-height: 1;
+}
+
+.lab-page .lab-room__text {
+  max-width: 24rem;
+  margin: 0;
+  color: #444;
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+.lab-rooms__rail {
+  display: none;
+}
+
+.lab-rooms:not(.is-pinned) .lab-rooms__track {
+  max-width: 76rem;
+  margin-inline: auto;
+}
+
+.lab-rooms:not(.is-pinned) .lab-room__window {
+  width: 22rem;
+  max-width: 100%;
+}
+
+.lab-rooms:not(.is-pinned) .lab-rooms.is-pinned {
+  height: calc(var(--panels) * 75svh);
+}
+
+.lab-rooms.is-pinned .lab-rooms__viewport {
+  position: sticky;
+  top: 0;
+  display: flex;
+  height: 100vh;
+  height: 100svh;
+  align-items: center;
+  padding-top: 3.5rem;
+  overflow: hidden;
+}
+
+.lab-rooms.is-pinned .lab-rooms__track {
+  width: 100%;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 2.5rem;
+  padding-block: 0;
+  will-change: transform;
+}
+
+.lab-rooms.is-pinned :is(.lab-rooms__intro, .lab-room) {
+  flex: 0 0 min(84vw, 22rem);
+}
+
+.lab-rooms.is-pinned .lab-room {
+  gap: 1.5rem;
+}
+
+.lab-rooms.is-pinned .lab-room__window {
+  width: auto;
+  height: clamp(9rem, calc(100svh - 24rem), 26rem);
+  outline-offset: 0.4rem;
+}
+
+.lab-rooms.is-pinned .lab-room__copy {
+  gap: 0.75rem;
+}
+
+.lab-rooms.is-pinned .lab-rooms__hint {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--lab-muted);
+  font: 0.75rem/1 verdana, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-rooms.is-pinned .lab-rooms__hint::after {
+  width: 4rem;
+  height: 1px;
+  background: var(--lab-signal);
+  content: '';
+}
+
+.lab-rooms.is-pinned .lab-rooms__rail {
+  position: absolute;
+  right: 1.5rem;
+  bottom: clamp(1.25rem, 3vh, 2rem);
+  left: 1.5rem;
+  display: grid;
+  gap: 0.6rem;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.lab-rooms__marks {
+  display: flex;
+  justify-content: space-between;
+  margin: 0;
+  padding: 0;
+  color: var(--lab-muted);
+  font: 0.78rem/1 verdana, sans-serif;
+  font-variant-numeric: tabular-nums;
+  list-style: none;
+}
+
+.lab-rooms__mark {
+  display: grid;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  margin: -0.9rem -0.9rem -0.6rem;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  color: inherit;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition:
+    color 0.4s var(--lab-ease-out),
+    scale 0.4s var(--lab-ease-out);
+}
+
+.lab-rooms__mark:hover {
+  color: var(--lab-ink);
+}
+
+.lab-rooms__mark[aria-current] {
+  color: var(--lab-ink);
+  font-weight: 700;
+  scale: 1.15;
+}
+
+.lab-rooms__mark:focus-visible {
+  outline: 2px solid var(--lab-ink);
+  outline-offset: -0.4rem;
+}
+
+.lab-rooms__line {
+  position: relative;
+  height: 1px;
+  background: var(--rooms-rule);
+}
+
+.lab-rooms__line::after {
+  position: absolute;
+  inset: 0;
+  background: var(--lab-signal);
+  content: '';
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+}
+
+@media (min-width: 56rem) {
+  .lab-room {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .lab-rooms.is-pinned {
+    height: calc(var(--panels) * 85svh);
+  }
+
+  .lab-rooms.is-pinned .lab-rooms__track {
+    gap: clamp(4rem, 8vw, 8rem);
+  }
+
+  .lab-rooms.is-pinned .lab-rooms__intro {
+    flex: 0 0 min(26rem, 32vw);
+  }
+
+  .lab-rooms.is-pinned .lab-room {
+    flex: 0 0 min(56rem, 70vw);
+    gap: clamp(2.5rem, 4vw, 4rem);
+  }
+
+  .lab-rooms.is-pinned .lab-room__window {
+    height: clamp(14rem, calc(100svh - 14rem), 30rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-rooms,
+  .lab-rooms__mark {
+    transition: none;
+  }
+}

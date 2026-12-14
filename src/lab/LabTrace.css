@@ -1,0 +1,136 @@
+.lab-page .lab-trace-section {
+  padding: clamp(5rem, 9vw, 8rem) 1.5rem;
+  border-top: 1px solid rgb(23 23 23 / 10%);
+}
+
+.lab-page .lab-trace-section > * {
+  max-width: 64rem;
+  margin-inline: auto;
+}
+
+.lab-trace {
+  --trace-scale: 1.8;
+  padding: 1.25rem 0 0;
+  overflow: hidden;
+  border: 1px solid rgb(23 23 23 / 10%);
+  border-radius: 1.25rem;
+  background: #f6f1e5;
+}
+
+.lab-trace__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0 1.25rem 0.75rem;
+}
+
+.lab-page .lab-trace__title,
+.lab-page .lab-trace__value {
+  margin: 0;
+  font: 0.8rem/1 verdana, sans-serif;
+}
+
+.lab-page .lab-trace__title {
+  color: var(--lab-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.lab-trace__value b {
+  font-size: 1.4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.lab-trace__band {
+  position: relative;
+  height: calc(100px * var(--trace-scale));
+  overflow: hidden;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0 calc(25px * var(--trace-scale) - 1px),
+    rgb(23 23 23 / 7%) calc(25px * var(--trace-scale) - 1px) calc(25px * var(--trace-scale))
+  );
+}
+
+.lab-trace__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.lab-trace__tile {
+  flex: 0 0 auto;
+  width: calc(1440px * var(--trace-scale));
+  height: 100%;
+  overflow: visible;
+}
+
+.lab-trace__line {
+  fill: none;
+  stroke: var(--lab-ink);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.lab-trace__line path {
+  opacity: 0;
+}
+
+.lab-trace__point {
+  fill: var(--lab-paper);
+  stroke: var(--lab-ink);
+  stroke-width: 1.5;
+  opacity: 0;
+}
+
+.lab-trace__pulse {
+  fill: var(--lab-signal);
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lab-trace__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 72%;
+  width: 1px;
+  background: rgb(23 23 23 / 25%);
+}
+
+.lab-trace__marker {
+  position: absolute;
+  top: -0.4rem;
+  left: -0.4rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--lab-signal);
+  box-shadow: 0 0 0 4px rgb(237 75 62 / 20%);
+}
+
+.lab-trace.is-static .lab-trace__head {
+  display: none;
+}
+
+@media (max-width: 48rem) {
+  .lab-trace {
+    --trace-scale: 1.2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-trace__line path {
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .lab-trace__point {
+    opacity: 1;
+  }
+}

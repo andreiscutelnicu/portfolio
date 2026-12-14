@@ -13,6 +13,10 @@ import LabArticles from './LabArticles.tsx'
 import LabTestimonials from './LabTestimonials.tsx'
 import LabGlitchText from './LabGlitchText.tsx'
 import LabIsland from './LabIsland.tsx'
+import LabTiltCard from './LabTiltCard.tsx'
+import LabKnob from './LabKnob.tsx'
+import LabTrace from './LabTrace.tsx'
+import LabRooms from './LabRooms.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -115,16 +119,7 @@ function LabPage() {
                 {row.text}
               </div>
             ))}
-            <img
-              className="lab-hero__image"
-              src="/lab-images/running-man-1400.webp"
-              srcSet="/lab-images/running-man-800.webp 800w, /lab-images/running-man-1400.webp 1400w, /lab-images/running-man-2000.webp 2000w"
-              sizes="min(100vw, 95vh)"
-              alt=""
-              width="2000"
-              height="2104"
-              fetchPriority="high"
-            />
+            <span className="lab-hero__orb" aria-hidden="true" />
             {heroRows.map((row) => {
               const className = `lab-hero__text lab-hero__text--outlined lab-hero__text--row-${row.id}`
 
@@ -144,15 +139,26 @@ function LabPage() {
             })}
           </div>
         </section>
-        <section className="lab-slider-section lab-slider-section--images" id="lab-slider">
+        <section className="lab-rooms-section" id="lab-rooms" aria-labelledby="lab-rooms-heading">
           <div className="lab-section__intro">
-            <h2>Slider</h2>
+            <p className="lab-study__eyebrow">Sticky viewport · scroll-driven translate</p>
+            <h2 id="lab-rooms-heading">Horizontal track</h2>
             <p>
-              A looping gallery of fashion moments. Drag to browse and watch
-              the focus follow.
+              Scroll down to travel sideways through five panels. The rail below jumps to any of them.
             </p>
           </div>
-          <LabSlider />
+          <LabRooms />
+        </section>
+        <section className="lab-knob-section" id="lab-knob" aria-labelledby="lab-knob-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Pointer capture · snapping · role=slider</p>
+            <h2 id="lab-knob-heading">Rotary knob</h2>
+            <p>
+              Turn the knob to pick a colour. It follows the pointer freely while dragging, then snaps to the nearest
+              stop.
+            </p>
+          </div>
+          <LabKnob />
         </section>
         <section className="lab-slider-section lab-slider-section--cards" id="lab-cards">
           <div className="lab-section__intro">
@@ -164,15 +170,55 @@ function LabPage() {
           </div>
           <LabCardSlider />
         </section>
-        <section className="lab-section-three" id="lab-masonry">
+        <section className="lab-tilt-section" id="lab-tilt" aria-labelledby="lab-tilt-heading">
           <div className="lab-section__intro">
-            <h2>Masonry grid</h2>
+            <p className="lab-study__eyebrow">Tabs · pointer tilt · swipe</p>
+            <h2 id="lab-tilt-heading">Tilt card</h2>
             <p>
-              A collage of ten fashion studies. Hover or focus a frame to
-              reveal its caption.
+              A segmented tab bar switches the card. Hover to tilt it under a moving highlight, swipe it on touch, or
+              use the arrows and keyboard.
             </p>
           </div>
-          <LabMasonryGrid />
+          <LabTiltCard />
+        </section>
+        <section className="lab-slider-section lab-slider-section--images" id="lab-slider">
+          <div className="lab-section__intro">
+            <h2>Slider</h2>
+            <p>
+              A looping gallery of fashion moments. Drag to browse and watch
+              the focus follow.
+            </p>
+          </div>
+          <LabSlider />
+        </section>
+        <section
+          className="lab-glitch-section"
+          id="lab-glitch"
+          aria-labelledby="lab-glitch-heading"
+        >
+          <div className="lab-section__intro">
+            <h2 id="lab-glitch-heading">Scroll glitch</h2>
+            <p>
+              Type that tears into offset slices while you scroll. The faster
+              you go, the harder it breaks, then it settles back into place.
+            </p>
+          </div>
+          <LabGlitchText />
+        </section>
+        <section
+          className="lab-trace-section"
+          id="lab-trace"
+          aria-labelledby="lab-trace-heading"
+        >
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">rAF loop · SVG dash offsets</p>
+            <h2 id="lab-trace-heading">Live line</h2>
+            <p>
+              An endless line drawn segment by segment as it passes a fixed read head, with a marker riding the value.
+              The loop pauses when it scrolls out of view.
+            </p>
+          </div>
+          <LabTrace />
         </section>
         <section
           className="lab-reflection-section"
@@ -213,6 +259,16 @@ function LabPage() {
             </div>
           </div>
         </section>
+        <section className="lab-section-three" id="lab-masonry">
+          <div className="lab-section__intro">
+            <h2>Masonry grid</h2>
+            <p>
+              A collage of ten fashion studies. Hover or focus a frame to
+              reveal its caption.
+            </p>
+          </div>
+          <LabMasonryGrid />
+        </section>
         <section
           className="lab-articles-section"
           id="lab-articles"
@@ -237,20 +293,6 @@ function LabPage() {
             <p>"Real" reviews from the models themselves. No models consulted in the making of this section.</p>
           </div>
           <LabTestimonials />
-        </section>
-        <section
-          className="lab-glitch-section"
-          id="lab-glitch"
-          aria-labelledby="lab-glitch-heading"
-        >
-          <div className="lab-section__intro">
-            <h2 id="lab-glitch-heading">Scroll glitch</h2>
-            <p>
-              Type that tears into offset slices while you scroll. The faster
-              you go, the harder it breaks, then it settles back into place.
-            </p>
-          </div>
-          <LabGlitchText />
         </section>
       </main>
       <footer className="lab-footer" inert={showWelcome}>

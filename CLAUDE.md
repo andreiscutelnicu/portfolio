@@ -144,7 +144,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 - Signature device: the hallmark (monogram, lot number, date letter). Square edges, gold hairlines, no rounded cards.
 - Product images sit on silver plates with `mix-blend-mode: multiply`, because their backgrounds are `#FC`–`#FE`, not pure white.
 
-**Lab (`/lab`)** is a work-in-progress sandbox of UI experiments: sliders, a card slider, a masonry grid, a reflection study, articles, testimonials and a scroll glitch.
+**Lab (`/lab`)** is a work-in-progress sandbox of UI experiments: a scroll-text hero over a CSS sphere, sliders, a card slider, a masonry grid, a reflection study, articles, testimonials, a scroll glitch, a tilt card, a rotary knob, a live line chart and a pinned horizontal track. Experiments are generic proofs of concept: when porting an effect from another page, keep the mechanism and drop that page's visual design.
 
 ## Commands
 
