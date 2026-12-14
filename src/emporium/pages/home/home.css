@@ -63,6 +63,7 @@
 .home-doors__stage {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   grid-template-areas:
     'portal'
     'left'
@@ -422,6 +423,12 @@
 .home-doors__hours {
   display: grid;
   gap: 0.75rem;
+}
+
+@media (max-width: 56.2499em) {
+  .home-doors__plaque .emporium-actions {
+    width: min(100%, 22rem);
+  }
 }
 
 .home-doors__hours dt {
@@ -1223,7 +1230,9 @@
 .home-arrival__head {
   display: flex;
   align-items: center;
+  max-width: 100%;
   gap: 1rem;
+  white-space: nowrap;
 }
 
 .home-arrival .emporium-label {
@@ -1231,7 +1240,9 @@
 }
 
 .home-arrival__rule {
+  flex-shrink: 1;
   width: 3.5rem;
+  min-width: 1rem;
   height: 1px;
   background: rgb(235 216 155 / 60%);
 }
@@ -1593,6 +1604,7 @@
 
 .home-assay {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
   gap: clamp(3rem, 6vw, 6rem);
   padding-block: var(--emporium-section);
@@ -1801,12 +1813,16 @@
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
   text-transform: uppercase;
+  max-width: 100%;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .home-anvil__caption::before,
 .home-anvil__caption::after {
+  flex-shrink: 1;
   width: 2.5rem;
+  min-width: 0.75rem;
   height: 1px;
   content: '';
   background: var(--emporium-hairline);
@@ -2794,6 +2810,22 @@
 
 .home .home-viewing__cta:focus-visible {
   outline-color: var(--emporium-gold);
+}
+
+@media (max-width: 23.99em) {
+  .home .home-viewing__cta,
+  .home-arrival__cta {
+    padding-inline: 1.1rem;
+    letter-spacing: 0.1em;
+  }
+
+  .home-arrival__cta {
+    gap: 0.6rem;
+  }
+
+  .home-arrival__cta::after {
+    width: 1rem;
+  }
 }
 
 /* Register sign-up */
