@@ -93,7 +93,7 @@ function DoorsHero() {
   return (
     <section className={classes.join(' ')} ref={sectionRef} aria-labelledby="home-doors-title">
       <div className="home-doors__stage" ref={stageRef}>
-        <div className="home-doors__plaque home-doors__plaque--left" style={revealDelay(1.6)} ref={plaqueRef}>
+        <div className="home-doors__plaque home-doors__plaque--left" style={revealDelay(1.6)}>
           <p className="emporium-label">The house of EMPORIUM</p>
           <p className="home-doors__plaque-text">
             Keepers of the register since before the count began. Objects of consequence, examined, recorded and held
@@ -147,7 +147,7 @@ function DoorsHero() {
           <span className="home-doors__spill" aria-hidden="true" />
         </div>
 
-        <div className="home-doors__plaque home-doors__plaque--right" style={revealDelay(1.8)}>
+        <div className="home-doors__plaque home-doors__plaque--right" style={revealDelay(1.8)} ref={plaqueRef}>
           <dl className="home-doors__hours">
             <div>
               <dt>Hours</dt>
