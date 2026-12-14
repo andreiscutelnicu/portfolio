@@ -8,9 +8,56 @@ body:has(.lab-welcome-overlay) {
 }
 
 .lab-page {
+  --lab-ink: #171717;
+  --lab-paper: #fefaf0;
+  --lab-signal: #ed4b3e;
+  --lab-signal-text: #c2321f;
+  --lab-signal-hot: #ff8a24;
+  --lab-muted: #666;
+  --lab-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --lab-ease: cubic-bezier(0.76, 0, 0.24, 1);
+  --lab-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   min-height: 100vh;
   color: #171717;
   font-family: verdana, sans-serif;
+}
+
+.lab-page .lab-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lab-page .lab-study--dark {
+  color: var(--lab-paper);
+  background: var(--lab-ink);
+}
+
+.lab-page .lab-study--dark .lab-section__intro h2 {
+  color: var(--lab-paper);
+}
+
+.lab-page .lab-study--dark .lab-section__intro p {
+  color: rgb(254 250 240 / 68%);
+}
+
+.lab-page .lab-section__intro .lab-study__eyebrow,
+.lab-page .lab-study__eyebrow {
+  margin: 0 0 0.9rem;
+  color: var(--lab-signal-text);
+  font: 600 0.68rem/1 var(--lab-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.lab-page .lab-study--dark .lab-section__intro .lab-study__eyebrow {
+  color: var(--lab-signal-hot);
 }
 
 .lab-page p {
