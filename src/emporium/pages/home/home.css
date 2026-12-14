@@ -2439,7 +2439,7 @@
 
 .home-letter {
   --home-letter-flap-duration: 0.8s;
-  --home-letter-crack: 0.35s;
+  --home-letter-crack: calc(0.35s + var(--emporium-delay, 0s));
 
   position: relative;
   min-height: 17.5rem;
@@ -2450,14 +2450,11 @@
     linear-gradient(225deg, transparent 49.5%, rgb(91 54 62 / 10%) 50%, transparent 50.5%),
     #eee9df;
   box-shadow: 0 1.25rem 2.5rem -1.5rem rgb(41 37 45 / 18%);
-  outline: 0 solid var(--emporium-gold);
-  outline-offset: 0.25rem;
   isolation: isolate;
   overflow: visible;
   perspective: 900px;
   rotate: var(--tilt, 0deg);
   transition:
-    outline-width var(--emporium-fast) var(--emporium-ease),
     rotate 0.7s var(--home-ease-out),
     translate 0.7s var(--home-ease-out),
     box-shadow 0.7s var(--home-ease-out);
@@ -2474,10 +2471,6 @@
   rotate: 0deg;
   translate: 0 -0.35rem;
   box-shadow: 0 2rem 3.5rem -2rem rgb(41 37 45 / 30%);
-}
-
-.home-letter:focus-visible {
-  outline-width: 1px;
 }
 
 .home-letter::after {
@@ -2553,6 +2546,7 @@
 
 .home-letter.is-open .home-letter__seal-half {
   opacity: 0;
+  transition-delay: var(--emporium-delay, 0s), var(--emporium-delay, 0s), calc(0.25s + var(--emporium-delay, 0s));
 }
 
 .home-letter.is-open .home-letter__seal-half--left {
@@ -2642,13 +2636,13 @@
   70% {
     z-index: 1;
     opacity: 1;
-    transform: translate3d(0, -14rem, 0) rotate(-1.5deg);
+    transform: translate3d(0, -8rem, 0) rotate(-1.5deg);
   }
 
   72% {
     z-index: 5;
     opacity: 1;
-    transform: translate3d(0, -14rem, 0) rotate(-1.5deg);
+    transform: translate3d(0, -8rem, 0) rotate(-1.5deg);
   }
 
   100% {

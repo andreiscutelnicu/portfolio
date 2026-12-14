@@ -1,4 +1,4 @@
-import { useId, useState, type CSSProperties } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import Monogram from '../../components/Monogram.tsx'
 import { revealDelay } from '../../lib/motion.ts'
 import { letters } from './homeContent.ts'
@@ -28,13 +28,27 @@ function Postmark({ dateLetter }: { dateLetter: string }) {
 
 function Correspondence() {
   const [openedLetters, setOpenedLetters] = useState<Set<string>>(new Set())
+  const listRef = useRef<HTMLUListElement>(null)
 
-  function openLetter(from: string) {
-    setOpenedLetters((current) => {
-      if (current.has(from)) return current
-      return new Set(current).add(from)
-    })
-  }
+  useEffect(() => {
+    const list = listRef.current
+    if (!list) return
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const arrived = entries.filter((entry) => entry.isIntersecting).map((entry) => entry.target as HTMLElement)
+        if (arrived.length === 0) return
+        arrived.forEach((item) => observer.unobserve(item))
+        setOpenedLetters((current) => {
+          const next = new Set(current)
+          arrived.forEach((item) => next.add(item.dataset.from ?? ''))
+          return next
+        })
+      },
+      { threshold: 0.6 },
+    )
+    list.querySelectorAll('li').forEach((item) => observer.observe(item))
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section className="home-letters emporium-container" aria-labelledby="home-letters-title">
@@ -46,17 +60,13 @@ function Correspondence() {
           Letters from keepers.
         </h2>
       </header>
-      <ul className="home-letters__list">
+      <ul className="home-letters__list" ref={listRef}>
         {letters.map((letter, index) => (
           <li
             className={`home-letter${openedLetters.has(letter.from) ? ' is-open' : ''}`}
             key={letter.from}
+            data-from={letter.from}
             style={{ '--emporium-delay': `${index * 0.18}s`, '--tilt': `${letter.tilt}deg` } as CSSProperties}
-            tabIndex={0}
-            onFocus={() => openLetter(letter.from)}
-            onPointerEnter={(event) => {
-              if (event.pointerType === 'mouse') openLetter(letter.from)
-            }}
           >
             <span className="home-letter__flap" aria-hidden="true">
               <span className="home-letter__seal">
