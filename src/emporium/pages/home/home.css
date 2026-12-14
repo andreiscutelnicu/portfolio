@@ -432,12 +432,10 @@
       'right';
   }
 
-  .home-doors__plaque--left {
+  .home-doors__plaque--left,
+  .home-doors:not(.is-dolly) .home-doors__plaque--right,
+  .home-doors .home-doors__plaque--right > * {
     display: none;
-  }
-
-  .home-doors__plaque .emporium-actions {
-    width: min(100%, 22rem);
   }
 }
 
@@ -2985,9 +2983,8 @@
 .home-doors.is-dolly .home-doors__plaque--right {
   margin-top: calc(85svh - 7rem);
   margin-bottom: -3.5rem;
-  padding-top: 7rem;
-  padding-bottom: 3.5rem;
-  background: linear-gradient(to bottom, transparent, var(--emporium-white) 7rem);
+  padding: 0;
+  background: none;
 }
 
 /* Narrow: the wings slide sideways while the strip is pinned */
