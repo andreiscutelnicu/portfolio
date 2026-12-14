@@ -58,12 +58,13 @@ npm run lint      # ESLint
 
 ```
 src/
-  App.tsx          Portfolio page and top-level route switch
+  App.tsx          Top-level route switch
+  portfolio/       Home page, one component per section
   content.ts       All portfolio copy
   routeMeta.ts     Per-route titles, descriptions and preview images
   emporium/        EMPORIUM storefront (own router, catalogue, cart)
   redline/         REDLINE R-01, one component per section
-  aden/            Aden
+  aden/            Aden, one component per section
   lab/             Lab experiments
 public/            Fonts, Open Graph images and processed WebP assets
 ```

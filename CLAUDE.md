@@ -26,14 +26,15 @@ vite.config.ts        React plugin + `route-meta` build plugin (per-route HTML)
 vercel.json           Rewrites /aden, /redline, /lab, /emporium(/*) to their own built index.html
 src/
   main.tsx            Imports fonts.css and index.css, renders <App />
-  App.tsx             Router (pathname switch), portfolio page, <Analytics />
+  App.tsx             Router (pathname switch) and <Analytics />
+  portfolio/          Home page (PortfolioPage), one component per section, layout.ts helpers
   App.css, index.css  Portfolio page styles and theme tokens
   content.ts          All portfolio copy: profile, projects, skills
   routeMeta.ts        Per-route title/description/OG image (single source of truth)
   fonts.css           Self-hosted @font-face rules (files in public/fonts)
   use*.ts             Shared hooks: useInView, useScrollReveal, usePrefersReducedMotion, useTheme, useTextRipple
   GlitchCharacters, RippleText, ReflectionEffect, ThemeToggle   Shared components
-  aden/               Aden page (AdenPage, AdenAtlas, AdenPathBanner)
+  aden/               Aden page: AdenPage composes one component per section; copy in adenData.ts
   redline/            REDLINE page, one component per section
   lab/                Lab page and its experiment components
   emporium/           EMPORIUM storefront: app/ (config, paths, router), catalog/ (types, data, queries),
@@ -57,7 +58,7 @@ Not part of the app:
 
 | Route | Page | Notes |
 |---|---|---|
-| `/` | `PortfolioPage` (in `App.tsx`) | Hero, skills ticker, personal projects, client work, about, contact |
+| `/` | `portfolio/PortfolioPage.tsx` | Hero, skills ticker, personal projects, client work, about, contact |
 | `/aden` | `aden/AdenPage.tsx` | Lazy chunk |
 | `/redline` | `redline/RedlinePage.tsx` | Lazy chunk |
 | `/lab` | `lab/LabPage.tsx` | Lazy chunk |

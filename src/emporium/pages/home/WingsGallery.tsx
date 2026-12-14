@@ -169,7 +169,7 @@ function WingsGallery() {
                 <button
                   type="button"
                   className="home-wings__rail-mark"
-                  aria-label={room.name}
+                  aria-label={`Room ${roomNumerals[index]}: ${room.name}`}
                   onClick={() => goToRoom(index)}
                 >
                   {roomNumerals[index]}
