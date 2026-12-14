@@ -9,4 +9,5 @@ export const labSections = [
   { id: 'lab-case', label: 'Display case' },
   { id: 'lab-dial', label: 'Rotary selector' },
   { id: 'lab-poster', label: 'Scroll poster' },
+  { id: 'lab-trace', label: 'Network trace' },
 ] as const

@@ -16,6 +16,7 @@ import LabIsland from './LabIsland.tsx'
 import LabCase from './LabCase.tsx'
 import LabDial from './LabDial.tsx'
 import LabPoster from './LabPoster.tsx'
+import LabTrace from './LabTrace.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -290,6 +291,21 @@ function LabPage() {
             </p>
           </div>
           <LabPoster />
+        </section>
+        <section
+          className="lab-trace-section lab-study--dark"
+          id="lab-trace"
+          aria-labelledby="lab-trace-heading"
+        >
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">rAF loop · SVG dash offsets</p>
+            <h2 id="lab-trace-heading">Network trace</h2>
+            <p>
+              An endless route drawn segment by segment as it passes a fixed read head. Nodes light, flare and settle,
+              and the loop pauses when it scrolls out of view.
+            </p>
+          </div>
+          <LabTrace />
         </section>
       </main>
       <footer className="lab-footer" inert={showWelcome}>

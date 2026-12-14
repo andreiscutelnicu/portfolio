@@ -1,0 +1,130 @@
+.lab-page .lab-trace-section {
+  padding: clamp(5rem, 9vw, 8rem) 0;
+}
+
+.lab-page .lab-trace-section > .lab-section__intro {
+  max-width: 76rem;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+.lab-trace {
+  --trace-scale: 1.6;
+}
+
+.lab-trace__band {
+  position: relative;
+  height: calc(60px * var(--trace-scale));
+  overflow: hidden;
+  border-block: 1px solid rgb(254 250 240 / 16%);
+  background: #1f1e1c;
+  box-shadow: inset 0 0 14px rgb(0 0 0 / 80%);
+}
+
+.lab-trace__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.lab-trace__tile {
+  flex: 0 0 auto;
+  width: calc(1440px * var(--trace-scale));
+  height: 100%;
+  overflow: visible;
+}
+
+.lab-trace__route {
+  fill: none;
+  stroke: var(--lab-signal-hot);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px rgb(255 138 36 / 55%));
+}
+
+.lab-trace__route path {
+  opacity: 0;
+}
+
+.lab-trace__nodes {
+  filter: drop-shadow(0 0 1.5px rgb(255 138 36 / 45%));
+}
+
+.lab-trace__node > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lab-trace__halo {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.lab-trace__core {
+  fill: var(--lab-paper);
+  opacity: 0.3;
+}
+
+.lab-trace__head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 72%;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgb(254 250 240 / 35%), transparent);
+}
+
+.lab-trace__legend {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  max-width: 76rem;
+  margin: 2rem auto 0;
+  padding-inline: 1.5rem;
+}
+
+.lab-trace__legend div {
+  padding-top: 0.8rem;
+  border-top: 1px solid rgb(254 250 240 / 16%);
+}
+
+.lab-trace__legend dt {
+  margin-bottom: 0.6rem;
+  color: rgb(254 250 240 / 55%);
+  font: 500 0.6rem/1 var(--lab-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.lab-trace__legend dd {
+  margin: 0;
+  font: 500 1.05rem/1 var(--lab-mono);
+}
+
+@media (max-width: 48rem) {
+  .lab-trace {
+    --trace-scale: 1;
+  }
+
+  .lab-trace__legend {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lab-trace__route path {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+
+  .lab-trace__core {
+    opacity: 0.9;
+  }
+
+  .lab-trace__halo {
+    opacity: 0.35;
+  }
+}
