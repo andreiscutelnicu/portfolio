@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
 import { CART_STORAGE_KEY, CartContext, readStoredLines, type CartLine, type CartState } from './cartContext.ts'
+import { countItems, withLine, withoutLine } from './cartLines.ts'
 
 function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<readonly CartLine[]>(readStoredLines)
@@ -14,13 +15,11 @@ function CartProvider({ children }: { children: ReactNode }) {
   }, [lines])
 
   const addLine = useCallback((productSlug: string) => {
-    setLines((current) =>
-      current.some((line) => line.productSlug === productSlug) ? current : [...current, { productSlug, quantity: 1 }],
-    )
+    setLines((current) => withLine(current, productSlug))
   }, [])
 
   const removeLine = useCallback((productSlug: string) => {
-    setLines((current) => current.filter((line) => line.productSlug !== productSlug))
+    setLines((current) => withoutLine(current, productSlug))
   }, [])
 
   const clearBag = useCallback(() => setLines([]), [])
@@ -31,7 +30,7 @@ function CartProvider({ children }: { children: ReactNode }) {
   const value = useMemo<CartState>(
     () => ({
       lines,
-      itemCount: lines.reduce((total, line) => total + line.quantity, 0),
+      itemCount: countItems(lines),
       hasLine: (productSlug) => lines.some((line) => line.productSlug === productSlug),
       addLine,
       removeLine,

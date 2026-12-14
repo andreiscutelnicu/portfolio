@@ -1,9 +1,7 @@
 import { createContext, use } from 'react'
+import { parseStoredLines, type CartLine } from './cartLines.ts'
 
-export interface CartLine {
-  productSlug: string
-  quantity: number
-}
+export type { CartLine }
 
 export interface CartState {
   lines: readonly CartLine[]
@@ -29,11 +27,7 @@ export function useCart(): CartState {
 
 export function readStoredLines(): readonly CartLine[] {
   try {
-    const stored = JSON.parse(window.localStorage.getItem(CART_STORAGE_KEY) ?? '[]') as unknown
-    if (!Array.isArray(stored)) return []
-    return stored.filter(
-      (line): line is CartLine => typeof line?.productSlug === 'string' && typeof line?.quantity === 'number',
-    )
+    return parseStoredLines(window.localStorage.getItem(CART_STORAGE_KEY))
   } catch {
     return []
   }
