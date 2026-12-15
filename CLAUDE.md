@@ -49,6 +49,8 @@ public/
   redline/            Processed REDLINE assets (webp cut-outs, masks)
   emporium/images/    Processed EMPORIUM product images (webp, full size + 512w)
   lab-images/, testimonial-icons/, Aden images (hashed names at root), CV PDF
+scripts/shoot.ts      Screenshot helper (`npm run shoot`)
+sketches/             Throwaway HTML mockups, git-ignored except `_template.html`
 ```
 
 Not part of the app:
@@ -160,8 +162,17 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests (`npm run test:watch` to rerun on save) |
 | `npm run test:e2e` | Playwright + axe browser tests (builds first; `npx playwright test --ui` to watch them run) |
+| `npm run shoot -- <path...>` | Screenshots against the running dev server into `shots/` (git-ignored) |
 
 `vite preview` doesn't apply `vercel.json`, so locally `/aden` returns the root HTML. Check `/aden/` or `/aden/index.html` instead.
+
+## Sketch, then build
+
+Settle a visual direction before building it properly; rebuilding polished work is the most expensive change.
+
+- **Sketches** are throwaway static HTML in `sketches/` (git-ignored except `_template.html`). Copy the template, use inline CSS and fake data, no React, no tests. With `npm run dev` running they're served at `/sketches/<name>.html` and can link a page's real stylesheet and root class to borrow its tokens and fonts (see the template).
+- For a new idea, make 2–3 rough directions, let Andrei pick one, then build only that one to the quality bar.
+- **Visual checks:** `npm run shoot -- /redline /sketches/hero.html` writes desktop (1440×900), phone (390×844) and short-phone (375×600) PNGs and reports page errors; read them instead of asking Andrei to describe the result. Flags: `--full` (full page), `--webkit` (Safari engine), `--motion` (defaults to reduced motion), `--only=phone`, `--wait=ms` (settle time, default 1200), `--base=url`.
 
 ## Deployment
 
