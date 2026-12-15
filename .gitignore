@@ -27,3 +27,8 @@ dist-ssr
 # Test output
 /test-results
 /playwright-report
+
+# Throwaway sketches and screenshots
+/sketches/*
+!/sketches/_template.html
+/shots

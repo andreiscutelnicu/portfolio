@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sketch</title>
+    <!-- swap the page stylesheet and root class below to borrow another page's tokens:
+         /src/redline/RedlinePage.css + redline-page, /src/aden/AdenPage.css + aden-page,
+         /src/emporium/emporium.css + emporium, /src/lab/LabPage.css + lab-page -->
+    <link rel="stylesheet" href="/src/fonts.css" />
+    <link rel="stylesheet" href="/src/index.css" />
+    <style>
+      .sketch {
+        display: grid;
+        gap: 1.5rem;
+        max-width: var(--measure);
+        margin-inline: auto;
+        padding: 4rem var(--gutter);
+      }
+
+      .sketch__label {
+        font: var(--label);
+        letter-spacing: var(--label-track);
+        text-transform: uppercase;
+        color: var(--accent-text);
+      }
+
+      .sketch__title {
+        margin: 0;
+        font: 800 clamp(2.5rem, 7vw, 5rem) / 0.95 var(--display);
+        color: var(--text-h);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="portfolio-page">
+      <section class="sketch">
+        <span class="sketch__label">Sketch · Direction A</span>
+        <h1 class="sketch__title">Headline goes here</h1>
+        <p>Static mockup: inline CSS, fake data, no React.</p>
+      </section>
+    </main>
+  </body>
+</html>
