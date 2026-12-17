@@ -17,6 +17,7 @@ import LabTiltCard from './LabTiltCard.tsx'
 import LabKnob from './LabKnob.tsx'
 import LabTrace from './LabTrace.tsx'
 import LabRooms from './LabRooms.tsx'
+import LabCssStudies from './LabCssStudies.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -258,6 +259,17 @@ function LabPage() {
               </ReflectionEffect>
             </div>
           </div>
+        </section>
+        <section className="lab-css-section" id="lab-css" aria-labelledby="lab-css-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">HTML + CSS · no script</p>
+            <h2 id="lab-css-heading">CSS only</h2>
+            <p>
+              Six studies with no JavaScript behind them. State lives in checkboxes, radios, popovers and form
+              validation; CSS does the rest.
+            </p>
+          </div>
+          <LabCssStudies />
         </section>
         <section className="lab-section-three" id="lab-masonry">
           <div className="lab-section__intro">
