@@ -18,6 +18,7 @@ import LabKnob from './LabKnob.tsx'
 import LabTrace from './LabTrace.tsx'
 import LabRooms from './LabRooms.tsx'
 import LabCssStudies from './LabCssStudies.tsx'
+import LabJsStudies from './LabJsStudies.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -270,6 +271,17 @@ function LabPage() {
             </p>
           </div>
           <LabCssStudies />
+        </section>
+        <section className="lab-studies-section" id="lab-js" aria-labelledby="lab-js-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Pointer · colour maths · View Transitions</p>
+            <h2 id="lab-js-heading">A little JavaScript</h2>
+            <p>
+              Four studies where a few lines of script do what CSS can&apos;t: follow a pointer, do colour maths, or
+              hand the browser a before and after to animate between.
+            </p>
+          </div>
+          <LabJsStudies />
         </section>
         <section className="lab-section-three" id="lab-masonry">
           <div className="lab-section__intro">
