@@ -19,6 +19,7 @@ import LabTrace from './LabTrace.tsx'
 import LabRooms from './LabRooms.tsx'
 import LabCssStudies from './LabCssStudies.tsx'
 import LabJsStudies from './LabJsStudies.tsx'
+import LabPlatformStudies from './LabPlatformStudies.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -282,6 +283,17 @@ function LabPage() {
             </p>
           </div>
           <LabJsStudies />
+        </section>
+        <section className="lab-studies-section" id="lab-platform" aria-labelledby="lab-platform-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">2026 CSS · progressive enhancement</p>
+            <h2 id="lab-platform-heading">New in the platform</h2>
+            <p>
+              Five features that are new in browsers. Each one has a fallback, and a note shows up where this
+              browser doesn&apos;t support the feature yet.
+            </p>
+          </div>
+          <LabPlatformStudies />
         </section>
         <section className="lab-section-three" id="lab-masonry">
           <div className="lab-section__intro">

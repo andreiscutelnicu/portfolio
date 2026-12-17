@@ -9,6 +9,7 @@ export const labSections = [
   { id: 'lab-reflection', label: 'Reflection study' },
   { id: 'lab-css', label: 'CSS only' },
   { id: 'lab-js', label: 'A little JavaScript' },
+  { id: 'lab-platform', label: 'New in the platform' },
   { id: 'lab-masonry', label: 'Masonry grid' },
   { id: 'lab-articles', label: 'Articles' },
   { id: 'lab-testimonials', label: 'Testimonials' },
