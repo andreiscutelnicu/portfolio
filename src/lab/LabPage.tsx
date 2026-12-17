@@ -17,6 +17,9 @@ import LabTiltCard from './LabTiltCard.tsx'
 import LabKnob from './LabKnob.tsx'
 import LabTrace from './LabTrace.tsx'
 import LabRooms from './LabRooms.tsx'
+import LabCssStudies from './LabCssStudies.tsx'
+import LabJsStudies from './LabJsStudies.tsx'
+import LabPlatformStudies from './LabPlatformStudies.tsx'
 import './LabPage.css'
 import { metaFor } from '../routeMeta.ts'
 
@@ -258,6 +261,39 @@ function LabPage() {
               </ReflectionEffect>
             </div>
           </div>
+        </section>
+        <section className="lab-studies-section" id="lab-css" aria-labelledby="lab-css-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">HTML + CSS · no script</p>
+            <h2 id="lab-css-heading">CSS only</h2>
+            <p>
+              Six studies with no JavaScript behind them. State lives in checkboxes, radios, popovers and form
+              validation; CSS does the rest.
+            </p>
+          </div>
+          <LabCssStudies />
+        </section>
+        <section className="lab-studies-section" id="lab-js" aria-labelledby="lab-js-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">Pointer · colour maths · View Transitions</p>
+            <h2 id="lab-js-heading">A little JavaScript</h2>
+            <p>
+              Four studies where a few lines of script do what CSS can&apos;t: follow a pointer, do colour maths, or
+              hand the browser a before and after to animate between.
+            </p>
+          </div>
+          <LabJsStudies />
+        </section>
+        <section className="lab-studies-section" id="lab-platform" aria-labelledby="lab-platform-heading">
+          <div className="lab-section__intro">
+            <p className="lab-study__eyebrow">2026 CSS · progressive enhancement</p>
+            <h2 id="lab-platform-heading">New in the platform</h2>
+            <p>
+              Five features that are new in browsers. Each one has a fallback, and a note shows up where this
+              browser doesn&apos;t support the feature yet.
+            </p>
+          </div>
+          <LabPlatformStudies />
         </section>
         <section className="lab-section-three" id="lab-masonry">
           <div className="lab-section__intro">
