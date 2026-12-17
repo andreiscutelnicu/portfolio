@@ -260,7 +260,7 @@ function LabPage() {
             </div>
           </div>
         </section>
-        <section className="lab-css-section" id="lab-css" aria-labelledby="lab-css-heading">
+        <section className="lab-studies-section" id="lab-css" aria-labelledby="lab-css-heading">
           <div className="lab-section__intro">
             <p className="lab-study__eyebrow">HTML + CSS · no script</p>
             <h2 id="lab-css-heading">CSS only</h2>

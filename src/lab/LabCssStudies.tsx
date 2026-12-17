@@ -1,31 +1,11 @@
-import type { CSSProperties, ReactNode } from 'react'
+import type { CSSProperties } from 'react'
+import Study from './LabStudy.tsx'
 import { anchorMenus, gooActions, pixelCells, pixelGrid, roleSuggestions } from './labCssStudies.ts'
 import './LabCssStudies.css'
 
-type StudyProps = {
-  id: string
-  eyebrow: string
-  title: string
-  note: string
-  children: ReactNode
-}
-
-function Study({ id, eyebrow, title, note, children }: StudyProps) {
-  return (
-    <article className="lab-css__study" aria-labelledby={`${id}-title`}>
-      <header className="lab-css__head">
-        <p className="lab-css__eyebrow">{eyebrow}</p>
-        <h3 id={`${id}-title`}>{title}</h3>
-        <p className="lab-css__note">{note}</p>
-      </header>
-      <div className={`lab-css__stage lab-css__stage--${id}`}>{children}</div>
-    </article>
-  )
-}
-
 function LabCssStudies() {
   return (
-    <div className="lab-css">
+    <div className="lab-studies">
       <Study
         id="goo"
         eyebrow="filter: blur + contrast · :has(:checked)"
@@ -122,11 +102,11 @@ function LabCssStudies() {
             </div>
           </div>
           <div className="lab-pixel__controls">
-            <label className="lab-css__check">
+            <label className="lab-control-check">
               <input type="checkbox" />
               <span>Show second photo</span>
             </label>
-            <fieldset className="lab-css__segmented">
+            <fieldset className="lab-control-segmented">
               <legend className="lab-sr-only">Dissolve order</legend>
               <label>
                 <input type="radio" name="lab-pixel-order" value="random" defaultChecked />

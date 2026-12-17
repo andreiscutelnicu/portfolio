@@ -1,108 +1,3 @@
-.lab-page .lab-css-section {
-  padding: clamp(5rem, 9vw, 8rem) 1.5rem;
-  border-top: 1px solid rgb(23 23 23 / 10%);
-}
-
-.lab-page .lab-css-section > * {
-  max-width: 75rem;
-  margin-inline: auto;
-}
-
-.lab-css {
-  --lab-css-line: rgb(23 23 23 / 12%);
-  --lab-css-error: #b42318;
-  --lab-css-ok: #17703f;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr));
-  gap: 1.25rem;
-}
-
-.lab-css__study {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  border: 1px solid var(--lab-css-line);
-  background: #fff;
-}
-
-.lab-css__head {
-  padding: 1.5rem 1.5rem 0;
-}
-
-.lab-page .lab-css__eyebrow {
-  margin: 0 0 0.6rem;
-  color: var(--lab-muted);
-  font: 0.7rem/1.4 verdana, sans-serif;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.lab-page .lab-css__head h3 {
-  font-size: 1.35rem;
-}
-
-.lab-page .lab-css__note {
-  margin: 0.5rem 0 0;
-  color: var(--lab-muted);
-  line-height: 1.55;
-}
-
-.lab-css__stage {
-  display: grid;
-  flex: 1;
-  min-height: 22rem;
-  place-items: center;
-  padding: 1.5rem;
-}
-
-.lab-css__check {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font: 0.85rem/1.2 verdana, sans-serif;
-  cursor: pointer;
-}
-
-.lab-css__check input {
-  width: 1.1rem;
-  height: 1.1rem;
-  margin: 0;
-  accent-color: var(--lab-ink);
-}
-
-.lab-css__segmented {
-  display: inline-flex;
-  margin: 0;
-  padding: 0.2rem;
-  border: 1px solid #767676;
-}
-
-.lab-css__segmented label {
-  position: relative;
-  padding: 0.45rem 0.9rem;
-  font: 0.8rem/1 verdana, sans-serif;
-  cursor: pointer;
-}
-
-.lab-css__segmented input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  opacity: 0;
-}
-
-.lab-css__segmented label:has(:checked) {
-  color: #fff;
-  background: var(--lab-ink);
-}
-
-.lab-css__segmented label:has(:focus-visible),
-.lab-css__check:has(:focus-visible) {
-  outline: 2px solid var(--lab-ink);
-  outline-offset: 2px;
-}
-
 /* Gooey menu */
 
 .lab-goo {
@@ -223,7 +118,7 @@
 
 /* Neon sign */
 
-.lab-css__stage--neon {
+.lab-study__stage--neon {
   padding: 0;
 }
 
@@ -400,7 +295,7 @@
   --delay: var(--sweep);
 }
 
-.lab-pixel:has(.lab-css__check :checked) .lab-pixel__cell {
+.lab-pixel:has(.lab-control-check :checked) .lab-pixel__cell {
   opacity: 1;
 }
 
@@ -448,7 +343,7 @@
 .lab-anchor__menu {
   min-width: 13rem;
   padding: 0.4rem;
-  border: 1px solid var(--lab-css-line);
+  border: 1px solid var(--lab-study-line);
   color: var(--lab-ink);
   background: #fff;
   box-shadow: 0 12px 32px rgb(23 23 23 / 14%);
@@ -652,12 +547,12 @@
 }
 
 .lab-form__field:has(:user-invalid) :is(input, textarea) {
-  border-color: var(--lab-css-error);
-  box-shadow: inset 3px 0 var(--lab-css-error);
+  border-color: var(--lab-study-error);
+  box-shadow: inset 3px 0 var(--lab-study-error);
 }
 
 .lab-form__field:has(:user-invalid) :is(label, .lab-form__hint) {
-  color: var(--lab-css-error);
+  color: var(--lab-study-error);
 }
 
 .lab-form__field:has(:user-invalid) .lab-form__hint::before {
@@ -666,7 +561,7 @@
 }
 
 .lab-form__field:has(:user-valid:required) :is(input, textarea) {
-  border-color: var(--lab-css-ok);
+  border-color: var(--lab-study-ok);
 }
 
 .lab-form__footer {
@@ -687,12 +582,12 @@
 
 .lab-form__status-text--error {
   display: none;
-  color: var(--lab-css-error);
+  color: var(--lab-study-error);
 }
 
 .lab-form__status-text--ready {
   display: none;
-  color: var(--lab-css-ok);
+  color: var(--lab-study-ok);
 }
 
 .lab-form:has(:user-invalid) .lab-form__status-text--idle,
