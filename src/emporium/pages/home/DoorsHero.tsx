@@ -153,14 +153,7 @@ function DoorsHero() {
               <dd>By letter of introduction</dd>
             </div>
           </dl>
-          <div className="emporium-actions">
-            <a className="emporium-button" href="#threshold">
-              Enter the house
-            </a>
-            <a className="emporium-button emporium-button--ghost" href="#private-viewings">
-              Request a viewing
-            </a>
-          </div>
+          <p className="home-doors__plaque-text">The doors open as you approach. Scroll, and step inside.</p>
         </div>
 
         <a className="home-doors__cue" href="#threshold" aria-hidden="true" tabIndex={-1}>
