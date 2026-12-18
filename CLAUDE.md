@@ -4,7 +4,7 @@ Persistent context for Claude Code sessions in this repository.
 
 ## Project overview
 
-Personal portfolio of Andrei Scutelnicu, a senior frontend engineer with 12+ years of experience. Its job is to win senior frontend / UI engineering roles, so craft, performance and accessibility are part of the pitch, not extras.
+Personal portfolio of Andrei Scutelnicu, a frontend engineer. Craft, performance and accessibility are baseline requirements, not extras.
 
 It combines professional client work with self-directed concept projects (Aden, REDLINE R-01), where Andrei handled both art direction and implementation, plus an in-progress experiments page (Lab).
 
@@ -56,7 +56,7 @@ sketches/             Throwaway HTML mockups, git-ignored except `_template.html
 Not part of the app:
 
 - **Unused images.** Template leftovers, superseded originals and raw source renders were moved to `../image_backup/` (same relative paths). Keep only referenced, processed images in the repo; move new raw sources there too.
-- **`README.md`** is the public face of the repo (it's public on GitHub). Keep its project list, scores and engineering notes in sync with the site, and never put unverified numbers in it.
+- **`README.md`** is public on GitHub. Keep its project list and notes in sync with the site. Keep it plain and factual: no scores, self-promotion or claims written to impress.
 
 ## Routing and pages
 
@@ -150,7 +150,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 - Signature device: the hallmark (monogram, lot number, date letter). Square edges, gold hairlines, no rounded cards.
 - Product images sit on silver plates with `mix-blend-mode: multiply`, because their backgrounds are `#FC`–`#FE`, not pure white.
 
-**Lab (`/lab`)** is a work-in-progress sandbox of UI experiments: a scroll-text hero over a CSS sphere, sliders, a card slider, a masonry grid, a reflection study, articles, testimonials, a scroll glitch, a tilt card, a rotary knob, a live line chart and a pinned horizontal track. Experiments are generic proofs of concept: when porting an effect from another page, keep the mechanism and drop that page's visual design.
+**Lab (`/lab`)** is a work-in-progress sandbox of UI experiments: a scroll-text hero over a CSS sphere, sliders, a card slider, a masonry grid, a reflection study, articles, testimonials, a scroll glitch, a tilt card, a rotary knob, a live line chart, a pinned horizontal track, and sets of CSS-only, scripted and new-platform studies. Experiments are generic proofs of concept: when porting an effect from another page, keep the mechanism and drop that page's visual design.
 
 ## Commands
 
@@ -229,6 +229,7 @@ These are the standards to keep. They were measured on the production build of `
   - Before an approved merge, back up `main` as a local tag (`backup/main-YYYY-MM-DD`). Don't push backup branches or tags: the repo is public and they clutter it.
   - Delete a feature branch on GitHub once it's merged.
   - Keep commits focused, one concern each, and stage files by name.
+  - Branch names, commit messages and PR text describe the change only, in a plain, factual tone. Never mention interviews, recruiters or impressing anyone.
 
 ## Working Guidelines
 
