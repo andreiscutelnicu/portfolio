@@ -16,6 +16,8 @@ export function useFocusOnNavigate(target: RefObject<HTMLElement | null>) {
   useEffect(() => {
     if (previous.current === pathname) return
     previous.current = pathname
-    target.current?.focus({ preventScroll: true })
+    const main = target.current
+    if (!main || main.contains(document.activeElement)) return
+    main.focus({ preventScroll: true })
   }, [pathname, target])
 }
