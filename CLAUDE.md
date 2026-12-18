@@ -56,7 +56,7 @@ sketches/             Throwaway HTML mockups, git-ignored except `_template.html
 Not part of the app:
 
 - **Unused images.** Template leftovers, superseded originals and raw source renders were moved to `../image_backup/` (same relative paths). Keep only referenced, processed images in the repo; move new raw sources there too.
-- **`README.md`** is public on GitHub. Keep its project list and notes in sync with the site. Keep it plain and factual: no scores, self-promotion or claims written to impress.
+- **`README.md`** is public on GitHub. Keep its project list and notes in sync with the site. Keep it plain and factual: no scores or self-promotion.
 
 ## Routing and pages
 
@@ -229,7 +229,7 @@ These are the standards to keep. They were measured on the production build of `
   - Before an approved merge, back up `main` as a local tag (`backup/main-YYYY-MM-DD`). Don't push backup branches or tags: the repo is public and they clutter it.
   - Delete a feature branch on GitHub once it's merged.
   - Keep commits focused, one concern each, and stage files by name.
-  - Branch names, commit messages and PR text describe the change only, in a plain, factual tone. Never mention interviews, recruiters or impressing anyone.
+  - Branch names, commit messages and PR text describe the change only, in a plain, factual tone.
 
 ## Working Guidelines
 
