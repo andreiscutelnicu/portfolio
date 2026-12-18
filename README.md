@@ -2,9 +2,7 @@
 
 [![CI](https://github.com/andreiscutelnicu/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/andreiscutelnicu/portfolio/actions/workflows/ci.yml)
 
-Source for **[andreiscutelnicu.vercel.app](https://andreiscutelnicu.vercel.app)**, the portfolio of a senior frontend engineer with 12+ years of experience.
-
-The site is a portfolio and four self-directed projects in one Vite app. I art-directed each project and built it from scratch: no UI kit, no animation library and no CSS framework.
+Source for **[andreiscutelnicu.vercel.app](https://andreiscutelnicu.vercel.app)**: a portfolio page and four standalone projects in one Vite app.
 
 ![Portfolio home page](public/og/home.jpg)
 
@@ -15,26 +13,13 @@ The site is a portfolio and four self-directed projects in one Vite app. I art-d
 | **[EMPORIUM](https://andreiscutelnicu.vercel.app/emporium)**<br>A storefront for a fictional luxury house of fantasy artefacts. It's a multi-page React app with a data router, a typed catalogue, search, a cart, checkout and view transitions between product pages. | ![EMPORIUM](public/og/emporium.jpg) |
 | **[REDLINE R-01](https://andreiscutelnicu.vercel.app/redline)**<br>A launch page for a fictional sensing device. Dark industrial art direction, a power-on hero, a rotary console that works with drag and keyboard, a scroll-driven poster and a full-window slider. | ![REDLINE R-01](public/og/redline.jpg) |
 | **[Aden](https://andreiscutelnicu.vercel.app/aden)**<br>An atmospheric editorial site about a megalithic world. Custom scroll reveals, a scroll-speed water ripple built on an SVG displacement filter, a constellation path banner and a rotating observatory dial. | ![Aden](public/og/aden.jpg) |
-| **[Lab](https://andreiscutelnicu.vercel.app/lab)**<br>Ongoing UI and interaction studies: sliders, a masonry grid, a tilt card, a rotary knob, a live line chart and a pinned horizontal track. | ![Lab](public/og/lab.jpg) |
+| **[Lab](https://andreiscutelnicu.vercel.app/lab)**<br>UI and interaction studies: sliders, a masonry grid, a tilt card, a rotary knob, a live line chart, a pinned horizontal track, and sets of CSS-only, scripted and new-platform studies. | ![Lab](public/og/lab.jpg) |
 
-## Measured quality
-
-Lighthouse 13.8, mobile with simulated slow 4G. Each result is the median of five runs on the live page (11 December 2026).
-
-| Page | Performance | Accessibility | Best practices | SEO | LCP | CLS |
-|---|---|---|---|---|---|---|
-| REDLINE | 99 | 100 | 100 | 100 | 2.0 s | 0 |
-| Aden | 99 | 96\* | 100 | 100 | 2.2 s | 0 |
-
-\* Aden scores 96 when the audit catches text partway through its reveal animation. The settled page passes.
-
-You can re-run the audits yourself: [REDLINE](https://pagespeed.web.dev/report?url=https%3A%2F%2Fandreiscutelnicu.vercel.app%2Fredline&form_factor=mobile), [Aden](https://pagespeed.web.dev/report?url=https%3A%2F%2Fandreiscutelnicu.vercel.app%2Faden&form_factor=mobile).
-
-## Engineering notes
+## Notes
 
 - **Small runtime.** The runtime dependencies are `react`, `react-dom`, `@vercel/analytics` and `react-router`. `react-router` loads only inside EMPORIUM's lazy chunk. Each standalone page is its own `React.lazy` chunk, and the generated HTML for each route preloads it.
 - **Motion that doesn't shift layout.** Animations touch only `transform`, `opacity`, `clip-path` and `mask`. Per-frame motion runs in `requestAnimationFrame` and writes CSS variables, not React state. Scroll reveals use IntersectionObserver, and every effect has a `prefers-reduced-motion` path.
-- **LCP-aware heroes.** Chrome records LCP on an element's first paint, so a hero that starts fully clipped is never counted. REDLINE's power-on shutter uses an animated mask so the hero still counts. Cutting the EMPORIUM home LCP from 4.6 s to 2.5 s is recorded in the commit history.
+- **LCP-aware heroes.** Chrome records LCP on an element's first paint, so a hero that starts fully clipped is never counted. REDLINE's power-on shutter uses an animated mask so the hero still counts.
 - **Accessible custom controls.** REDLINE's bezel is a `role="slider"` you can drive with the keyboard. Hidden slides are `inert`, focus rings stay visible, and `scroll-padding-top` keeps focused elements clear of sticky headers.
 - **Link previews for an SPA.** A small Vite plugin (`route-meta` in [`vite.config.ts`](vite.config.ts)) writes a static `index.html` for each route, with its own title, canonical URL, Open Graph and Twitter tags. The data comes from a single source, [`src/routeMeta.ts`](src/routeMeta.ts).
 - **Self-hosted fonts.** The font subsets mirror Google's `unicode-range` splits and are served from the same origin.
@@ -78,20 +63,13 @@ src/
 public/            Fonts, Open Graph images and processed WebP assets
 ```
 
-## How it was built
+## Process
 
-I ran this project the way a tech lead runs a small team. The team was AI coding agents: Claude Code, and GitHub Copilot early on.
-
-- **I set the standards.** The architecture rules, performance budget, accessibility requirements and motion constraints are written down in [`CLAUDE.md`](CLAUDE.md), and the agents work to them.
-- **I art-directed every project.** Concepts, palettes, type, layout and motion were my decisions, and no visible design change ships without my sign-off.
-- **I review every change.** Work happens on feature branches and reaches `main` only through pull requests that I review and merge. When a change didn't hold up, I sent it back or reverted it.
-- **I verify the results.** I test on desktop, phones and Safari as well as Chrome. The scores above were measured on the live site, and CI runs the unit, browser and accessibility tests on every pull request.
-
-Working this way let me take four art-directed projects from concept to production on my own, without lowering the bar.
+Built with AI coding agents (Claude Code, and GitHub Copilot early on) working to the conventions in [`CLAUDE.md`](CLAUDE.md). Changes reach `main` through pull requests.
 
 ## Credits and rights
 
-- **Code.** It's public so it can be reviewed. It isn't licensed for reuse.
+- **Code.** Not licensed for reuse.
 - **Concepts, art direction and writing.** Mine.
 - **Project imagery.** I created the Aden, REDLINE and EMPORIUM images with AI image tools and processed them for these pages.
 - **Client work.** The screenshots show sites I worked on. The sites, names and logos belong to their owners.
