@@ -17,6 +17,7 @@ import LabTiltCard from './LabTiltCard.tsx'
 import LabKnob from './LabKnob.tsx'
 import LabTrace from './LabTrace.tsx'
 import LabRooms from './LabRooms.tsx'
+import LabHeroReveal from './LabHeroReveal.tsx'
 import LabCssStudies from './LabCssStudies.tsx'
 import LabJsStudies from './LabJsStudies.tsx'
 import LabPlatformStudies from './LabPlatformStudies.tsx'
@@ -140,6 +141,7 @@ function LabPage() {
                 </span>
               )
             })}
+            <LabHeroReveal />
           </div>
         </section>
         <section className="lab-rooms-section" id="lab-rooms" aria-labelledby="lab-rooms-heading">

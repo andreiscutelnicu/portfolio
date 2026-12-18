@@ -55,7 +55,7 @@ body:has(.lab-welcome-overlay) {
 }
 
 .lab-page .lab-main > .lab-hero {
-  height: 3000px;
+  height: calc(3000px + var(--lab-hero-reveal, 0px));
   view-timeline-name: --lab-hero-scroll;
   view-timeline-axis: block;
 }
@@ -94,6 +94,16 @@ body:has(.lab-welcome-overlay) {
     inset -1.5rem -2rem 4rem rgb(0 0 0 / 55%),
     0 3rem 6rem -1rem rgb(90 15 10 / 55%);
   translate: -50% -50%;
+}
+
+.lab-hero__reveal {
+  position: absolute;
+  z-index: 5;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--lab-paper);
+  pointer-events: none;
 }
 
 .lab-page .lab-hero__text {
@@ -605,7 +615,7 @@ body:has(.lab-welcome-overlay) {
   .lab-hero__text {
     animation: lab-hero-scroll 1s linear both;
     animation-timeline: --lab-hero-scroll;
-    animation-range: entry 100% exit 0%;
+    animation-range: contain var(--lab-hero-reveal, 0px) exit 0%;
   }
 
   .lab-hero__text--row-one {
@@ -628,6 +638,10 @@ body:has(.lab-welcome-overlay) {
 @media (prefers-reduced-motion: reduce) {
   .lab-hero__text {
     animation: none;
+  }
+
+  .lab-hero__reveal {
+    display: none;
   }
 
   .lab-welcome-overlay__letter {
