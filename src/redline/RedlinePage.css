@@ -3162,4 +3162,12 @@ html[data-redline-cut='up']::view-transition-new(redline-cut-line) {
   .redline-scope__point {
     opacity: 0.55;
   }
+
+  .redline-statement {
+    height: auto;
+  }
+
+  .redline-statement__stage {
+    position: relative;
+  }
 }
