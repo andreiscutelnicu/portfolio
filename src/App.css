@@ -1191,7 +1191,7 @@
 }
 
 @media (max-width: 559px) {
-  :where(.portfolio-page) .hero-work {
+  :where(.portfolio-page) ul.hero-work {
     grid-auto-columns: 72%;
     grid-auto-flow: column;
     grid-template-columns: none;
