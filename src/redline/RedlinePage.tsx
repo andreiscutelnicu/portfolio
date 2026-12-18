@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import RedlineAccess from './RedlineAccess.tsx'
 import RedlineBuild from './RedlineBuild.tsx'
 import RedlineAnatomy from './RedlineAnatomy.tsx'
@@ -11,14 +11,22 @@ import RedlineTeardown from './RedlineTeardown.tsx'
 import './RedlinePage.css'
 import { metaFor } from '../routeMeta.ts'
 import { profile } from '../content.ts'
+import { installAnchorCut } from './anchorCut.ts'
 
 function RedlinePage() {
+  const pageRef = useRef<HTMLDivElement>(null)
+
   useEffect(() => {
     document.title = metaFor('/redline').title
   }, [])
 
+  useEffect(() => {
+    if (pageRef.current) return installAnchorCut(pageRef.current)
+  }, [])
+
   return (
-    <div className="redline-page">
+    <div className="redline-page" ref={pageRef}>
+      <span className="redline-cut-line" aria-hidden="true" />
       <RedlineHeader />
 
       <main>

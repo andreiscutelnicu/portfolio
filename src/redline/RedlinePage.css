@@ -3040,6 +3040,96 @@ body:has(.redline-page) {
   }
 }
 
+.redline-cut-line {
+  display: none;
+}
+
+html[data-redline-cut]:active-view-transition .redline-cut-line {
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: var(--redline-signal-hot);
+  box-shadow:
+    0 0 10px 1px rgb(255 42 58 / 80%),
+    0 0 36px 6px rgb(200 16 32 / 40%);
+  pointer-events: none;
+  view-transition-name: redline-cut-line;
+}
+
+html[data-redline-cut] .redline-header {
+  view-transition-name: redline-header;
+}
+
+html[data-redline-cut]::view-transition-old(root),
+html[data-redline-cut]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html[data-redline-cut='down']::view-transition-new(root) {
+  animation: redline-cut-down 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+html[data-redline-cut='up']::view-transition-new(root) {
+  animation: redline-cut-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+html[data-redline-cut]::view-transition-old(redline-cut-line) {
+  display: none;
+}
+
+html[data-redline-cut='down']::view-transition-new(redline-cut-line) {
+  animation: redline-cut-line-down 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+html[data-redline-cut='up']::view-transition-new(redline-cut-line) {
+  animation: redline-cut-line-up 0.55s cubic-bezier(0.76, 0, 0.24, 1) both;
+}
+
+@keyframes redline-cut-down {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes redline-cut-up {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes redline-cut-line-down {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 0 calc(100vh - 2px);
+  }
+}
+
+@keyframes redline-cut-line-up {
+  from {
+    translate: 0 calc(100vh - 2px);
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html:has(.redline-page) {
     scroll-behavior: auto;
