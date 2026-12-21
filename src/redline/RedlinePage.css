@@ -1,3 +1,5 @@
+@import './tokens.css';
+
 html:has(.redline-page) {
   scroll-padding-top: 4.5rem;
   scroll-behavior: smooth;
@@ -8,23 +10,10 @@ body:has(.redline-page) {
 }
 
 .redline-page {
-  --redline-obsidian: #090a0c;
-  --redline-signal: #c81020;
-  --redline-signal-hot: #ff2a3a;
-  --redline-signal-text: var(--redline-signal-hot);
-  --redline-gunmetal: #292c30;
-  --redline-white: #d5d5d0;
-  --redline-muted: rgb(213 213 208 / 60%);
-  --redline-hairline: rgb(213 213 208 / 12%);
-  --redline-gutter: clamp(1.25rem, 3.6vw, 3.5rem);
-  --redline-ease: cubic-bezier(0.76, 0, 0.24, 1);
-  --redline-display: 'Anton', 'Arial Narrow', sans-serif;
-  --redline-body: 'Inter', system-ui, sans-serif;
-  --redline-mono: 'IBM Plex Mono', ui-monospace, monospace;
   min-height: 100vh;
   overflow-x: clip;
-  color: var(--redline-white);
-  background: var(--redline-obsidian);
+  color: var(--redline-text);
+  background: var(--redline-ground);
   font-family: var(--redline-body);
   -webkit-font-smoothing: antialiased;
 }
@@ -41,7 +30,7 @@ body:has(.redline-page) {
 }
 
 .redline-page a:focus-visible {
-  outline: 1px solid var(--redline-signal-hot);
+  outline: 1px solid var(--redline-focus-ring);
   outline-offset: 4px;
 }
 
@@ -77,8 +66,8 @@ body:has(.redline-page) {
 
 .redline-header.is-scrolled {
   padding-block: 0.95rem;
-  border-bottom-color: var(--redline-hairline);
-  background-color: rgb(9 10 12 / 72%);
+  border-bottom-color: var(--redline-border);
+  background-color: rgb(var(--redline-obsidian-rgb) / 72%);
   backdrop-filter: blur(14px) saturate(1.2);
 }
 
@@ -88,8 +77,8 @@ body:has(.redline-page) {
   left: 0;
   width: 100%;
   height: 1px;
-  background: var(--redline-signal-hot);
-  box-shadow: 0 0 8px rgb(200 16 32 / 80%);
+  background: var(--redline-signal-strong);
+  box-shadow: 0 0 8px rgb(var(--redline-red-rgb) / 80%);
   content: '';
   opacity: 0;
   transform: scaleX(var(--scroll-progress, 0));
@@ -121,22 +110,22 @@ body:has(.redline-page) {
 .redline-header__nav a {
   display: inline-flex;
   gap: 0.5rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   transition: color 0.3s ease;
 }
 
 .redline-header__nav a span {
-  color: rgb(213 213 208 / 30%);
+  color: rgb(var(--redline-cold-white-rgb) / 30%);
   transition: color 0.3s ease;
 }
 
 .redline-header__nav a:hover,
 .redline-header__nav a.is-active {
-  color: var(--redline-white);
+  color: var(--redline-text);
 }
 
 .redline-header__nav a.is-active span {
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-header__current {
@@ -145,7 +134,7 @@ body:has(.redline-page) {
 }
 
 .redline-header__current span {
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-header:not(.is-scrolled) .redline-header__nav,
@@ -175,15 +164,15 @@ body:has(.redline-page) {
 
 .redline-header .redline-header__back {
   padding: 0.4rem 0 0.4rem 1.1rem;
-  border-left: 1px solid var(--redline-hairline);
-  color: var(--redline-muted);
+  border-left: 1px solid var(--redline-border);
+  color: var(--redline-text-muted);
   white-space: nowrap;
   transition: color 0.3s ease;
 }
 
 @media (hover: hover) {
   .redline-header .redline-header__back:hover {
-    color: var(--redline-white);
+    color: var(--redline-text);
   }
 }
 
@@ -195,12 +184,12 @@ body:has(.redline-page) {
   width: 0.9rem;
   height: 0.22rem;
   background: var(--redline-signal);
-  box-shadow: 0 0 12px rgb(200 16 32 / 70%);
+  box-shadow: 0 0 12px rgb(var(--redline-red-rgb) / 70%);
 }
 
 .redline-header__meta {
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
 }
 
 .redline-header__link {
@@ -211,7 +200,7 @@ body:has(.redline-page) {
 }
 
 .redline-header__link:hover {
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 /* Hero -------------------------------------------------------------------- */
@@ -224,18 +213,18 @@ body:has(.redline-page) {
   min-height: 720px;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 34% 42% at 50% 42%, rgb(41 44 48 / 90%), transparent 72%),
-    radial-gradient(ellipse 22% 10% at 50% 78%, rgb(200 16 32 / 12%), transparent 70%),
-    var(--redline-obsidian);
+    radial-gradient(ellipse 34% 42% at 50% 42%, rgb(var(--redline-gunmetal-rgb) / 90%), transparent 72%),
+    radial-gradient(ellipse 22% 10% at 50% 78%, rgb(var(--redline-red-rgb) / 12%), transparent 70%),
+    var(--redline-ground);
 }
 
 .redline-hero::before {
   position: absolute;
   z-index: -1;
   inset: 0 var(--redline-gutter);
-  background: linear-gradient(to right, var(--redline-hairline) 1px, transparent 1px) 0 0 /
+  background: linear-gradient(to right, var(--redline-border) 1px, transparent 1px) 0 0 /
     calc(100% / 6) 100%;
-  border-right: 1px solid var(--redline-hairline);
+  border-right: 1px solid var(--redline-border);
   content: '';
   opacity: 0.45;
   mask-image: linear-gradient(to bottom, transparent, black 20%, black 70%, transparent);
@@ -253,7 +242,7 @@ body:has(.redline-page) {
 }
 
 .redline-hero__frame {
-  --mark: rgb(213 213 208 / 32%);
+  --mark: rgb(var(--redline-cold-white-rgb) / 32%);
   position: absolute;
   inset: 5.2rem calc(var(--redline-gutter) - 0.75rem) 1.1rem;
   background:
@@ -275,7 +264,7 @@ body:has(.redline-page) {
   top: 50%;
   left: calc(var(--redline-gutter) * 0.5);
   margin: 0;
-  color: rgb(213 213 208 / 34%);
+  color: rgb(var(--redline-cold-white-rgb) / 34%);
   font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.24em;
   writing-mode: vertical-rl;
@@ -323,9 +312,9 @@ body:has(.redline-page) {
 
 .redline-hero__shade {
   background:
-    linear-gradient(200deg, rgb(213 213 208 / 10%) 0%, transparent 38%),
-    linear-gradient(35deg, rgb(9 10 12 / 60%) 0%, transparent 55%),
-    radial-gradient(ellipse 60% 40% at 72% 100%, rgb(200 16 32 / 34%), transparent 70%);
+    linear-gradient(200deg, rgb(var(--redline-cold-white-rgb) / 10%) 0%, transparent 38%),
+    linear-gradient(35deg, rgb(var(--redline-obsidian-rgb) / 60%) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 72% 100%, rgb(var(--redline-red-rgb) / 34%), transparent 70%);
 }
 
 .redline-hero__product > img {
@@ -347,8 +336,8 @@ body:has(.redline-page) {
   background: radial-gradient(
     circle,
     rgb(255 64 76 / 85%) 0%,
-    rgb(200 16 32 / 42%) 16%,
-    rgb(200 16 32 / 12%) 42%,
+    rgb(var(--redline-red-rgb) / 42%) 16%,
+    rgb(var(--redline-red-rgb) / 12%) 42%,
     transparent 68%
   );
   mix-blend-mode: screen;
@@ -373,10 +362,10 @@ body:has(.redline-page) {
   background: linear-gradient(
     to bottom,
     transparent,
-    rgb(200 16 32 / 9%) 86%,
-    rgb(200 16 32 / 30%) 98%,
-    rgb(255 42 58) 98.6%,
-    rgb(255 42 58) 99.4%,
+    rgb(var(--redline-red-rgb) / 9%) 86%,
+    rgb(var(--redline-red-rgb) / 30%) 98%,
+    rgb(var(--redline-red-bright-rgb)) 98.6%,
+    rgb(var(--redline-red-bright-rgb)) 99.4%,
     transparent
   );
   content: '';
@@ -390,8 +379,8 @@ body:has(.redline-page) {
   background: linear-gradient(
       to right,
       transparent,
-      rgb(200 16 32 / 55%) 25%,
-      rgb(200 16 32 / 55%) 75%,
+      rgb(var(--redline-red-rgb) / 55%) 25%,
+      rgb(var(--redline-red-rgb) / 55%) 75%,
       transparent
     )
     bottom / 100% 1px no-repeat;
@@ -431,7 +420,7 @@ body:has(.redline-page) {
 .redline-callout::after {
   position: absolute;
   inset: 0;
-  background: rgb(213 213 208 / 38%);
+  background: rgb(var(--redline-cold-white-rgb) / 38%);
   content: '';
   transform-origin: left;
   animation: redline-draw 0.9s var(--redline-ease) var(--delay) both;
@@ -447,10 +436,10 @@ body:has(.redline-page) {
   top: 0;
   width: 9px;
   height: 9px;
-  border: 1px solid var(--redline-signal-hot);
+  border: 1px solid var(--redline-signal-strong);
   border-radius: 50%;
-  background: var(--redline-obsidian);
-  box-shadow: 0 0 10px rgb(200 16 32 / 70%);
+  background: var(--redline-ground);
+  box-shadow: 0 0 10px rgb(var(--redline-red-rgb) / 70%);
   content: '';
   translate: -50% -50%;
   animation: redline-pop 0.5s var(--redline-ease) calc(var(--delay) - 0.2s) both;
@@ -484,11 +473,11 @@ body:has(.redline-page) {
 }
 
 .redline-callout__id {
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-callout__label small {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font-size: 0.58rem;
 }
 
@@ -511,7 +500,7 @@ body:has(.redline-page) {
 
 .redline-hero__tracking dt {
   margin-bottom: 0.3rem;
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-hero__tracking dd {
@@ -521,7 +510,7 @@ body:has(.redline-page) {
 }
 
 .redline-hero__tracking dd span {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
 }
 
 .redline-hero__tracking b {
@@ -540,7 +529,7 @@ body:has(.redline-page) {
   justify-content: space-between;
   gap: 3rem;
   padding: 9rem var(--redline-gutter) clamp(2rem, 5svh, 3.25rem);
-  background: linear-gradient(to top, var(--redline-obsidian) 30%, rgb(9 10 12 / 70%) 62%, transparent);
+  background: linear-gradient(to top, var(--redline-ground) 30%, rgb(var(--redline-obsidian-rgb) / 70%) 62%, transparent);
   pointer-events: none;
 }
 
@@ -576,7 +565,7 @@ body:has(.redline-page) {
 
 .redline-hero__intro p {
   margin: 0;
-  color: rgb(213 213 208 / 72%);
+  color: rgb(var(--redline-cold-white-rgb) / 72%);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -595,7 +584,7 @@ body:has(.redline-page) {
   gap: 1.4rem;
   overflow: hidden;
   padding: 1.05rem 1.3rem;
-  border: 1px solid rgb(213 213 208 / 40%);
+  border: 1px solid rgb(var(--redline-cold-white-rgb) / 40%);
   border-radius: 0;
   color: inherit;
   background: none;
@@ -640,14 +629,14 @@ body:has(.redline-page) {
 .redline-hero__secondary {
   display: inline-flex;
   gap: 0.5rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.66rem/1 var(--redline-mono);
   letter-spacing: 0.14em;
   transition: color 0.3s ease;
 }
 
 .redline-hero__secondary:hover {
-  color: var(--redline-white);
+  color: var(--redline-text);
 }
 
 /* Shared section pieces --------------------------------------------------- */
@@ -698,25 +687,20 @@ body:has(.redline-page) {
 /* Anatomy ----------------------------------------------------------------- */
 
 .redline-anatomy {
-  --redline-signal-text: #a50b18;
-  --redline-ink: #090a0c;
-  --redline-ink-line: rgb(9 10 12 / 16%);
-  --redline-ink-muted: rgb(9 10 12 / 52%);
-  --redline-plate: #dcdcd7;
   position: relative;
   isolation: isolate;
   padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter) clamp(6rem, 10vw, 9rem);
-  color: var(--redline-ink);
-  background: var(--redline-white);
+  color: var(--redline-text);
+  background: var(--redline-ground);
 }
 
 .redline-anatomy::before {
   position: absolute;
   z-index: -1;
   inset: 0 var(--redline-gutter);
-  background: linear-gradient(to right, rgb(9 10 12 / 7%) 1px, transparent 1px) 0 0 /
+  background: linear-gradient(to right, rgb(var(--redline-obsidian-rgb) / 7%) 1px, transparent 1px) 0 0 /
     calc(100% / 6) 100%;
-  border-right: 1px solid rgb(9 10 12 / 7%);
+  border-right: 1px solid rgb(var(--redline-obsidian-rgb) / 7%);
   content: '';
 }
 
@@ -742,7 +726,7 @@ body:has(.redline-page) {
   grid-column: 9 / -1;
   max-width: 24rem;
   margin: 0 0 0.6rem;
-  color: var(--redline-ink-muted);
+  color: var(--redline-text-muted);
   font-size: 0.95rem;
   line-height: 1.7;
   opacity: 0;
@@ -764,7 +748,7 @@ body:has(.redline-page) {
 /* Figure plate -------------------------------------------------------------- */
 
 .redline-plate {
-  --mark: rgb(9 10 12 / 45%);
+  --mark: rgb(var(--redline-obsidian-rgb) / 45%);
   position: relative;
   margin: 0;
   background:
@@ -776,7 +760,7 @@ body:has(.redline-page) {
     linear-gradient(var(--mark), var(--mark)) bottom left / 1px 16px,
     linear-gradient(var(--mark), var(--mark)) bottom right / 16px 1px,
     linear-gradient(var(--mark), var(--mark)) bottom right / 1px 16px,
-    var(--redline-plate);
+    var(--redline-surface);
   background-repeat: no-repeat;
   clip-path: inset(0 0 100% 0);
   transition: clip-path 1.3s var(--redline-ease) 0.2s;
@@ -831,7 +815,7 @@ body:has(.redline-page) {
   left: 0;
   width: 1px;
   background: var(--redline-signal);
-  box-shadow: 0 0 12px rgb(200 16 32 / 70%);
+  box-shadow: 0 0 12px rgb(var(--redline-red-rgb) / 70%);
   content: '';
 }
 
@@ -861,7 +845,7 @@ body:has(.redline-page) {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--redline-ink);
+  color: var(--redline-text);
   font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.14em;
   pointer-events: none;
@@ -872,15 +856,15 @@ body:has(.redline-page) {
   right: 14%;
   left: 14%;
   height: 9px;
-  border-inline: 1px solid var(--redline-ink-muted);
-  background: linear-gradient(var(--redline-ink-muted), var(--redline-ink-muted)) center / 100% 1px
+  border-inline: 1px solid var(--redline-text-muted);
+  background: linear-gradient(var(--redline-text-muted), var(--redline-text-muted)) center / 100% 1px
     no-repeat;
 }
 
 .redline-plate__measure--x > span:last-child,
 .redline-plate__measure--y > span {
   padding: 0 0.7rem;
-  background: var(--redline-plate);
+  background: var(--redline-surface);
 }
 
 .redline-plate__measure--y {
@@ -888,8 +872,8 @@ body:has(.redline-page) {
   bottom: 18%;
   left: 1.4rem;
   width: 9px;
-  border-block: 1px solid var(--redline-ink-muted);
-  background: linear-gradient(var(--redline-ink-muted), var(--redline-ink-muted)) center / 1px 100%
+  border-block: 1px solid var(--redline-text-muted);
+  background: linear-gradient(var(--redline-text-muted), var(--redline-text-muted)) center / 1px 100%
     no-repeat;
 }
 
@@ -918,13 +902,13 @@ body:has(.redline-page) {
 .redline-subsystems {
   margin: 0;
   padding: 0;
-  border-bottom: 1px solid var(--redline-ink-line);
+  border-bottom: 1px solid var(--redline-border);
   list-style: none;
 }
 
 .redline-subsystem {
   position: relative;
-  border-top: 1px solid var(--redline-ink-line);
+  border-top: 1px solid var(--redline-border);
   opacity: 0;
   translate: 0 1.5rem;
   transition:
@@ -969,12 +953,12 @@ body:has(.redline-page) {
 }
 
 .redline-subsystem__trigger:focus-visible {
-  outline: 1px solid var(--redline-signal);
+  outline: 1px solid var(--redline-focus-ring);
   outline-offset: 4px;
 }
 
 .redline-subsystem__id {
-  color: var(--redline-ink-muted);
+  color: var(--redline-text-muted);
   font: 500 0.7rem/1 var(--redline-mono);
   letter-spacing: 0.14em;
   transition: color 0.4s ease;
@@ -1030,7 +1014,7 @@ body:has(.redline-page) {
 .redline-subsystem__panel p {
   max-width: 30rem;
   margin: 0;
-  color: var(--redline-ink-muted);
+  color: var(--redline-text-muted);
   font-size: 0.92rem;
   line-height: 1.7;
 }
@@ -1044,12 +1028,12 @@ body:has(.redline-page) {
 
 .redline-subsystem__specs div {
   padding-top: 0.8rem;
-  border-top: 1px solid var(--redline-ink-line);
+  border-top: 1px solid var(--redline-border);
 }
 
 .redline-subsystem__specs dt {
   margin-bottom: 0.55rem;
-  color: var(--redline-ink-muted);
+  color: var(--redline-text-muted);
   font: 500 0.58rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
@@ -1066,7 +1050,7 @@ body:has(.redline-page) {
   --teardown: 0;
   position: relative;
   height: 340vh;
-  background: var(--redline-obsidian);
+  background: var(--redline-ground);
 }
 
 .redline-teardown__stage {
@@ -1075,9 +1059,9 @@ body:has(.redline-page) {
   height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 42% 48% at 50% 52%, rgb(41 44 48 / 55%), transparent 70%),
-    radial-gradient(ellipse 50% 20% at 50% 100%, rgb(200 16 32 / 10%), transparent 70%),
-    var(--redline-obsidian);
+    radial-gradient(ellipse 42% 48% at 50% 52%, rgb(var(--redline-gunmetal-rgb) / 55%), transparent 70%),
+    radial-gradient(ellipse 50% 20% at 50% 100%, rgb(var(--redline-red-rgb) / 10%), transparent 70%),
+    var(--redline-ground);
 }
 
 .redline-teardown__media {
@@ -1131,7 +1115,7 @@ body:has(.redline-page) {
 }
 
 .redline-teardown__step {
-  border-left: 1px solid var(--redline-hairline);
+  border-left: 1px solid var(--redline-border);
   opacity: 0.32;
   transition:
     opacity 0.5s ease,
@@ -1153,12 +1137,12 @@ body:has(.redline-page) {
 }
 
 .redline-teardown__trigger:focus-visible {
-  outline: 1px solid var(--redline-signal-hot);
+  outline: 1px solid var(--redline-focus-ring);
   outline-offset: 0.5rem;
 }
 
 .redline-teardown__step.is-active {
-  border-left-color: var(--redline-signal-hot);
+  border-left-color: var(--redline-signal-strong);
   opacity: 1;
 }
 
@@ -1167,12 +1151,12 @@ body:has(.redline-page) {
 }
 
 .redline-teardown__label {
-  color: var(--redline-white);
+  color: var(--redline-text);
   white-space: nowrap;
 }
 
 .redline-teardown__step small {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font-size: 0.6rem;
   line-height: 1.5;
 }
@@ -1184,7 +1168,7 @@ body:has(.redline-page) {
   left: var(--redline-gutter);
   max-width: 22rem;
   margin: 0;
-  color: rgb(213 213 208 / 66%);
+  color: var(--redline-text-soft);
   font-size: 0.9rem;
   line-height: 1.65;
 }
@@ -1204,20 +1188,20 @@ body:has(.redline-page) {
 }
 
 .redline-teardown__readout span:first-child {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
 }
 
 .redline-teardown__rule {
   position: relative;
   grid-column: 1 / -1;
   height: 1px;
-  background: var(--redline-hairline);
+  background: var(--redline-border);
 }
 
 .redline-teardown__rule::after {
   position: absolute;
   inset: 0;
-  background: var(--redline-signal-hot);
+  background: var(--redline-signal-strong);
   content: '';
   transform-origin: left;
   scale: var(--teardown) 1;
@@ -1239,8 +1223,8 @@ body:has(.redline-page) {
   isolation: isolate;
   padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter);
   background:
-    radial-gradient(ellipse 40% 50% at 72% 58%, rgb(41 44 48 / 70%), transparent 70%),
-    var(--redline-obsidian);
+    radial-gradient(ellipse 40% 50% at 72% 58%, rgb(var(--redline-gunmetal-rgb) / 70%), transparent 70%),
+    var(--redline-ground);
 }
 
 .redline-intelligence__panel {
@@ -1278,7 +1262,7 @@ body:has(.redline-page) {
 
 .redline-mode__index {
   margin: 0 0 1.4rem;
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
   font: 500 0.66rem/1 var(--redline-mono);
   letter-spacing: 0.18em;
 }
@@ -1306,7 +1290,7 @@ body:has(.redline-page) {
   max-width: 26rem;
   min-height: 4.8em;
   margin: 1.6rem 0 0;
-  color: rgb(213 213 208 / 66%);
+  color: var(--redline-text-soft);
   font-size: 0.95rem;
   line-height: 1.65;
 }
@@ -1320,12 +1304,12 @@ body:has(.redline-page) {
 
 .redline-mode__readouts div {
   padding-top: 0.8rem;
-  border-top: 1px solid var(--redline-hairline);
+  border-top: 1px solid var(--redline-border);
 }
 
 .redline-mode__readouts dt {
   margin-bottom: 0.6rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.58rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
@@ -1340,7 +1324,7 @@ body:has(.redline-page) {
   grid-area: switch;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   align-self: start;
-  border: 1px solid var(--redline-hairline);
+  border: 1px solid var(--redline-border);
 }
 
 .redline-mode__switch button {
@@ -1351,7 +1335,7 @@ body:has(.redline-page) {
   min-height: 3.6rem;
   padding: 0.8rem 0.9rem;
   border: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   background: none;
   font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
@@ -1363,7 +1347,7 @@ body:has(.redline-page) {
 }
 
 .redline-mode__switch button + button {
-  border-left: 1px solid var(--redline-hairline);
+  border-left: 1px solid var(--redline-border);
 }
 
 .redline-mode__switch button::before {
@@ -1372,7 +1356,7 @@ body:has(.redline-page) {
   right: -1px;
   left: -1px;
   height: 2px;
-  background: var(--redline-signal-hot);
+  background: var(--redline-signal-strong);
   content: '';
   transform: scaleX(0);
   transform-origin: left;
@@ -1380,13 +1364,13 @@ body:has(.redline-page) {
 }
 
 .redline-mode__switch button:hover {
-  color: var(--redline-white);
-  background: rgb(213 213 208 / 4%);
+  color: var(--redline-text);
+  background: rgb(var(--redline-cold-white-rgb) / 4%);
 }
 
 .redline-mode__switch button.is-active {
-  color: var(--redline-white);
-  background: rgb(41 44 48 / 70%);
+  color: var(--redline-text);
+  background: rgb(var(--redline-gunmetal-rgb) / 70%);
 }
 
 .redline-mode__switch button.is-active::before {
@@ -1394,12 +1378,12 @@ body:has(.redline-page) {
 }
 
 .redline-mode__switch button span {
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-mode__switch button:focus-visible {
   z-index: 1;
-  outline: 1px solid var(--redline-signal-hot);
+  outline: 1px solid var(--redline-focus-ring);
   outline-offset: -1px;
 }
 
@@ -1421,18 +1405,18 @@ body:has(.redline-page) {
 }
 
 .redline-console__face {
-  fill: rgb(41 44 48 / 38%);
-  stroke: var(--redline-hairline);
+  fill: rgb(var(--redline-gunmetal-rgb) / 38%);
+  stroke: var(--redline-border);
 }
 
 .redline-console__ring {
   fill: none;
-  stroke: rgb(213 213 208 / 12%);
+  stroke: var(--redline-border);
   stroke-dasharray: 2 6;
 }
 
 .redline-console__axis {
-  stroke: rgb(213 213 208 / 9%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 9%);
 }
 
 .redline-console__bezel {
@@ -1453,16 +1437,16 @@ body:has(.redline-page) {
 }
 
 .redline-console__bezel line {
-  stroke: rgb(213 213 208 / 30%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 30%);
 }
 
 .redline-console__bezel line.is-major {
-  stroke: rgb(213 213 208 / 80%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 80%);
   stroke-width: 1.5;
 }
 
 .redline-console__bezel text {
-  fill: rgb(213 213 208 / 42%);
+  fill: rgb(var(--redline-cold-white-rgb) / 42%);
   font: 500 11px var(--redline-mono);
   letter-spacing: 0.22em;
   text-anchor: middle;
@@ -1470,11 +1454,11 @@ body:has(.redline-page) {
 }
 
 .redline-console__bezel text.is-preview {
-  fill: var(--redline-signal-hot);
+  fill: var(--redline-signal-strong);
 }
 
 .redline-console__bezel text.is-active {
-  fill: var(--redline-white);
+  fill: var(--redline-text);
 }
 
 .redline-console__grip {
@@ -1493,7 +1477,7 @@ body:has(.redline-page) {
 
 .redline-console__grip:hover,
 .redline-console.is-dragging .redline-console__grip {
-  stroke: rgb(213 213 208 / 4%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 4%);
 }
 
 .redline-console [role='slider']:focus {
@@ -1501,12 +1485,12 @@ body:has(.redline-page) {
 }
 
 .redline-console [role='slider']:focus-visible .redline-console__grip {
-  stroke: rgb(255 42 58 / 18%);
+  stroke: rgb(var(--redline-red-bright-rgb) / 18%);
 }
 
 .redline-console__index {
-  fill: var(--redline-signal-hot);
-  filter: drop-shadow(0 0 6px rgb(200 16 32 / 80%));
+  fill: var(--redline-signal-strong);
+  filter: drop-shadow(0 0 6px rgb(var(--redline-red-rgb) / 80%));
 }
 
 .redline-console__sweep {
@@ -1518,9 +1502,9 @@ body:has(.redline-page) {
   border-radius: 50%;
   background: conic-gradient(
     transparent 0 72%,
-    rgb(200 16 32 / 0%) 72%,
-    rgb(200 16 32 / 20%) 99.4%,
-    rgb(255 42 58 / 70%) 100%
+    rgb(var(--redline-red-rgb) / 0%) 72%,
+    rgb(var(--redline-red-rgb) / 20%) 99.4%,
+    rgb(var(--redline-red-bright-rgb) / 70%) 100%
   );
   mix-blend-mode: screen;
   pointer-events: none;
@@ -1529,12 +1513,12 @@ body:has(.redline-page) {
 
 .redline-console__hint span {
   margin-right: 1.2rem;
-  color: var(--redline-white);
+  color: var(--redline-text);
 }
 
 .redline-console__hint {
   margin: 1.2rem 0 0;
-  color: rgb(213 213 208 / 38%);
+  color: rgb(var(--redline-cold-white-rgb) / 38%);
   font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.2em;
   text-align: center;
@@ -1544,7 +1528,7 @@ body:has(.redline-page) {
 
 .redline-scope__trace {
   fill: none;
-  stroke: rgb(213 213 208 / 55%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 55%);
   stroke-width: 1.2;
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
@@ -1552,9 +1536,9 @@ body:has(.redline-page) {
 }
 
 .redline-scope__trace.is-signal {
-  stroke: var(--redline-signal-hot);
+  stroke: var(--redline-signal-strong);
   stroke-width: 1.6;
-  filter: drop-shadow(0 0 4px rgb(200 16 32 / 80%));
+  filter: drop-shadow(0 0 4px rgb(var(--redline-red-rgb) / 80%));
 }
 
 .redline-scope__trace.is-dashed {
@@ -1569,14 +1553,14 @@ body:has(.redline-page) {
 }
 
 .redline-scope__point {
-  fill: var(--redline-white);
+  fill: var(--redline-text);
   opacity: 0;
   animation: redline-appear 0.6s ease var(--draw-delay, 0s) forwards;
   --appear-to: 0.55;
 }
 
 .redline-scope__tag {
-  fill: var(--redline-muted);
+  fill: var(--redline-text-muted);
   font: 500 10px var(--redline-mono);
   letter-spacing: 0.14em;
   opacity: 0;
@@ -1584,27 +1568,27 @@ body:has(.redline-page) {
 }
 
 .redline-scope__tag.is-signal {
-  fill: var(--redline-signal-hot);
+  fill: var(--redline-signal-strong);
 }
 
 .redline-scope__cone {
-  fill: rgb(200 16 32 / 12%);
+  fill: rgb(var(--redline-red-rgb) / 12%);
   opacity: 0;
   animation: redline-appear 0.8s ease 0.6s forwards;
 }
 
 .redline-scope__target {
   fill: none;
-  stroke: var(--redline-white);
+  stroke: var(--redline-text);
 }
 
 .redline-scope__target.is-signal {
-  stroke: var(--redline-signal-hot);
+  stroke: var(--redline-signal-strong);
 }
 
 .redline-scope__obstacle {
-  fill: rgb(213 213 208 / 6%);
-  stroke: rgb(213 213 208 / 28%);
+  fill: rgb(var(--redline-cold-white-rgb) / 6%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 28%);
   stroke-dasharray: 3 3;
 }
 
@@ -1614,12 +1598,12 @@ body:has(.redline-page) {
 }
 
 .redline-scope__waypoint circle {
-  fill: var(--redline-obsidian);
-  stroke: var(--redline-signal-hot);
+  fill: var(--redline-ground);
+  stroke: var(--redline-signal-strong);
 }
 
 .redline-scope__tick line {
-  stroke: rgb(213 213 208 / 40%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 40%);
 }
 
 /* Statement ----------------------------------------------------------------- */
@@ -1628,7 +1612,7 @@ body:has(.redline-page) {
   --progress: 0.5;
   position: relative;
   height: 260vh;
-  background: var(--redline-obsidian);
+  background: var(--redline-ground);
 }
 
 .redline-statement__stage {
@@ -1639,8 +1623,8 @@ body:has(.redline-page) {
   height: 100dvh;
   overflow: hidden;
   background:
-    radial-gradient(ellipse 50% 22% at 50% 100%, rgb(200 16 32 / 16%), transparent 70%),
-    radial-gradient(ellipse 36% 46% at 50% 50%, rgb(41 44 48 / 70%), transparent 70%);
+    radial-gradient(ellipse 50% 22% at 50% 100%, rgb(var(--redline-red-rgb) / 16%), transparent 70%),
+    radial-gradient(ellipse 36% 46% at 50% 50%, rgb(var(--redline-gunmetal-rgb) / 70%), transparent 70%);
 }
 
 .redline-statement__title {
@@ -1670,7 +1654,7 @@ body:has(.redline-page) {
 
 .redline-statement__line.is-outline {
   color: transparent;
-  -webkit-text-stroke: 1.5px var(--redline-white);
+  -webkit-text-stroke: 1.5px var(--redline-text);
 }
 
 .redline-statement__product {
@@ -1697,7 +1681,7 @@ body:has(.redline-page) {
   width: 26%;
   aspect-ratio: 1;
   border-radius: 50%;
-  background: radial-gradient(circle, rgb(255 64 76 / 80%), rgb(200 16 32 / 30%) 22%, transparent 66%);
+  background: radial-gradient(circle, rgb(255 64 76 / 80%), rgb(var(--redline-red-rgb) / 30%) 22%, transparent 66%);
   mix-blend-mode: screen;
   translate: -50% -50%;
   animation: redline-breathe 5s ease-in-out infinite;
@@ -1715,7 +1699,7 @@ body:has(.redline-page) {
 .redline-statement__label {
   top: 6.5rem;
   left: var(--redline-gutter);
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-statement__counter {
@@ -1725,7 +1709,7 @@ body:has(.redline-page) {
 
 .redline-statement__counter span {
   margin-right: 0.8rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
 }
 
 .redline-statement__copy {
@@ -1735,7 +1719,7 @@ body:has(.redline-page) {
   left: var(--redline-gutter);
   max-width: 22rem;
   margin: 0;
-  color: rgb(213 213 208 / 66%);
+  color: var(--redline-text-soft);
   font-size: 0.9rem;
   line-height: 1.65;
 }
@@ -1747,13 +1731,13 @@ body:has(.redline-page) {
   height: 100lvh;
   min-height: 680px;
   overflow: hidden;
-  background: var(--redline-obsidian);
+  background: var(--redline-ground);
   touch-action: pan-y;
   user-select: none;
 }
 
 .redline-deployments:focus-visible {
-  outline: 1px solid var(--redline-signal-hot);
+  outline: 1px solid var(--redline-focus-ring);
   outline-offset: -1px;
 }
 
@@ -1769,7 +1753,7 @@ body:has(.redline-page) {
 
 .redline-deployments__title {
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.7rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -1785,9 +1769,9 @@ body:has(.redline-page) {
   inset: 0;
   visibility: hidden;
   background:
-    radial-gradient(ellipse 42% 55% at 68% 52%, rgb(41 44 48 / 85%), transparent 72%),
-    radial-gradient(ellipse 55% 16% at 66% 100%, rgb(200 16 32 / 14%), transparent 70%),
-    var(--redline-obsidian);
+    radial-gradient(ellipse 42% 55% at 68% 52%, rgb(var(--redline-gunmetal-rgb) / 85%), transparent 72%),
+    radial-gradient(ellipse 55% 16% at 66% 100%, rgb(var(--redline-red-rgb) / 14%), transparent 70%),
+    var(--redline-ground);
 }
 
 .redline-deployment.is-previous {
@@ -1811,7 +1795,7 @@ body:has(.redline-page) {
   bottom: -9svh;
   color: transparent;
   font: 400 clamp(16rem, 44vw, 46rem)/1 var(--redline-display);
-  -webkit-text-stroke: 1px rgb(213 213 208 / 7%);
+  -webkit-text-stroke: 1px rgb(var(--redline-cold-white-rgb) / 7%);
   pointer-events: none;
 }
 
@@ -1863,14 +1847,14 @@ body:has(.redline-page) {
 
 .redline-deployment__site {
   margin: 0 0 1.4rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.64rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
 
 .redline-deployment__site span {
   margin-right: 0.8rem;
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-deployment__name {
@@ -1894,7 +1878,7 @@ body:has(.redline-page) {
 .redline-deployment__description {
   max-width: 26rem;
   margin: 1.6rem 0 0;
-  color: rgb(213 213 208 / 66%);
+  color: var(--redline-text-soft);
   font-size: 0.92rem;
   line-height: 1.65;
 }
@@ -1908,12 +1892,12 @@ body:has(.redline-page) {
 
 .redline-deployment__stats div {
   padding-top: 0.75rem;
-  border-top: 1px solid var(--redline-hairline);
+  border-top: 1px solid var(--redline-border);
 }
 
 .redline-deployment__stats dt {
   margin-bottom: 0.55rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.56rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
@@ -1936,8 +1920,8 @@ body:has(.redline-page) {
 }
 
 .redline-deployments__edge::before {
-  background: var(--redline-signal-hot);
-  box-shadow: 0 0 16px rgb(200 16 32 / 80%);
+  background: var(--redline-signal-strong);
+  box-shadow: 0 0 16px rgb(var(--redline-red-rgb) / 80%);
 }
 
 .redline-deployments__edge[data-direction='prev'] {
@@ -1958,13 +1942,13 @@ body:has(.redline-page) {
 
 .redline-deployments__counter {
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.7rem/1 var(--redline-mono);
   letter-spacing: 0.14em;
 }
 
 .redline-deployments__counter b {
-  color: var(--redline-white);
+  color: var(--redline-text);
   font-size: 1.1rem;
   font-weight: 500;
 }
@@ -1978,9 +1962,9 @@ body:has(.redline-page) {
   place-items: center;
   width: 2.9rem;
   height: 2.9rem;
-  border: 1px solid rgb(213 213 208 / 30%);
+  border: 1px solid var(--redline-border-control);
   border-radius: 0;
-  color: var(--redline-white);
+  color: var(--redline-text);
   background: none;
   font: 500 0.95rem/1 var(--redline-mono);
   cursor: pointer;
@@ -2000,7 +1984,7 @@ body:has(.redline-page) {
 
 .redline-deployments__buttons button:focus-visible,
 .redline-deployments__progress button:focus-visible {
-  outline: 1px solid var(--redline-signal-hot);
+  outline: 1px solid var(--redline-focus-ring);
   outline-offset: 3px;
 }
 
@@ -2019,13 +2003,13 @@ body:has(.redline-page) {
   height: 1.4rem;
   padding: 0;
   border: 0;
-  background: linear-gradient(rgb(213 213 208 / 22%), rgb(213 213 208 / 22%)) center / 100% 2px
+  background: linear-gradient(rgb(var(--redline-cold-white-rgb) / 22%), rgb(var(--redline-cold-white-rgb) / 22%)) center / 100% 2px
     no-repeat;
   cursor: pointer;
 }
 
 .redline-deployments__progress .is-done button {
-  background-image: linear-gradient(rgb(213 213 208 / 70%), rgb(213 213 208 / 70%));
+  background-image: linear-gradient(rgb(var(--redline-cold-white-rgb) / 70%), rgb(var(--redline-cold-white-rgb) / 70%));
 }
 
 .redline-deployments__progress span {
@@ -2034,7 +2018,7 @@ body:has(.redline-page) {
   left: 0;
   width: 100%;
   height: 2px;
-  background: var(--redline-signal-hot);
+  background: var(--redline-signal-strong);
   transform-origin: left;
   animation: redline-countdown linear both;
 }
@@ -2050,8 +2034,8 @@ body:has(.redline-page) {
   grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
   gap: clamp(3rem, 7vw, 8rem);
   padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter);
-  border-top: 1px solid var(--redline-hairline);
-  background: #0d0e10;
+  border-top: 1px solid var(--redline-border);
+  background: var(--redline-surface);
 }
 
 .redline-access__intro {
@@ -2063,7 +2047,7 @@ body:has(.redline-page) {
 .redline-access__copy {
   max-width: 27rem;
   margin: 0;
-  color: rgb(213 213 208 / 66%);
+  color: var(--redline-text-soft);
   font-size: 0.95rem;
   line-height: 1.7;
 }
@@ -2077,7 +2061,7 @@ body:has(.redline-page) {
 
 .redline-access__form label,
 .redline-access__note {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.18em;
 }
@@ -2095,23 +2079,23 @@ body:has(.redline-page) {
   flex: 1;
   min-width: 0;
   padding: 1rem 1.1rem;
-  border: 1px solid rgb(213 213 208 / 30%);
+  border: 1px solid var(--redline-border-control);
   border-right: 0;
   border-radius: 0;
-  color: var(--redline-white);
-  background: rgb(213 213 208 / 3%);
+  color: var(--redline-text);
+  background: rgb(var(--redline-cold-white-rgb) / 3%);
   font: 400 0.95rem/1 var(--redline-body);
   transition: border-color 0.3s ease;
 }
 
 .redline-access__field input::placeholder {
-  color: rgb(213 213 208 / 32%);
+  color: rgb(var(--redline-cold-white-rgb) / 32%);
 }
 
 .redline-access__field input:focus {
-  border-color: var(--redline-signal-hot);
+  border-color: var(--redline-signal-strong);
   outline: none;
-  box-shadow: inset 0 0 0 1px var(--redline-signal-hot);
+  box-shadow: inset 0 0 0 1px var(--redline-signal-strong);
 }
 
 .redline-access__confirmation {
@@ -2125,17 +2109,17 @@ body:has(.redline-page) {
 
 .redline-access__confirmation p {
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.62rem/1.6 var(--redline-mono);
   letter-spacing: 0.14em;
 }
 
 .redline-access__confirmation p:first-child {
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-access .redline-access__reference {
-  color: var(--redline-white);
+  color: var(--redline-text);
   font-size: 1.5rem;
   letter-spacing: 0.08em;
 }
@@ -2169,14 +2153,14 @@ body:has(.redline-page) {
 
 .redline-access__case figcaption {
   margin-top: 1rem;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.6rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
 
 .redline-access__case figcaption span {
   margin-right: 0.8rem;
-  color: var(--redline-signal-hot);
+  color: var(--redline-signal-text);
 }
 
 .redline-specs {
@@ -2190,11 +2174,11 @@ body:has(.redline-page) {
   display: grid;
   gap: 0.55rem;
   padding: 1rem 0;
-  border-top: 1px solid var(--redline-hairline);
+  border-top: 1px solid var(--redline-border);
 }
 
 .redline-specs dt {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.58rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
@@ -2212,8 +2196,8 @@ body:has(.redline-page) {
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: clamp(3rem, 6vw, 6rem) clamp(3rem, 7vw, 8rem);
   padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter);
-  border-top: 1px solid var(--redline-hairline);
-  background: var(--redline-obsidian);
+  border-top: 1px solid var(--redline-border);
+  background: var(--redline-ground);
 }
 
 .redline-build__intro {
@@ -2231,7 +2215,7 @@ body:has(.redline-page) {
 .redline-build__copy {
   max-width: 22rem;
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font-size: 0.95rem;
   line-height: 1.6;
 }
@@ -2251,7 +2235,7 @@ body:has(.redline-page) {
   align-content: start;
   gap: 0.6rem 0;
   padding: 1.5rem 0 1.75rem;
-  border-top: 1px solid var(--redline-hairline);
+  border-top: 1px solid var(--redline-border);
 }
 
 .redline-build__code {
@@ -2270,7 +2254,7 @@ body:has(.redline-page) {
 
 .redline-build__note p {
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font-size: 0.88rem;
   line-height: 1.6;
 }
@@ -2281,7 +2265,7 @@ body:has(.redline-page) {
   grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
   gap: 2.5rem clamp(3rem, 7vw, 8rem);
   padding-top: 2.75rem;
-  border-top: 1px solid rgb(213 213 208 / 24%);
+  border-top: 1px solid rgb(var(--redline-cold-white-rgb) / 24%);
 }
 
 .redline-build__label {
@@ -2308,7 +2292,7 @@ body:has(.redline-page) {
 }
 
 .redline-build__meter-label {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.62rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
   text-transform: uppercase;
@@ -2327,7 +2311,7 @@ body:has(.redline-page) {
 
 .redline-build__segments span {
   height: 0.55rem;
-  background: rgb(213 213 208 / 10%);
+  background: rgb(var(--redline-cold-white-rgb) / 10%);
 }
 
 .redline-build__segments .is-lit {
@@ -2339,7 +2323,7 @@ body:has(.redline-page) {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
-  border-block: 1px solid var(--redline-hairline);
+  border-block: 1px solid var(--redline-border);
 }
 
 .redline-build__vitals > div {
@@ -2350,11 +2334,11 @@ body:has(.redline-page) {
 
 .redline-build__vitals > div + div {
   padding-left: 1.5rem;
-  border-left: 1px solid var(--redline-hairline);
+  border-left: 1px solid var(--redline-border);
 }
 
 .redline-build__vitals dt {
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.58rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
 }
@@ -2375,7 +2359,7 @@ body:has(.redline-page) {
 
 .redline-build__method p {
   margin: 0;
-  color: var(--redline-muted);
+  color: var(--redline-text-muted);
   font: 500 0.6rem/1.7 var(--redline-mono);
   letter-spacing: 0.14em;
 }
@@ -2383,7 +2367,7 @@ body:has(.redline-page) {
 .redline-build__method a {
   padding-bottom: 0.35rem;
   border-bottom: 1px solid var(--redline-signal);
-  color: var(--redline-white);
+  color: var(--redline-text);
   font: 500 0.68rem/1 var(--redline-mono);
   letter-spacing: 0.16em;
   text-decoration: none;
@@ -2441,7 +2425,7 @@ body:has(.redline-page) {
 
   .redline-build__vitals > div + div {
     padding-left: 0;
-    border-top: 1px solid var(--redline-hairline);
+    border-top: 1px solid var(--redline-border);
     border-left: 0;
   }
 }
@@ -2453,9 +2437,9 @@ body:has(.redline-page) {
   justify-content: space-between;
   gap: 1.2rem 2rem;
   padding: 2rem var(--redline-gutter);
-  border-top: 1px solid var(--redline-hairline);
-  color: var(--redline-muted);
-  background: #0d0e10;
+  border-top: 1px solid var(--redline-border);
+  color: var(--redline-text-muted);
+  background: var(--redline-surface);
   font: 500 0.6rem/1.4 var(--redline-mono);
   letter-spacing: 0.16em;
 }
@@ -2465,7 +2449,7 @@ body:has(.redline-page) {
 }
 
 .redline-footer .redline-wordmark {
-  color: var(--redline-white);
+  color: var(--redline-text);
 }
 
 .redline-footer__top {
@@ -2473,7 +2457,7 @@ body:has(.redline-page) {
 }
 
 .redline-footer__top:hover {
-  color: var(--redline-white);
+  color: var(--redline-text);
 }
 
 .redline-footer__credit {
@@ -2484,12 +2468,12 @@ body:has(.redline-page) {
   gap: 0.6rem 2rem;
   flex-basis: 100%;
   padding-top: 1.2rem;
-  border-top: 1px solid var(--redline-hairline);
+  border-top: 1px solid var(--redline-border);
   text-transform: uppercase;
 }
 
 .redline-footer__name {
-  color: var(--redline-white);
+  color: var(--redline-text);
 }
 
 .redline-footer__credit ul {
@@ -2504,7 +2488,7 @@ body:has(.redline-page) {
 .redline-footer__credit a {
   display: inline-block;
   padding-block: 0.5rem;
-  color: var(--redline-white);
+  color: var(--redline-text);
   transition: color 0.3s ease;
 }
 
@@ -2777,7 +2761,7 @@ body:has(.redline-page) {
   }
 
   .redline-mode__switch button:nth-child(n + 3) {
-    border-top: 1px solid var(--redline-hairline);
+    border-top: 1px solid var(--redline-border);
   }
 
   .redline-header {
@@ -2863,7 +2847,7 @@ body:has(.redline-page) {
     position: sticky;
     z-index: 2;
     top: 4.5rem;
-    box-shadow: 0 1.5rem 3rem rgb(9 10 12 / 12%);
+    box-shadow: 0 1.5rem 3rem rgb(var(--redline-obsidian-rgb) / 12%);
   }
 
   .redline-subsystem__panel > div {
@@ -3032,7 +3016,7 @@ body:has(.redline-page) {
   }
 
   .redline-access__field input {
-    border-right: 1px solid rgb(213 213 208 / 30%);
+    border-right: 1px solid var(--redline-border-control);
   }
 
   .redline-specs {
@@ -3052,10 +3036,10 @@ html[data-redline-cut]:active-view-transition .redline-cut-line {
   display: block;
   width: 100%;
   height: 2px;
-  background: var(--redline-signal-hot);
+  background: var(--redline-signal-strong);
   box-shadow:
-    0 0 10px 1px rgb(255 42 58 / 80%),
-    0 0 36px 6px rgb(200 16 32 / 40%);
+    0 0 10px 1px rgb(var(--redline-red-bright-rgb) / 80%),
+    0 0 36px 6px rgb(var(--redline-red-rgb) / 40%);
   pointer-events: none;
   view-transition-name: redline-cut-line;
 }

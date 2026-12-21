@@ -6,7 +6,7 @@ import ProductCard from './ProductCard.tsx'
 const product = products[0]
 
 const meta = {
-  title: 'Components/ProductCard',
+  title: 'EMPORIUM/Components/ProductCard',
   component: ProductCard,
   args: { product },
   argTypes: { product: { control: false } },

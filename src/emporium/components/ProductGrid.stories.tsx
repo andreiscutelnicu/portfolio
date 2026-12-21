@@ -3,7 +3,7 @@ import { products } from '../catalog/products.ts'
 import ProductGrid from './ProductGrid.tsx'
 
 const meta = {
-  title: 'Components/ProductGrid',
+  title: 'EMPORIUM/Components/ProductGrid',
   component: ProductGrid,
   args: { products: products.slice(0, 6) },
   argTypes: { products: { control: false } },

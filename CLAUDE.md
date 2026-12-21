@@ -20,7 +20,7 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
   - **Vitest** unit tests sit next to the code as `*.test.ts` (EMPORIUM cart, catalogue, search, price format). Keep logic worth testing in pure `.ts` functions (e.g. `cart/cartLines.ts`) so it can be tested without React.
   - **Playwright + axe** browser tests in `e2e/`, run against the production build on desktop and a phone. Every page must load without JS errors and with zero axe violations (WCAG 2.2 AA tags); the EMPORIUM bag flow and the portfolio's client panels are tested end to end. Tests run with reduced motion and wait for intros to settle.
   - Known issue: the Lab's axe test is marked `fixme` for colour contrast until its colours are decided.
-  - **Storybook** (dev only, config in `.storybook/`) covers EMPORIUM components. Stories sit next to the component as `*.stories.tsx`; token and CSS-class stories are in `emporium/stories/`. `StoryFrame` supplies the router and page root, `StoryCart` a fake bag. `npm run test:stories` renders every story in Chromium with axe and fails on violations.
+  - **Storybook** (dev only, config in `.storybook/`) covers EMPORIUM components, REDLINE's button and each page's colour tokens. Stories sit next to the component as `*.stories.tsx`; EMPORIUM's token and CSS-class stories are in `emporium/stories/`. For another page's story set `parameters.pageClass` (e.g. `redline-page`). `StoryFrame` supplies the router and page root, `StoryCart` a fake bag. `npm run test:stories` renders every story in Chromium with axe and fails on violations.
 - CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, story tests and browser tests on every PR and push to `main`.
 
 ## Structure
@@ -87,6 +87,8 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 - Each page's CSS is scoped under its root class: `.portfolio-page`, `.aden-page`, `.redline-page` or `.lab-page`.
 - Classes follow BEM with a page prefix: `redline-hero__title`, `aden-site--feature`.
 - Page-level body colours use `body:has(.x-page)`. Design tokens are custom properties on the page root.
+- Tokens live in a `tokens.css` per page (`portfolio/`, `aden/`, `redline/`, `emporium/`; the Lab has none) with two layers: palette values, then roles such as `--aden-text-muted`. Styles use roles, not palette values. Aden and REDLINE also have `-rgb` channel tokens for translucent tints: `rgb(var(--aden-paper-rgb) / 30%)`. REDLINE's light Anatomy section redefines the same roles instead of adding names.
+- `src/tokens.test.ts` enforces this for all four pages and rejects new hex colours on text, lines and flat backgrounds; its `fixedColours` lists the existing exceptions.
 
 **Fonts** are self-hosted, mirroring Google's subsets and `unicode-range`s. Don't reintroduce Google Fonts.
 
@@ -140,6 +142,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
   - Field deployments: a full-window slider
   - Early access
 - Sticky header with a section index and reading progress.
+- The outlined arrow button is `RedlineButton` (link or submit); don't write the `redline-button` class by hand.
 - Images are AI renders processed into webp: backgrounds removed, orange shifted to signal red.
 
 **EMPORIUM (`/emporium`)**
@@ -148,7 +151,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 - Routing: `react-router` data router with `basename: '/emporium'`. Routes are defined in `emporium/app/router.ts`; build links with `paths` from `app/paths.ts`, never hand-written strings. Routes: index, `collections/all`, `collections/:slug`, `products/:slug`, `cart`, `*`.
 - Data: typed catalogue in `catalog/` (products, collections, query helpers). Prices are in sovereigns (`formatPrice`). Cart state lives in `CartProvider` / `useCart`.
 - Palette: white `#FFFFFF`, silver `#F0F0F0`, champagne gold `#C5A04A` (ornament only, 2.47:1 on white), gilt ink `#86661E` (gold text), imperial purple `#482568` (actions and selected state only), royal violet `#76509A` (hover), charcoal `#29252D`, ash `#615C66`. Whether the main ground is white or silver is still being tested (`--emporium-ground`).
-- Tokens (`emporium/tokens.css`) have two layers: palette values (`--emporium-purple`) and roles (`--emporium-action`, `--emporium-text-muted`, `--emporium-border`). Components use roles only; artwork (doors, letter, anvil, floor plan) may use the palette directly. `tokens.test.ts` enforces this and rejects new hex colours on text, lines and flat backgrounds.
+- Tokens (`emporium/tokens.css`) have two layers: palette values (`--emporium-purple`) and roles (`--emporium-action`, `--emporium-text-muted`, `--emporium-border`). Components use roles only; artwork (doors, letter, anvil, floor plan) may use the palette directly.
 - Buttons are `Button` and `ButtonLink` (`variant="primary" | "outline"`); don't write the `emporium-button` class by hand.
 - Signature device: the hallmark (monogram, lot number, date letter). Square edges, gold hairlines, no rounded cards.
 - Product images sit on silver plates with `mix-blend-mode: multiply`, because their backgrounds are `#FC`–`#FE`, not pure white.

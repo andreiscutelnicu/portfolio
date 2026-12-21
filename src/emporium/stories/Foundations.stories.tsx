@@ -1,10 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import './foundations.css'
-
-interface Token {
-  token: string
-  use: string
-}
+import Swatches, { type Token } from '../../../.storybook/Swatches.tsx'
 
 const roles: readonly Token[] = [
   { token: '--emporium-ground', use: 'Page background' },
@@ -49,22 +44,8 @@ const palette: readonly Token[] = [
   { token: '--emporium-red', use: 'Red' },
 ]
 
-function Swatches({ tokens }: { tokens: readonly Token[] }) {
-  return (
-    <ul className="swatches">
-      {tokens.map(({ token, use }) => (
-        <li key={token}>
-          <span className="swatches__chip" style={{ background: `var(${token})` }} />
-          <code>{token}</code>
-          <span className="swatches__use">{use}</span>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 const meta = {
-  title: 'Foundations',
+  title: 'EMPORIUM/Foundations',
 } satisfies Meta
 
 export default meta

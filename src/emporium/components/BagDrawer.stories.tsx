@@ -7,7 +7,7 @@ import BagDrawer from './BagDrawer.tsx'
 const [first, second] = products
 
 const meta = {
-  title: 'Components/BagDrawer',
+  title: 'EMPORIUM/Components/BagDrawer',
   component: BagDrawer,
   parameters: {
     layout: 'fullscreen',

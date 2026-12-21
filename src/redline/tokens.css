@@ -1,0 +1,54 @@
+.redline-page {
+  /* Palette: components use the roles below, and the -rgb channels for translucent tints */
+  --redline-obsidian-rgb: 9 10 12;
+  --redline-gunmetal-rgb: 41 44 48;
+  --redline-cold-white-rgb: 213 213 208;
+  --redline-red-rgb: 200 16 32;
+  --redline-red-bright-rgb: 255 42 58;
+  --redline-obsidian: rgb(var(--redline-obsidian-rgb));
+  --redline-graphite: #0d0e10;
+  --redline-cold-white: rgb(var(--redline-cold-white-rgb));
+  --redline-plate-white: #dcdcd7;
+  --redline-red: rgb(var(--redline-red-rgb));
+  --redline-red-bright: rgb(var(--redline-red-bright-rgb));
+  --redline-red-ink: #a50b18;
+
+  /* Surfaces */
+  --redline-ground: var(--redline-obsidian);
+  --redline-surface: var(--redline-graphite);
+
+  /* Text */
+  --redline-text: var(--redline-cold-white);
+  --redline-text-soft: rgb(var(--redline-cold-white-rgb) / 66%);
+  --redline-text-muted: rgb(var(--redline-cold-white-rgb) / 60%);
+
+  /* Signal */
+  --redline-signal: var(--redline-red);
+  --redline-signal-strong: var(--redline-red-bright);
+  --redline-signal-text: var(--redline-red-bright);
+  --redline-focus-ring: var(--redline-red-bright);
+
+  /* Lines */
+  --redline-border: rgb(var(--redline-cold-white-rgb) / 12%);
+  --redline-border-control: rgb(var(--redline-cold-white-rgb) / 30%);
+
+  /* Type */
+  --redline-display: 'Anton', 'Arial Narrow', sans-serif;
+  --redline-body: 'Inter', system-ui, sans-serif;
+  --redline-mono: 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Layout and motion */
+  --redline-gutter: clamp(1.25rem, 3.6vw, 3.5rem);
+  --redline-ease: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* The Anatomy sheet is light, so it gives the same roles new values */
+.redline-anatomy {
+  --redline-ground: var(--redline-cold-white);
+  --redline-surface: var(--redline-plate-white);
+  --redline-text: var(--redline-obsidian);
+  --redline-text-muted: rgb(var(--redline-obsidian-rgb) / 52%);
+  --redline-signal-text: var(--redline-red-ink);
+  --redline-focus-ring: var(--redline-red);
+  --redline-border: rgb(var(--redline-obsidian-rgb) / 16%);
+}

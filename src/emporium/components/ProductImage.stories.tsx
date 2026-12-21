@@ -3,7 +3,7 @@ import { products } from '../catalog/products.ts'
 import ProductImage from './ProductImage.tsx'
 
 const meta = {
-  title: 'Components/ProductImage',
+  title: 'EMPORIUM/Components/ProductImage',
   component: ProductImage,
   args: { image: products[0].images[0], sizes: '320px' },
   decorators: [

@@ -1,6 +1,7 @@
 import { useRef, type CSSProperties, type PointerEvent } from 'react'
 import { usePrefersReducedMotion } from '../usePrefersReducedMotion'
 import DecodeText from './DecodeText.tsx'
+import RedlineButton from './RedlineButton.tsx'
 
 const HEADLINE = 'PERCEPTION IS NO LONGER A LIMITATION.'
 
@@ -125,10 +126,7 @@ function RedlineHero() {
             to see beyond the obvious.
           </p>
           <div className="redline-hero__actions">
-            <a className="redline-button" href="#early-access">
-              <span>Request early access</span>
-              <span className="redline-button__arrow" aria-hidden="true">→</span>
-            </a>
+            <RedlineButton href="#early-access">Request early access</RedlineButton>
             <a className="redline-hero__secondary" href="#anatomy">
               <DecodeText text="VIEW ANATOMY" delay={1400} /> <span aria-hidden="true">↓</span>
             </a>

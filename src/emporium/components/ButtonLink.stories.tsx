@@ -4,7 +4,7 @@ import { paths } from '../app/paths.ts'
 import ButtonLink from './ButtonLink.tsx'
 
 const meta = {
-  title: 'Components/ButtonLink',
+  title: 'EMPORIUM/Components/ButtonLink',
   component: ButtonLink,
   args: { children: 'Browse the artefacts', to: paths.allProducts },
   argTypes: { variant: { control: 'inline-radio', options: ['primary', 'outline'] } },
