@@ -146,7 +146,7 @@
   max-width: 100%;
 }
 
-.lab-rooms:not(.is-pinned) .lab-rooms.is-pinned {
+.lab-rooms.is-pinned {
   height: calc(var(--panels) * 75svh);
 }
 

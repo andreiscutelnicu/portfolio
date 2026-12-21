@@ -6,10 +6,19 @@ import './LabRooms.css'
 
 const pad = (value: number) => String(value).padStart(2, '0')
 
+function trackInset(track: HTMLElement) {
+  return Number.parseFloat(getComputedStyle(track).paddingLeft) || 0
+}
+
+function trackTravel(track: HTMLElement) {
+  const last = track.querySelector<HTMLElement>('[data-panel]:last-child')
+  if (!last) return 0
+  return Math.max(0, last.offsetLeft + last.offsetWidth + trackInset(track) - track.clientWidth)
+}
+
 function panelProgress(track: HTMLElement, panel: HTMLElement) {
-  const travel = track.scrollWidth - track.clientWidth
-  const inset = Number.parseFloat(getComputedStyle(track).paddingLeft) || 0
-  return travel > 0 ? Math.min(1, Math.max(0, (panel.offsetLeft - inset) / travel)) : 0
+  const travel = trackTravel(track)
+  return travel > 0 ? Math.min(1, Math.max(0, (panel.offsetLeft - trackInset(track)) / travel)) : 0
 }
 
 function LabRooms() {
@@ -23,7 +32,7 @@ function LabRooms() {
     const track = trackRef.current
     const rooms = roomsRef.current
     if (!track || !rooms) return
-    const travel = track.scrollWidth - track.clientWidth
+    const travel = trackTravel(track)
     const offset = progress * travel
     const width = track.clientWidth
     track.style.transform = `translate3d(${(-offset).toFixed(1)}px, 0, 0)`
