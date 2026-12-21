@@ -29,8 +29,9 @@ Source for **[andreiscutelnicu.vercel.app](https://andreiscutelnicu.vercel.app)*
 
 - **Unit tests (Vitest).** EMPORIUM's cart rules, catalogue data, sorting, recommendations, search and price formatting.
 - **Browser tests (Playwright + axe).** These run against the production build at desktop and phone sizes. Every page must load without JavaScript errors and with zero axe violations against WCAG 2.2 AA. End-to-end flows cover reserving a lot in EMPORIUM, keeping it after a reload and removing it, and opening and closing the portfolio's client panels from the keyboard.
+- **Component tests (Storybook + Vitest).** Every EMPORIUM story is rendered in Chromium and checked with axe. Stories with interactions also run them, such as removing a lot from the bag and choosing a search result with the keyboard.
 
-CI runs lint, unit tests, the build and the browser tests on every pull request.
+CI runs lint, unit tests, the build, the component tests and the browser tests on every pull request.
 
 ## Stack
 
@@ -46,6 +47,8 @@ npm run preview   # serve the build
 npm run lint      # ESLint
 npm test          # unit tests
 npm run test:e2e  # browser and accessibility tests
+npm run test:stories  # component and accessibility tests from the stories
+npm run storybook  # EMPORIUM components at localhost:6006
 ```
 
 ## Structure
