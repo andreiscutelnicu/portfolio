@@ -1072,7 +1072,7 @@ body:has(.redline-page) {
 .redline-teardown__stage {
   position: sticky;
   top: 0;
-  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   background:
     radial-gradient(ellipse 42% 48% at 50% 52%, rgb(41 44 48 / 55%), transparent 70%),
@@ -1229,7 +1229,7 @@ body:has(.redline-page) {
 
 .redline-teardown.is-static .redline-teardown__stage {
   position: relative;
-  min-height: 100svh;
+  height: 100lvh;
 }
 
 /* Intelligence ------------------------------------------------------------ */
@@ -1636,7 +1636,7 @@ body:has(.redline-page) {
   top: 0;
   display: grid;
   place-items: center;
-  height: 100svh;
+  height: 100dvh;
   overflow: hidden;
   background:
     radial-gradient(ellipse 50% 22% at 50% 100%, rgb(200 16 32 / 16%), transparent 70%),
@@ -1744,7 +1744,7 @@ body:has(.redline-page) {
 
 .redline-deployments {
   position: relative;
-  height: 100svh;
+  height: 100lvh;
   min-height: 680px;
   overflow: hidden;
   background: var(--redline-obsidian);
