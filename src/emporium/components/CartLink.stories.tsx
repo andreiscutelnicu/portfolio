@@ -7,7 +7,7 @@ import CartLink from './CartLink.tsx'
 const openBag = fn()
 
 const meta = {
-  title: 'Components/CartLink',
+  title: 'EMPORIUM/Components/CartLink',
   component: CartLink,
 } satisfies Meta<typeof CartLink>
 

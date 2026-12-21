@@ -3,7 +3,7 @@ import { expect } from 'storybook/test'
 import SearchButton from './SearchButton.tsx'
 
 const meta = {
-  title: 'Components/SearchButton',
+  title: 'EMPORIUM/Components/SearchButton',
   component: SearchButton,
 } satisfies Meta<typeof SearchButton>
 

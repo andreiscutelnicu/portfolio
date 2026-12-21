@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import PageIntro from './PageIntro.tsx'
 
 const meta = {
-  title: 'Components/PageIntro',
+  title: 'EMPORIUM/Components/PageIntro',
   component: PageIntro,
   args: { eyebrow: 'Your bag', title: 'Set aside for you' },
 } satisfies Meta<typeof PageIntro>

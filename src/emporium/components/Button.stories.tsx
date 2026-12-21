@@ -3,7 +3,7 @@ import { expect, fn } from 'storybook/test'
 import Button from './Button.tsx'
 
 const meta = {
-  title: 'Components/Button',
+  title: 'EMPORIUM/Components/Button',
   component: Button,
   args: { children: 'Reserve this lot', onClick: fn() },
   argTypes: { variant: { control: 'inline-radio', options: ['primary', 'outline'] } },

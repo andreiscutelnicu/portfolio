@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import Monogram from './Monogram.tsx'
 
 const meta = {
-  title: 'Components/Monogram',
+  title: 'EMPORIUM/Components/Monogram',
   component: Monogram,
   decorators: [
     (Story) => (

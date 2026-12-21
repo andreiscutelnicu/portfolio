@@ -6,7 +6,7 @@ import SearchPalette from './SearchPalette.tsx'
 const product = products[0]
 
 const meta = {
-  title: 'Components/SearchPalette',
+  title: 'EMPORIUM/Components/SearchPalette',
   component: SearchPalette,
   args: { open: true, onClose: fn() },
   parameters: {

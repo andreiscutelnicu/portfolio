@@ -1,3 +1,7 @@
-.emporium.story-frame {
+.story-frame.story-frame {
   min-height: 0;
+}
+
+.story-frame:not(.emporium) {
+  padding: 1.5rem;
 }
