@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useInView } from '../useInView.ts'
 import DecodeText from './DecodeText.tsx'
+import RedlineButton from './RedlineButton.tsx'
 
 const SPECIFICATIONS = [
   ['DIAMETER', '238 MM'],
@@ -73,10 +74,7 @@ function RedlineAccess() {
                 autoComplete="email"
                 required
               />
-              <button className="redline-button" type="submit">
-                <span>Request access</span>
-                <span className="redline-button__arrow" aria-hidden="true">→</span>
-              </button>
+              <RedlineButton type="submit">Request access</RedlineButton>
             </div>
             <p className="redline-access__note">Demo form. Your email is never sent or stored.</p>
           </form>
