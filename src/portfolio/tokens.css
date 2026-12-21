@@ -1,0 +1,60 @@
+.portfolio-page {
+  /* Palette: components use the roles below */
+  --neutral-0: #ffffff;
+  --neutral-50: #f5f5ef;
+  --neutral-100: #f2f2ec;
+  --neutral-150: #e7e6dc;
+  --neutral-200: #e6e6dd;
+  --neutral-300: #c9c8bd;
+  --neutral-400: #b4b4ab;
+  --neutral-500: #8a897f;
+  --neutral-600: #66655c;
+  --neutral-700: #3b3b36;
+  --neutral-800: #34342f;
+  --neutral-850: #1c1c19;
+  --neutral-900: #151513;
+  --neutral-950: #0b0b0a;
+  --neutral-1000: #0a0a0a;
+  --signal: #ffe600;
+  --ochre: #6b5c00;
+
+  /* Surfaces */
+  --bg: light-dark(var(--neutral-100), var(--neutral-950));
+  --surface: light-dark(var(--neutral-0), var(--neutral-900));
+  --surface-sunk: light-dark(var(--neutral-150), var(--neutral-850));
+  --ink: var(--neutral-1000);
+
+  /* Text */
+  --text: light-dark(var(--neutral-700), var(--neutral-400));
+  --text-h: light-dark(var(--neutral-1000), var(--neutral-50));
+  --text-muted: light-dark(var(--neutral-600), var(--neutral-500));
+
+  /* Accent */
+  --accent: var(--signal);
+  --accent-text: light-dark(var(--ochre), var(--signal));
+  --on-accent: var(--neutral-1000);
+
+  /* Lines */
+  --line: light-dark(var(--neutral-1000), var(--neutral-200));
+  --line-soft: light-dark(var(--neutral-300), var(--neutral-800));
+  --grid-line: var(--neutral-1000);
+  --grid-alpha: 0.04;
+
+  /* Type */
+  --sans: 'Archivo', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --display: 'Archivo', 'Helvetica Neue', Arial, system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --label: 500 0.75rem/1 var(--mono);
+  --label-sm: 500 0.6875rem/1 var(--mono);
+  --label-track: 0.12em;
+
+  /* Layout and motion */
+  --measure: 70rem;
+  --gutter: clamp(1.25rem, 5vw, 3rem);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+:root[data-theme='dark'] .portfolio-page {
+  --grid-line: var(--neutral-0);
+}
