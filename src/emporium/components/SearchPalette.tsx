@@ -30,6 +30,7 @@ function SearchPalette({ open, onClose }: SearchPaletteProps) {
   const lots = results.filter((entry) => entry.kind === 'lot')
   const rooms = results.filter((entry) => entry.kind === 'room')
   const ordered = [...lots, ...rooms]
+  const hasResults = ordered.length > 0
   const activeEntry = ordered[Math.min(active, ordered.length - 1)]
 
   useEffect(() => {
@@ -141,8 +142,8 @@ function SearchPalette({ open, onClose }: SearchPaletteProps) {
             className="search__input"
             type="text"
             role="combobox"
-            aria-expanded="true"
-            aria-controls={listId}
+            aria-expanded={hasResults}
+            aria-controls={hasResults ? listId : undefined}
             aria-autocomplete="list"
             aria-activedescendant={activeEntry ? `${listId}-${activeEntry.id}` : undefined}
             aria-label="Search lots, rooms and materials"
@@ -159,11 +160,15 @@ function SearchPalette({ open, onClose }: SearchPaletteProps) {
           <kbd className="search__esc">esc</kbd>
         </div>
 
-        <div className="search__results" id={listId} role="listbox" aria-label="Results" ref={listRef}>
-          {ordered.length === 0 ? (
-            <p className="search__empty" role="presentation">
-              Nothing in the register answers to “{query}”.
-            </p>
+        <div
+          className="search__results"
+          id={listId}
+          role={hasResults ? 'listbox' : undefined}
+          aria-label={hasResults ? 'Results' : undefined}
+          ref={listRef}
+        >
+          {!hasResults ? (
+            <p className="search__empty">Nothing in the register answers to “{query}”.</p>
           ) : (
             <>
               {renderGroup(query ? 'Lots' : 'Newly entered', lots)}
