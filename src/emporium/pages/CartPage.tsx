@@ -1,5 +1,6 @@
 import { useState, type CSSProperties } from 'react'
 import { Link } from 'react-router'
+import ButtonLink from '../components/ButtonLink.tsx'
 import { paths } from '../app/paths.ts'
 import { useCart } from '../cart/cartContext.ts'
 import { products } from '../catalog/products.ts'
@@ -40,9 +41,9 @@ function CartPage() {
           <p className="emporium-label">Set aside for you</p>
           <h1 className="bag-page__title">Nothing is set aside yet.</h1>
           <p className="bag-page__lede">When you reserve a lot, the house holds it here in your name for seven days.</p>
-          <Link className="emporium-button" to={paths.allProducts} viewTransition>
+          <ButtonLink to={paths.allProducts} viewTransition>
             Browse the artefacts
-          </Link>
+          </ButtonLink>
         </header>
       ) : (
         <>
@@ -124,9 +125,9 @@ function CartPage() {
                 <Monogram className="bag-page-summary__mark" />
                 Each lot leaves the house with its hallmark, its register entry and a case made for it alone.
               </p>
-              <Link className="emporium-button bag-page-summary__checkout" to={paths.checkout} viewTransition>
+              <ButtonLink className="bag-page-summary__checkout" to={paths.checkout} viewTransition>
                 Proceed to checkout
-              </Link>
+              </ButtonLink>
               <Link className="bag-page-summary__continue" to={paths.allProducts} viewTransition>
                 Continue browsing
               </Link>

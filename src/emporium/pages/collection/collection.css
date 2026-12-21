@@ -1,6 +1,4 @@
 .collection {
-  --collection-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--emporium-section);
@@ -31,7 +29,7 @@
   display: grid;
   justify-items: start;
   gap: 1.5rem;
-  animation: collection-rise 1.1s var(--collection-ease) both;
+  animation: collection-rise 1.1s var(--emporium-ease) both;
 }
 
 .collection-hero__eyebrow {
@@ -43,7 +41,7 @@
 .collection-hero__eyebrow-rule {
   width: 2.5rem;
   height: 1px;
-  background: var(--emporium-gold);
+  background: var(--emporium-ornament);
 }
 
 .collection-hero__title {
@@ -54,7 +52,7 @@
 
 .collection-hero__lede {
   max-width: 28rem;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
   line-height: 1.6;
 }
@@ -66,7 +64,7 @@
   gap: 0 clamp(1.5rem, 3vw, 2.75rem);
   margin-top: 0.75rem;
   padding-top: 1.5rem;
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
 }
 
 .collection-hero__facts div {
@@ -75,7 +73,7 @@
 }
 
 .collection-hero__facts dt {
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
@@ -116,12 +114,12 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  animation: collection-settle 2.6s var(--collection-ease) both;
+  animation: collection-settle 2.6s var(--emporium-ease) both;
 }
 
 .collection-hero__caption {
   justify-self: end;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.6875rem;
   letter-spacing: var(--emporium-track-label);
   text-transform: uppercase;
@@ -155,7 +153,7 @@
   justify-content: space-between;
   gap: 1rem 2rem;
   padding-block: 1rem;
-  border-block: 1px solid var(--emporium-hairline);
+  border-block: 1px solid var(--emporium-border);
 }
 
 .collection-refine__rooms {
@@ -181,7 +179,7 @@
   align-items: baseline;
   gap: 0.45rem;
   padding-block: 0.6rem;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-family: var(--emporium-display);
   font-size: 0.9375rem;
   letter-spacing: 0.1em;
@@ -196,19 +194,19 @@
   bottom: 0;
   left: 0;
   height: 1px;
-  background: var(--emporium-purple);
+  background: var(--emporium-action);
   content: '';
   scale: 0 1;
   transform-origin: left;
-  transition: scale 0.5s var(--collection-ease);
+  transition: scale 0.5s var(--emporium-ease);
 }
 
 .collection-refine__rooms a:hover {
-  color: var(--emporium-violet);
+  color: var(--emporium-action-hover);
 }
 
 .collection-refine__rooms a[aria-current='page'] {
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
 }
 
 .collection-refine__rooms a[aria-current='page']::after {
@@ -216,7 +214,7 @@
 }
 
 .collection-refine__count {
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-family: var(--emporium-body);
   font-size: 0.6875rem;
   font-variant-numeric: tabular-nums;
@@ -232,13 +230,13 @@
 .collection-refine__sort select {
   min-height: 2.75rem;
   padding: 0.5rem 2.25rem 0.5rem 0.9rem;
-  border: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border);
   border-radius: 0;
   background:
-    linear-gradient(45deg, transparent 50%, var(--emporium-gold-ink) 50%) right 1.05rem center / 0.35rem 0.35rem no-repeat,
-    linear-gradient(-45deg, transparent 50%, var(--emporium-gold-ink) 50%) right 0.7rem center / 0.35rem 0.35rem no-repeat,
-    var(--emporium-white);
-  color: var(--emporium-charcoal);
+    linear-gradient(45deg, transparent 50%, var(--emporium-text-accent) 50%) right 1.05rem center / 0.35rem 0.35rem no-repeat,
+    linear-gradient(-45deg, transparent 50%, var(--emporium-text-accent) 50%) right 0.7rem center / 0.35rem 0.35rem no-repeat,
+    var(--emporium-surface-raised);
+  color: var(--emporium-text);
   font: inherit;
   font-size: 0.875rem;
   appearance: none;
@@ -247,11 +245,11 @@
 }
 
 .collection-refine__sort select:hover {
-  border-color: var(--emporium-gold);
+  border-color: var(--emporium-border-accent);
 }
 
 .collection-refine__sort select:focus-visible {
-  outline: 2px solid var(--emporium-purple);
+  outline: 2px solid var(--emporium-focus-ring);
   outline-offset: 2px;
 }
 
@@ -292,18 +290,18 @@
   justify-items: center;
   gap: clamp(2rem, 4vw, 3rem);
   padding: clamp(3rem, 7vw, 5.5rem) clamp(1.25rem, 5vw, 4rem);
-  border: 1px solid var(--emporium-hairline);
-  outline: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border);
+  outline: 1px solid var(--emporium-border);
   outline-offset: -0.6rem;
   background:
     radial-gradient(ellipse 60% 80% at 50% 0%, rgb(197 160 74 / 9%), transparent 70%),
-    var(--emporium-silver);
+    var(--emporium-surface);
 }
 
 .collection-promise__mark {
   width: 2.5rem;
   height: 3.1rem;
-  color: var(--emporium-gold);
+  color: var(--emporium-ornament);
 }
 
 .collection-promise__list {
@@ -323,7 +321,7 @@
 }
 
 .collection-promise__numeral {
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-family: var(--emporium-display);
   font-size: 0.875rem;
   letter-spacing: 0.1em;
@@ -337,7 +335,7 @@
 }
 
 .collection-promise__list p {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.9375rem;
 }
 
@@ -379,7 +377,7 @@
 }
 
 .collection a.collection-room {
-  color: var(--emporium-white);
+  color: var(--emporium-on-image);
 }
 
 .collection-room::before {
@@ -396,7 +394,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: scale 1.4s var(--collection-ease);
+  transition: scale 1.4s var(--emporium-ease);
 }
 
 .collection-room__frame {
@@ -406,8 +404,8 @@
   border: 1px solid rgb(235 216 155 / 0%);
   scale: 1.03;
   transition:
-    border-color 0.6s var(--collection-ease),
-    scale 0.8s var(--collection-ease);
+    border-color 0.6s var(--emporium-ease),
+    scale 0.8s var(--emporium-ease);
   pointer-events: none;
 }
 
@@ -420,7 +418,7 @@
 }
 
 .collection-room__numeral {
-  color: #ebd89b;
+  color: var(--emporium-on-dark-accent);
   font-family: var(--emporium-display);
   font-size: 0.8125rem;
   letter-spacing: 0.12em;
@@ -439,7 +437,7 @@
 }
 
 .collection-room:focus-visible {
-  outline: 2px solid var(--emporium-purple);
+  outline: 2px solid var(--emporium-focus-ring);
   outline-offset: 4px;
 }
 
@@ -520,12 +518,12 @@
     justify-items: center;
     gap: 1.25rem;
     padding: 2.5rem 2rem;
-    border: 1px solid var(--emporium-hairline);
-    outline: 1px solid var(--emporium-hairline);
+    border: 1px solid var(--emporium-border);
+    outline: 1px solid var(--emporium-border);
     outline-offset: -0.6rem;
     background:
       radial-gradient(ellipse 80% 60% at 50% 0%, rgb(197 160 74 / 10%), transparent 70%),
-      var(--emporium-silver);
+      var(--emporium-surface);
     text-align: center;
   }
 
@@ -536,7 +534,7 @@
   .collection-interlude__mark {
     width: 2rem;
     height: 2.5rem;
-    color: var(--emporium-gold);
+    color: var(--emporium-ornament);
   }
 
   .collection-interlude__quote {

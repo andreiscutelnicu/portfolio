@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router'
+import ButtonLink from '../components/ButtonLink.tsx'
 import { HOUSE_DATE_LETTER } from '../app/config.ts'
 import { paths } from '../app/paths.ts'
 import { useCart } from '../cart/cartContext.ts'
@@ -27,9 +28,9 @@ function ConfirmationPage() {
         <p className="emporium-label">Acquisition</p>
         <h1 className="checkout__title">No acquisition on record.</h1>
         <p className="checkout__lede">The register has nothing to confirm in this visit.</p>
-        <Link className="emporium-button" to={paths.allProducts}>
+        <ButtonLink to={paths.allProducts}>
           Browse the artefacts
-        </Link>
+        </ButtonLink>
       </div>
     )
   }
@@ -137,9 +138,9 @@ function ConfirmationPage() {
             <p>{order.delivery}.</p>
           </li>
         </ol>
-        <Link className="emporium-button emporium-button--ghost" to={paths.allProducts}>
+        <ButtonLink variant="outline" to={paths.allProducts}>
           Return to the house
-        </Link>
+        </ButtonLink>
       </section>
     </div>
   )

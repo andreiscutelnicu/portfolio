@@ -1,6 +1,4 @@
 .bag-page {
-  --bag-page-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(2rem, 4vw, 3rem);
@@ -10,7 +8,7 @@
 .bag-page__empty {
   display: grid;
   gap: 0.85rem;
-  animation: bag-page-rise 0.9s var(--bag-page-ease) both;
+  animation: bag-page-rise 0.9s var(--emporium-ease) both;
 }
 
 .bag-page__empty {
@@ -27,7 +25,7 @@
   width: 2.75rem;
   height: 3.4rem;
   margin-bottom: 0.5rem;
-  color: var(--emporium-gold);
+  color: var(--emporium-ornament);
 }
 
 .bag-page__title {
@@ -41,7 +39,7 @@
 
 .bag-page__lede {
   max-width: 34rem;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 1.0625rem;
 }
 
@@ -55,7 +53,7 @@
 
 .bag-page__lines {
   display: grid;
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
 }
 
 .bag-page-line {
@@ -63,8 +61,8 @@
   grid-template-columns: clamp(6.5rem, 22vw, 12rem) minmax(0, 1fr);
   gap: 1.25rem clamp(1.25rem, 3vw, 2.25rem);
   padding-block: clamp(1.5rem, 3vw, 2.25rem);
-  border-bottom: 1px solid var(--emporium-hairline);
-  animation: bag-page-rise 0.8s var(--bag-page-ease) both;
+  border-bottom: 1px solid var(--emporium-border);
+  animation: bag-page-rise 0.8s var(--emporium-ease) both;
   animation-delay: calc(0.1s + var(--i, 0) * 0.07s);
 }
 
@@ -83,7 +81,7 @@
 .bag-page-line__plate::after {
   position: absolute;
   inset: 0.45rem;
-  border: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border);
   content: '';
 }
 
@@ -96,7 +94,7 @@
   padding: 9%;
   object-fit: contain;
   mix-blend-mode: multiply;
-  transition: scale 1s var(--bag-page-ease);
+  transition: scale 1s var(--emporium-ease);
 }
 
 .bag-page-line__plate:hover img {
@@ -110,7 +108,7 @@
 }
 
 .bag-page-line__room {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
 }
 
 .bag-page-line__name {
@@ -127,17 +125,17 @@
 }
 
 .bag-page-line__name a:hover {
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
 }
 
 .bag-page-line__summary {
   max-width: 30rem;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.9375rem;
 }
 
 .bag-page-line__materials {
-  color: var(--emporium-charcoal);
+  color: var(--emporium-text);
   font-size: 0.8125rem;
 }
 
@@ -156,8 +154,8 @@
 .bag-page-line__remove {
   padding: 0.35rem 0;
   border: 0;
-  border-bottom: 1px solid var(--emporium-hairline);
-  color: var(--emporium-ash);
+  border-bottom: 1px solid var(--emporium-border);
+  color: var(--emporium-text-muted);
   background: none;
   font: inherit;
   font-size: 0.6875rem;
@@ -170,8 +168,8 @@
 }
 
 .bag-page-line__remove:hover {
-  border-color: var(--emporium-purple);
-  color: var(--emporium-purple);
+  border-color: var(--emporium-action);
+  color: var(--emporium-action);
 }
 
 /* Summary */
@@ -180,13 +178,13 @@
   display: grid;
   gap: 1.1rem;
   padding: clamp(1.5rem, 3vw, 2.25rem);
-  border: 1px solid var(--emporium-hairline);
-  outline: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border);
+  outline: 1px solid var(--emporium-border);
   outline-offset: -0.55rem;
   background:
     radial-gradient(ellipse 80% 40% at 50% 0%, rgb(197 160 74 / 10%), transparent 70%),
-    var(--emporium-silver);
-  animation: bag-page-rise 0.9s var(--bag-page-ease) 0.15s both;
+    var(--emporium-surface);
+  animation: bag-page-rise 0.9s var(--emporium-ease) 0.15s both;
 }
 
 .bag-page-summary__title {
@@ -200,14 +198,14 @@
   display: grid;
   gap: 0.45rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
 }
 
 .bag-page-summary__totals div {
   display: flex;
   justify-content: space-between;
   gap: 1rem;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.875rem;
 }
 
@@ -218,8 +216,8 @@
 .bag-page-summary__totals .bag-page-summary__total {
   margin-top: 0.5rem;
   padding-top: 0.9rem;
-  border-top: 1px solid var(--emporium-hairline);
-  color: var(--emporium-charcoal);
+  border-top: 1px solid var(--emporium-border);
+  color: var(--emporium-text);
 }
 
 .bag-page-summary__total dt {
@@ -238,8 +236,8 @@
   grid-template-columns: auto 1fr;
   gap: 0.75rem;
   padding-block: 0.9rem;
-  border-block: 1px solid var(--emporium-hairline);
-  color: var(--emporium-ash);
+  border-block: 1px solid var(--emporium-border);
+  color: var(--emporium-text-muted);
   font-size: 0.8125rem;
   line-height: 1.55;
 }
@@ -248,7 +246,7 @@
   width: 1.1rem;
   height: 1.4rem;
   margin-top: 0.1rem;
-  color: var(--emporium-gold);
+  color: var(--emporium-ornament);
 }
 
 .emporium-button.bag-page-summary__checkout {
@@ -260,7 +258,7 @@
   justify-self: center;
   padding: 0.35rem 0;
   border-bottom: 1px solid transparent;
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
@@ -270,7 +268,7 @@
 }
 
 .emporium .bag-page-summary__continue:hover {
-  border-color: var(--emporium-purple);
+  border-color: var(--emporium-action);
 }
 
 /* Suggestions */
@@ -280,7 +278,7 @@
   gap: clamp(1.75rem, 3vw, 2.5rem);
   margin-top: var(--emporium-section);
   padding-top: clamp(2.5rem, 5vw, 4rem);
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
 }
 
 .bag-page__suggest header {

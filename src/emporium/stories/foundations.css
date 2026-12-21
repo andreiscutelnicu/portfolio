@@ -12,9 +12,9 @@
 
 .swatches__chip {
   height: 5rem;
-  border: 1px solid var(--emporium-rule);
+  border: 1px solid var(--emporium-border-subtle);
 }
 
 .swatches__use {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
 }

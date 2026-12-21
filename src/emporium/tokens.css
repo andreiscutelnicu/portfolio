@@ -1,0 +1,63 @@
+.emporium {
+  /* Palette: components use the roles below, only artwork uses these directly */
+  --emporium-white: #ffffff;
+  --emporium-silver: #f0f0f0;
+  --emporium-stone: #e4e1db;
+  --emporium-ivory: #f5f1e8;
+  --emporium-gold: #c5a04a;
+  --emporium-gold-light: #ebd89b;
+  --emporium-gold-ink: #86661e;
+  --emporium-gold-veil: rgb(197 160 74 / 45%);
+  --emporium-purple: #482568;
+  --emporium-violet: #76509a;
+  --emporium-charcoal: #29252d;
+  --emporium-ash: #615c66;
+  --emporium-night: #16121a;
+  --emporium-red: #9b1c1c;
+
+  /* Surfaces */
+  --emporium-ground: var(--emporium-white);
+  --emporium-surface: var(--emporium-silver);
+  --emporium-surface-raised: var(--emporium-white);
+  --emporium-surface-brand: var(--emporium-purple);
+  --emporium-surface-dark: var(--emporium-night);
+
+  /* Text */
+  --emporium-text: var(--emporium-charcoal);
+  --emporium-text-muted: var(--emporium-ash);
+  --emporium-text-accent: var(--emporium-gold-ink);
+  --emporium-text-danger: var(--emporium-red);
+  --emporium-on-brand: var(--emporium-white);
+  --emporium-on-brand-accent: var(--emporium-gold);
+  --emporium-on-dark: var(--emporium-ivory);
+  --emporium-on-dark-accent: var(--emporium-gold-light);
+  --emporium-on-image: var(--emporium-white);
+
+  /* Actions */
+  --emporium-action: var(--emporium-purple);
+  --emporium-action-hover: var(--emporium-violet);
+  --emporium-on-action: var(--emporium-white);
+  --emporium-focus-ring: var(--emporium-purple);
+
+  /* Lines and ornament */
+  --emporium-border: var(--emporium-gold-veil);
+  --emporium-border-subtle: var(--emporium-stone);
+  --emporium-border-accent: var(--emporium-gold);
+  --emporium-border-danger: var(--emporium-red);
+  --emporium-ornament: var(--emporium-gold);
+
+  /* Type */
+  --emporium-display: 'Cinzel', 'Times New Roman', serif;
+  --emporium-body: 'Inter', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+  --emporium-size-display: clamp(2.25rem, 5.5vw, 4.25rem);
+  --emporium-size-title: clamp(1.5rem, 3vw, 2rem);
+  --emporium-track-wordmark: 0.32em;
+  --emporium-track-label: 0.18em;
+
+  /* Layout and motion */
+  --emporium-max: 80rem;
+  --emporium-gutter: clamp(1.25rem, 4vw, 4rem);
+  --emporium-section: clamp(3.5rem, 8vw, 7rem);
+  --emporium-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --emporium-fast: 300ms;
+}

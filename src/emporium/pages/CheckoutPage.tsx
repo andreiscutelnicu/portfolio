@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, useNavigate, useSearchParams } from 'react-router'
+import { useNavigate, useSearchParams } from 'react-router'
+import Button from '../components/Button.tsx'
+import ButtonLink from '../components/ButtonLink.tsx'
 import { paths } from '../app/paths.ts'
 import { useCart } from '../cart/cartContext.ts'
 import { getProduct } from '../catalog/queries.ts'
@@ -77,9 +79,9 @@ function CheckoutPage() {
         <p className="emporium-label">Acquisition</p>
         <h1 className="checkout__title">Your bag is empty.</h1>
         <p className="checkout__lede">Reserve a lot first, and the house will prepare its papers here.</p>
-        <Link className="emporium-button" to={paths.allProducts}>
+        <ButtonLink to={paths.allProducts}>
           Browse the artefacts
-        </Link>
+        </ButtonLink>
       </div>
     )
   }
@@ -115,9 +117,9 @@ function CheckoutPage() {
                 <span aria-hidden="true">←</span> Back
               </button>
             )}
-            <button className="emporium-button checkout-form__next" type="submit">
+            <Button className="checkout-form__next" type="submit">
               {stepCopy[step].action}
-            </button>
+            </Button>
           </div>
         </form>
         <OrderSummary items={items} />
