@@ -1,4 +1,5 @@
-import { isRouteErrorResponse, Link, useRouteError } from 'react-router'
+import { isRouteErrorResponse, useRouteError } from 'react-router'
+import ButtonLink from '../components/ButtonLink.tsx'
 import { paths } from '../app/paths.ts'
 import PageIntro from '../components/PageIntro.tsx'
 import { useDocumentTitle } from '../lib/hooks.ts'
@@ -14,9 +15,9 @@ function RouteErrorPage() {
     <div className="emporium-container emporium-stack">
       <PageIntro eyebrow="Unexpected error" title="Something went wrong">
         <p>This page couldn’t be shown. Try again, or return to the house.</p>
-        <Link className="emporium-button" to={paths.home}>
+        <ButtonLink to={paths.home}>
           Return to the house
-        </Link>
+        </ButtonLink>
       </PageIntro>
     </div>
   )

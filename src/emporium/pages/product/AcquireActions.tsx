@@ -1,4 +1,5 @@
-import { Link } from 'react-router'
+import Button from '../../components/Button.tsx'
+import ButtonLink from '../../components/ButtonLink.tsx'
 import { paths } from '../../app/paths.ts'
 import { useCart } from '../../cart/cartContext.ts'
 import type { Product } from '../../catalog/types.ts'
@@ -15,26 +16,25 @@ function AcquireActions({ product, compact = false }: AcquireActionsProps) {
   return (
     <div className={`product-actions${compact ? ' product-actions--compact' : ''}`}>
       {inBag ? (
-        <button className="emporium-button product-actions__primary is-reserved" type="button" onClick={openBag}>
+        <Button className="product-actions__primary is-reserved" onClick={openBag}>
           <span className="product-actions__tick" aria-hidden="true" />
           {compact ? 'In your bag' : 'Reserved · View your bag'}
-        </button>
+        </Button>
       ) : (
-        <button
-          className="emporium-button product-actions__primary"
-          type="button"
+        <Button
+          className="product-actions__primary"
           onClick={() => {
             addLine(product.slug)
             openBag()
           }}
         >
           Add to bag
-        </button>
+        </Button>
       )}
       {!compact && (
-        <Link className="emporium-button emporium-button--ghost" to={{ pathname: paths.home, hash: '#private-viewings' }}>
+        <ButtonLink variant="outline" to={{ pathname: paths.home, hash: '#private-viewings' }}>
           Request a private viewing
-        </Link>
+        </ButtonLink>
       )}
     </div>
   )

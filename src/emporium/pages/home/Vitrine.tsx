@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
-import { Link } from 'react-router'
+import ButtonLink from '../../components/ButtonLink.tsx'
 import { usePrefersReducedMotion } from '../../../usePrefersReducedMotion.ts'
 import { paths } from '../../app/paths.ts'
 import { getCollection } from '../../catalog/queries.ts'
@@ -262,12 +262,12 @@ function Vitrine() {
                 </div>
               </dl>
               <div className="emporium-actions home-vitrine__line" style={line(6)}>
-                <Link className="emporium-button" to={paths.product(lot.slug)}>
+                <ButtonLink to={paths.product(lot.slug)}>
                   Examine<span className="visually-hidden"> {lot.name}</span>
-                </Link>
-                <Link className="emporium-button emporium-button--ghost" to={paths.allProducts}>
+                </ButtonLink>
+                <ButtonLink variant="outline" to={paths.allProducts}>
                   Every artefact
-                </Link>
+                </ButtonLink>
               </div>
             </div>
           </article>

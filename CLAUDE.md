@@ -43,7 +43,7 @@ src/
   redline/            REDLINE page, one component per section
   lab/                Lab page and its experiment components
   emporium/           EMPORIUM storefront: app/ (config, paths, router), catalog/ (types, data, queries),
-                      cart/, components/, layout/, pages/, lib/, emporium.css
+                      cart/, components/, layout/, pages/, lib/, tokens.css, emporium.css
 public/
   og/                 1200×630 Open Graph images per route
   fonts/              Self-hosted woff2 (Anton, Archivo, Calistoga, Cinzel, IBM Plex Mono, Inter, Viaoda Libre)
@@ -148,6 +148,8 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 - Routing: `react-router` data router with `basename: '/emporium'`. Routes are defined in `emporium/app/router.ts`; build links with `paths` from `app/paths.ts`, never hand-written strings. Routes: index, `collections/all`, `collections/:slug`, `products/:slug`, `cart`, `*`.
 - Data: typed catalogue in `catalog/` (products, collections, query helpers). Prices are in sovereigns (`formatPrice`). Cart state lives in `CartProvider` / `useCart`.
 - Palette: white `#FFFFFF`, silver `#F0F0F0`, champagne gold `#C5A04A` (ornament only, 2.47:1 on white), gilt ink `#86661E` (gold text), imperial purple `#482568` (actions and selected state only), royal violet `#76509A` (hover), charcoal `#29252D`, ash `#615C66`. Whether the main ground is white or silver is still being tested (`--emporium-ground`).
+- Tokens (`emporium/tokens.css`) have two layers: palette values (`--emporium-purple`) and roles (`--emporium-action`, `--emporium-text-muted`, `--emporium-border`). Components use roles only; artwork (doors, letter, anvil, floor plan) may use the palette directly. `tokens.test.ts` enforces this and rejects new hex colours on text, lines and flat backgrounds.
+- Buttons are `Button` and `ButtonLink` (`variant="primary" | "outline"`); don't write the `emporium-button` class by hand.
 - Signature device: the hallmark (monogram, lot number, date letter). Square edges, gold hairlines, no rounded cards.
 - Product images sit on silver plates with `mix-blend-mode: multiply`, because their backgrounds are `#FC`–`#FE`, not pure white.
 

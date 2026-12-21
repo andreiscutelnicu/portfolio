@@ -1,4 +1,5 @@
 import { useId, useRef, useState, type FormEvent } from 'react'
+import Button from '../../components/Button.tsx'
 
 type Status = 'idle' | 'invalid' | 'joined'
 
@@ -58,9 +59,9 @@ function RegisterSignup() {
                 aria-describedby={status === 'invalid' ? errorId : undefined}
                 onInput={() => status === 'invalid' && setStatus('idle')}
               />
-              <button className="emporium-button" type="submit">
+              <Button type="submit">
                 Join the register
-              </button>
+              </Button>
             </div>
             {status === 'invalid' && (
               <p className="home-register__error" id={errorId}>

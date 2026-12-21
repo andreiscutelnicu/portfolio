@@ -1,6 +1,4 @@
 .product {
-  --product-ease: cubic-bezier(0.22, 1, 0.36, 1);
-
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--emporium-section);
@@ -27,7 +25,7 @@
 }
 
 .product__breadcrumb a:hover {
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
 }
 
 .product__top {
@@ -66,7 +64,7 @@
 .product-gallery__plate {
   position: absolute;
   inset: 0;
-  animation: product-plate-in 1.4s var(--product-ease) both;
+  animation: product-plate-in 1.4s var(--emporium-ease) both;
 }
 
 .product-gallery__plate img,
@@ -84,7 +82,7 @@
 .product-gallery__frame {
   position: absolute;
   inset: 0.9rem;
-  border: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border);
   pointer-events: none;
 }
 
@@ -94,14 +92,14 @@
   inset: -0.45rem;
   content: '';
   background:
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top left / 1.5rem 1px,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top left / 1px 1.5rem,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top right / 1.5rem 1px,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) top right / 1px 1.5rem,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom left / 1.5rem 1px,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom left / 1px 1.5rem,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom right / 1.5rem 1px,
-    linear-gradient(var(--emporium-gold), var(--emporium-gold)) bottom right / 1px 1.5rem;
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) top left / 1.5rem 1px,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) top left / 1px 1.5rem,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) top right / 1.5rem 1px,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) top right / 1px 1.5rem,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) bottom left / 1.5rem 1px,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) bottom left / 1px 1.5rem,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) bottom right / 1.5rem 1px,
+    linear-gradient(var(--emporium-ornament), var(--emporium-ornament)) bottom right / 1px 1.5rem;
   background-repeat: no-repeat;
 }
 
@@ -124,16 +122,16 @@
     radial-gradient(ellipse 70% 55% at 50% 40%, rgb(255 255 255 / 90%), transparent 72%),
     var(--emporium-surface);
   box-shadow:
-    0 0 0 1px var(--emporium-gold),
+    0 0 0 1px var(--emporium-ornament),
     0 0 0 0.4rem rgb(255 255 255 / 85%),
-    0 0 0 calc(0.4rem + 1px) var(--emporium-hairline),
+    0 0 0 calc(0.4rem + 1px) var(--emporium-border),
     0 1.25rem 2.5rem -0.75rem rgb(41 37 45 / 40%);
   opacity: 0;
   scale: 0.6;
   translate: calc(var(--loupe-x, 0px) - var(--lens) / 2) calc(var(--loupe-y, 0px) - var(--lens) / 2);
   transition:
-    opacity 0.35s var(--product-ease),
-    scale 0.5s var(--product-ease);
+    opacity 0.35s var(--emporium-ease),
+    scale 0.5s var(--emporium-ease);
   pointer-events: none;
 }
 
@@ -158,12 +156,12 @@
   right: 0;
   bottom: 1.6rem;
   left: 0;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.6875rem;
   letter-spacing: var(--emporium-track-label);
   text-align: center;
   text-transform: uppercase;
-  transition: opacity 0.4s var(--product-ease);
+  transition: opacity 0.4s var(--emporium-ease);
 }
 
 .product-gallery__stage.is-examining .product-gallery__hint {
@@ -195,11 +193,11 @@
 }
 
 .product-gallery__thumb:hover {
-  border-color: var(--emporium-hairline);
+  border-color: var(--emporium-border);
 }
 
 .product-gallery__thumb[aria-pressed='true'] {
-  border-color: var(--emporium-purple);
+  border-color: var(--emporium-action);
 }
 
 @keyframes product-plate-in {
@@ -220,7 +218,7 @@
 }
 
 .product-details > * {
-  animation: product-rise 1s var(--product-ease) both;
+  animation: product-rise 1s var(--emporium-ease) both;
 }
 
 .product-details > :nth-child(2) {
@@ -254,10 +252,10 @@
   min-width: 2.1rem;
   height: 2.4rem;
   padding-inline: 0.45rem;
-  border: 1px solid var(--emporium-gold);
-  outline: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border-accent);
+  outline: 1px solid var(--emporium-border);
   outline-offset: 2px;
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-family: var(--emporium-display);
   font-size: 0.8125rem;
   font-weight: 600;
@@ -270,13 +268,13 @@
 }
 
 .product-details__room a {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   text-decoration: none;
   transition: color var(--emporium-fast) var(--emporium-ease);
 }
 
 .product-details__room a:hover {
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
 }
 
 .product-details__name {
@@ -289,7 +287,7 @@
 }
 
 .product-details__summary {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: clamp(1.0625rem, 1.4vw, 1.1875rem);
   line-height: 1.6;
 }
@@ -301,7 +299,7 @@
   justify-self: stretch;
   gap: 1rem;
   padding-block: 1.1rem;
-  border-block: 1px solid var(--emporium-hairline);
+  border-block: 1px solid var(--emporium-border);
 }
 
 .product-details__price {
@@ -312,7 +310,7 @@
 }
 
 .product-details__unique {
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
@@ -343,17 +341,17 @@
 }
 
 .emporium .product-actions__primary.is-reserved {
-  border-color: var(--emporium-gold);
-  color: var(--emporium-purple);
-  background: rgb(197 160 74 / 12%);
+  --button-ground: rgb(197 160 74 / 12%);
+  --button-border: var(--emporium-border-accent);
+  --button-text: var(--emporium-action);
 }
 
 .product-actions__tick {
   width: 0.4rem;
   height: 0.75rem;
   margin-top: -0.2rem;
-  border-right: 1.5px solid var(--emporium-gold-ink);
-  border-bottom: 1.5px solid var(--emporium-gold-ink);
+  border-right: 1.5px solid var(--emporium-text-accent);
+  border-bottom: 1.5px solid var(--emporium-text-accent);
   rotate: 45deg;
 }
 
@@ -368,7 +366,7 @@
   display: grid;
   gap: 0.75rem;
   margin-top: 0.5rem;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.875rem;
   line-height: 1.55;
 }
@@ -380,7 +378,7 @@
 }
 
 .product-details__promises strong {
-  color: var(--emporium-charcoal);
+  color: var(--emporium-text);
   font-weight: 500;
 }
 
@@ -388,7 +386,7 @@
   width: 0.4rem;
   height: 0.4rem;
   margin-top: 0.5em;
-  border: 1px solid var(--emporium-gold);
+  border: 1px solid var(--emporium-border-accent);
   rotate: 45deg;
 }
 
@@ -405,7 +403,7 @@
   display: grid;
   gap: clamp(2.5rem, 5vw, 5rem);
   padding-top: var(--emporium-section);
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
 }
 
 .product-entry__story {
@@ -432,14 +430,14 @@
 .product-entry__prose p:first-child::first-letter {
   float: left;
   margin: 0.12em 0.14em 0 0;
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-family: var(--emporium-display);
   font-size: 3.4em;
   line-height: 0.8;
 }
 
 .product-entry__prose p + p {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
 }
 
 .product-ledger {
@@ -449,18 +447,18 @@
   gap: 1rem;
   align-self: start;
   padding: clamp(2.25rem, 4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem);
-  border: 1px solid var(--emporium-hairline);
-  outline: 1px solid var(--emporium-hairline);
+  border: 1px solid var(--emporium-border);
+  outline: 1px solid var(--emporium-border);
   outline-offset: -0.55rem;
   background:
     radial-gradient(ellipse 70% 50% at 50% 0%, rgb(197 160 74 / 10%), transparent 70%),
-    var(--emporium-silver);
+    var(--emporium-surface);
 }
 
 .product-ledger__seal {
   width: 2.25rem;
   height: 2.8rem;
-  color: var(--emporium-gold);
+  color: var(--emporium-ornament);
 }
 
 .product-ledger__heading {
@@ -472,7 +470,7 @@
 .product-ledger__rows {
   display: grid;
   justify-self: stretch;
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
 }
 
 .product-ledger__rows > div {
@@ -484,7 +482,7 @@
 }
 
 .product-ledger__rows dt {
-  color: var(--emporium-gold-ink);
+  color: var(--emporium-text-accent);
   font-size: 0.6875rem;
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
@@ -497,13 +495,13 @@
 }
 
 .product-ledger__rows dd a {
-  text-decoration-color: var(--emporium-hairline);
+  text-decoration-color: var(--emporium-border);
   text-underline-offset: 0.2em;
 }
 
 .product-ledger__aside {
   display: block;
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.8125rem;
 }
 
@@ -533,7 +531,7 @@
 }
 
 .product-onward__link {
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: var(--emporium-track-label);
@@ -542,7 +540,7 @@
 }
 
 .emporium .product-onward__link {
-  color: var(--emporium-purple);
+  color: var(--emporium-action);
 }
 
 /* Mobile acquire bar */
@@ -558,11 +556,11 @@
   justify-content: space-between;
   gap: 1rem;
   padding: 0.75rem var(--emporium-gutter) calc(0.75rem + env(safe-area-inset-bottom));
-  border-top: 1px solid var(--emporium-hairline);
+  border-top: 1px solid var(--emporium-border);
   background: rgb(255 255 255 / 94%);
   backdrop-filter: blur(10px);
   translate: 0 110%;
-  transition: translate 0.5s var(--product-ease);
+  transition: translate 0.5s var(--emporium-ease);
 }
 
 .product-bar.is-visible {
@@ -583,7 +581,7 @@
 }
 
 .product-bar__price {
-  color: var(--emporium-ash);
+  color: var(--emporium-text-muted);
   font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type CSSProperties } from 'react'
 import { Link, useLocation } from 'react-router'
+import ButtonLink from './ButtonLink.tsx'
 import { paths } from '../app/paths.ts'
 import { useCart } from '../cart/cartContext.ts'
 import { getCollection, getFeaturedProducts, getProduct } from '../catalog/queries.ts'
@@ -103,9 +104,9 @@ function BagDrawer() {
                 <Monogram className="bag__note-mark" />
                 Each lot is held in your name for seven days, and leaves the house with its hallmark and register entry.
               </p>
-              <Link className="emporium-button bag__checkout" to={paths.checkout}>
+              <ButtonLink className="bag__checkout" to={paths.checkout}>
                 Proceed to checkout
-              </Link>
+              </ButtonLink>
               <div className="bag__links">
                 <button className="bag__continue" type="button" onClick={closeBag}>
                   Continue browsing
@@ -121,9 +122,9 @@ function BagDrawer() {
             <Monogram className="bag__empty-mark" />
             <p className="bag__empty-title">Nothing is set aside yet.</p>
             <p className="bag__empty-text">When you reserve a lot, it waits here in your name.</p>
-            <Link className="emporium-button emporium-button--ghost" to={paths.allProducts}>
+            <ButtonLink variant="outline" to={paths.allProducts}>
               Browse the artefacts
-            </Link>
+            </ButtonLink>
             <div className="bag__suggest">
               <p className="emporium-label">Newly entered</p>
               <ul>
