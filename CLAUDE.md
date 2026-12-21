@@ -20,7 +20,8 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
   - **Vitest** unit tests sit next to the code as `*.test.ts` (EMPORIUM cart, catalogue, search, price format). Keep logic worth testing in pure `.ts` functions (e.g. `cart/cartLines.ts`) so it can be tested without React.
   - **Playwright + axe** browser tests in `e2e/`, run against the production build on desktop and a phone. Every page must load without JS errors and with zero axe violations (WCAG 2.2 AA tags); the EMPORIUM bag flow and the portfolio's client panels are tested end to end. Tests run with reduced motion and wait for intros to settle.
   - Known issue: the Lab's axe test is marked `fixme` for colour contrast until its colours are decided.
-- CI (`.github/workflows/ci.yml`) runs lint, unit tests, build and browser tests on every PR and push to `main`.
+  - **Storybook** (dev only, config in `.storybook/`) covers EMPORIUM components. Stories sit next to the component as `*.stories.tsx`; token and CSS-class stories are in `emporium/stories/`. `StoryFrame` supplies the router and page root, `StoryCart` a fake bag. `npm run test:stories` renders every story in Chromium with axe and fails on violations.
+- CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, story tests and browser tests on every PR and push to `main`.
 
 ## Structure
 
@@ -162,6 +163,8 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 | `npm run lint` | ESLint |
 | `npm test` | Vitest unit tests (`npm run test:watch` to rerun on save) |
 | `npm run test:e2e` | Playwright + axe browser tests (builds first; `npx playwright test --ui` to watch them run) |
+| `npm run storybook` | Storybook dev server on port 6006 (`npm run build-storybook` writes `storybook-static/`) |
+| `npm run test:stories` | Every story as a browser test, with axe |
 | `npm run shoot -- <path...>` | Screenshots against the running dev server into `shots/` (git-ignored) |
 
 `vite preview` doesn't apply `vercel.json`, so locally `/aden` returns the root HTML. Check `/aden/` or `/aden/index.html` instead.
