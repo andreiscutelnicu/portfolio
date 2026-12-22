@@ -6,6 +6,7 @@ const SUBSYSTEMS = [
   {
     id: '01',
     name: 'Optical core',
+    fit: 'cover',
     image: '/redline/anatomy-optics.webp',
     alt: 'Close-up of the R-01 optical core: a deep, multi-element lens ringed in red.',
     dimension: 'Ø 84.00 MM',
@@ -20,6 +21,7 @@ const SUBSYSTEMS = [
   {
     id: '02',
     name: 'Gravitic drive',
+    fit: 'contain',
     image: '/redline/anatomy-drive.webp',
     alt: 'The R-01 gravitic drive: a long, black machined cylinder with exposed gearing at each end.',
     dimension: 'L 312.00 MM',
@@ -34,6 +36,7 @@ const SUBSYSTEMS = [
   {
     id: '03',
     name: 'Sensor pod',
+    fit: 'contain',
     image: '/redline/anatomy-sensor.webp',
     alt: 'The R-01 sensor pod: a matte black armoured shell with a side-mounted acoustic array.',
     dimension: 'Ø 146.00 MM',
@@ -48,6 +51,7 @@ const SUBSYSTEMS = [
   {
     id: '04',
     name: 'Lidar array',
+    fit: 'cover',
     image: '/redline/anatomy-lidar.webp',
     alt: 'The R-01 lidar array: twin recessed emitters above a small diagnostic display.',
     dimension: 'W 228.00 MM',
@@ -97,13 +101,21 @@ function RedlineAnatomy() {
 
       <div className="redline-anatomy__explorer">
         <figure className="redline-plate" aria-live="polite">
+          <span className="redline-plate__measure redline-plate__measure--x" aria-hidden="true">
+            <DecodeText key={subsystem.id} text={subsystem.dimension} duration={500} />
+          </span>
+          <span className="redline-plate__measure redline-plate__measure--y" aria-hidden="true">
+            <span>SCALE 1:2</span>
+          </span>
+
           <div className="redline-plate__images">
-            {SUBSYSTEMS.map(({ id, image, alt }, index) => (
+            {SUBSYSTEMS.map(({ id, image, alt, fit }, index) => (
               <img
                 key={id}
                 className={
                   index === active ? 'is-active' : index === previous ? 'is-previous' : undefined
                 }
+                data-fit={fit}
                 src={image}
                 alt={index === active ? alt : ''}
                 width="1100"
@@ -115,19 +127,15 @@ function RedlineAnatomy() {
             {previous !== null && (
               <span className="redline-plate__wipe" key={active} aria-hidden="true" />
             )}
+            <span className="redline-plate__crosshair" aria-hidden="true" />
           </div>
-
-          <span className="redline-plate__crosshair" aria-hidden="true" />
-          <span className="redline-plate__measure redline-plate__measure--x" aria-hidden="true">
-            <DecodeText key={subsystem.id} text={subsystem.dimension} duration={500} />
-          </span>
-          <span className="redline-plate__measure redline-plate__measure--y" aria-hidden="true">
-            <span>SCALE 1:2</span>
-          </span>
 
           <figcaption className="redline-plate__caption">
             <span>FIG. {subsystem.id}</span>
             <span>{subsystem.name.toUpperCase()}</span>
+            <span className="redline-plate__count" aria-hidden="true">
+              {subsystem.id} / {String(SUBSYSTEMS.length).padStart(2, '0')}
+            </span>
           </figcaption>
         </figure>
 
