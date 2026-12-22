@@ -1,0 +1,124 @@
+.aden-page .aden-dispatch .aden-eyebrow {
+  color: var(--aden-on-dark-accent);
+}
+
+.aden-page .aden-dispatch h2 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.aden-page .aden-dispatch h2 em {
+  color: var(--aden-text-display);
+}
+
+.aden-page .aden-dispatch__text {
+  margin: 0;
+  color: var(--aden-text-body);
+  font: 400 0.92rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-dispatch {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(140px, 0.5fr) 1.4fr 0.8fr;
+  align-items: end;
+  gap: 2rem 4vw;
+  padding: clamp(5rem, 9vw, 9rem) clamp(1.5rem, 8vw, 8rem);
+  color: var(--aden-on-dark);
+  background:
+    radial-gradient(ellipse at 18% 80%, rgb(131 133 113 / 17%), transparent 35%),
+    var(--aden-surface-dark);
+}
+
+.aden-page .aden-dispatch__seal {
+  display: flex;
+  width: 112px;
+  height: 112px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid rgb(var(--aden-brass-rgb) / 55%);
+  border-radius: 50%;
+  color: var(--aden-highlight);
+  font: 700 0.55rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.aden-page .aden-dispatch__seal span:first-child {
+  font-family: 'Viaoda Libre', Georgia, serif;
+  font-size: 1.35rem;
+  letter-spacing: 0.1em;
+}
+
+.aden-page .aden-dispatch h2 {
+  margin-top: 1.2rem;
+  font-size: clamp(3rem, 6vw, 6rem);
+  color: var(--aden-on-dark);
+}
+
+.aden-page .aden-dispatch h2 em {
+  color: #a79b7e;
+}
+
+.aden-page .aden-dispatch__text {
+  max-width: 330px;
+  color: rgb(var(--aden-paper-rgb) / 65%);
+}
+
+.aden-page .aden-dispatch__back {
+  grid-column: 2 / -1;
+  justify-self: start;
+  display: inline-flex;
+  gap: 1.2rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgb(var(--aden-brass-rgb) / 55%);
+  color: var(--aden-highlight);
+  font: 700 0.6rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .aden-page .aden-dispatch {
+    grid-template-columns: 100px 1fr;
+    gap: 2rem;
+  }
+
+  .aden-page .aden-dispatch__seal {
+    width: 88px;
+    height: 88px;
+  }
+
+  .aden-page .aden-dispatch__text {
+    grid-column: 2;
+  }
+
+  .aden-page .aden-dispatch__back {
+    grid-column: 2;
+  }
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-dispatch {
+    grid-template-columns: 1fr;
+    padding-inline: 1.5rem;
+  }
+
+  .aden-page .aden-dispatch__seal {
+    width: 76px;
+    height: 76px;
+  }
+
+  .aden-page .aden-dispatch h2 {
+    font-size: clamp(2.8rem, 12vw, 4rem);
+  }
+
+  .aden-page .aden-dispatch__text,
+  .aden-page .aden-dispatch__back {
+    grid-column: 1;
+  }
+}

@@ -25,7 +25,7 @@ const pages: Record<string, PageTokens> = {
   },
   aden: {
     tokens: 'src/aden/tokens.css',
-    styles: ['src/aden/AdenPage.css'],
+    styles: globSync('src/aden/**/*.css'),
     prefix: '--aden-',
     setAtRuntime: [],
     fixedColours: [

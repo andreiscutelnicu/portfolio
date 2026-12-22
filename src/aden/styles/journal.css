@@ -1,0 +1,255 @@
+.aden-page .aden-journal {
+  padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 8vw, 8rem);
+  background:
+    radial-gradient(ellipse at 12% 35%, rgb(148 128 88 / 10%), transparent 32%),
+    var(--aden-surface);
+}
+
+.aden-page .aden-journal__header,
+.aden-page .aden-journal__entries {
+  width: min(100%, 1280px);
+  margin-inline: auto;
+}
+
+.aden-page .aden-journal__header {
+  display: grid;
+  grid-template-columns: 1.5fr 0.65fr;
+  align-items: end;
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.aden-page .aden-journal__header h2 {
+  margin: 1.2rem 0 0;
+  font-size: clamp(3.2rem, 7vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.aden-page .aden-journal__header h2 em {
+  color: var(--aden-text-display);
+  font-weight: 400;
+}
+
+.aden-page .aden-journal__header > p {
+  max-width: 290px;
+  margin: 0 0 0.4rem;
+  color: var(--aden-text-body);
+  font: 400 0.92rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-journal__entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(2.5rem, 8vw, 8rem);
+  min-height: 480px;
+  padding-block: 4rem;
+  border-top: 1px solid var(--aden-border);
+}
+
+.aden-page .aden-journal__copy,
+.aden-page .aden-journal__figure {
+  position: relative;
+  z-index: 1;
+  grid-row: 1;
+}
+
+.aden-page .aden-journal__copy {
+  grid-column: 1;
+  padding-block: 2rem;
+}
+
+.aden-page .aden-journal__figure {
+  grid-column: 2;
+  overflow: hidden;
+  aspect-ratio: 1.32;
+  margin: 0;
+  background: #79796f;
+  box-shadow: 16px 16px 0 rgb(var(--aden-olive-rgb) / 12%);
+}
+
+.aden-page .aden-journal__entry:nth-child(even) .aden-journal__copy {
+  grid-column: 2;
+}
+
+.aden-page .aden-journal__entry:nth-child(even) .aden-journal__figure {
+  grid-column: 1;
+}
+
+.aden-page .aden-journal__figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.3) sepia(0.18) saturate(1.05) brightness(0.9) contrast(1.12);
+  transition:
+    filter 700ms ease,
+    transform 900ms var(--aden-ease-settle);
+}
+
+.aden-page .aden-journal__frame {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(var(--aden-paper-rgb) / 45%);
+  pointer-events: none;
+}
+
+.aden-page .aden-journal__figure figcaption {
+  position: absolute;
+  right: 2rem;
+  bottom: 1.9rem;
+  left: 2rem;
+  color: var(--aden-on-image);
+  font: 700 0.55rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.aden-page .aden-journal__chapter,
+.aden-page .aden-journal__detail {
+  color: var(--aden-text-accent);
+  font: 700 0.58rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.aden-page .aden-journal__chapter {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0 0 1.5rem;
+}
+
+.aden-page .aden-journal__chapter span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid rgb(var(--aden-ochre-rgb) / 55%);
+  border-radius: 50%;
+  color: #63583f;
+  font-size: 0.55rem;
+}
+
+.aden-page .aden-journal__copy h3 {
+  max-width: 620px;
+  margin: 0;
+  color: var(--aden-text);
+  font-size: clamp(2.5rem, 4.4vw, 4.8rem);
+  font-weight: 400;
+  letter-spacing: -0.04em;
+  line-height: 0.97;
+}
+
+.aden-page .aden-journal__description {
+  max-width: 440px;
+  margin: 1.5rem 0 2rem;
+  color: var(--aden-text-body);
+  font: 400 0.92rem/1.85 system-ui, sans-serif;
+}
+
+.aden-page .aden-journal__detail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 0;
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--aden-border);
+  color: var(--aden-text-muted);
+  font-size: 0.54rem;
+}
+
+.aden-page .aden-journal__detail::before {
+  width: 24px;
+  height: 1px;
+  background: var(--aden-ornament);
+  content: '';
+}
+
+.aden-page .aden-journal__index {
+  position: absolute;
+  z-index: -1;
+  top: -0.36em;
+  left: 0;
+  color: rgb(var(--aden-olive-rgb) / 11%);
+  font-size: clamp(6rem, 13vw, 13rem);
+  line-height: 1;
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  .aden-page .aden-journal__entry:hover .aden-journal__figure img {
+    filter: grayscale(0) sepia(0.06) saturate(1.1) brightness(1) contrast(1.1);
+    transform: scale(1.035);
+  }
+}
+
+@media (max-width: 760px) {
+  .aden-page .aden-journal__header {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .aden-page .aden-journal__entry {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+    min-height: 0;
+    padding-block: 3rem;
+  }
+
+  .aden-page .aden-journal__copy,
+  .aden-page .aden-journal__entry:nth-child(even) .aden-journal__copy {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .aden-page .aden-journal__figure,
+  .aden-page .aden-journal__entry:nth-child(even) .aden-journal__figure {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .aden-page .aden-journal__entry:nth-child(even) .aden-journal__figure {
+    grid-row: 1;
+  }
+
+  .aden-page .aden-journal__entry:nth-child(even) .aden-journal__copy {
+    grid-row: 2;
+  }
+
+  .aden-page .aden-journal__figure {
+    aspect-ratio: 1.2;
+  }
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-journal {
+    padding-inline: 1.5rem;
+  }
+
+  .aden-page .aden-journal__header h2 {
+    font-size: clamp(2.8rem, 12vw, 4.4rem);
+  }
+
+  .aden-page .aden-journal__copy h3 {
+    font-size: clamp(2.4rem, 11vw, 3.6rem);
+  }
+
+  .aden-page .aden-journal__index {
+    top: -0.1em;
+    font-size: 6rem;
+  }
+}
+
+.aden-page.is-reveal-armed .aden-journal__figure img {
+  transition:
+    filter 700ms ease,
+    transform 900ms var(--aden-ease-settle),
+    scale 2.2s var(--aden-ease) var(--aden-reveal-delay, 0s);
+}
+
+.aden-page.is-reveal-armed .aden-journal__figure:not(.is-revealed) img {
+  scale: 1.18;
+}

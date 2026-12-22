@@ -1,0 +1,72 @@
+.aden-page .aden-path-banner {
+  position: relative;
+  z-index: 1;
+  height: 60px;
+  overflow: hidden;
+  background: #1e2120;
+  box-shadow: inset 0 0 10px color(srgb 0 0 0 / 0.8);
+  border: solid color(srgb 1 1 1 / 0.18);
+  border-width: 1px 0;
+}
+
+.aden-page .aden-path-banner__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+
+.aden-page .aden-path-banner__network {
+  flex: 0 0 1440px;
+  width: 1440px;
+  height: 60px;
+  overflow: visible;
+}
+
+.aden-page .aden-path-banner__route {
+  fill: none;
+  stroke: var(--aden-highlight);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  filter: drop-shadow(0 0 3px rgb(var(--aden-brass-rgb) / 52%));
+}
+
+.aden-page .aden-path-banner__route path {
+  opacity: 0;
+}
+
+.aden-page .aden-path-banner__dots {
+  filter: drop-shadow(0 0 1.5px rgb(var(--aden-brass-rgb) / 45%));
+}
+
+.aden-page .aden-path-banner__star > * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.aden-page .aden-path-banner__star-halo {
+  opacity: 0;
+  mix-blend-mode: screen;
+}
+
+.aden-page .aden-path-banner__star-core {
+  fill: var(--aden-on-dark);
+  opacity: 0.3;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aden-page .aden-path-banner__route path {
+    opacity: 0.9;
+    stroke-dashoffset: 0;
+  }
+
+  .aden-page .aden-path-banner__star-core {
+    opacity: 0.9;
+  }
+
+  .aden-page .aden-path-banner__star-halo {
+    opacity: 0.35;
+  }
+}

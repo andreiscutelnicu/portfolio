@@ -1,0 +1,58 @@
+.aden-page.is-reveal-armed [data-reveal='mist'] {
+  transition:
+    opacity 1.4s ease var(--aden-reveal-delay, 0s),
+    filter 1.8s ease var(--aden-reveal-delay, 0s),
+    translate 1.8s var(--aden-ease) var(--aden-reveal-delay, 0s);
+}
+
+.aden-page.is-reveal-armed [data-reveal='mist']:not(.is-revealed) {
+  opacity: 0;
+  filter: blur(10px);
+  translate: 0 28px;
+}
+
+.aden-page.is-reveal-armed [data-reveal='plate'] {
+  clip-path: inset(-40px);
+  transition:
+    clip-path 1.5s cubic-bezier(0.33, 1, 0.68, 1) var(--aden-reveal-delay, 0s),
+    filter 2.4s ease calc(var(--aden-reveal-delay, 0s) + 0.3s);
+}
+
+.aden-page.is-reveal-armed [data-reveal='plate']:not(.is-revealed) {
+  clip-path: inset(-40px -40px 100% -40px);
+  filter: sepia(0.7) brightness(1.45) contrast(0.75);
+}
+
+.aden-page.is-reveal-armed [data-reveal='line'] {
+  position: relative;
+  border-top-color: transparent;
+}
+
+.aden-page.is-reveal-armed [data-reveal='line']::before {
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 1px;
+  background: var(--aden-border);
+  content: '';
+  transform-origin: left;
+  transition: transform 1.8s cubic-bezier(0.65, 0, 0.35, 1) var(--aden-reveal-delay, 0s);
+}
+
+.aden-page.is-reveal-armed [data-reveal='line']:not(.is-revealed)::before {
+  transform: scaleX(0);
+}
+
+.aden-page.is-reveal-armed [data-reveal='seal'] {
+  transition:
+    opacity 0.9s ease var(--aden-reveal-delay, 0s),
+    scale 1.2s var(--aden-ease) var(--aden-reveal-delay, 0s),
+    rotate 1.6s var(--aden-ease) var(--aden-reveal-delay, 0s);
+}
+
+.aden-page.is-reveal-armed [data-reveal='seal']:not(.is-revealed) {
+  opacity: 0;
+  scale: 1.35;
+  rotate: -28deg;
+}

@@ -1,0 +1,165 @@
+html:has(.aden-page) {
+  scroll-behavior: smooth;
+}
+
+body:has(.aden-page) {
+  background: #d7d0bf;
+}
+
+.aden-page {
+  min-height: 100vh;
+  overflow: hidden;
+  color: var(--aden-text);
+  background: var(--aden-ground);
+  font-family: 'Viaoda Libre', Georgia, serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.aden-page *,
+.aden-page *::before,
+.aden-page *::after {
+  box-sizing: border-box;
+}
+
+.aden-page a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.aden-page a:focus-visible {
+  outline: 1px solid currentColor;
+  outline-offset: 5px;
+}
+
+.aden-page main {
+  display: block;
+}
+
+.aden-page .aden-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 0 0 auto;
+}
+
+.aden-page .aden-brand__sigil {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgb(var(--aden-parchment-rgb) / 65%);
+  border-radius: 50%;
+  color: var(--aden-highlight);
+  font-size: 1.65rem;
+  line-height: 1;
+}
+
+.aden-page .aden-brand strong,
+.aden-page .aden-brand small {
+  display: block;
+}
+
+.aden-page .aden-brand strong {
+  font-size: 1.1rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+}
+
+.aden-page .aden-brand small {
+  margin-top: 0.25rem;
+  color: var(--aden-on-dark-muted);
+  font: 600 0.55rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.aden-page .aden-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0;
+  color: var(--aden-text-accent);
+  font: 700 0.64rem/1.3 system-ui, sans-serif;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.aden-page .aden-eyebrow > span {
+  width: 26px;
+  height: 1px;
+  background: currentColor;
+}
+
+.aden-page h1 em,
+.aden-page h2 em {
+  color: #b6a17b;
+  font-weight: 400;
+}
+
+.aden-page .aden-button {
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 0.85rem 1rem 0.85rem 1.2rem;
+  border: 1px solid rgb(var(--aden-paper-rgb) / 45%);
+  color: var(--aden-on-dark);
+  font: 600 0.62rem/1 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease;
+}
+
+.aden-page .aden-button span:last-child {
+  color: #c6b38d;
+  font-size: 1.1rem;
+  transition: transform 200ms ease;
+}
+
+.aden-page .aden-button:hover {
+  border-color: var(--aden-highlight);
+  color: var(--aden-on-highlight);
+  background: var(--aden-highlight);
+}
+
+.aden-page .aden-button:hover span:last-child {
+  color: currentColor;
+  transform: translateY(3px);
+}
+
+.aden-page .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-brand__sigil {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(.aden-page) {
+    scroll-behavior: auto !important;
+  }
+
+  .aden-page *,
+  .aden-page *::before,
+  .aden-page *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,160 @@
+.aden-page .aden-image-plate .aden-eyebrow {
+  color: var(--aden-on-dark-accent);
+}
+
+.aden-page .aden-image-plate {
+  display: grid;
+  grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  padding: clamp(6rem, 10vw, 10rem) clamp(1.5rem, 12vw, 12rem) clamp(15rem, 23vw, 22rem);
+ 
+  color: var(--aden-on-dark);
+  background:
+    radial-gradient(ellipse at 72% 24%, rgb(var(--aden-slate-rgb) / 10%), transparent 48%),
+    var(--aden-surface-dark);
+}
+
+.aden-page .aden-image-plate__copy {
+  max-width: 390px;
+}
+
+.aden-page .aden-image-plate__copy h2 {
+  margin: 1.6rem 0 1.2rem;
+  font-size: clamp(2.8rem, 5vw, 5.2rem);
+  font-weight: 400;
+  letter-spacing: -0.05em;
+  line-height: 0.92;
+}
+
+.aden-page .aden-image-plate__copy h2 em {
+  color: #b6b9aa;
+  font-weight: 400;
+}
+
+.aden-page .aden-image-plate__copy > p:last-child {
+  max-width: 310px;
+  margin: 0;
+  color: rgb(var(--aden-paper-rgb) / 68%);
+  font: 400 0.9rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-image-plate__figure {
+  width: 100%;
+  max-width: 900px;
+  margin: 0;
+  justify-self: end;
+}
+
+.aden-page .aden-image-plate__caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+  color: rgb(var(--aden-paper-rgb) / 56%);
+  font: 700 0.56rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.aden-page .aden-image-plate__reflection {
+  --reflection-opacity: 0.42;
+  --reflection-background: var(--aden-surface-dark);
+  --reflection-fade-start: 8%;
+  --reflection-fade-end: 76%;
+  --reflection-blur: 0.8px;
+  --reflection-gap: 0.35rem;
+  --reflection-horizontal-bleed: 32px;
+  --reflection-vertical-bleed: 18px;
+}
+
+.aden-page .aden-image-plate__reflection .reflection-effect__mirror-content {
+  transform: perspective(1100px) rotateX(8deg) scaleX(1.025) scaleY(-1.02);
+}
+
+.aden-page .aden-image-plate__frame {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1px solid rgb(198 202 190 / 42%);
+  padding: clamp(0.35rem, 0.8vw, 0.7rem);
+  background: rgb(var(--aden-paper-rgb) / 3%);
+  box-shadow: 0 28px 72px rgb(0 0 0 / 24%);
+  transform:
+    perspective(1000px)
+    rotateX(var(--aden-plate-tilt-x, 0deg))
+    rotateY(var(--aden-plate-tilt-y, 0deg));
+  transition: transform 180ms ease-out;
+}
+
+.aden-page .aden-image-plate__frame::before,
+.aden-page .aden-image-plate__frame::after {
+  position: absolute;
+  z-index: 1;
+  content: '';
+  pointer-events: none;
+  opacity: var(--aden-plate-shine-opacity, 0);
+  transition: opacity 180ms ease-out;
+}
+
+.aden-page .aden-image-plate__frame::before {
+  inset: 0;
+  background: radial-gradient(
+    ellipse 45% 48% at var(--aden-plate-shine-x, 50%) var(--aden-plate-shine-y, 50%),
+    rgb(84 255 228 / 52%),
+    rgb(91 218 213 / 22%) 38%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+}
+
+.aden-page .aden-image-plate__frame::after {
+  z-index: 2;
+  inset: 0;
+  border: 2px solid transparent;
+  border-image: conic-gradient(
+    from calc(var(--aden-plate-shine-angle, 0deg) - 45deg),
+    transparent 0deg 8deg,
+    rgb(56 231 211 / 54%) 22deg,
+    rgb(126 255 238 / 100%) 38deg,
+    rgb(56 231 211 / 78%) 56deg,
+    transparent 82deg 360deg
+  ) 1;
+  filter: drop-shadow(0 0 7px rgb(56 231 211 / 75%));
+}
+
+.aden-page .aden-image-plate__frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.65;
+  object-fit: cover;
+  object-position: center 42%;
+  filter: grayscale(0.45) sepia(0.14) brightness(0.82) contrast(1.08);
+}
+
+@media (max-width: 760px) {
+  .aden-page .aden-image-plate {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 6rem clamp(1.5rem, 8vw, 4rem) 15rem;
+  }
+
+  .aden-page .aden-image-plate__copy {
+    max-width: 480px;
+  }
+
+  .aden-page .aden-image-plate__figure {
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aden-page .aden-image-plate__frame {
+    transform: none;
+  }
+
+  .aden-page .aden-image-plate__frame::before,
+  .aden-page .aden-image-plate__frame::after {
+    opacity: 0;
+  }
+}

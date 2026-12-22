@@ -1,0 +1,261 @@
+.aden-page .aden-loader {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--aden-on-dark);
+  background: var(--aden-hero-background);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 400ms ease,
+    visibility 400ms ease;
+}
+
+.aden-page .aden-loader--leaving {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.aden-page .aden-loader__announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.aden-page .aden-loader__mark {
+  position: relative;
+  display: grid;
+  width: clamp(5rem, 10vw, 7rem);
+  aspect-ratio: 1;
+  place-items: center;
+}
+
+.aden-page .aden-loader__ripple {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgb(var(--aden-paper-rgb) / 34%);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 34% 26%, rgb(var(--aden-paper-rgb) / 24%), transparent 48%),
+    linear-gradient(
+      145deg,
+      rgb(131 145 146 / 26%),
+      rgb(85 91 83 / 24%) 48%,
+      rgb(48 52 49 / 44%)
+    );
+  box-shadow:
+    inset 0 1px 5px rgb(var(--aden-paper-rgb) / 36%),
+    inset 0 -12px 20px rgb(24 30 27 / 42%),
+    0 8px 18px rgb(19 24 22 / 34%),
+    0 0 20px rgb(196 213 205 / 18%);
+  opacity: 0;
+  pointer-events: none;
+  animation: aden-loader-ripple 2.6s ease-out infinite;
+}
+
+.aden-page .aden-loader__ripple--second {
+  animation-delay: -0.86s;
+}
+
+.aden-page .aden-loader__ripple--third {
+  animation-delay: -1.73s;
+}
+
+.aden-page .aden-loader__glyph {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgb(196 213 205 / 16%));
+}
+
+.aden-page .aden-loader__orbit {
+  fill: none;
+  stroke: rgb(var(--aden-paper-rgb) / 24%);
+  stroke-width: 0.8;
+}
+
+.aden-page .aden-loader__rotation {
+  transform-box: view-box;
+  transform-origin: 60px 60px;
+  animation: aden-loader-clockwise 24s linear infinite;
+}
+
+.aden-page .aden-loader__branch {
+  --aden-loader-sequence-delay: 0s;
+}
+
+.aden-page .aden-loader__sequence--north {
+  --aden-loader-sequence-delay: 0s;
+}
+
+.aden-page .aden-loader__sequence--north-east {
+  --aden-loader-sequence-delay: 0.03s;
+}
+
+.aden-page .aden-loader__sequence--east {
+  --aden-loader-sequence-delay: 0.06s;
+}
+
+.aden-page .aden-loader__sequence--south-east {
+  --aden-loader-sequence-delay: 0.09s;
+}
+
+.aden-page .aden-loader__sequence--south {
+  --aden-loader-sequence-delay: 0.12s;
+}
+
+.aden-page .aden-loader__sequence--south-west {
+  --aden-loader-sequence-delay: 0.15s;
+}
+
+.aden-page .aden-loader__sequence--west {
+  --aden-loader-sequence-delay: 0.18s;
+}
+
+.aden-page .aden-loader__sequence--north-west {
+  --aden-loader-sequence-delay: 0.21s;
+}
+
+.aden-page .aden-loader__branches path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.15;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.82;
+  animation: aden-loader-branch 2.4s ease-in-out infinite;
+  animation-delay: var(--aden-loader-sequence-delay);
+}
+
+.aden-page .aden-loader__branch path:nth-of-type(n + 2) {
+  animation-delay: calc(var(--aden-loader-sequence-delay) + 0.3s);
+}
+
+.aden-page .aden-loader__nodes circle {
+  fill: var(--aden-on-dark);
+}
+
+.aden-page .aden-loader__node-group circle {
+  opacity: 0.28;
+  filter: drop-shadow(0 0 1px rgb(var(--aden-starlight-rgb) / 45%));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aden-loader-node-light 2.4s ease-out infinite;
+  animation-delay: calc(var(--aden-loader-sequence-delay) + 0.144s);
+}
+
+.aden-page .aden-loader__node-group circle:nth-child(n + 2) {
+  animation-delay: calc(var(--aden-loader-sequence-delay) + 0.444s);
+}
+
+.aden-page .aden-loader__node--core {
+  fill: #d6bd8b;
+  filter: drop-shadow(0 0 5px rgb(214 189 139 / 55%));
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: aden-loader-core-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes aden-loader-clockwise {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes aden-loader-branch {
+  0%,
+  5% {
+    opacity: 0.12;
+    stroke-dashoffset: 1;
+  }
+
+  16%,
+  64% {
+    opacity: 0.82;
+    stroke-dashoffset: 0;
+  }
+
+  75%,
+  to {
+    opacity: 0.12;
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes aden-loader-node-light {
+  0%,
+  to {
+    opacity: 0.28;
+    filter: drop-shadow(0 0 1px rgb(var(--aden-starlight-rgb) / 45%));
+    transform: scale(0.75);
+  }
+
+  10%,
+  18% {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgb(var(--aden-starlight-rgb) / 100%));
+    transform: scale(1.8);
+  }
+
+  36% {
+    opacity: 0.6;
+    filter: drop-shadow(0 0 4px rgb(var(--aden-starlight-rgb) / 72%));
+    transform: scale(1);
+  }
+}
+
+@keyframes aden-loader-core-pulse {
+  0%,
+  to {
+    filter: drop-shadow(0 0 4px rgb(214 189 139 / 60%));
+    transform: scale(1);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 11px rgb(214 189 139 / 100%));
+    transform: scale(1.45);
+  }
+}
+
+@keyframes aden-loader-ripple {
+  from {
+    opacity: 0.58;
+    transform: scale(0.35);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(2.2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aden-page .aden-loader__rotation,
+  .aden-page .aden-loader__ripple {
+    animation: none !important;
+  }
+
+  .aden-page .aden-loader__branches path {
+    animation: none;
+    opacity: 0.82;
+    stroke-dashoffset: 0;
+  }
+
+  .aden-page .aden-loader__nodes circle {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}

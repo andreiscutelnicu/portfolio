@@ -1,0 +1,466 @@
+.aden-page .aden-observatory {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: clamp(3rem, 8vw, 8rem);
+  padding: clamp(5rem, 10vw, 9rem) clamp(1.5rem, 8vw, 8rem);
+  color: var(--aden-on-dark);
+  background:
+    radial-gradient(ellipse at 74% 44%, rgb(146 158 151 / 20%), transparent 34%),
+    linear-gradient(135deg, #505b57, #424b48 62%, #39413e);
+}
+
+.aden-page .aden-observatory .aden-eyebrow {
+  color: var(--aden-on-dark-accent);
+}
+
+.aden-page .aden-observatory__intro h2 {
+  margin: 1.3rem 0 1.2rem;
+  color: var(--aden-on-dark);
+  font-size: clamp(3.2rem, 6vw, 6.4rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.aden-page .aden-observatory__intro h2 em {
+  color: var(--aden-on-dark-emphasis);
+  font-weight: 400;
+}
+
+.aden-page .aden-observatory__description,
+.aden-page .aden-observatory__note {
+  max-width: 430px;
+  color: rgb(var(--aden-paper-rgb) / 90%);
+  font: 400 0.9rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-observatory__description {
+  margin: 0;
+}
+
+.aden-page .aden-observatory__reading {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgb(var(--aden-paper-rgb) / 24%);
+}
+
+.aden-page .aden-observatory__timepiece {
+  width: min(100%, 330px);
+}
+
+.aden-page .aden-observatory__constellation {
+  margin: 1.2rem 0 0.35rem;
+  color: var(--aden-on-dark-accent);
+  font: 700 0.56rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.aden-page .aden-observatory__reading h3 {
+  margin: 0;
+  color: var(--aden-on-dark);
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.aden-page .aden-observatory__note {
+  margin: 0.7rem 0 0;
+}
+
+.aden-page .aden-observatory__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+}
+
+.aden-page .aden-observatory__controls button {
+  min-height: 40px;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgb(var(--aden-paper-rgb) / 34%);
+  color: rgb(var(--aden-paper-rgb) / 90%);
+  background: transparent;
+  cursor: pointer;
+  font: 700 0.55rem/1 system-ui, sans-serif;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  transition:
+    color 200ms ease,
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+
+.aden-page .aden-observatory__controls button:hover,
+.aden-page .aden-observatory__controls button[aria-pressed='true'] {
+  border-color: #d3bd8f;
+  color: #303936;
+  background: #d3bd8f;
+}
+
+.aden-page .aden-observatory__controls button:focus-visible {
+  outline: 1px solid var(--aden-on-dark);
+  outline-offset: 4px;
+}
+
+.aden-page .aden-observatory__bearing {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+  color: var(--aden-on-dark);
+  font: 700 0.56rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+}
+
+.aden-page .aden-observatory__bearing span {
+  color: rgb(var(--aden-paper-rgb) / 85%);
+}
+
+.aden-page .aden-observatory__instrument {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+
+.aden-page .aden-observatory__chart {
+  --aden-observation-duration: 4s;
+  position: relative;
+  width: min(100%, 590px);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border: 1px solid rgb(var(--aden-paper-rgb) / 30%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 48%, rgb(169 177 160 / 12%), transparent 52%),
+    radial-gradient(circle, #46514d, #35403c 72%);
+  box-shadow:
+    inset 0 0 60px rgb(19 25 23 / 25%),
+    0 18px 50px rgb(25 30 28 / 14%);
+}
+
+.aden-page .aden-observatory__chart::before,
+.aden-page .aden-observatory__chart::after {
+  position: absolute;
+  border: 1px solid rgb(var(--aden-paper-rgb) / 13%);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+.aden-page .aden-observatory__chart::before {
+  inset: 7%;
+}
+
+.aden-page .aden-observatory__chart::after {
+  inset: 25%;
+  border-style: dashed;
+  opacity: 0.6;
+}
+
+.aden-page .aden-observatory__chart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-box: view-box;
+  transform-origin: center;
+  transition:
+    transform var(--aden-observation-duration)
+    var(--aden-ease-orbit);
+}
+
+.aden-page .aden-observatory__ring {
+  fill: none;
+  stroke: rgb(var(--aden-paper-rgb) / 24%);
+  stroke-width: 1;
+  stroke-dasharray: 2 7;
+}
+
+.aden-page .aden-observatory__ring--inner {
+  stroke: rgb(211 189 143 / 48%);
+  stroke-dasharray: none;
+}
+
+.aden-page .aden-observatory__crosshair {
+  fill: none;
+  stroke: rgb(var(--aden-paper-rgb) / 42%);
+  stroke-width: 1;
+  transform-box: view-box;
+  transform-origin: center;
+  transition:
+    transform var(--aden-observation-duration)
+    var(--aden-ease-orbit);
+}
+
+.aden-page .aden-observatory__constellation {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+
+.aden-page .aden-observatory__constellation path {
+  fill: none;
+  stroke: #d8c49b;
+  stroke-width: 1.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.aden-page .aden-observatory__constellation circle {
+  fill: #ead9b2;
+  opacity: 0.45;
+  filter: drop-shadow(0 0 5px rgb(var(--aden-starlight-rgb) / 75%));
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk,
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night,
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn {
+  opacity: 1;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk path,
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night path,
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn path {
+  animation:
+    aden-constellation-draw var(--aden-observation-duration)
+    var(--aden-ease-orbit) forwards;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk circle,
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night circle,
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn circle {
+  animation: aden-star-arrive 680ms ease-out both;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk circle:nth-of-type(2) {
+  animation-delay: 1.43s;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk circle:nth-of-type(3) {
+  animation-delay: 1.915s;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk circle:nth-of-type(4) {
+  animation-delay: 2.631s;
+}
+
+.aden-page .aden-observatory__chart--dusk
+  .aden-observatory__constellation--dusk circle:nth-of-type(5) {
+  animation-delay: var(--aden-observation-duration);
+}
+
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night circle:nth-of-type(2) {
+  animation-delay: 1.295s;
+}
+
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night circle:nth-of-type(3) {
+  animation-delay: 1.764s;
+}
+
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night circle:nth-of-type(4) {
+  animation-delay: 2.34s;
+}
+
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night circle:nth-of-type(5) {
+  animation-delay: 2.998s;
+}
+
+.aden-page .aden-observatory__chart--night
+  .aden-observatory__constellation--night circle:nth-of-type(6) {
+  animation-delay: var(--aden-observation-duration);
+}
+
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn circle:nth-of-type(2) {
+  animation-delay: 1.239s;
+}
+
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn circle:nth-of-type(3) {
+  animation-delay: 1.85s;
+}
+
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn circle:nth-of-type(4) {
+  animation-delay: 2.233s;
+}
+
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn circle:nth-of-type(5) {
+  animation-delay: 2.788s;
+}
+
+.aden-page .aden-observatory__chart--dawn
+  .aden-observatory__constellation--dawn circle:nth-of-type(6) {
+  animation-delay: var(--aden-observation-duration);
+}
+
+@keyframes aden-constellation-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes aden-star-arrive {
+  0% {
+    opacity: 0.45;
+    transform: scale(0.7);
+  }
+
+  35% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgb(var(--aden-starlight-rgb) / 100%));
+    transform: scale(1.8);
+  }
+
+  100% {
+    opacity: 0.85;
+    filter: drop-shadow(0 0 5px rgb(var(--aden-starlight-rgb) / 75%));
+    transform: scale(1);
+  }
+}
+
+.aden-page .aden-observatory__north,
+.aden-page .aden-observatory__south,
+.aden-page .aden-observatory__chart-label {
+  position: absolute;
+  color: rgb(var(--aden-paper-rgb) / 66%);
+  font: 700 0.5rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.aden-page .aden-observatory__north {
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.aden-page .aden-observatory__south {
+  bottom: 5%;
+  left: 50%;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.aden-page .aden-observatory__star {
+  position: absolute;
+  top: 31%;
+  left: 67%;
+  width: 7px;
+  height: 7px;
+  border: 1px solid #f0dfb8;
+  border-radius: 50%;
+  background: #e6d3a9;
+  box-shadow:
+    0 0 0 6px rgb(230 211 169 / 12%),
+    0 0 18px 5px rgb(230 211 169 / 40%);
+  transition:
+    top 600ms ease,
+    left 600ms ease;
+}
+
+.aden-page .aden-observatory__chart--night .aden-observatory__star {
+  top: 39%;
+  left: 77%;
+}
+
+.aden-page .aden-observatory__chart--dawn .aden-observatory__star {
+  top: 24%;
+  left: 39%;
+}
+
+.aden-page .aden-observatory__chart-label {
+  bottom: 17%;
+  left: 50%;
+  color: var(--aden-on-dark-accent);
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+.aden-page .aden-observatory__caption {
+  margin: 0;
+  color: rgb(var(--aden-paper-rgb) / 85%);
+  font: 700 0.54rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.aden-page .aden-observatory__caption span {
+  padding-inline: 0.4rem;
+  color: var(--aden-on-dark-accent);
+}
+
+@media (max-width: 760px) {
+  .aden-page .aden-observatory {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  .aden-page .aden-observatory__intro h2 {
+    font-size: clamp(3.4rem, 11vw, 5.5rem);
+  }
+
+  .aden-page .aden-observatory__instrument {
+    width: min(100%, 520px);
+    justify-self: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-observatory {
+    padding-inline: 1.5rem;
+  }
+
+  .aden-page .aden-observatory__intro h2 {
+    font-size: clamp(3rem, 12vw, 4.4rem);
+  }
+
+  .aden-page .aden-observatory__controls {
+    gap: 0.35rem;
+  }
+
+  .aden-page .aden-observatory__controls button {
+    flex: 1;
+    padding-inline: 0.55rem;
+    font-size: 0.5rem;
+  }
+
+  .aden-page .aden-observatory__north,
+  .aden-page .aden-observatory__south,
+  .aden-page .aden-observatory__chart-label {
+    font-size: 0.42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aden-page .aden-observatory__constellation path,
+  .aden-page .aden-observatory__constellation circle {
+    animation: none !important;
+  }
+
+  .aden-page .aden-observatory__constellation path {
+    stroke-dashoffset: 0;
+  }
+
+  .aden-page .aden-observatory__constellation circle {
+    opacity: 1;
+    transform: none;
+  }
+}

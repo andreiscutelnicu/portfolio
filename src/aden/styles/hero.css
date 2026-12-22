@@ -1,0 +1,441 @@
+.aden-page .aden-hero {
+  position: relative;
+  display: flex;
+  min-height: calc(100vh - 60px);
+  min-height: calc(100dvh - 60px);
+  max-height: 1100px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  color: var(--aden-on-dark);
+  background: var(--aden-hero-background);
+}
+
+.aden-page .aden-hero__landscape {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 63% 46%, rgb(198 183 146 / 18%), transparent 34%),
+    linear-gradient(180deg, transparent 46%, rgb(20 24 22 / 65%) 100%);
+}
+
+.aden-page .aden-hero__landscape::before,
+.aden-page .aden-hero__landscape::after {
+  position: absolute;
+  inset: 0;
+  content: '';
+  pointer-events: none;
+}
+
+.aden-page .aden-hero__landscape::before {
+  z-index: 4;
+  opacity: 0.24;
+  background-image:
+    repeating-linear-gradient(0deg, transparent 0 43px, rgb(221 215 198 / 14%) 44px, transparent 45px),
+    repeating-linear-gradient(90deg, transparent 0 43px, rgb(221 215 198 / 10%) 44px, transparent 45px);
+  mask-image: linear-gradient(90deg, transparent, #000 65%, transparent);
+}
+
+.aden-page .aden-hero__landscape::after {
+  z-index: 5;
+  background:
+    linear-gradient(90deg, #292f2d 0%, rgb(41 47 45 / 82%) 28%, transparent 76%),
+    linear-gradient(180deg, rgb(30 36 35 / 18%), transparent 40%, #242927 100%);
+}
+
+.aden-page .aden-hero__photo {
+  position: absolute;
+  right: 7%;
+  bottom: -7%;
+  width: min(52vw, 760px);
+  height: 88%;
+  translate: var(--aden-distant-x, 0px) var(--aden-distant-y, 0px);
+  opacity: 0.58;
+  background: url('/aden/hero.webp') center 18% / cover no-repeat;
+  filter: grayscale(0.8) sepia(0.4) brightness(0.62) contrast(1.08);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 25%, #000 78%, transparent 100%);
+  transition: translate 850ms var(--aden-ease-drift);
+}
+
+.aden-page .aden-hero__portal {
+  position: absolute;
+  right: 12%;
+  bottom: 8%;
+  width: min(44vw, 650px);
+  height: min(73vh, 720px);
+  min-height: 420px;
+  border: clamp(24px, 4vw, 64px) solid rgb(173 162 135 / 38%);
+  border-bottom: 0;
+  border-radius: 50% 50% 0 0 / 38% 38% 0 0;
+  translate: var(--aden-mid-x, 0px) var(--aden-mid-y, 0px);
+  box-shadow:
+    inset 18px 0 24px rgb(226 214 185 / 11%),
+    14px 0 26px rgb(18 22 21 / 24%),
+    0 0 80px rgb(185 167 130 / 10%);
+  opacity: 0.72;
+  transition: translate 650ms var(--aden-ease-drift);
+}
+
+.aden-page .aden-hero__portal::before {
+  position: absolute;
+  inset: -18px -18px 0;
+  border: 1px solid rgb(221 212 190 / 40%);
+  border-bottom: 0;
+  border-radius: inherit;
+  content: '';
+}
+
+.aden-page .aden-hero__portal-light {
+  position: absolute;
+  right: 15%;
+  bottom: 0;
+  left: 15%;
+  height: 38%;
+  background: linear-gradient(0deg, rgb(189 165 119 / 26%), transparent);
+  filter: blur(28px);
+}
+
+.aden-page .aden-hero__monolith {
+  position: absolute;
+  z-index: 2;
+  bottom: -4%;
+  width: clamp(54px, 8vw, 130px);
+  height: 55%;
+  translate: var(--aden-near-x, 0px) var(--aden-near-y, 0px);
+  background:
+    linear-gradient(90deg, rgb(224 210 180 / 22%), transparent 14% 75%, rgb(14 18 17 / 34%)),
+    linear-gradient(180deg, #716f61, #444943 82%);
+  box-shadow: inset 0 0 0 1px rgb(221 211 188 / 16%);
+  transition: translate 500ms var(--aden-ease-drift);
+}
+
+.aden-page .aden-hero__monolith::before {
+  position: absolute;
+  top: -12px;
+  right: -7px;
+  left: -7px;
+  height: 18px;
+  border: 1px solid rgb(221 211 188 / 28%);
+  background: linear-gradient(180deg, #85816e, #575b52);
+  content: '';
+}
+
+.aden-page .aden-hero__monolith--left {
+  left: 48%;
+  transform: skewY(1deg);
+}
+
+.aden-page .aden-hero__monolith--right {
+  right: 9%;
+  height: 70%;
+  opacity: 0.68;
+  transform: skewY(-2deg);
+}
+
+.aden-page .aden-hero__mist {
+  position: absolute;
+  z-index: 3;
+  right: -10%;
+  left: -10%;
+  height: 18%;
+  translate: var(--aden-mid-x, 0px) var(--aden-mid-y, 0px);
+  opacity: 0.28;
+  background: linear-gradient(180deg, transparent, rgb(187 192 179 / 44%), transparent);
+  filter: blur(22px);
+  pointer-events: none;
+  transition: translate 700ms var(--aden-ease-drift);
+}
+
+.aden-page .aden-hero__cursor-light {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 340px 260px at var(--aden-light-x, 64%) var(--aden-light-y, 42%),
+    rgb(204 183 146 / 18%),
+    transparent 78%
+  );
+  opacity: var(--aden-light-opacity, 0);
+  pointer-events: none;
+  transition: opacity 400ms ease;
+}
+
+.aden-page .aden-hero__mist--low {
+  bottom: 13%;
+}
+
+.aden-page .aden-hero__mist--high {
+  top: 45%;
+  left: 35%;
+  opacity: 0.16;
+}
+
+.aden-page .aden-header {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  min-height: 100px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 1.5rem clamp(1.5rem, 6vw, 6rem);
+  border-bottom: 1px solid var(--aden-border-on-dark);
+  color: var(--aden-on-dark);
+}
+
+.aden-page .aden-nav {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.2rem, 3vw, 3rem);
+}
+
+.aden-page .aden-nav a,
+.aden-page .aden-header__link,
+.aden-page .aden-hero__bottom,
+.aden-page .aden-hero__coordinates,
+.aden-page .aden-hero__index {
+  font: 600 0.62rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.aden-page .aden-nav a {
+  color: rgb(var(--aden-paper-rgb) / 75%);
+  transition: color 180ms ease;
+}
+
+.aden-page .aden-nav a:hover,
+.aden-page .aden-header__link:hover {
+  color: var(--aden-highlight);
+}
+
+.aden-page .aden-header__home {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex: 0 0 auto;
+}
+
+.aden-page .aden-header__back {
+  padding: 0.5rem 0 0.5rem 1.25rem;
+  border-left: 1px solid var(--aden-border-on-dark);
+  color: var(--aden-on-dark-muted);
+  font: 600 0.55rem/1.2 system-ui, sans-serif;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+@media (hover: hover) {
+  .aden-page .aden-header__back:hover {
+    color: var(--aden-highlight);
+  }
+}
+
+.aden-page .aden-header__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.aden-page .aden-header__link span {
+  color: var(--aden-highlight);
+  font-size: 1rem;
+}
+
+.aden-page .aden-hero__copy {
+  position: relative;
+  z-index: 6;
+  width: min(760px, 68%);
+  margin: auto auto auto clamp(1.5rem, 12vw, 12rem);
+  padding-block: 3rem;
+}
+
+.aden-page .aden-hero .aden-eyebrow {
+  color: var(--aden-on-dark-accent);
+}
+
+.aden-page .aden-hero h1 {
+  margin: 1.5rem 0 1.2rem;
+  color: #e5dfd0;
+  font-size: clamp(4.5rem, 9.2vw, 9rem);
+  font-weight: 400;
+  letter-spacing: -0.055em;
+  line-height: 0.78;
+  text-shadow: 0 3px 36px rgb(20 24 22 / 45%);
+}
+
+.aden-page .aden-hero__intro {
+  max-width: 350px;
+  margin: 2rem 0 1.8rem;
+  color: rgb(var(--aden-paper-rgb) / 76%);
+  font: 400 1rem/1.7 system-ui, sans-serif;
+}
+
+.aden-page .aden-hero__coordinates {
+  position: absolute;
+  z-index: 6;
+  top: 48%;
+  right: clamp(1.5rem, 4vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: rgb(var(--aden-paper-rgb) / 75%);
+  writing-mode: vertical-rl;
+}
+
+.aden-page .aden-hero__coordinates span:first-child {
+  color: var(--aden-highlight);
+}
+
+.aden-page .aden-hero__bottom {
+  position: relative;
+  z-index: 6;
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1.5rem, 6vw, 6rem);
+  border-top: 1px solid var(--aden-border-on-dark);
+  color: rgb(var(--aden-paper-rgb) / 58%);
+}
+
+.aden-page .aden-hero__bottom a {
+  color: var(--aden-highlight);
+}
+
+.aden-page .aden-hero__index {
+  position: absolute;
+  z-index: 6;
+  right: clamp(1.5rem, 6vw, 6rem);
+  bottom: 6rem;
+  color: rgb(var(--aden-paper-rgb) / 65%);
+  writing-mode: vertical-rl;
+}
+
+@media (max-width: 900px) {
+  .aden-page .aden-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .aden-page .aden-hero {
+    min-height: 680px;
+    height: 100svh;
+  }
+
+  .aden-page .aden-header {
+    min-height: 84px;
+    padding-block: 1rem;
+    gap: 1rem;
+  }
+
+  .aden-page .aden-header__home {
+    gap: 0.25rem;
+  }
+
+  .aden-page .aden-header__back {
+    display: grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+    padding: 0 0 0 0.25rem;
+    font-size: 0.8rem;
+  }
+
+  .aden-page .aden-header__back-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .aden-page .aden-nav {
+    display: none;
+  }
+
+  .aden-page .aden-hero__photo {
+    right: -14%;
+    width: 78%;
+    opacity: 0.44;
+  }
+
+  .aden-page .aden-hero__portal {
+    right: -5%;
+    width: 74%;
+    height: 60%;
+  }
+
+  .aden-page .aden-hero__monolith--left {
+    left: 54%;
+  }
+
+  .aden-page .aden-hero__monolith--right {
+    right: 2%;
+  }
+
+  .aden-page .aden-hero__copy {
+    width: 88%;
+    margin-left: clamp(1.5rem, 8vw, 4rem);
+  }
+
+  .aden-page .aden-hero h1 {
+    font-size: clamp(4.4rem, 15vw, 7.5rem);
+  }
+
+  .aden-page .aden-hero__coordinates {
+    display: none;
+  }
+
+  .aden-page .aden-hero__bottom {
+    font-size: 0.52rem;
+  }
+
+  .aden-page .aden-hero__bottom > span:nth-child(2) {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-header__link {
+    font-size: 0.52rem;
+    letter-spacing: 0.08em;
+  }
+
+  .aden-page .aden-hero__copy {
+    width: 92%;
+    margin-left: 1.5rem;
+  }
+
+  .aden-page .aden-hero h1 {
+    font-size: clamp(4rem, 17vw, 5.2rem);
+  }
+
+  .aden-page .aden-hero__intro {
+    max-width: 270px;
+    font-size: 0.9rem;
+  }
+
+  .aden-page .aden-hero__index {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aden-page .aden-hero__photo,
+  .aden-page .aden-hero__portal,
+  .aden-page .aden-hero__monolith,
+  .aden-page .aden-hero__mist {
+    translate: 0 0;
+  }
+
+  .aden-page .aden-hero__cursor-light {
+    display: none;
+  }
+}

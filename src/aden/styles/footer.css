@@ -1,0 +1,61 @@
+.aden-page .aden-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem clamp(1.5rem, 6vw, 6rem);
+  color: rgb(var(--aden-paper-rgb) / 65%);
+  background: var(--aden-surface-footer);
+}
+
+.aden-page .aden-footer .aden-brand {
+  color: var(--aden-on-dark);
+}
+
+.aden-page .aden-footer p,
+.aden-page .aden-footer__credit a {
+  margin: 0;
+  font: 700 0.55rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.aden-page .aden-footer__credit {
+  display: grid;
+  justify-items: end;
+  gap: 0.35rem;
+}
+
+.aden-page .aden-footer__credit ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aden-page .aden-footer__credit a {
+  display: inline-block;
+  padding-block: 0.45rem;
+  color: var(--aden-highlight);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+@media (hover: hover) {
+  .aden-page .aden-footer__credit a:hover {
+    color: var(--aden-on-dark);
+  }
+}
+
+@media (max-width: 480px) {
+  .aden-page .aden-footer {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .aden-page .aden-footer__credit {
+    justify-items: start;
+  }
+}
