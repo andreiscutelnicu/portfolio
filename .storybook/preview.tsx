@@ -28,6 +28,7 @@ const preview: Preview = {
       test: 'error',
       options: { runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'] },
     },
+    chromatic: { viewports: [390, 1440], prefersReducedMotion: 'reduce' },
     options: { storySort: { order: ['*', ['Foundations', 'Components']] } },
   },
 }

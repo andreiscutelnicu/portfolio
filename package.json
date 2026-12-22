@@ -14,7 +14,8 @@
     "test:e2e": "playwright test",
     "shoot": "node scripts/shoot.ts",
     "storybook": "storybook dev -p 6006",
-    "build-storybook": "storybook build"
+    "build-storybook": "storybook build",
+    "build-storybook:emporium": "STORYBOOK_SCOPE=emporium storybook build"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -35,6 +36,7 @@
     "@types/react-dom": "^19.2.7",
     "@vitejs/plugin-react": "^6.1.1",
     "@vitest/browser-playwright": "^5.1.2",
+    "chromatic": "^19.0.3",
     "eslint": "^10.10.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.6",
