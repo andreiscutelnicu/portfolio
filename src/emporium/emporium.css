@@ -388,7 +388,7 @@ html:active-view-transition .emporium-header[data-tone='dark'] {
   align-items: center;
   justify-content: center;
   min-height: 3rem;
-  padding: 0.75rem 1.5rem;
+  padding: 0.75rem 1.75rem;
   border: 1px solid var(--button-border);
   background: var(--button-ground);
   font-size: 0.8125rem;
