@@ -1,0 +1,48 @@
+.redline-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  overflow: hidden;
+  padding: 1.05rem 1.3rem;
+  border: 1px solid rgb(var(--redline-cold-white-rgb) / 40%);
+  border-radius: 0;
+  color: inherit;
+  background: none;
+  cursor: pointer;
+  font: 600 0.72rem/1 var(--redline-body);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: border-color 0.4s ease;
+}
+
+.redline-button::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--redline-signal);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.55s var(--redline-ease);
+}
+
+.redline-button__arrow {
+  transition: transform 0.55s var(--redline-ease);
+}
+
+.redline-button:hover,
+.redline-button:focus-visible {
+  border-color: var(--redline-signal);
+}
+
+.redline-button:hover::before,
+.redline-button:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.redline-button:hover .redline-button__arrow,
+.redline-button:focus-visible .redline-button__arrow {
+  transform: translateX(4px);
+}

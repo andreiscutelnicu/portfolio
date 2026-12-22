@@ -1,0 +1,219 @@
+.aden-page .aden-atlas {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(120px, 0.55fr) 2fr;
+  gap: 2rem 5vw;
+  padding: clamp(6rem, 12vw, 12rem) clamp(1.5rem, 12vw, 12rem) 4rem;
+  background:
+    radial-gradient(ellipse at 85% 20%, rgb(126 127 108 / 14%), transparent 38%),
+    var(--aden-surface);
+}
+
+.aden-page .aden-atlas__index {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+  color: var(--aden-text-muted);
+  font: 700 0.58rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.aden-page .aden-atlas__index span:first-child {
+  color: var(--aden-text-accent);
+}
+
+.aden-page .aden-atlas__body {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 0.55fr);
+  align-items: end;
+  gap: 3rem;
+}
+
+.aden-page .aden-atlas h2 {
+  margin: 0;
+  font-size: clamp(3rem, 7vw, 7rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+}
+
+.aden-page .aden-atlas h2 em {
+  color: var(--aden-text-display);
+}
+
+.aden-page .aden-atlas__note {
+  max-width: 330px;
+  padding-bottom: 0.45rem;
+}
+
+.aden-page .aden-atlas__note p {
+  margin: 0;
+  color: var(--aden-text-body);
+  font: 400 0.92rem/1.8 system-ui, sans-serif;
+}
+
+.aden-page .aden-atlas__note a {
+  position: relative;
+  display: inline-flex;
+  gap: 1rem;
+  margin-top: 1.4rem;
+  border-bottom: 1px solid rgb(154 139 112 / 45%);
+  padding-bottom: 0.35rem;
+  color: #514d42;
+  font: 700 0.62rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: color 0.4s ease;
+}
+
+.aden-page .aden-atlas__note a::after {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  height: 1px;
+  background: var(--aden-ornament);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.6s var(--aden-ease);
+}
+
+.aden-page .aden-atlas__note a span {
+  transition: transform 0.6s var(--aden-ease);
+}
+
+.aden-page .aden-atlas__note a:hover,
+.aden-page .aden-atlas__note a:focus-visible {
+  color: var(--aden-text);
+}
+
+.aden-page .aden-atlas__note a:hover::after,
+.aden-page .aden-atlas__note a:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.aden-page .aden-atlas__note a:hover span,
+.aden-page .aden-atlas__note a:focus-visible span {
+  transform: translate(2px, -2px);
+}
+
+.aden-page .aden-atlas__line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+}
+
+.aden-page .aden-atlas__line > * {
+  display: inline-block;
+  transition: transform 1.3s var(--aden-ease);
+}
+
+.aden-page .aden-atlas__filters {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.aden-page .aden-atlas__line:nth-child(2) > * {
+  transition-delay: 0.12s;
+}
+
+.aden-page .aden-atlas__note,
+.aden-page .aden-atlas__index,
+.aden-page .aden-atlas__caption {
+  transition:
+    opacity 1.1s ease,
+    transform 1.1s var(--aden-ease),
+    letter-spacing 1.6s var(--aden-ease);
+}
+
+.aden-page .aden-atlas__note {
+  transition-delay: 0.45s;
+}
+
+.aden-page .aden-atlas__caption {
+  transition-delay: 0.7s;
+}
+
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__line > * {
+  transform: translateY(105%);
+}
+
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__note,
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__index {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.aden-page.is-reveal-armed .aden-atlas:not(.is-revealed) .aden-atlas__caption {
+  opacity: 0;
+  letter-spacing: 0.42em;
+}
+
+.aden-page .aden-atlas__rule {
+  position: relative;
+  grid-column: 2;
+  height: 1px;
+  margin-top: 2.5rem;
+  background: var(--aden-border);
+}
+
+.aden-page .aden-atlas__rule::before {
+  position: absolute;
+  inset: 0;
+  background: var(--aden-ornament);
+  content: '';
+  transform: scaleX(var(--aden-atlas-progress, 0));
+  transform-origin: left;
+}
+
+.aden-page .aden-atlas__rule span {
+  position: absolute;
+  top: -5px;
+  left: calc(var(--aden-atlas-progress, 0) * 100%);
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--aden-border-accent);
+  border-radius: 50%;
+  background: var(--aden-surface);
+  box-shadow: 0 0 0 4px rgb(var(--aden-ochre-rgb) / 8%);
+  translate: calc(var(--aden-atlas-progress, 0) * -100%) 0;
+}
+
+.aden-page .aden-atlas__rule span::after {
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--aden-ornament);
+  content: '';
+}
+
+.aden-page .aden-atlas__caption {
+  grid-column: 2;
+  margin: 0;
+  color: var(--aden-text-muted);
+  font: 700 0.56rem/1.4 system-ui, sans-serif;
+  letter-spacing: 0.18em;
+}
+
+@media (max-width: 760px) {
+  .aden-page .aden-atlas {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    padding-inline: clamp(1.5rem, 8vw, 4rem);
+  }
+
+  .aden-page .aden-atlas__body {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .aden-page .aden-atlas__rule,
+  .aden-page .aden-atlas__caption {
+    grid-column: 1;
+  }
+}

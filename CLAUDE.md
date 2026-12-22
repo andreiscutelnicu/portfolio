@@ -14,7 +14,7 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
 
 - React 19 + TypeScript (~6.0) + Vite 8, built as a client-rendered SPA.
 - Runtime dependencies: `react`, `react-dom`, `@vercel/analytics` and `react-router` (EMPORIUM only, inside its lazy chunk). Nothing else; keep it that way unless there's a strong reason.
-- Plain CSS, one stylesheet per page. No CSS framework, CSS modules or animation library.
+- Plain CSS, one entry stylesheet per page (split into per-section files where large, see Styling). No CSS framework, CSS modules or animation library.
 - ESLint 10 (`@eslint/js`, `typescript-eslint`, `react-hooks` v7, `react-refresh`). TypeScript uses `noUnusedLocals`, `noUnusedParameters` and `erasableSyntaxOnly`.
 - Tests (dev dependencies only):
   - **Vitest** unit tests sit next to the code as `*.test.ts` (EMPORIUM cart, catalogue, search, price format). Keep logic worth testing in pure `.ts` functions (e.g. `cart/cartLines.ts`) so it can be tested without React.
@@ -40,8 +40,8 @@ src/
   fonts.css           Self-hosted @font-face rules (files in public/fonts)
   use*.ts             Shared hooks: useInView, useScrollReveal, usePrefersReducedMotion, useTheme, useTextRipple
   GlitchCharacters, RippleText, ReflectionEffect, ThemeToggle   Shared components
-  aden/               Aden page: AdenPage composes one component per section; copy in adenData.ts
-  redline/            REDLINE page, one component per section
+  aden/               Aden page: AdenPage composes one component per section; copy in adenData.ts; styles/ per section
+  redline/            REDLINE page, one component per section; styles/ per section
   lab/                Lab page and its experiment components
   emporium/           EMPORIUM storefront: app/ (config, paths, router), catalog/ (types, data, queries),
                       cart/, components/, layout/, pages/, lib/, tokens.css, emporium.css
@@ -89,6 +89,7 @@ Navigation between pages is always a full page load, except inside EMPORIUM. The
 - Classes follow BEM with a page prefix: `redline-hero__title`, `aden-site--feature`.
 - Page-level body colours use `body:has(.x-page)`. Design tokens are custom properties on the page root.
 - Tokens live in a `tokens.css` per page (`portfolio/`, `aden/`, `redline/`, `emporium/`; the Lab has none) with two layers: palette values, then roles such as `--aden-text-muted`. Styles use roles, not palette values. Aden and REDLINE also have `-rgb` channel tokens for translucent tints: `rgb(var(--aden-paper-rgb) / 30%)`. REDLINE's light Anatomy section redefines the same roles instead of adding names.
+- **Section files.** `AdenPage.css`, `RedlinePage.css` and EMPORIUM's `pages/home/home.css` only `@import` a `styles/` folder in page order: `base.css` (page-wide rules) first, then one file per section, each holding that section's media queries and keyframes. Put a rule in the file of the element it styles, even when another section's state triggers it (`.home-doors.is-pinned .home-arrival` goes in `arrival.css`). Write a selector list that spans sections once in each file. Aden's `reveals.css` loads last on purpose: its generic reveal rules must win over section rules of equal specificity.
 - `src/tokens.test.ts` enforces this for all four pages and rejects new hex colours on text, lines and flat backgrounds; its `fixedColours` lists the existing exceptions.
 
 **Fonts** are self-hosted, mirroring Google's subsets and `unicode-range`s. Don't reintroduce Google Fonts.

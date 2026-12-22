@@ -1,0 +1,410 @@
+/* Plan of the house */
+.home-plan {
+  padding-block: var(--emporium-section);
+  border-top: 1px solid var(--emporium-border);
+}
+
+.home-plan__inner {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.home-plan__head {
+  display: grid;
+  gap: 1rem;
+}
+
+.home-plan__title {
+  max-width: 34rem;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  letter-spacing: 0.03em;
+}
+
+.home-plan__sheet {
+  display: grid;
+  gap: 2rem;
+}
+
+.home-plan__drawing {
+  position: relative;
+  padding: clamp(1.75rem, 3vw, 2.5rem) clamp(0.75rem, 2vw, 1.5rem) clamp(0.75rem, 2vw, 1.5rem);
+  border: 1px solid var(--emporium-border-accent);
+  outline: 1px solid var(--emporium-border);
+  outline-offset: -0.45rem;
+  background: #fbfaf7;
+}
+
+.home-plan__sheet-mark {
+  position: absolute;
+  top: 1rem;
+  right: 1.25rem;
+  left: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  color: var(--emporium-text-accent);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: var(--emporium-track-label);
+  text-transform: uppercase;
+}
+
+.home-plan__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.home-plan__grid path {
+  stroke: rgb(197 160 74 / 12%);
+  stroke-width: 0.6;
+}
+
+.home-plan__outer {
+  fill: var(--emporium-white);
+  stroke: var(--emporium-charcoal);
+  stroke-width: 9;
+  stroke-linejoin: miter;
+}
+
+.home-plan__floor-mark {
+  fill: none;
+  stroke: rgb(154 116 38 / 30%);
+  stroke-width: 0.7;
+}
+
+.home-plan__floor-line {
+  fill: none;
+  stroke: rgb(154 116 38 / 34%);
+  stroke-width: 0.8;
+  pointer-events: none;
+}
+
+.home-plan__view {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--emporium-ease);
+}
+
+.home-plan__view[data-shown] {
+  opacity: 1;
+  animation: home-fade 0.7s var(--emporium-ease);
+}
+
+.home-plan__view image {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.home-plan__view[data-shown] image {
+  animation: home-plan-focus 1.4s var(--emporium-ease);
+}
+
+@keyframes home-plan-focus {
+  from {
+    scale: 1.08;
+  }
+}
+
+.home-plan__view-veil {
+  fill: rgb(22 18 26 / 42%);
+}
+
+.home-plan__room {
+  fill: rgb(255 255 255 / 0%);
+  stroke: var(--emporium-charcoal);
+  stroke-width: 2.4;
+  cursor: pointer;
+  transition:
+    fill var(--emporium-fast) var(--emporium-ease),
+    stroke var(--emporium-fast) var(--emporium-ease);
+}
+
+.home-plan__room:hover:not([data-selected]) {
+  fill: rgb(197 160 74 / 12%);
+}
+
+.home-plan__room[data-selected] {
+  stroke: var(--emporium-gold);
+  stroke-width: 3;
+}
+
+.home-plan__door {
+  fill: none;
+  stroke: var(--emporium-white);
+  stroke-width: 11;
+  pointer-events: none;
+}
+
+.home-plan__table {
+  fill: none;
+  stroke: var(--emporium-gold);
+  stroke-width: 1.2;
+  pointer-events: none;
+}
+
+.home-plan__column {
+  fill: var(--emporium-charcoal);
+  pointer-events: none;
+}
+
+.home-plan__label {
+  pointer-events: none;
+  text-anchor: middle;
+}
+
+.home-plan__label-numeral {
+  fill: var(--emporium-gold-ink);
+  font-family: var(--emporium-display);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.home-plan__label-name {
+  fill: var(--emporium-charcoal);
+  font-family: var(--emporium-display);
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+}
+
+.home-plan__label[data-selected] .home-plan__label-numeral {
+  fill: var(--emporium-on-dark-accent);
+}
+
+.home-plan__label[data-selected] .home-plan__label-name {
+  fill: var(--emporium-white);
+}
+
+.home-plan__compass circle {
+  fill: none;
+  stroke: var(--emporium-gold);
+}
+
+.home-plan__compass path {
+  fill: var(--emporium-gold-ink);
+}
+
+.home-plan__compass text {
+  fill: var(--emporium-gold-ink);
+  font-family: var(--emporium-display);
+  font-size: 14px;
+  font-weight: 600;
+  text-anchor: middle;
+}
+
+.home-plan__scale path {
+  fill: none;
+  stroke: var(--emporium-charcoal);
+}
+
+.home-plan__scale text {
+  fill: var(--emporium-ash);
+  font-family: var(--emporium-body);
+  font-size: 12px;
+  text-anchor: middle;
+}
+
+.is-reveal-armed .home-plan__drawing {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 2s var(--emporium-ease);
+}
+
+.is-reveal-armed .home-plan__drawing.is-revealed {
+  clip-path: inset(0 0 0 0);
+}
+
+.home-plan__key {
+  display: grid;
+  align-content: start;
+  gap: 1.5rem;
+}
+
+.home-plan__rooms {
+  display: grid;
+  column-gap: 1.5rem;
+  border-top: 1px solid var(--emporium-border);
+}
+
+@media (min-width: 30em) {
+  .home-plan__rooms {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.home-plan__rooms li {
+  border-bottom: 1px solid var(--emporium-border-subtle);
+}
+
+.home-plan__room-button {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.1rem 0.55rem 0;
+  border: 0;
+  color: var(--emporium-text);
+  background: none;
+  font-family: var(--emporium-display);
+  font-size: 0.86rem;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  transition: color var(--emporium-fast) var(--emporium-ease);
+}
+
+.home-plan__room-numeral {
+  min-width: 1.75rem;
+  color: var(--emporium-text-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.home-plan__room-button::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.25rem;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-top: -0.225rem;
+  background: var(--emporium-action);
+  rotate: 45deg;
+  scale: 0;
+  transition: scale 0.4s var(--home-ease-press);
+}
+
+.home-plan__room-button:hover {
+  color: var(--emporium-action-hover);
+}
+
+.home-plan__room-button[aria-pressed='true'] {
+  color: var(--emporium-action);
+}
+
+.home-plan__room-button[aria-pressed='true']::before {
+  scale: 1;
+}
+
+.home-plan__card {
+  display: grid;
+  border: 1px solid var(--emporium-border);
+  background: var(--emporium-surface-raised);
+}
+
+.home-plan__card-image {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--emporium-surface);
+}
+
+.home-plan__card-image::after {
+  content: '';
+  position: absolute;
+  inset: 0.6rem;
+  border: 1px solid rgb(235 216 155 / 55%);
+  pointer-events: none;
+}
+
+.home-plan__card-image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0s linear 0.75s;
+}
+
+.home-plan__card-image img[data-shown] {
+  z-index: 1;
+  opacity: 1;
+  transition: none;
+  animation:
+    home-fade 0.7s var(--emporium-ease),
+    home-plan-focus 1.4s var(--emporium-ease);
+}
+
+.home-plan__card-body > * {
+  animation: home-plan-text 0.5s var(--emporium-ease) both;
+}
+
+.home-plan__card-body > :nth-child(2) {
+  animation-delay: 0.04s;
+}
+
+.home-plan__card-body > :nth-child(n + 3) {
+  animation-delay: 0.08s;
+}
+
+@keyframes home-plan-text {
+  from {
+    opacity: 0;
+    translate: 0 0.4rem;
+  }
+}
+
+.home-plan__card-copy {
+  display: grid;
+}
+
+.home-plan__card-copy > * {
+  grid-area: 1 / 1;
+}
+
+.home-plan__card-body--sizer {
+  visibility: hidden;
+}
+
+.home-plan__card-body--sizer > * {
+  animation: none;
+}
+
+.home-plan__card-body {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+}
+
+.home-plan__room-name {
+  margin: 0;
+  font-family: var(--emporium-display);
+  font-size: 1.5rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+}
+
+.home-plan__room-text {
+  color: var(--emporium-text-muted);
+  font-size: 0.9375rem;
+}
+
+.home .home-plan__card-link {
+  margin-top: 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--emporium-border-accent);
+  color: var(--emporium-action);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color var(--emporium-fast) var(--emporium-ease);
+}
+
+.home .home-plan__card-link:hover {
+  border-color: var(--emporium-action);
+}
+
+@media (min-width: 56.25em) {
+  .home-plan__sheet {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}

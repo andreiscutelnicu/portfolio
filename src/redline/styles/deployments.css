@@ -1,0 +1,456 @@
+.redline-deployments__edge {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  pointer-events: none;
+}
+
+.redline-deployments__edge::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: var(--redline-signal);
+  box-shadow: 0 0 12px rgb(var(--redline-red-rgb) / 70%);
+  content: '';
+}
+
+.redline-deployments {
+  position: relative;
+  height: 100lvh;
+  min-height: 680px;
+  overflow: hidden;
+  background: var(--redline-ground);
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.redline-deployments:focus-visible {
+  outline: 1px solid var(--redline-focus-ring);
+  outline-offset: -1px;
+}
+
+.redline-deployments__header {
+  position: absolute;
+  z-index: 4;
+  top: 6.5rem;
+  left: var(--redline-gutter);
+  display: grid;
+  gap: 1rem;
+  pointer-events: none;
+}
+
+.redline-deployments__title {
+  margin: 0;
+  color: var(--redline-text-muted);
+  font: 500 0.7rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.redline-deployments__slides {
+  position: absolute;
+  inset: 0;
+}
+
+.redline-deployment {
+  position: absolute;
+  inset: 0;
+  visibility: hidden;
+  background:
+    radial-gradient(ellipse 42% 55% at 68% 52%, rgb(var(--redline-gunmetal-rgb) / 85%), transparent 72%),
+    radial-gradient(ellipse 55% 16% at 66% 100%, rgb(var(--redline-red-rgb) / 14%), transparent 70%),
+    var(--redline-ground);
+}
+
+.redline-deployment.is-previous {
+  z-index: 1;
+  visibility: visible;
+}
+
+.redline-deployment.is-active {
+  z-index: 2;
+  visibility: visible;
+  animation: redline-slide-in 1.1s var(--redline-ease) both;
+}
+
+.redline-deployment.is-active[data-direction='prev'] {
+  animation-name: redline-slide-in-reverse;
+}
+
+.redline-deployment__number {
+  position: absolute;
+  right: 1vw;
+  bottom: -9svh;
+  color: transparent;
+  font: 400 clamp(16rem, 44vw, 46rem)/1 var(--redline-display);
+  -webkit-text-stroke: 1px rgb(var(--redline-cold-white-rgb) / 7%);
+  pointer-events: none;
+}
+
+.redline-deployment__image {
+  position: absolute;
+  right: 7vw;
+  bottom: 12svh;
+  width: auto;
+  height: 70svh;
+  filter: brightness(0.84) contrast(1.08) drop-shadow(0 40px 60px rgb(0 0 0 / 75%));
+  pointer-events: none;
+}
+
+.redline-deployment--portrait .redline-deployment__image {
+  bottom: 14svh;
+  height: 76svh;
+}
+
+.redline-deployment--landscape .redline-deployment__image {
+  right: 4vw;
+  bottom: 18svh;
+  width: min(58vw, 112svh);
+  height: auto;
+}
+
+.redline-deployment.is-active .redline-deployment__image {
+  animation: redline-slide-object 1.5s var(--redline-ease) both;
+}
+
+.redline-deployment.is-active[data-direction='prev'] .redline-deployment__image {
+  animation-name: redline-slide-object-reverse;
+}
+
+.redline-deployment.is-previous .redline-deployment__image {
+  animation: redline-slide-away 1.1s var(--redline-ease) both;
+}
+
+.redline-deployment.is-previous[data-direction='prev'] .redline-deployment__image {
+  animation-name: redline-slide-away-reverse;
+}
+
+.redline-deployment__copy {
+  position: absolute;
+  z-index: 2;
+  bottom: 12svh;
+  left: var(--redline-gutter);
+  max-width: 30rem;
+}
+
+.redline-deployment__site {
+  margin: 0 0 1.4rem;
+  color: var(--redline-text-muted);
+  font: 500 0.64rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-deployment__site span {
+  margin-right: 0.8rem;
+  color: var(--redline-signal-text);
+}
+
+.redline-deployment__name {
+  margin: 0;
+  font: 400 clamp(3.2rem, 7vw, 8rem)/0.88 var(--redline-display);
+  text-transform: uppercase;
+}
+
+.redline-deployment__name .redline-reveal-line > span {
+  translate: none;
+}
+
+.redline-deployment.is-active .redline-deployment__name .redline-reveal-line > span {
+  animation: redline-rise 0.95s var(--redline-ease) 0.3s both;
+}
+
+.redline-deployment.is-active .redline-deployment__name .redline-reveal-line + .redline-reveal-line > span {
+  animation-delay: 0.38s;
+}
+
+.redline-deployment__description {
+  max-width: 26rem;
+  margin: 1.6rem 0 0;
+  color: var(--redline-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.65;
+}
+
+.redline-deployment__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1.8rem 0 0;
+}
+
+.redline-deployment__stats div {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--redline-border);
+}
+
+.redline-deployment__stats dt {
+  margin-bottom: 0.55rem;
+  color: var(--redline-text-muted);
+  font: 500 0.56rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-deployment__stats dd {
+  margin: 0;
+  font: 500 0.92rem/1 var(--redline-mono);
+}
+
+.redline-deployment.is-active .redline-deployment__description,
+.redline-deployment.is-active .redline-deployment__stats,
+.redline-deployment.is-active .redline-deployment__site {
+  animation: redline-fade 0.9s ease 0.5s both;
+}
+
+.redline-deployments__edge {
+  animation:
+    redline-edge 1.1s var(--redline-ease) both,
+    redline-wipe-fade 1.1s linear both;
+}
+
+.redline-deployments__edge::before {
+  background: var(--redline-signal-strong);
+  box-shadow: 0 0 16px rgb(var(--redline-red-rgb) / 80%);
+}
+
+.redline-deployments__edge[data-direction='prev'] {
+  animation-name: redline-edge-reverse, redline-wipe-fade;
+}
+
+.redline-deployments__controls {
+  position: absolute;
+  z-index: 4;
+  right: var(--redline-gutter);
+  bottom: 3rem;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.redline-deployments__counter {
+  margin: 0;
+  color: var(--redline-text-muted);
+  font: 500 0.7rem/1 var(--redline-mono);
+  letter-spacing: 0.14em;
+}
+
+.redline-deployments__counter b {
+  color: var(--redline-text);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.redline-deployments__buttons {
+  display: flex;
+}
+
+.redline-deployments__buttons button {
+  display: grid;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid var(--redline-border-control);
+  border-radius: 0;
+  color: var(--redline-text);
+  background: none;
+  font: 500 0.95rem/1 var(--redline-mono);
+  cursor: pointer;
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.redline-deployments__buttons button + button {
+  border-left: 0;
+}
+
+.redline-deployments__buttons button:hover {
+  border-color: var(--redline-signal);
+  background: var(--redline-signal);
+}
+
+.redline-deployments__buttons button:focus-visible,
+.redline-deployments__progress button:focus-visible {
+  outline: 1px solid var(--redline-focus-ring);
+  outline-offset: 3px;
+}
+
+.redline-deployments__progress {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.redline-deployments__progress button {
+  position: relative;
+  display: block;
+  width: 2.8rem;
+  height: 1.4rem;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(rgb(var(--redline-cold-white-rgb) / 22%), rgb(var(--redline-cold-white-rgb) / 22%)) center / 100% 2px
+    no-repeat;
+  cursor: pointer;
+}
+
+.redline-deployments__progress .is-done button {
+  background-image: linear-gradient(rgb(var(--redline-cold-white-rgb) / 70%), rgb(var(--redline-cold-white-rgb) / 70%));
+}
+
+.redline-deployments__progress span {
+  position: absolute;
+  top: calc(50% - 1px);
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--redline-signal-strong);
+  transform-origin: left;
+  animation: redline-countdown linear both;
+}
+
+.redline-deployments.is-held .redline-deployments__progress span {
+  animation-play-state: paused;
+}
+
+@keyframes redline-slide-in {
+  from {
+    clip-path: inset(0 0 0 100%);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes redline-slide-in-reverse {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes redline-slide-object {
+  from {
+    opacity: 0.3;
+    translate: 12% 0;
+  }
+}
+
+@keyframes redline-slide-object-reverse {
+  from {
+    opacity: 0.3;
+    translate: -12% 0;
+  }
+}
+
+@keyframes redline-slide-away {
+  to {
+    opacity: 0.4;
+    translate: -8% 0;
+  }
+}
+
+@keyframes redline-slide-away-reverse {
+  to {
+    opacity: 0.4;
+    translate: 8% 0;
+  }
+}
+
+@keyframes redline-edge {
+  from {
+    translate: 100% 0;
+  }
+
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes redline-edge-reverse {
+  from {
+    translate: 0 0;
+  }
+
+  to {
+    translate: 100% 0;
+  }
+}
+
+@keyframes redline-countdown {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .redline-deployments__header {
+    top: 5.5rem;
+  }
+
+  .redline-deployment__number {
+    right: -4vw;
+    bottom: auto;
+    top: 12svh;
+    font-size: 70vw;
+  }
+
+  .redline-deployment {
+    display: flex;
+    flex-direction: column;
+    padding: 9.25rem var(--redline-gutter) 6rem;
+  }
+
+  .redline-deployment__image,
+  .redline-deployment--portrait .redline-deployment__image,
+  .redline-deployment--landscape .redline-deployment__image {
+    position: static;
+    flex: 1 1 0;
+    width: 100%;
+    min-height: 0;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .redline-deployment__copy {
+    position: static;
+    margin-top: 1.4rem;
+  }
+
+  .redline-deployment__name {
+    font-size: clamp(2.6rem, 13vw, 3.6rem);
+  }
+
+  .redline-deployment__description {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+  }
+
+  .redline-deployment__stats {
+    margin-top: 1.2rem;
+  }
+
+  .redline-deployments__controls {
+    right: var(--redline-gutter);
+    bottom: 2rem;
+    left: var(--redline-gutter);
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .redline-deployments__progress {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .redline-deployment__description {
+    display: none;
+  }
+}

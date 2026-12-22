@@ -25,7 +25,7 @@ const pages: Record<string, PageTokens> = {
   },
   aden: {
     tokens: 'src/aden/tokens.css',
-    styles: ['src/aden/AdenPage.css'],
+    styles: globSync('src/aden/**/*.css'),
     prefix: '--aden-',
     setAtRuntime: [],
     fixedColours: [
@@ -47,7 +47,7 @@ const pages: Record<string, PageTokens> = {
   },
   redline: {
     tokens: 'src/redline/tokens.css',
-    styles: ['src/redline/RedlinePage.css'],
+    styles: globSync('src/redline/**/*.css'),
     prefix: '--redline-',
     setAtRuntime: [],
     fixedColours: ['body:has(.redline-page)'],
