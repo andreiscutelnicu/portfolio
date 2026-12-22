@@ -5,3 +5,7 @@
 .story-frame:not(.emporium) {
   padding: 1.5rem;
 }
+
+.story-inline {
+  align-self: flex-start;
+}
