@@ -8,6 +8,7 @@ const meta = {
   component: ButtonLink,
   args: { children: 'Browse the artefacts', to: paths.allProducts },
   argTypes: { variant: { control: 'inline-radio', options: ['primary', 'outline'] } },
+  decorators: [(Story) => <div className="story-inline"><Story /></div>],
 } satisfies Meta<typeof ButtonLink>
 
 export default meta
