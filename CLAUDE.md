@@ -21,7 +21,8 @@ Production: https://andreiscutelnicu.vercel.app (Vercel).
   - **Playwright + axe** browser tests in `e2e/`, run against the production build on desktop and a phone. Every page must load without JS errors and with zero axe violations (WCAG 2.2 AA tags); the EMPORIUM bag flow and the portfolio's client panels are tested end to end. Tests run with reduced motion and wait for intros to settle.
   - Known issue: the Lab's axe test is marked `fixme` for colour contrast until its colours are decided.
   - **Storybook** (dev only, config in `.storybook/`) covers EMPORIUM components, REDLINE's button and each page's colour tokens. Stories sit next to the component as `*.stories.tsx`; EMPORIUM's token and CSS-class stories are in `emporium/stories/`. For another page's story set `parameters.pageClass` (e.g. `redline-page`). `StoryFrame` supplies the router and page root, `StoryCart` a fake bag. `npm run test:stories` renders every story in Chromium with axe and fails on violations.
-- CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, story tests and browser tests on every PR and push to `main`.
+  - **Chromatic** visual tests snapshot EMPORIUM's stories only (`npm run build-storybook:emporium` sets `STORYBOOK_SCOPE=emporium` in `.storybook/main.ts`) at 390 and 1440 px with reduced motion. TurboSnap re-snaps only stories touched by a change; changes on `main` are auto-accepted as baselines. Needs the `CHROMATIC_PROJECT_TOKEN` repo secret.
+- CI (`.github/workflows/ci.yml`) runs lint, unit tests, build, story tests and browser tests on every PR and push to `main`, with Chromatic as a parallel job.
 
 ## Structure
 

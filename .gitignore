@@ -33,3 +33,5 @@ storybook-static
 /sketches/*
 !/sketches/_template.html
 /shots
+build-storybook.log
+chromatic-diagnostics.json
