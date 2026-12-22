@@ -1,0 +1,186 @@
+.redline-access__title {
+  margin: 0;
+  font: 400 clamp(3.2rem, 6.2vw, 7rem)/0.88 var(--redline-display);
+  text-transform: uppercase;
+}
+
+.redline-access {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(3rem, 7vw, 8rem);
+  padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter);
+  border-top: 1px solid var(--redline-border);
+  background: var(--redline-surface);
+}
+
+.redline-access__intro {
+  display: grid;
+  align-content: start;
+  gap: 2.2rem;
+}
+
+.redline-access__copy {
+  max-width: 27rem;
+  margin: 0;
+  color: var(--redline-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.redline-access__form {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 34rem;
+  margin-top: 0.8rem;
+}
+
+.redline-access__form label,
+.redline-access__note {
+  color: var(--redline-text-muted);
+  font: 500 0.6rem/1 var(--redline-mono);
+  letter-spacing: 0.18em;
+}
+
+.redline-access__note {
+  margin: 0.4rem 0 0;
+  letter-spacing: 0.08em;
+}
+
+.redline-access__field {
+  display: flex;
+}
+
+.redline-access__field input {
+  flex: 1;
+  min-width: 0;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--redline-border-control);
+  border-right: 0;
+  border-radius: 0;
+  color: var(--redline-text);
+  background: rgb(var(--redline-cold-white-rgb) / 3%);
+  font: 400 0.95rem/1 var(--redline-body);
+  transition: border-color 0.3s ease;
+}
+
+.redline-access__field input::placeholder {
+  color: rgb(var(--redline-cold-white-rgb) / 32%);
+}
+
+.redline-access__field input:focus {
+  border-color: var(--redline-signal-strong);
+  outline: none;
+  box-shadow: inset 0 0 0 1px var(--redline-signal-strong);
+}
+
+.redline-access__confirmation {
+  display: grid;
+  gap: 0.8rem;
+  max-width: 34rem;
+  padding: 1.4rem 0 1.4rem 1.4rem;
+  border-left: 2px solid var(--redline-signal);
+  animation: redline-fade 0.6s ease both;
+}
+
+.redline-access__confirmation p {
+  margin: 0;
+  color: var(--redline-text-muted);
+  font: 500 0.62rem/1.6 var(--redline-mono);
+  letter-spacing: 0.14em;
+}
+
+.redline-access__confirmation p:first-child {
+  color: var(--redline-signal-text);
+}
+
+.redline-access .redline-access__reference {
+  color: var(--redline-text);
+  font-size: 1.5rem;
+  letter-spacing: 0.08em;
+}
+
+.redline-access__unit {
+  display: grid;
+  gap: 3rem;
+  align-content: start;
+}
+
+.redline-access__case {
+  margin: 0;
+  opacity: 0;
+  translate: 2rem 0;
+  transition:
+    opacity 1.2s ease 0.3s,
+    translate 1.4s var(--redline-ease) 0.3s;
+}
+
+.is-visible .redline-access__case {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.redline-access__case img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: brightness(0.85) contrast(1.08) drop-shadow(0 34px 50px rgb(0 0 0 / 75%));
+}
+
+.redline-access__case figcaption {
+  margin-top: 1rem;
+  color: var(--redline-text-muted);
+  font: 500 0.6rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-access__case figcaption span {
+  margin-right: 0.8rem;
+  color: var(--redline-signal-text);
+}
+
+.redline-specs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 2rem;
+  margin: 0;
+}
+
+.redline-specs div {
+  display: grid;
+  gap: 0.55rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--redline-border);
+}
+
+.redline-specs dt {
+  color: var(--redline-text-muted);
+  font: 500 0.58rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-specs dd {
+  margin: 0;
+  font: 500 0.78rem/1.4 var(--redline-mono);
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 960px) {
+  .redline-access {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 720px) {
+  .redline-access__field {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .redline-access__field input {
+    border-right: 1px solid var(--redline-border-control);
+  }
+
+  .redline-specs {
+    grid-template-columns: 1fr;
+  }
+}

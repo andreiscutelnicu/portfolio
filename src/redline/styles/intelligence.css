@@ -1,0 +1,456 @@
+.redline-intelligence {
+  position: relative;
+  isolation: isolate;
+  padding: clamp(6rem, 11vw, 10rem) var(--redline-gutter);
+  background:
+    radial-gradient(ellipse 40% 50% at 72% 58%, rgb(var(--redline-gunmetal-rgb) / 70%), transparent 70%),
+    var(--redline-ground);
+}
+
+.redline-intelligence__panel {
+  display: grid;
+  gap: clamp(3rem, 5vw, 4.5rem);
+}
+
+.redline-intelligence__header {
+  display: grid;
+  gap: 2.2rem;
+}
+
+.redline-intelligence__title {
+  margin: 0;
+  font: 400 clamp(3.2rem, 6.2vw, 7rem)/0.88 var(--redline-display);
+  text-transform: uppercase;
+}
+
+.redline-intelligence__body {
+  display: grid;
+  grid-template-areas:
+    'panel console'
+    'switch console';
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 2.6rem clamp(2.5rem, 5vw, 6rem);
+}
+
+.redline-intelligence__panel {
+  grid-area: panel;
+  align-self: end;
+}
+
+.redline-mode__index {
+  margin: 0 0 1.4rem;
+  color: var(--redline-signal-text);
+  font: 500 0.66rem/1 var(--redline-mono);
+  letter-spacing: 0.18em;
+}
+
+.redline-mode__name {
+  margin: 0;
+  font: 400 clamp(2.4rem, 3.6vw, 4rem)/0.9 var(--redline-display);
+  text-transform: uppercase;
+}
+
+.redline-mode__name .redline-reveal-line > span {
+  translate: none;
+  animation: redline-rise 0.85s var(--redline-ease) both;
+}
+
+.redline-mode__name .redline-reveal-line + .redline-reveal-line > span {
+  animation-delay: 0.07s;
+}
+
+.redline-intelligence:not(.is-visible) .redline-mode__name .redline-reveal-line > span {
+  animation-play-state: paused;
+}
+
+.redline-mode__description {
+  max-width: 26rem;
+  min-height: 4.8em;
+  margin: 1.6rem 0 0;
+  color: var(--redline-text-soft);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+
+.redline-mode__readouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 2rem 0 0;
+}
+
+.redline-mode__readouts div {
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--redline-border);
+}
+
+.redline-mode__readouts dt {
+  margin-bottom: 0.6rem;
+  color: var(--redline-text-muted);
+  font: 500 0.58rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+}
+
+.redline-mode__readouts dd {
+  margin: 0;
+  font: 500 1.05rem/1 var(--redline-mono);
+}
+
+.redline-mode__switch {
+  display: grid;
+  grid-area: switch;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-self: start;
+  border: 1px solid var(--redline-border);
+}
+
+.redline-mode__switch button {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 0.45rem;
+  min-height: 3.6rem;
+  padding: 0.8rem 0.9rem;
+  border: 0;
+  color: var(--redline-text-muted);
+  background: none;
+  font: 500 0.6rem/1 var(--redline-mono);
+  letter-spacing: 0.16em;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.3s ease,
+    background-color 0.3s ease;
+}
+
+.redline-mode__switch button + button {
+  border-left: 1px solid var(--redline-border);
+}
+
+.redline-mode__switch button::before {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: 2px;
+  background: var(--redline-signal-strong);
+  content: '';
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.6s var(--redline-ease);
+}
+
+.redline-mode__switch button:hover {
+  color: var(--redline-text);
+  background: rgb(var(--redline-cold-white-rgb) / 4%);
+}
+
+.redline-mode__switch button.is-active {
+  color: var(--redline-text);
+  background: rgb(var(--redline-gunmetal-rgb) / 70%);
+}
+
+.redline-mode__switch button.is-active::before {
+  transform: scaleX(1);
+}
+
+.redline-mode__switch button span {
+  color: var(--redline-signal-text);
+}
+
+.redline-mode__switch button:focus-visible {
+  z-index: 1;
+  outline: 1px solid var(--redline-focus-ring);
+  outline-offset: -1px;
+}
+
+.redline-console {
+  position: relative;
+  grid-area: console;
+  align-self: center;
+  justify-self: center;
+  width: min(100%, 640px);
+}
+
+.redline-console__svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.redline-console__face {
+  fill: rgb(var(--redline-gunmetal-rgb) / 38%);
+  stroke: var(--redline-border);
+}
+
+.redline-console__ring {
+  fill: none;
+  stroke: var(--redline-border);
+  stroke-dasharray: 2 6;
+}
+
+.redline-console__axis {
+  stroke: rgb(var(--redline-cold-white-rgb) / 9%);
+}
+
+.redline-console__bezel {
+  transform: rotate(var(--bezel-rotation, 0deg));
+  transform-origin: 300px 300px;
+  transform-box: view-box;
+  transition: transform 0.9s var(--redline-ease);
+}
+
+.redline-console.is-dragging .redline-console__bezel {
+  transition: none;
+}
+
+.redline-console__bezel-band {
+  fill: none;
+  stroke: #15171a;
+  stroke-width: 64;
+}
+
+.redline-console__bezel line {
+  stroke: rgb(var(--redline-cold-white-rgb) / 30%);
+}
+
+.redline-console__bezel line.is-major {
+  stroke: rgb(var(--redline-cold-white-rgb) / 80%);
+  stroke-width: 1.5;
+}
+
+.redline-console__bezel text {
+  fill: rgb(var(--redline-cold-white-rgb) / 42%);
+  font: 500 11px var(--redline-mono);
+  letter-spacing: 0.22em;
+  text-anchor: middle;
+  transition: fill 0.4s ease;
+}
+
+.redline-console__bezel text.is-preview {
+  fill: var(--redline-signal-strong);
+}
+
+.redline-console__bezel text.is-active {
+  fill: var(--redline-text);
+}
+
+.redline-console__grip {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 64;
+  pointer-events: stroke;
+  touch-action: none;
+  cursor: grab;
+  transition: stroke 0.3s ease;
+}
+
+.redline-console.is-dragging .redline-console__grip {
+  cursor: grabbing;
+}
+
+.redline-console__grip:hover,
+.redline-console.is-dragging .redline-console__grip {
+  stroke: rgb(var(--redline-cold-white-rgb) / 4%);
+}
+
+.redline-console [role='slider']:focus {
+  outline: none;
+}
+
+.redline-console [role='slider']:focus-visible .redline-console__grip {
+  stroke: rgb(var(--redline-red-bright-rgb) / 18%);
+}
+
+.redline-console__index {
+  fill: var(--redline-signal-strong);
+  filter: drop-shadow(0 0 6px rgb(var(--redline-red-rgb) / 80%));
+}
+
+.redline-console__sweep {
+  position: absolute;
+  top: 16%;
+  left: 16%;
+  width: 68%;
+  height: 68%;
+  border-radius: 50%;
+  background: conic-gradient(
+    transparent 0 72%,
+    rgb(var(--redline-red-rgb) / 0%) 72%,
+    rgb(var(--redline-red-rgb) / 20%) 99.4%,
+    rgb(var(--redline-red-bright-rgb) / 70%) 100%
+  );
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: redline-spin 6s linear infinite;
+}
+
+.redline-console__hint span {
+  margin-right: 1.2rem;
+  color: var(--redline-text);
+}
+
+.redline-console__hint {
+  margin: 1.2rem 0 0;
+  color: rgb(var(--redline-cold-white-rgb) / 38%);
+  font: 500 0.6rem/1 var(--redline-mono);
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+
+.redline-scope__trace {
+  fill: none;
+  stroke: rgb(var(--redline-cold-white-rgb) / 55%);
+  stroke-width: 1.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: redline-trace 1s var(--redline-ease) var(--draw-delay, 0s) forwards;
+}
+
+.redline-scope__trace.is-signal {
+  stroke: var(--redline-signal-strong);
+  stroke-width: 1.6;
+  filter: drop-shadow(0 0 4px rgb(var(--redline-red-rgb) / 80%));
+}
+
+.redline-scope__trace.is-dashed {
+  stroke-dasharray: 0.012 0.01;
+  stroke-dashoffset: 0;
+  opacity: 0;
+  animation-name: redline-appear;
+}
+
+.redline-scope__trace.is-faint {
+  --appear-to: 0.45;
+}
+
+.redline-scope__point {
+  fill: var(--redline-text);
+  opacity: 0;
+  animation: redline-appear 0.6s ease var(--draw-delay, 0s) forwards;
+  --appear-to: 0.55;
+}
+
+.redline-scope__tag {
+  fill: var(--redline-text-muted);
+  font: 500 10px var(--redline-mono);
+  letter-spacing: 0.14em;
+  opacity: 0;
+  animation: redline-appear 0.6s ease 0.7s forwards;
+}
+
+.redline-scope__tag.is-signal {
+  fill: var(--redline-signal-strong);
+}
+
+.redline-scope__cone {
+  fill: rgb(var(--redline-red-rgb) / 12%);
+  opacity: 0;
+  animation: redline-appear 0.8s ease 0.6s forwards;
+}
+
+.redline-scope__target {
+  fill: none;
+  stroke: var(--redline-text);
+}
+
+.redline-scope__target.is-signal {
+  stroke: var(--redline-signal-strong);
+}
+
+.redline-scope__obstacle {
+  fill: rgb(var(--redline-cold-white-rgb) / 6%);
+  stroke: rgb(var(--redline-cold-white-rgb) / 28%);
+  stroke-dasharray: 3 3;
+}
+
+.redline-scope__waypoint {
+  opacity: 0;
+  animation: redline-appear 0.4s ease var(--draw-delay, 0s) forwards;
+}
+
+.redline-scope__waypoint circle {
+  fill: var(--redline-ground);
+  stroke: var(--redline-signal-strong);
+}
+
+.redline-scope__tick line {
+  stroke: rgb(var(--redline-cold-white-rgb) / 40%);
+}
+
+@keyframes redline-trace {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes redline-appear {
+  to {
+    opacity: var(--appear-to, 1);
+  }
+}
+
+@keyframes redline-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+
+@media (max-width: 960px) {
+  .redline-intelligence__body {
+    grid-template-columns: 1fr;
+  }
+
+  .redline-intelligence__body {
+    grid-template-areas:
+      'panel'
+      'console'
+      'switch';
+    row-gap: 1.6rem;
+  }
+
+  .redline-intelligence__panel {
+    margin-bottom: clamp(0.9rem, 5vw - 1.6rem, 4.4rem);
+  }
+
+  .redline-mode__switch {
+    justify-self: center;
+    width: min(100%, 640px);
+  }
+}
+
+@media (max-width: 760px) {
+  .redline-mode__switch {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .redline-mode__switch button:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .redline-mode__switch button:nth-child(n + 3) {
+    border-top: 1px solid var(--redline-border);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .redline-console__sweep {
+    display: none;
+  }
+
+  .redline-scope__trace {
+    stroke-dashoffset: 0;
+  }
+
+  .redline-scope__trace.is-dashed,
+  .redline-scope__tag,
+  .redline-scope__cone,
+  .redline-scope__waypoint {
+    opacity: 1;
+  }
+
+  .redline-scope__point {
+    opacity: 0.55;
+  }
+}

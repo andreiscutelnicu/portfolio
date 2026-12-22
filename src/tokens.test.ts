@@ -47,7 +47,7 @@ const pages: Record<string, PageTokens> = {
   },
   redline: {
     tokens: 'src/redline/tokens.css',
-    styles: ['src/redline/RedlinePage.css'],
+    styles: globSync('src/redline/**/*.css'),
     prefix: '--redline-',
     setAtRuntime: [],
     fixedColours: ['body:has(.redline-page)'],
