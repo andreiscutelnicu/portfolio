@@ -7,6 +7,7 @@ const meta = {
   component: Button,
   args: { children: 'Reserve this lot', onClick: fn() },
   argTypes: { variant: { control: 'inline-radio', options: ['primary', 'outline'] } },
+  decorators: [(Story) => <div className="story-inline"><Story /></div>],
 } satisfies Meta<typeof Button>
 
 export default meta
