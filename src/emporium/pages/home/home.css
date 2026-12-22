@@ -1439,6 +1439,7 @@
 }
 
 .home-wing__window {
+  --look: clamp(-1, var(--d, 0) * 1.4, 1);
   position: relative;
   width: min(100%, 24rem);
   aspect-ratio: 3 / 4;
@@ -1457,8 +1458,25 @@
   height: 100%;
   object-fit: cover;
   object-position: var(--focus);
-  scale: 1.18;
-  translate: calc(var(--d, 0) * -9%) 0;
+  scale: 1.46;
+  translate: calc(var(--look) * -22%) 0;
+}
+
+.home-wing__window::before {
+  content: '';
+  position: absolute;
+  inset: 0 -16%;
+  background: linear-gradient(
+    to right,
+    rgb(14 10 18 / 82%),
+    rgb(14 10 18 / 35%) 9%,
+    transparent 12.5%,
+    transparent 87.5%,
+    rgb(14 10 18 / 35%) 91%,
+    rgb(14 10 18 / 82%)
+  );
+  translate: calc(var(--look) * -11%) 0;
+  pointer-events: none;
 }
 
 .home-wing__tint {
